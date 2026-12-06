@@ -163,7 +163,7 @@ const tagsOf = title => ({ technologies: Object.keys(TECH).filter(k => TECH[k].t
 /* ------------------------------------------------------------------ fetching */
 const errText = e => String(e && e.message).slice(0, 120);
 async function fetchText(url, { fetchImpl = globalThis.fetch, timeoutMs = 20000, accept } = {}) {
-  const res = await fetchImpl(url, { headers: { 'user-agent': UA, accept: accept || 'application/rss+xml, application/atom+xml, application/feed+json, application/xml, text/xml, text/html;q=0.8' }, redirect: 'follow', signal: AbortSignal.timeout(timeoutMs) });
+  const res = await fetchImpl(url, { headers: { 'user-agent': UA, accept: accept || 'application/rss+xml, application/atom+xml, application/feed+json, application/xml, text/xml, text/html;q=0.8, */*;q=0.1' }, redirect: 'follow', signal: AbortSignal.timeout(timeoutMs) });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const len = Number(res.headers && res.headers.get ? res.headers.get('content-length') : 0);
   if (len > MAX_BYTES) throw new Error('response too large');

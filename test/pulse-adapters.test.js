@@ -129,3 +129,11 @@ test('an unknown adapter or a source without its endpoint fails cleanly, never t
   assert.match((await engine.readSource({ adapter: 'crossref', issn: [] })).error, /no ISSN/);
   assert.match((await engine.readSource({ adapter: 'json', endpoints: [] })).error, /no endpoint/);
 });
+
+test('a feed request names the feed types first and accepts any type last, as feed readers do (a server answered 406 otherwise)', async () => {
+  let seen;
+  await engine.readFeed({ feeds: ['https://pub.example/feed'], discover: false }, { fetchImpl: async (url, o) => { seen = o.headers; return { ok: true, status: 200, headers: { get: () => null }, text: async () => '', url }; } });
+  assert.match(seen.accept, /^application\/rss\+xml/);
+  assert.match(seen.accept, /\*\/\*;q=0\.1$/);
+  assert.ok(seen['user-agent'], 'identifies itself');
+});
