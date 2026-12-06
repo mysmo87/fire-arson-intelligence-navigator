@@ -69,8 +69,8 @@
     { id: 'nfpa', name: 'NFPA', org: 'National Fire Protection Association', priority: 1, access: 'curated', scope: 'industry', requireTech: true, category: 'industry-news',
       url: 'https://www.nfpa.org/news-blogs-and-articles', feeds: [], domains: ['nfpa.org'], note: NOTE.nofeed },
     { id: 'usfa', name: 'USFA', org: 'U.S. Fire Administration', priority: 1, access: 'feed', scope: 'industry', requireTech: true, category: 'industry-news',
-      url: 'https://www.usfa.fema.gov/blog/', discover: false, domains: ['usfa.fema.gov', 'fema.gov', 'govdelivery.com'], allFeeds: true,
-      feeds: ['https://content.govdelivery.com/accounts/USDHSFA/bulletins.rss', 'https://www.usfa.fema.gov/rss/blog.xml'] },
+      url: 'https://www.usfa.fema.gov/blog/', discover: false, domains: ['usfa.fema.gov', 'fema.gov'],
+      feeds: ['https://www.usfa.fema.gov/rss/blog.xml'] }, /* its bulletin service answers automated requests with HTTP 406, so it is not polled */
     { id: 'iaai', name: 'IAAI', org: 'International Association of Arson Investigators', priority: 1, access: 'curated', scope: 'industry', requireTech: false, category: 'industry-news',
       url: 'https://www.firearson.com/', feeds: [], domains: ['firearson.com'], note: NOTE.nofeed },
     { id: 'atf', name: 'ATF', org: 'Bureau of Alcohol, Tobacco, Firearms and Explosives', priority: 1, access: 'curated', scope: 'general', requireTech: true, category: 'industry-news',
