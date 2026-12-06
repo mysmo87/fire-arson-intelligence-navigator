@@ -1,7 +1,7 @@
 'use strict';
 /* =====================================================================
    FIRE & ARSON INTELLIGENCE NAVIGATOR: DOMAIN 06, FIRE PREVENTION & RISK ASSESSMENT
-   Phase 2 content. Status: DRAFT FOR REVIEW.
+   Phase 2 content. Internal status: awaiting subject matter expert validation (not shown to visitors).
 
    Contents (the six sections of every domain page):
      challenges   four operational challenges
@@ -401,7 +401,7 @@
     // inspection prioritisation
     inTitle: { en: 'Inspection programme: {w}', ar: 'برنامج التفتيش: {w}' },
     inCap: { en: 'Weekly capacity', ar: 'الطاقة الأسبوعية' },
-    inLoad: { en: 'inspections in the draft', ar: 'عمليات تفتيش في المسودة' },
+    inLoad: { en: 'inspections in the proposed week', ar: 'عمليات تفتيش في البرنامج المقترح للأسبوع' },
     inSuggested: { en: 'Suggested week, with your changes', ar: 'الأسبوع المقترح مع تعديلاتك' },
     inBuilding: { en: 'Building', ar: 'المبنى' },
     inScore: { en: 'Score', ar: 'الدرجة' },
@@ -438,10 +438,10 @@
     ckSpreadOk: { en: 'Every sector with low-confidence premises at medium risk or above has a visit.', ar: 'كل قطاع فيه منشآت متوسطة المخاطر أو أعلى ذات موثوقية بيانات منخفضة مشمول بزيارة.' },
     ckPerSector: { en: 'Inspections per sector', ar: 'عمليات التفتيش لكل قطاع' },
     inMap: { en: 'Where the week goes', ar: 'توزيع زيارات الأسبوع' },
-    lgWeek: { en: 'In the draft week', ar: 'ضمن مسودة الأسبوع' },
+    lgWeek: { en: 'In the proposed week', ar: 'ضمن البرنامج المقترح للأسبوع' },
     inGate: { en: 'Approve the week’s programme', ar: 'اعتماد برنامج الأسبوع' },
-    inWaitEmpty: { en: 'The draft is empty', ar: 'المسودة فارغة' },
-    inWaitOver: { en: 'The draft has {n} inspections for a capacity of {c}: remove {x}', ar: 'عمليات التفتيش في المسودة {n} والطاقة {c}: أزل {x}' },
+    inWaitEmpty: { en: 'The proposed week has no inspections', ar: 'لا توجد عمليات تفتيش في البرنامج المقترح للأسبوع' },
+    inWaitOver: { en: 'The proposed week has {n} inspections for a capacity of {c}: remove {x}', ar: 'عمليات التفتيش في البرنامج المقترح للأسبوع {n} والطاقة {c}: أزل {x}' },
     inWaitReason: { en: 'Give a reason for every change', ar: 'اذكر سبباً لكل تعديل' },
     inDone: { en: '{w}: programme approved by the planner. Inspections: {n}. Changes with reasons: {c}. Open checks acknowledged: {k}. Showcase session only.', ar: '{w}: اعتمد مسؤول التخطيط البرنامج. عمليات التفتيش: {n}. التعديلات المعلَّلة: {c}. الفحوص المفتوحة المُقرّ بها: {k}. لجلسة العرض فقط.' },
     inOpenChecks: { en: 'Open checks: {n}. They do not block approval; the planner weighs them.', ar: 'الفحوص المفتوحة: {n}. ولا تمنع الاعتماد، بل يوازنها مسؤول التخطيط.' },

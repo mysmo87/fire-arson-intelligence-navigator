@@ -82,8 +82,7 @@ test('the lifecycle wording is people-neutral', () => {
   assert.match(LC.ui.text.en, /AI informs\. People decide/);
   assert.match(LC.ui.text.ar, /الذكاء الاصطناعي يُبيّن، والقرار للإنسان/);
   assert.doesNotMatch(LC.ui.text.en, /investigator remains the final decision-maker/i);
-  assert.match(LC.ui.draftNote.en, /linked to the developed use cases/i);
-  assert.match(LC.ui.draftNote.en, /draft for review/i);
+  assert.equal(LC.ui.draftNote, undefined, 'no review-status note is shown to visitors');
 });
 
 test('the context corpus links each stage to its use cases, and each use case back to its stages', () => {

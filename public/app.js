@@ -130,7 +130,6 @@ function renderIdentity() {
   $$('.js-brand-name').forEach(el => { el.innerHTML = `<b>${esc(L(id.mark))}</b><span>${esc(L(id.markSub))}</span>`; el.title = L(id.name); });
   $$('.js-tagline').forEach(el => { el.innerHTML = id.taglineParts.map((p, i) => `<span class="tl-${i + 1}">${esc(L(p))}</span>`).join(' '); });
   $$('.js-headline').forEach(el => { el.textContent = L(id.headline); });
-  $$('.js-kicker').forEach(el => { el.textContent = L(id.kicker); });
   $$('.js-origin-tag').forEach(el => { el.innerHTML = `<b>${esc(tr('Area of origin'))}</b>${esc(tr('Hypothesis · investigator review'))}`; });
   $$('.js-hud-grid').forEach(el => { el.textContent = tr('Synthetic incident grid'); });
   $('#notice').innerHTML = `<span class="nt-items">${DATA.notice.map(n => `<span>${esc(L(n))}</span>`).join('<i aria-hidden="true"></i>')}</span>
@@ -151,14 +150,14 @@ function renderHome() {
     </button>`).join('');
   renderLatest();
 }
-/* what is new: the three latest Pulse items (curated or automatic) and one Outlook theme; nothing is stored about the visitor */
+/* what is new: the three latest Pulse items (curated or automatic) and one Outlook theme with an emerging application; nothing is stored about the visitor */
 function renderLatest() {
   const box = $('#homeLatest'); if (!box) return;
   const PV = window.FAIN_PULSEVIEW, OV = window.FAIN_OUTLOOKVIEW;
-  const items = PV ? PV.latest(3) : [], theme = OV ? OV.featured() : null;
+  const items = PV ? PV.latest(3) : [], theme = OV ? OV.featured() : null, app = theme && OV.featuredApp ? OV.featuredApp(theme) : null;
   box.innerHTML = `<div class="hl-head"><span>${ic('news')}${esc(tr('Latest in Industry Pulse'))}</span><button class="hl-more" data-action="nav" data-view="pulse">${esc(tr('All items'))}${ic('arrow')}</button></div>
     <ol class="hl-list">${items.map(x => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer"><span class="hl-meta"><b>${esc(PV.dateLabel(x.date))}</b>${esc(PV.catTitle(x.category))}</span><span class="hl-title" lang="${x.lang || 'en'}" dir="auto">${esc(x.title)}</span><span class="hl-org">${esc(x.publisher)}${x.auto ? '' : ` · ${esc(tr('Curated'))}`}</span></a></li>`).join('')}</ol>
-    ${theme ? `<button class="hl-outlook" data-action="nav" data-view="outlook"><span class="hl-ol-k">${ic('horizon')}${esc(tr('Industry Outlook'))}<i class="gr g-${theme.grade}">${esc(OV.gradeTitle(theme.grade))}</i></span><span class="hl-ol-t">${esc(L(theme.title))}</span></button>` : ''}`;
+    ${theme ? `<button class="hl-outlook" data-action="nav" data-view="outlook"><span class="hl-ol-k">${ic('horizon')}${esc(tr('Industry Outlook'))}${app ? `<i class="gr g-${app.grade}">${esc(OV.gradeTitle(app.grade))}</i>` : ''}</span><span class="hl-ol-t">${esc(L(theme.title))}</span>${app ? `<span class="hl-ol-a">${esc(L(app.title))}</span>` : ''}</button>` : ''}`;
 }
 /* a home card opens its section by growing into the page from the card's own shape */
 let revealing = false;

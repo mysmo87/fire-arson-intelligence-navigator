@@ -43,7 +43,8 @@ test('identity matches the repositioned portal', () => {
   assert.equal(XP.identity.name.en, 'Fire & Arson Intelligence Navigator');
   assert.equal(XP.identity.tagline.en, 'Explore the Industry. Discover the Technology. Envision the Future.');
   assert.equal(XP.identity.taglineParts.map(p => p.en).join(' '), XP.identity.tagline.en, 'the tagline in three weighted parts');
-  assert.match(XP.identity.kicker.en, /^Vendor-neutral/);
+  assert.equal(XP.identity.kicker, undefined, 'the home page carries no positioning badge above the tagline');
+  assert.doesNotMatch(read('public/index.html'), /js-kicker|vendor-neutral/i);
   assert.equal(XP.signature.en, 'AI informs. People decide.');
   assert.match(read('public/index.html'), /<title>Fire &amp; Arson Intelligence Navigator<\/title>/);
 });
@@ -110,7 +111,7 @@ function hidden(text) {
 }
 
 test('no product setting, storage or commercial references remain', () => {
-  const generic = /\bstorage\b|\bterabytes?\b|\bpetabytes?\b|\bcopilot\b|\bvendor\b(?!-neutral)/i; // "vendor-neutral" is the one permitted use
+  const generic = /\bstorage\b|\bterabytes?\b|\bpetabytes?\b|\bcopilot\b|\bvendors?\b/i; // the portal names organisations; it does not advertise its independence either
   for (const f of SOURCES) {
     const text = uncommented(fs.readFileSync(f, 'utf8')), m = text.match(generic), h = hidden(text);
     assert.equal(m, null, `${path.relative(ROOT, f)}: "${m && m[0]}"`);
@@ -135,6 +136,11 @@ test('no em dashes in any text', () => {
   for (const p of ALL) assert.ok(!p.en.includes(EM) && !p.ar.includes(EM), p.at);
 });
 
+test('maturity is worded with the current grades: established, emerging, experimental', () => {
+  const old = /\bproven\b|\bspeculative\b/i; // the grades before maturity was assessed per application
+  for (const f of SOURCES) assert.doesNotMatch(fs.readFileSync(f, 'utf8'), old, path.relative(ROOT, f));
+});
+
 test('AI is never worded as making a determination', () => {
   const determinative = [
     /\b(?:AI|the model|the system|the algorithm|analytics)\s+(?:determines|decides|confirms|proves|concludes|establishes|identifies the (?:arsonist|suspect|offender|culprit))\b/i,
@@ -152,8 +158,10 @@ test('the disclosure line states the content rules', () => {
   assert.match(DOMAINS.kinds.indication.en, /requires human verification/i, 'indications, not findings, are labelled where they appear');
 });
 
-test('no training wording remains in anything a visitor sees', () => {
-  const word = /\b(?:training|trainees?|exercises?|courses?|learners?)\b/i;
+/* Professional, staff, firefighter and investigator training are legitimate industry topics and may be named.
+   What the portal never does is present itself as a training product: no training platform, trainees, learners or courses. */
+test('the portal never presents itself as a training product', () => {
+  const word = /\b(?:training (?:platform|application|app|tool|session|draft|mode|module|portal|programme)s?|trainees?|learners?|e-?learning|courses?)\b/i;
   for (const p of ALL) assert.doesNotMatch(p.en, word, `${p.at}: "${p.en}"`);
   for (const k of Object.keys(I18N.AR)) assert.doesNotMatch(k, word, k);
   for (const f of ['public/index.html', 'public/app.js', 'public/domain.js', 'public/tech-view.js', 'public/pulse-view.js', 'public/outlook-view.js']) {
@@ -180,7 +188,7 @@ test('every script is loaded, in layers: content, cases, domain content, engines
   const domainOrder = ['emergency-response', 'origin-cause', 'arson-intelligence', 'digital-forensics', 'insurance-fraud', 'prevention-risk', 'ai-agentic'];
   assert.deepEqual(list('content').map(f => f.replace('.js', '')).sort(), [...domainOrder].sort(), 'one content file per domain');
   const order = ['data/experience.js', 'data/domains.js', 'data/lifecycle.js', 'data/oversight.js', 'data/sources.js', 'data/references.js',
-    'data/evidence.js', 'data/pulse.js', 'data/technologies.js', 'data/industry.js', 'data/outlook.js',
+    'data/evidence.js', 'data/maturity.js', 'data/pulse.js', 'data/technologies.js', 'data/industry.js', 'data/outlook.js',
     'cases/district.js', ...list('cases').filter(f => f !== 'district.js').map(f => 'cases/' + f).sort((a, b) => html.indexOf(a) - html.indexOf(b)),
     ...domainOrder.map(d => `content/${d}.js`), 'i18n.js', 'home-fx.js', 'motifs.js', 'flow.js',
     'demos/kit.js', ...domainOrder.map(d => `demos/${d}.js`), 'context.js', 'domain.js', 'lifecycle.js', 'oversight.js', 'tech-view.js', 'pulse-view.js', 'outlook-view.js', 'app.js'];

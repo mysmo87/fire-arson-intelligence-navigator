@@ -40,7 +40,7 @@ jobs:
       - name: Refresh Industry Pulse
         env:
           PULSE_PREVIOUS_URL: ${{ steps.pages.outputs.base_url }}/data/pulse-feed.json
-        run: node scripts/pulse-refresh.js
+        run: node scripts/pulse-refresh.js --verbose
       - name: Build the static site
         run: |
           mkdir -p _site

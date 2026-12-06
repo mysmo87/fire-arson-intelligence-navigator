@@ -29,7 +29,6 @@
         { en: 'Discover the Technology.', ar: 'اكتشف التقنية.' },
         { en: 'Envision the Future.', ar: 'استشرف المستقبل.' }
       ],
-      kicker: { en: 'Vendor-neutral industry intelligence', ar: 'معرفة قطاعية محايدة' },
       headline: {
         en: 'How AI, advanced analytics and emerging technologies support fire investigation, firefighting, forensic science, law enforcement and emergency response, with live industry intelligence and a forward view.',
         ar: 'كيف يدعم الذكاء الاصطناعي والتحليلات المتقدمة والتقنيات الناشئة تحقيقات الحرائق ومكافحتها والعلوم الجنائية وإنفاذ القانون والاستجابة للطوارئ، مع متابعة حية لمستجدات القطاع ونظرة إلى المستقبل.'
@@ -51,7 +50,7 @@
       { id: 'usecases', view: 'domains', icon: 'grid', title: 'Explore Use Cases', text: 'Real operational problems, with interactive showcases.' },
       { id: 'technologies', view: 'technologies', icon: 'cpu', title: 'Discover Technologies', text: 'Twelve technologies and where the evidence stands.' },
       { id: 'pulse', view: 'pulse', icon: 'news', title: 'Industry Pulse', text: 'Dated, attributed intelligence from authoritative sources.' },
-      { id: 'outlook', view: 'outlook', icon: 'horizon', title: 'Industry Outlook', text: 'Proven now, emerging next, speculative beyond.' }
+      { id: 'outlook', view: 'outlook', icon: 'horizon', title: 'Industry Outlook', text: 'Established now, emerging next, experimental beyond.' }
     ],
 
     /* the slim disclosure line across the top of every screen, and the portal's signature */

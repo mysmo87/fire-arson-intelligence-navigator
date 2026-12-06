@@ -1,21 +1,32 @@
 'use strict';
-/* Industry Outlook: the three evidence grades and their horizons, the five lenses, and themes that
-   each cite the evidence register. The assessments are qualitative: no adoption statistics, maturity
-   scores or market projections, and no numbers other than years and those in a cited source title.
-   Both languages everywhere, no em dashes, AI never worded as determining, vendor-neutral and
-   visitor-neutral wording, and secondary sources acknowledged in each theme's limits. */
+/* Industry Outlook: the shared maturity vocabulary (four grades, three horizons), the five lenses, and
+   themes whose maturity is assessed per application, each application graded on the evidence
+   register with the uncertainty kept where evidence is insufficient. Predictive wildfire risk and
+   predictive structural fire risk are separate themes. The assessments are qualitative: no adoption
+   statistics, maturity scores or market projections, and no numbers other than years and those in a
+   cited source title. Both languages everywhere, no em dashes, no draft wording, AI never worded
+   as determining, no product or supplier wording, secondary sources acknowledged, and predictive
+   risk grades never above the maturity data/maturity.js gives the matching use cases. */
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const O = require('../public/data/outlook.js');
 const E = require('../public/data/evidence.js');
+const T = require('../public/data/technologies.js');
+const M = require('../public/data/maturity.js');
 
 const ARABIC = /[؀-ۿ]/;
-const GRADES = ['proven', 'emerging', 'speculative'];
+const GRADES = ['established', 'emerging', 'experimental', 'insufficient'];
+const RANK = { insufficient: 0, experimental: 1, emerging: 2, established: 3 };
+const maturity = uc => M.items.find(i => i.uc === uc).level;
 const LENSES = ['firefighting', 'investigation', 'intelligence', 'response', 'prevention'];
 const TECH = ['ai-ml', 'genai', 'agentic', 'rag', 'predictive', 'cv', 'twins', 'iot', 'drones', 'geo', 'network', 'forensics'];
 const DOMAINS = ['emergency-response', 'origin-cause', 'arson-intelligence', 'digital-forensics', 'insurance-fraud', 'prevention-risk', 'ai-agentic'];
+const KEBAB = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+const RAW = fs.readFileSync(path.join(__dirname, '..', 'public', 'data', 'outlook.js'), 'utf8');
+const theme = id => O.themes.find(t => t.id === id);
+const APPS = O.themes.flatMap(t => (t.applications || []).map(a => ({ t, a, at: `${t.id}/${a.id}` })));
 
 /* every { en, ar } pair in a data tree, with its path */
 function pairs(node, at = '', out = []) {
@@ -31,23 +42,37 @@ const bilingual = (o, at) => {
   assert.ok(typeof o.ar === 'string' && o.ar.trim(), `${at}: Arabic missing`);
   assert.match(o.ar, ARABIC, `${at}: Arabic script expected`);
 };
+const sentences = s => s.split(/(?<=[.!?])\s+/).filter(Boolean).length;
 
 test('schema, review date and draft status', () => {
   assert.equal(O.schema, 'fain.outlook/1');
   assert.equal(O.reviewed, '2026-12-06');
   assert.equal(O.status, 'draft', 'grades await subject matter expert review');
+  assert.deepEqual(Object.keys(O), ['schema', 'reviewed', 'status', 'grades', 'lenses', 'themes']);
 });
 
-test('three evidence grades, each setting its horizon', () => {
+test('four evidence grades: three set a horizon, insufficient evidence sets none', () => {
   assert.deepEqual(Object.keys(O.grades), GRADES);
-  assert.deepEqual(GRADES.map(g => O.grades[g].horizon.en), ['Now', 'Next', 'Beyond']);
-  assert.deepEqual(GRADES.map(g => O.grades[g].title.en), ['Proven', 'Emerging', 'Speculative']);
-  for (const g of GRADES) for (const k of ['title', 'horizon', 'text']) bilingual(O.grades[g][k], `grades.${g}.${k}`);
-  assert.match(O.grades.proven.text.en, /routine operational use/i);
-  assert.match(O.grades.proven.text.en, /published evidence/i);
+  for (const g of GRADES) assert.deepEqual(Object.keys(O.grades[g]), ['title', 'horizon', 'text'], `grades.${g}`);
+  assert.deepEqual(GRADES.map(g => O.grades[g].title.en), ['Established', 'Emerging', 'Experimental', 'Insufficient evidence']);
+  assert.deepEqual(GRADES.map(g => O.grades[g].title.ar), ['راسخ', 'ناشئ', 'قيد البحث والتجريب', 'الأدلة غير كافية']);
+  assert.deepEqual(GRADES.slice(0, 3).map(g => O.grades[g].horizon.en), ['Now', 'Next', 'Beyond']);
+  assert.deepEqual(GRADES.slice(0, 3).map(g => O.grades[g].horizon.ar), ['الآن', 'المرحلة المقبلة', 'الأفق الأبعد']);
+  assert.equal(O.grades.insufficient.horizon, null, 'insufficient evidence has no horizon');
+  for (const g of GRADES) for (const k of ['title', 'text']) bilingual(O.grades[g][k], `grades.${g}.${k}`);
+  for (const g of GRADES.slice(0, 3)) bilingual(O.grades[g].horizon, `grades.${g}.horizon`);
+  assert.match(O.grades.established.text.en, /routine operational use/i);
+  assert.match(O.grades.established.text.en, /published evidence/i);
   assert.match(O.grades.emerging.text.en, /pilots/i);
-  assert.match(O.grades.speculative.text.en, /policy intentions/i);
-  assert.match(O.grades.speculative.text.en, /clearly marked/i);
+  assert.match(O.grades.emerging.text.en, /validated research moving into practice/i);
+  assert.match(O.grades.experimental.text.en, /policy intentions/i);
+  assert.match(O.grades.experimental.text.en, /not yet in operational use/i);
+  assert.match(O.grades.insufficient.text.en, /insufficient published evidence/i);
+});
+
+test('Outlook and Discover Technologies use the same grade titles', () => {
+  assert.deepEqual(Object.keys(T.grades), GRADES);
+  for (const g of GRADES) assert.deepEqual(O.grades[g].title, T.grades[g], `grades.${g}`);
 });
 
 test('five lenses, in the agreed order', () => {
@@ -57,33 +82,108 @@ test('five lenses, in the agreed order', () => {
   for (const l of O.lenses) bilingual(l.title, `lenses.${l.id}`);
 });
 
-test('themes: unique ids, valid grades and lenses, every grade and lens used', () => {
-  assert.ok(O.themes.length >= 10 && O.themes.length <= 11, `found ${O.themes.length} themes`);
+test('themes: unique ids, valid lenses, every lens used, and no theme-level grade', () => {
+  assert.ok(O.themes.length >= 11 && O.themes.length <= 13, `found ${O.themes.length} themes`);
   const ids = O.themes.map(t => t.id);
   assert.equal(new Set(ids).size, ids.length, 'theme ids are unique');
   for (const t of O.themes) {
-    assert.match(t.id, /^[a-z0-9]+(-[a-z0-9]+)*$/, t.id);
-    assert.ok(GRADES.includes(t.grade), `${t.id}: grade ${t.grade}`);
+    assert.match(t.id, KEBAB, t.id);
+    assert.equal(t.grade, undefined, `${t.id}: maturity is graded per application, not per theme`);
     assert.ok(Array.isArray(t.lenses) && t.lenses.length, `${t.id}: at least one lens`);
     assert.equal(new Set(t.lenses).size, t.lenses.length, `${t.id}: lenses listed once`);
     for (const l of t.lenses) assert.ok(LENSES.includes(l), `${t.id}: lens ${l}`);
   }
-  for (const g of GRADES) assert.ok(O.themes.some(t => t.grade === g), `${g}: at least one theme`);
   for (const l of LENSES) assert.ok(O.themes.some(t => t.lenses.includes(l)), `${l}: at least one theme`);
-  const order = O.themes.map(t => GRADES.indexOf(t.grade));
-  assert.deepEqual(order, [...order].sort((a, b) => a - b), 'themes run from proven to speculative');
 });
 
-test('every theme cites the evidence register, and only verified items', () => {
+test('every theme assesses two to five applications, each with its own grade and a note on where the evidence stops', () => {
+  for (const t of O.themes) {
+    assert.ok(Array.isArray(t.applications) && t.applications.length >= 2 && t.applications.length <= 5, `${t.id}: two to five applications`);
+    const ids = t.applications.map(a => a.id);
+    assert.equal(new Set(ids).size, ids.length, `${t.id}: application ids are unique`);
+  }
+  for (const { a, at } of APPS) {
+    assert.match(a.id, KEBAB, at);
+    assert.ok(GRADES.includes(a.grade), `${at}: grade ${a.grade}`);
+    bilingual(a.title, `${at}.title`);
+    bilingual(a.note, `${at}.note`);
+    assert.equal(sentences(a.note.en), 1, `${at}: the note is one sentence`);
+    assert.ok(Array.isArray(a.sources), `${at}: sources list`);
+  }
+  for (const g of GRADES) assert.ok(APPS.some(x => x.a.grade === g), `${g}: at least one application`);
+});
+
+test('levels are mixed inside a theme where the evidence differs', () => {
+  const mixed = O.themes.filter(t => new Set(t.applications.map(a => a.grade)).size >= 2);
+  assert.ok(mixed.length >= O.themes.length - 2, `themes mixing levels: ${mixed.map(t => t.id).join(', ')}`);
+  /* drones and robots: thermal drones for water rescue established, police scene documentation and docked drones
+     emerging, autonomous robots experimental or insufficient */
+  const d = theme('drones-robotics').applications;
+  assert.equal(d.find(a => a.id === 'water-rescue').grade, 'established');
+  assert.equal(d.find(a => a.id === 'scene-documentation').grade, 'emerging', 'as data/maturity.js grades scene documentation');
+  assert.equal(d.find(a => a.id === 'docked-drones').grade, 'emerging');
+  assert.ok(['experimental', 'insufficient'].includes(d.find(a => a.id === 'autonomous-robots').grade));
+});
+
+test('application sources resolve in the register, and only insufficient evidence cites none', () => {
+  for (const { a, at } of APPS) {
+    assert.equal(new Set(a.sources).size, a.sources.length, `${at}: sources listed once`);
+    for (const id of a.sources) {
+      const ev = E.byId(id);
+      assert.ok(ev, `${at}: ${id} is in the evidence register`);
+      assert.ok(ev.verified <= O.reviewed, `${at}: ${id} verified by the review date`);
+    }
+    if (a.grade === 'insufficient') assert.deepEqual(a.sources, [], `${at}: insufficient evidence cites nothing`);
+    else assert.ok(a.sources.length >= 1, `${at}: a ${a.grade} grade cites at least one source`);
+  }
+});
+
+test('a theme’s sources are exactly the union of its applications’ sources', () => {
   for (const t of O.themes) {
     assert.ok(Array.isArray(t.sources) && t.sources.length >= 1, `${t.id}: at least one source`);
     assert.equal(new Set(t.sources).size, t.sources.length, `${t.id}: sources listed once`);
-    for (const id of t.sources) {
-      const ev = E.byId(id);
-      assert.ok(ev, `${t.id}: ${id} is in the evidence register`);
-      assert.ok(ev.verified <= O.reviewed, `${t.id}: ${id} verified by the review date`);
-    }
+    const union = new Set(t.applications.flatMap(a => a.sources));
+    assert.deepEqual([...t.sources].sort(), [...union].sort(), `${t.id}: sources equal the union of its applications' sources`);
   }
+});
+
+test('the wording of each application note fits its grade', () => {
+  const intention = /\bintended\b|\bpolicy (?:commitment|recommendation|intention)\b|\bforesight\b|\bpromoted in EU policy\b/i;
+  const notRoutine = /\b(?:pilot(?:ed|s)?|trials?|intended|examining|research)\b/i;
+  for (const { a, at } of APPS) {
+    if (intention.test(a.note.en)) assert.equal(a.grade, 'experimental', `${at}: a policy intention or foresight is experimental`);
+    if (a.grade === 'established') assert.doesNotMatch(a.note.en, notRoutine, `${at}: an established application describes routine use`);
+    if (a.grade === 'insufficient') assert.match(a.note.en, /\bno verified source\b|\binsufficient\b/i, `${at}: says that the evidence is missing`);
+  }
+});
+
+test('predictive wildfire risk and predictive structural fire risk are separate themes, each graded honestly', () => {
+  assert.equal(theme('predictive-risk'), undefined, 'the combined predictive-risk theme is split');
+  const w = theme('wildfire-risk'), s = theme('structural-risk');
+  assert.ok(w && s, 'both themes are present');
+  assert.match(w.title.en, /wildfire/i);
+  assert.match(s.title.en, /structural|building/i);
+  for (const t of [w, s]) assert.ok(t.lenses.includes('prevention'), `${t.id}: prevention lens`);
+  /* wildfire: danger rating, risk assessment and planning, all about wildfires */
+  for (const re of [/danger/i, /risk assessment/i, /modelling|planning/i]) assert.ok(w.applications.some(a => re.test(a.title.en)), `wildfire-risk covers ${re}`);
+  for (const a of w.applications) assert.doesNotMatch(a.title.en, /building|structur/i, `wildfire-risk/${a.id}: wildfire only`);
+  /* data/maturity.js: the verified wildfire evidence concerns detection and burnt area mapping, not risk prediction */
+  for (const a of w.applications) assert.ok(RANK[a.grade] <= RANK.experimental, `wildfire-risk/${a.id}: no wildfire risk prediction in practice has been verified`);
+  /* structural: building risk models and inspection targeting, insufficient unless a register source supports more,
+     and never above the maturity data/maturity.js gives the matching use cases */
+  const ceiling = { 'building-risk-models': 'prevention-risk/predictive', 'inspection-targeting': 'prevention-risk/prioritise' };
+  for (const [id, uc] of Object.entries(ceiling)) {
+    const a = s.applications.find(x => x.id === id);
+    assert.ok(a, `structural-risk/${id}`);
+    if (!a.sources.length) assert.equal(a.grade, 'insufficient', `structural-risk/${id}`);
+    assert.ok(RANK[a.grade] <= RANK[maturity(uc)], `structural-risk/${id}: graded ${a.grade}, above the ${maturity(uc)} maturity of ${uc}`);
+  }
+  for (const a of s.applications) {
+    assert.ok(RANK[a.grade] <= RANK[maturity('prevention-risk/predictive')], `structural-risk/${a.id}: not graded above the verified evidence`);
+    for (const id of a.sources) assert.doesNotMatch(E.byId(id).title, /wildfire/i, `structural-risk/${a.id}: does not rest on wildfire source ${id}`);
+  }
+  assert.match(s.limits.en, /\bevaluat\w*/i, 'structural-risk says where the evaluation of its evidence stops');
+  assert.match(s.limits.en, /wildfires?/i, 'and that the wildfire evidence does not carry over');
 });
 
 test('technology and domain tags are valid', () => {
@@ -104,25 +204,28 @@ test('every theme states its evidence, limits, opportunities, challenges and wha
       assert.ok(Array.isArray(t[k]) && t[k].length >= 2 && t[k].length <= 3, `${t.id}: two or three ${k}`);
       t[k].forEach((x, i) => bilingual(x, `${t.id}.${k}.${i}`));
     }
-    const sentences = t.statement.en.split(/(?<=[.!?])\s+/).filter(Boolean).length;
-    assert.ok(sentences <= 2, `${t.id}: statement in one or two sentences (${sentences})`);
+    assert.ok(sentences(t.statement.en) <= 2, `${t.id}: statement in one or two sentences (${sentences(t.statement.en)})`);
+    assert.doesNotMatch(t.limits.en, /\bgraded\b/i, `${t.id}: no theme-level grade in the limits`);
   }
 });
 
-test('secondary sources are acknowledged in the limits', () => {
+test('secondary sources are acknowledged in the limits and in each application note', () => {
   for (const t of O.themes) {
     if (t.sources.some(id => E.byId(id).via)) assert.match(t.limits.en, /newsletter/i, `${t.id}: names the secondary newsletter`);
+  }
+  for (const { a, at } of APPS) {
+    if (a.sources.some(id => E.byId(id).via)) assert.match(a.note.en, /secondary|newsletter/i, `${at}: a secondary report is described as such`);
   }
 });
 
 test('every string has English and Arabic, in Arabic script', () => {
-  assert.ok(ALL.length > 100, `found ${ALL.length} strings`);
+  assert.ok(ALL.length > 150, `found ${ALL.length} strings`);
   for (const p of ALL) bilingual(p, p.at);
 });
 
 test('qualitative only: no statistics, scores or projections', () => {
   const stats = /\d+\s*%|٪|\bper ?cent\b|\bpercentage\b/i;
-  const words = /\bmarkets?\b|\bCAGR\b|\badoption rates?\b|\bscor(?:e|es|ed|ing)\b|\bbillions?\b|\bmillions?\b|\btrillions?\b|\bforecast to reach\b/i;
+  const words = /\bmarkets?\b|\bCAGR\b|\badoption rates?\b|\bscor(?:e|es|ed|ing)\b|\bmaturity (?:level|score)s?\b|\bbillions?\b|\bmillions?\b|\btrillions?\b|\bforecast to reach\b/i;
   const western = s => s.replace(/[٠-٩]/g, d => String(d.charCodeAt(0) - 0x0660)).replace(/[۰-۹]/g, d => String(d.charCodeAt(0) - 0x06F0));
   const digits = s => western(s).match(/\d+(?:[.,]\d+)*/g) || [];
   const year = n => /^(19|20)\d{2}$/.test(n);
@@ -140,10 +243,17 @@ test('qualitative only: no statistics, scores or projections', () => {
   }
 });
 
+test('no draft wording in either language', () => {
+  for (const p of ALL) {
+    assert.doesNotMatch(p.en, /\bdraft/i, `${p.at}: "${p.en}"`);
+    assert.doesNotMatch(p.ar, /مسود/, `${p.at}: "${p.ar}"`);
+  }
+});
+
 test('no em dashes', () => {
   const EM = String.fromCharCode(0x2014);
   for (const p of ALL) assert.ok(!p.en.includes(EM) && !p.ar.includes(EM), p.at);
-  assert.ok(!fs.readFileSync(path.join(__dirname, '..', 'public', 'data', 'outlook.js'), 'utf8').includes(EM), 'outlook.js contains an em dash');
+  assert.ok(!RAW.includes(EM), 'outlook.js contains an em dash');
 });
 
 test('AI is never worded as making a determination', () => {
@@ -151,18 +261,17 @@ test('AI is never worded as making a determination', () => {
     /\b(?:AI|the model|the system|the algorithm|analytics)\s+(?:determines|decides|confirms|proves|concludes|establishes|identifies the (?:arsonist|suspect|offender|culprit))\b/i,
     /\b(?:guilty|culprit|confirmed arson|proven arson|the arsonist is)\b/i,
     /\bAI (?:finding|verdict|determination)s?\b/i,
-    /\b(?:AI|models?|tools?|systems?|algorithms?)\s+(?:will\s+)?(?:determine|decide|confirm|prove|conclude|establish)s?\b/i
+    /\b(?:AI|models?|tools?|systems?|algorithms?|agents?|analytics|software)\s+(?:will\s+)?(?:determine|decide|confirm|prove|conclude|establish)s?\b/i
   ];
   for (const p of ALL) for (const re of determinative) assert.doesNotMatch(p.en, re, `${p.at}: "${p.en}"`);
 });
 
-test('vendor-neutral and visitor-neutral wording', () => {
-  const banned = /\bstorage\b|\bvendors?\b|\bcopilots?\b|\bterabytes?\b|\bpetabytes?\b|\btrain(?:ing|ee|ees|ed|s)?\b|\bexercises?\b|\bcourses?\b|\blearners?\b/i;
-  const bannedAr = /تدريب|متدرّ?ب|دورة تدريبية/;
-  for (const p of ALL) {
-    assert.doesNotMatch(p.en, banned, `${p.at}: "${p.en}"`);
-    assert.doesNotMatch(p.ar, bannedAr, `${p.at}: "${p.ar}"`);
-  }
+/* Professional training is a legitimate industry topic and may be named; this vocabulary rule covers
+   storage, suppliers and product framing only. */
+test('no product or supplier wording', () => {
+  const banned = /\bstorage\b|\bvendors?\b|\bcopilots?\b|\bterabytes?\b|\bpetabytes?\b/i;
+  assert.doesNotMatch(RAW, banned, 'outlook.js, comments included');
+  for (const p of ALL) assert.doesNotMatch(p.en, banned, `${p.at}: "${p.en}"`);
 });
 
 test('British spelling', () => {

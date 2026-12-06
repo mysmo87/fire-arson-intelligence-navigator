@@ -57,6 +57,15 @@
     const dt = new Date(Date.UTC(+y, +m - 1, +(dd || 1)));
     return dt.toLocaleDateString(LOC(), { ...(dd ? { day: 'numeric' } : {}), month: 'short', year: 'numeric', timeZone: 'UTC' });
   }
+  /* an event's dates: one day, or a range written out (no dashes), e.g. 26 to 27 Jan 2027 */
+  function rangeLabel(a, b) {
+    if (!b || a === b) return dateLabel(a);
+    const [ya, ma] = a.split('-'), [yb, mb] = b.split('-');
+    const first = ya === yb && ma === mb ? String(+a.slice(8, 10)) : ya === yb ? new Date(Date.UTC(+ya, +ma - 1, +a.slice(8, 10))).toLocaleDateString(LOC(), { day: 'numeric', month: 'short', timeZone: 'UTC' }) : dateLabel(a);
+    return tr('{a} to {b}', { a: first, b: dateLabel(b) });
+  }
+  const today = () => new Date().toISOString().slice(0, 10);
+  const upcoming = () => (P.events || []).filter(e => (e.end || e.start) >= today()).sort((x, y) => x.start.localeCompare(y.start));
   const timeLabel = iso => { if (!iso) return ''; const d = new Date(iso); return `${d.toLocaleDateString(LOC(), { day: 'numeric', month: 'short', year: 'numeric' })} ${d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}`; };
   const catTitle = id => L((P.categories.find(c => c.id === id) || {}).title) || id;
   const techTitle = id => L((TECH().find(t => t.id === id) || {}).title) || id;
@@ -95,17 +104,21 @@
       <a class="pu-x" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(tr('Open the source'))}">${ic('ext')}</a>
     </article>`;
   }
+  /* how a source reaches the portal: its adapter (server/pulse.js) */
+  const ROUTES = { feed: 'Feed', crossref: 'Crossref API', json: 'Official API' };
+  const route = a => tr(ROUTES[a] || 'Feed');
   function sourcesHTML() {
     const fs = (feed && feed.sources) || [];
     return P.sources.map(s => {
       const f = fs.find(x => x.id === s.id) || {}, nCur = P.curated.filter(c => c.source === s.id).length;
       let cls = '', note = '';
       if (s.access === 'curated') { cls = 'cur'; note = nCur ? tr('Curated · {n} items', { n: nCur }) : tr('Curated · none verified yet'); }
-      else if (f.status === 'ok') { cls = 'ok'; note = tr('Feed · {n} kept', { n: f.kept || 0 }); }
+      else if (f.status === 'ok') { cls = 'ok'; note = tr('{route} · {n} kept', { route: route(f.adapter || s.adapter), n: f.kept || 0 }); }
+      else if (f.health === 'down') { cls = 'off'; note = f.lastSuccess ? tr('Unavailable · last success {date}', { date: dateLabel(f.lastSuccess.slice(0, 10)) }) : nCur ? tr('Unavailable · {n} curated', { n: nCur }) : tr('Unavailable'); }
       else if (f.status === 'cached') { cls = 'warn'; note = tr('Cached · last success {date}', { date: dateLabel((f.lastSuccess || '').slice(0, 10)) }); }
-      else if (f.status === 'failed') { cls = 'off'; note = nCur ? tr('No feed reached · {n} curated', { n: nCur }) : tr('No feed reached'); }
+      else if (f.status === 'failed') { cls = 'off'; note = nCur ? tr('Not reached · {n} curated', { n: nCur }) : tr('Not reached'); }
       else { cls = 'wait'; note = tr('Awaiting first refresh'); }
-      return `<li class="pu-s s-${cls}" title="${esc(s.org)}${s.note ? ' · ' + esc(L(s.note)) : ''}"><i aria-hidden="true"></i><span>${esc(s.name)}</span><small>${esc(note)}</small></li>`;
+      return `<li class="pu-s s-${cls}" title="${esc(s.org)}${s.note ? ' · ' + esc(L(s.note)) : ''}${f.error ? ' · ' + esc(f.error) : ''}"><i aria-hidden="true"></i><span>${esc(s.name)}</span><small>${esc(note)}</small></li>`;
     }).join('');
   }
   function html() {
@@ -122,18 +135,18 @@
             ${sel('tech', tr('Technology'), TECH().map(t => [t.id, L(t.title)]))}
             ${sel('domain', tr('Domain'), DOMAINS().map(d => [d.id, L(d.title)]))}
             ${sel('source', tr('Source'), P.sources.filter(s => srcIds.has(s.id)).map(s => [s.id, s.name]))}
-            <span class="pu-legend"><span class="pvn auto">${ic('rss')}${esc(tr('Automatic · from the publisher’s feed'))}</span><span class="pvn cur">${ic('check')}${esc(tr('Curated · verified by hand'))}</span></span>
+            <span class="pu-legend"><span class="pvn auto">${ic('rss')}${esc(tr('Automatic · from the publisher’s feed or official API'))}</span><span class="pvn cur">${ic('check')}${esc(tr('Curated · verified by hand'))}</span></span>
           </div>
           ${S.cat !== 'all' ? `<p class="pu-cat-text">${esc(L(P.categories.find(c => c.id === S.cat).text))}</p>` : ''}
           <div class="pu-list">${items.length ? items.map(rowHTML).join('') : `<p class="pu-empty">${ic('info')}<span>${esc(tr('No items match these filters yet.'))}</span></p>`}</div>
         </div>
         <aside class="pu-side">
           <section class="pu-box"><h3>${ic('calendar')}${esc(tr('Upcoming events'))}<small>${esc(tr('Dates from the organiser'))}</small></h3>
-            ${P.events.length ? P.events.map(e => `<p>${esc(L(e.title))}</p>`).join('') : ''}<p class="pu-note">${ic('info')}<span>${esc(L(P.eventsNote))}</span></p></section>
+            ${upcoming().length ? `<ul class="pu-ev">${upcoming().map(e => `<li><time datetime="${esc(e.start)}">${esc(rangeLabel(e.start, e.end))}</time><a href="${esc(e.url)}" target="_blank" rel="noopener noreferrer" lang="en" dir="auto">${esc(e.name)}</a><small><bdi lang="en">${esc(e.organiser)}</bdi> · <bdi>${esc(L(e.place))}</bdi></small></li>`).join('')}</ul>` : ''}<p class="pu-note">${ic('info')}<span>${esc(L(P.eventsNote))}</span></p></section>
           <section class="pu-box"><h3>${ic('scales')}${esc(tr('Standards and regulation'))}</h3>
             <ul class="pu-std">${curated().filter(x => x.category === 'events-standards').slice(0, 4).map(x => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer" lang="en" dir="auto">${esc(x.title)}</a><small>${esc(x.publisher)} · ${esc(dateLabel(x.date))}</small></li>`).join('')}</ul></section>
           <section class="pu-box"><h3>${ic('rss')}${esc(tr('Sources'))}<small>${esc(tr('In priority order'))}</small></h3><ul class="pu-srcs">${sourcesHTML()}</ul>
-            <p class="pu-note">${ic('info')}<span>${esc(tr('Fire investigation, firefighting, forensic science and emergency response sources come first; law enforcement and climate sources appear only for directly relevant items. Sources without permitted automated access are curated by hand.'))}</span></p></section>
+            <p class="pu-note">${ic('info')}<span>${esc(tr('Fire investigation, firefighting, forensic science and emergency response sources come first; law enforcement and climate sources appear only for directly relevant items. Each source is read through its own feed or an official API; sources without permitted automated access are curated by hand.'))}</span></p></section>
         </aside>
       </div>
     </div>`;
@@ -152,5 +165,5 @@
     root.innerHTML = html();
     if (window.FAIN_CONTEXT) window.FAIN_CONTEXT.publish();
   }
-  window.FAIN_PULSEVIEW = { render, load, latest, all, dateLabel, catTitle, reset: () => { S = fresh(); }, current: () => ({ ...S, feed: feed ? feed.status : state }) };
+  window.FAIN_PULSEVIEW = { render, load, latest, all, upcoming, rangeLabel, dateLabel, catTitle, reset: () => { S = fresh(); }, current: () => ({ ...S, feed: feed ? feed.status : state }) };
 })();

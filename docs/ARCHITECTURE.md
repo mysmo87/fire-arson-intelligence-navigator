@@ -32,7 +32,7 @@ Each layer has one job and depends only on the layers above it in this list.
 | Layer | Folder | Holds | Knows nothing about |
 |---|---|---|---|
 | Programme content | `public/data/` | Identity and the four journeys, the domain catalogue, lifecycle stages, oversight principles, the **source catalogue** (`sources.js`) and **method references** (`references.js`) | Cases, demonstrations, the interface |
-| Portal content | `public/data/` | The **evidence register** (`evidence.js`), Industry Pulse sources, rules and curated items (`pulse.js`, with the automatic snapshot in `pulse-feed.json`), the twelve **technologies** (`technologies.js`), current practice and implementation considerations per domain (`industry.js`) and the **Outlook** (`outlook.js`) | Cases, demonstrations, the interface |
+| Portal content | `public/data/` | The **evidence register** (`evidence.js`) with its verified implementations, the **maturity** of each use case (`maturity.js`), Industry Pulse sources, rules, curated items and events (`pulse.js`, with the automatic snapshot in `pulse-feed.json`), the twelve **technologies** (`technologies.js`), current practice and implementation considerations per domain (`industry.js`) and the **Outlook** (`outlook.js`) | Cases, demonstrations, the interface |
 | Synthetic data | `public/cases/` | One record per synthetic case (`fain.case/1`) and the shared synthetic district (`district.js`) | How it is displayed |
 | Domain content | `public/content/` | One module per domain (`fain.domain/1`): challenges, data sources, use cases, scenario, outcomes, safeguards, demonstration strings | Layout and behaviour |
 | Demonstrations | `public/demos/` | Interactive use case demonstrations, built on a shared kit (`kit.js`), with one stylesheet per domain | Where content comes from beyond its own domain |
@@ -92,53 +92,98 @@ address, vehicle and record is invented; people and organisations carry pseudony
 ### Evidence register (`fain.evidence/1`)
 
 ```
-{ id: 'ev-nypd-dfr', kind, date, org, title, url, via, verified }
+{ id: 'ev-nypd-dfr', kind, date, org, title, url, via, verified,
+  impl: 'operational' | 'pilot' | 'research', country, uses: ['domain/use-case'], summary: { en, ar } }
 ```
 
 Every published source the portal cites: the organisation, the publication date, the original link,
 `via` when it was reported through a secondary source (named as such wherever it is shown), and the
-date it was verified for the portal. Technology assessments, Outlook themes and curated Pulse items
-cite these ids; tests check that every citation resolves.
+date it was verified for the portal. Technology assessments, Outlook applications, use case maturity
+and curated Pulse items cite these ids; tests check that every citation resolves.
+
+An entry that shows a real-world application also carries `impl`, the kind of implementation
+(operational deployment, pilot project, or research and experimental application), the country, the
+use cases it informs and a bilingual summary. The use case page groups its verified implementations by
+kind, and the portal's own showcases are always labelled as the fourth kind, illustrative. The labels
+and their meanings are `impl` in `domains.js`.
+
+### Use case maturity (`fain.maturity/1`)
+
+```
+{ levels: { established, emerging, experimental, insufficient },
+  items: [{ uc: 'domain/use-case', level, application: { en, ar }, assessment: { en, ar }, sources }] }
+```
+
+One assessment per use case, of its real-world application, made only on the evidence register items
+that show that application. `insufficient` cites nothing and says that a gap in the verified sources is
+not a finding about practice.
 
 ### Technologies (`fain.technologies/1`)
 
 ```
 { id, icon, title, short, what, how: [steps, the last one a person deciding], relevance,
-  evidence: [{ application, grade: 'proven' | 'emerging' | 'speculative' | 'unreviewed', assessment, sources }],
+  evidence: [{ application, grade: 'established' | 'emerging' | 'experimental' | 'insufficient',
+               assessment, sources, useCases }],
   applications, considerations: [{ area, text }], useCases: [{ domain, uc }] }
 ```
 
-Grades are qualitative and backed by evidence ids; `unreviewed` has no sources and says so. Only years
-appear as numbers in the text (tested), so no adoption counts, scores or projections can slip in.
+Maturity is graded per application, never per technology: one technology can be established in one
+application and experimental in another. Grades are qualitative and backed by evidence ids;
+`insufficient` has no sources and says so. A policy intention or a forward view is graded
+`experimental`, and an `established` grade is never worded as a pilot, trial or research (tested).
+Only years appear as numbers in the text (tested), so no adoption counts, scores or projections can
+slip in.
 
 ### Industry Pulse (`fain.pulse/1` and `fain.pulse-feed/1`)
 
-`pulse.js` holds the five categories, the sources (each with a priority, `access: 'feed' | 'curated'`,
-its scope and its feeds), the relevance rules and the curated items (each citing an evidence id, with
-technology and domain tags and the use cases it relates to). `pulse-feed.json` is the automatic
-snapshot:
+`pulse.js` holds the five categories, the sources, the relevance rules, the curated items (each
+citing an evidence id, with technology and domain tags and the use cases it relates to) and the
+upcoming events (each verified on the organiser's own site, with the date of that check).
+
+Each source names how it is read, always by a permitted route:
+
+| `access` | `adapter` | Reads | Source fields |
+|---|---|---|---|
+| `feed` | `feed` | The publisher's own RSS, Atom, RDF or JSON Feed, or one discovered from its page | `feeds`, `discover`, `allFeeds` |
+| `api` | `crossref` | The Crossref REST API, which publishers deposit their articles with, linked through doi.org | `issn` or `prefix` |
+| `api` | `json` | An official JSON endpoint on the publisher's own domain, mapped field by field | `endpoints`, `map` |
+| `curated` | | Nothing: no feed, the site refuses automated requests, or its terms forbid them. Items are verified by hand | `note` (why, in both languages) |
+
+Every source also has `priority`, `scope` (`industry` or `general`), `requireTech` (`true`, or
+`'strict'` for a technology signal in the title), `category`, `fixedCategory`, `match`, `perSource` and
+`domains` (an item must link to one of them). New adapters are added to `ADAPTERS` in the engine; every
+adapter's items then pass the same rules. `pulse-feed.json` is the automatic snapshot:
 
 ```
 { schema, generatedAt, lastSuccessfulRefresh, status: 'live' | 'partial' | 'cached' | 'empty',
-  sources: [{ id, status: 'ok' | 'cached' | 'failed' | 'curated', lastAttempt, lastSuccess, kept, error }],
-  items: [{ id, source, publisher, title, url, date, category, tags, cached }] }
+  health: { healthy, degraded, down, curated },
+  sources: [{ id, adapter, endpoint, status: 'ok' | 'cached' | 'failed' | 'curated',
+              health: 'healthy' | 'degraded' | 'down' | 'curated', consecutiveFailures,
+              lastAttempt, lastSuccess, kept, filtered, error }],
+  items: [{ id, source, publisher, title, url, date, category, tags, route, cached }] }
 ```
 
-The engine (`server/pulse.js`) parses RSS, Atom and RDF, discovers a publisher's feed from its page,
-applies the relevance rules (industry topic; a technology signal for sources outside the fire sector;
+The engine (`server/pulse.js`) reads each source through its adapter, applies the relevance rules (industry topic; a technology signal for sources outside the fire sector;
 exclusions for incidents, recruitment and product announcements), categorises each item, removes
 duplicates (same canonical link, or near-identical titles), keeps the last 120 days (widened to a year
 when there are too few items), and caps each source. A source that fails keeps its last verified
-items, marked as cached; `lastSuccessfulRefresh` carries forward. It runs every 6 hours in the Pages
-workflow, starting from the deployed snapshot, and every `PULSE_REFRESH_MINUTES` in the server.
+items, marked as cached; `lastSuccessfulRefresh` carries forward. Source health carries from one
+refresh to the next: degraded after a failure, down after three in a row (`DOWN_AFTER`), healthy again
+on success. It runs every 6 hours in the Pages workflow, starting from the deployed snapshot, and
+every `PULSE_REFRESH_MINUTES` in the server; `scripts/pulse-refresh.js --verbose` logs each source's
+endpoint, what it kept and why items were filtered.
 
 ### Industry and Outlook (`fain.industry/1`, `fain.outlook/1`)
 
 `industry.js` gives each domain its current practice (with method references) and five
 implementation considerations by area (data, skills, governance, legal, integration). `outlook.js`
-gives the grades with their horizons (Now, Next, Beyond), five lenses and the themes: statement,
-limits, opportunities, challenges, what would change the assessment, sources and technologies.
-The cross-reference by technology lists themes, never counts.
+gives the grades with their horizons (established now, emerging next, experimental beyond, and
+insufficient evidence with no horizon), five lenses and twelve themes: statement, limits,
+opportunities, challenges, what would change the assessment, technologies, and the applications, each
+`{ id, title, grade, note, sources }`. A theme has no grade of its own: it appears on each horizon
+where one of its applications does, and its sources are exactly those of its applications. Predictive
+wildfire risk and predictive structural fire risk are separate themes. The cross-reference by
+technology lists themes, never counts.
 
 ## 3. The context layer: the seam for a future AI layer
 
@@ -147,7 +192,8 @@ The cross-reference by technology lists themes, never counts.
 **`documents()`** composes the loaded content into documents, one per domain, use case, challenge,
 evidence source, scenario, outcome, safeguard, case, lifecycle stage, principle, source type and
 method reference; and one per practice, implementation consideration, technology, technology
-assessment, curated Pulse item, Outlook theme and evidence register entry. The portal documents are
+assessment, curated Pulse item, upcoming event, Outlook theme, Outlook application, use case maturity
+and evidence register entry. The portal documents are
 marked `synthetic: false`; automatic Pulse items are not indexed, since they change every refresh:
 
 ```
@@ -158,10 +204,12 @@ marked `synthetic: false`; automatic Pulse items are not indexed, since they cha
 
 Global ids follow `fain:domain/<domain>[/<type>/<id>]`, `fain:case/<id>`, `fain:lifecycle/<stage>`,
 `fain:principle/<id>`, `fain:source/<id>`, `fain:reference/<id>`, `fain:technology/<id>[/assessment/<n>]`,
-`fain:pulse/<id>`, `fain:outlook/<id>` and `fain:evidence/<id>`. Links resolve to other documents
+`fain:domain/<domain>/maturity/<use case>`, `fain:pulse/<id>`, `fain:event/<id>`,
+`fain:outlook/<id>[/application/<id>]` and `fain:evidence/<id>`. Links resolve to other documents
 (tested), so a retriever can expand from a use case to its case, sources and safeguards, and to the lifecycle
 stages where it is practised; each lifecycle stage links back to its use cases. Each
-document carries the review status of its domain, so approved and draft content can be told apart.
+document carries the review status of its domain, so approved content can be told apart from
+content still awaiting validation. The status is internal: it is never shown to visitors.
 
 **`current()`** describes what the user is looking at: view, language, domain, section, open use
 case, lifecycle stage, technology, Pulse category or Outlook lens, and the ids of the documents that
@@ -208,8 +256,11 @@ bars, stacked columns, heat tables and sparklines. Conventions:
 `npm test` runs the suites in `test/`. Shared suites check every developed domain against the data
 model (`content.test.js`), the context layer's ids, links and coverage (`context.test.js`), and the
 content rules across all files (`experience.test.js`: bilingual strings, no em dashes, no product
-references, AI never worded as determining, no training wording). The portal suites check the evidence
-register and Pulse engine (`pulse.test.js`: parsing, relevance, categories, duplicates, cached
-retention, the 6-hour schedule), the technologies (`technologies.test.js`) and the Outlook
-(`outlook.test.js`): every grade cites resolvable evidence, and no statistic, score or projection appears. Each domain has its own suite for its synthetic case and
+references, AI never worded as determining, no draft or review labels on screen, not positioned as a
+training application). The portal suites check the evidence register and Pulse engine
+(`pulse.test.js`: parsing, relevance, categories, duplicates, cached retention, the 6-hour schedule),
+the adapters and source health (`pulse-adapters.test.js`), the events (`events.test.js`), use case
+maturity and implementations (`maturity.test.js`), the technologies (`technologies.test.js`) and the
+Outlook (`outlook.test.js`): every grade cites resolvable evidence, and no statistic, score or
+projection appears. Each domain has its own suite for its synthetic case and
 its demonstration safeguards.

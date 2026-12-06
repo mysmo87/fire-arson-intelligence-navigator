@@ -411,7 +411,7 @@
       "latest_item_date": null,
       "item_count_seen": 0,
       "relevance": "firefighting",
-      "notes": "Not checked: host not in allowlist. Candidate is an RSS index page cited by an aggregator; search also indexed news pages with a '?service=rss' parameter. Owned by a commercial publisher: check vendor neutrality of content."
+      "notes": "Not checked: host not in allowlist. Candidate is an RSS index page cited by an aggregator; search also indexed news pages with a '?service=rss' parameter. Owned by a commercial publisher: check that its content names no products."
     },
     {
       "id": "firerescue1",
@@ -427,7 +427,7 @@
       "latest_item_date": null,
       "item_count_seen": 0,
       "relevance": "firefighting",
-      "notes": "Not checked: host not in allowlist. Candidate URL appeared in search results as an XML document; not opened. Commercial publisher: check vendor neutrality."
+      "notes": "Not checked: host not in allowlist. Candidate URL appeared in search results as an XML document; not opened. Commercial publisher: check that its content names no products."
     },
     {
       "id": "firehouse",

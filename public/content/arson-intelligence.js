@@ -1,7 +1,7 @@
 'use strict';
 /* =====================================================================
    FIRE & ARSON INTELLIGENCE NAVIGATOR: DOMAIN 03, ARSON & CRIMINAL INTELLIGENCE
-   Phase 2 content. Status: DRAFT FOR REVIEW.
+   Phase 2 content. Internal status: awaiting subject matter expert validation (not shown to visitors).
 
    Contents (the six sections of every domain page):
      challenges   four operational challenges
@@ -174,7 +174,7 @@
       { id: 'h2', kind: 'human', icon: 'scale', x: 805, y: 250, name: { en: 'Network and intelligence review', ar: 'مراجعة الشبكة والمعلومات' }, sub: { en: 'Analyst', ar: 'المحلل' },
         role: { en: 'The analyst confirms or rejects each link and match, grades each report and proposes focus areas and time windows.', ar: 'يقبل المحلل كل رابط وتطابق أو يرفضه، ويقيّم كل تقرير، ويقترح مناطق التركيز والفترات الزمنية.' } },
       { id: 'h3', kind: 'human', icon: 'badge', x: 805, y: 400, name: { en: 'Series and tasking', ar: 'السلسلة والتكليف' }, sub: { en: 'Investigator', ar: 'المحقق' },
-        role: { en: 'The senior investigator decides whether to treat the incidents as a series and approves the tasking, or asks for more work.', ar: 'يقرر المحقق المسؤول ما إذا كانت الحوادث ستُعامَل بوصفها سلسلة، ويعتمد التكليف أو يطلب مزيداً من العمل.' } },
+        role: { en: 'The senior investigator decides whether to treat the incidents as a series and approves the tasking, or asks for more work.', ar: 'يقرر كبير المحققين ما إذا كانت الحوادث ستُعامَل بوصفها سلسلة، ويعتمد التكليف أو يطلب مزيداً من العمل.' } },
       { id: 'r1', kind: 'record', icon: 'list', x: 425, y: 485, name: { en: 'Intelligence log and audit trail', ar: 'السجل الاستخباري وسجل التدقيق' }, sub: { en: 'Disclosable', ar: 'قابل للإفصاح' },
         role: { en: 'Every suggestion, decision, grading and dissemination choice, with the reasons for each, and every dissemination the handling code refused.', ar: 'كل اقتراح وقرار وتقييم وخيار تعميم، مع مبررات كل منها، وكل تعميم رفضه رمز التعامل.' } }
     ],
@@ -209,7 +209,7 @@
         text: { en: 'The linkage decisions give a proposed series. The market stall fire is held back pending the insurer referral, and the analyst asks for a further check on the moped.', ar: 'تُفضي قرارات الربط إلى سلسلة مقترحة. ويُستبعد حريق البسطة مؤقتاً بانتظار نتيجة إحالة شركة التأمين، ويطلب المحلل فحصاً إضافياً بشأن الدراجة النارية.' },
         nodes: ['h1', 'h2', 'an2'], edges: ['e8', 'e9'] },
       { title: { en: 'The investigator decides', ar: 'المحقق يتخذ القرار' },
-        text: { en: 'The senior investigator decides whether to treat the incidents as a series and approves evening prevention patrols, CCTV review and secured bin stores, or asks for more work. The system makes no determination.', ar: 'يقرر المحقق المسؤول ما إذا كانت الحوادث ستُعامَل بوصفها سلسلة، ويعتمد الدوريات الوقائية المسائية ومراجعة التسجيلات وتأمين غرف النفايات، أو يطلب مزيداً من العمل. ولا يتخذ النظام أي قرار.' },
+        text: { en: 'The senior investigator decides whether to treat the incidents as a series and approves evening prevention patrols, CCTV review and secured bin stores, or asks for more work. The system makes no determination.', ar: 'يقرر كبير المحققين ما إذا كانت الحوادث ستُعامَل بوصفها سلسلة، ويعتمد الدوريات الوقائية المسائية ومراجعة التسجيلات وتأمين غرف النفايات، أو يطلب مزيداً من العمل. ولا يتخذ النظام أي قرار.' },
         nodes: ['h2', 'h3'], edges: ['e10'] },
       { title: { en: 'Everything is recorded', ar: 'تسجيل كل شيء' },
         text: { en: 'Each suggestion, link decision, grading and dissemination choice, with its reason, is logged for supervision, review and disclosure, together with every dissemination the handling code refused.', ar: 'يُسجَّل كل اقتراح وقرار ربط وتقييم وخيار تعميم، مع مبرراته، لأغراض الإشراف والمراجعة والإفصاح، ومعه كل تعميم رفضه رمز التعامل.' },

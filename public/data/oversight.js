@@ -23,7 +23,7 @@
       text: { en: 'Every decision is made by a named, qualified person. Origin, cause, classification and any question of responsibility are determined by investigators; commanders, analysts, examiners and planners decide within their own roles. AI supports the work; it never makes the determination.', ar: 'يتخذ كل قرار شخص مؤهل ومحدد بالاسم؛ فالمحققون يحددون المنشأ والسبب والتصنيف وأي مسألة تتعلق بالمسؤولية، ويقرر القادة والمحللون والفاحصون والمخططون كلٌّ في نطاق دوره. يدعم الذكاء الاصطناعي العمل، لكنه لا يتخذ القرار أبداً.' } },
     { id: 'indications', icon: 'aispark',
       title: { en: 'Indications, not findings', ar: 'مؤشرات وليست نتائج' },
-      text: { en: 'AI outputs are presented as indications, with their confidence, sources and limits. They are not verified forensic findings and never establish criminal responsibility.', ar: 'تُعرض مخرجات الذكاء الاصطناعي بوصفها مؤشرات، مع درجة الثقة والمصادر والقيود. وهي ليست نتائج جنائية موثّقة، ولا تثبت المسؤولية الجنائية بأي حال.' } },
+      text: { en: 'AI outputs are presented as indications, with their confidence, sources and limits. They are not verified forensic findings and never establish criminal responsibility.', ar: 'تُعرض مخرجات الذكاء الاصطناعي بوصفها مؤشرات، مع درجة الثقة والمصادر والقيود. وهي ليست نتائج جنائية جرى التحقق منها، ولا تثبت المسؤولية الجنائية بأي حال.' } },
     { id: 'method', icon: 'lab',
       title: { en: 'Scientific method and bias safeguards', ar: 'المنهج العلمي وضمانات الحد من التحيز' },
       text: { en: 'AI supports data collection and analysis within the systematic approach of NFPA 921. Hypotheses are developed and tested by the investigator, with safeguards against expectation and confirmation bias.', ar: 'يدعم الذكاء الاصطناعي جمع البيانات وتحليلها ضمن المنهج المنظم الوارد في NFPA 921. ويضع المحقق الفرضيات ويختبرها، مع ضمانات تحدّ من التحيز المسبق والتحيز التأكيدي.' } },
@@ -44,7 +44,7 @@
       { en: 'Organise and search large volumes of data and media', ar: 'تنظيم كميات كبيرة من البيانات والوسائط والبحث فيها' },
       { en: 'Flag patterns, links and anomalies for review', ar: 'التنبيه إلى الأنماط والروابط والحالات غير المعتادة لمراجعتها' },
       { en: 'Check records for gaps and inconsistencies', ar: 'التحقق من السجلات بحثاً عن الفجوات والتناقضات' },
-      { en: 'Draft text from the approved case record', ar: 'صياغة مسودات من سجل القضية المعتمد' }
+      { en: 'Prepare text from the approved case record', ar: 'صياغة نصوص من سجل القضية المعتمد' }
     ],
     human: [
       { en: 'Determine origin, cause and any question of responsibility', ar: 'تحديد المنشأ والسبب وأي مسألة تتعلق بالمسؤولية' },
@@ -75,7 +75,7 @@
       { id: 'an', kind: 'analytics', icon: 'cpu', x: 440, y: 140, name: { en: 'Analytics and AI models', ar: 'التحليلات ونماذج الذكاء الاصطناعي' }, sub: { en: 'Work on copies', ar: 'تعمل على نسخ' },
         role: { en: 'Search, correlate, rank, detect patterns or draft. Originals are never altered.', ar: 'البحث والربط والترتيب واكتشاف الأنماط أو الصياغة، دون أي تعديل على الأصول.' } },
       { id: 'ind', kind: 'ai', icon: 'aispark', x: 440, y: 300, name: { en: 'AI indication', ar: 'مؤشر الذكاء الاصطناعي' }, sub: { en: 'Confidence · sources · limits', ar: 'الثقة · المصادر · القيود' },
-        role: { en: 'A pattern, a link, a ranking or a draft, labelled as AI-generated and as requiring verification.', ar: 'نمط أو رابط أو ترتيب أو مسودة، موسوم بأنه مولَّد بالذكاء الاصطناعي ويتطلب التحقق.' } },
+        role: { en: 'A pattern, a link, a ranking or proposed text, labelled as AI-generated and as requiring verification.', ar: 'نمط أو رابط أو ترتيب أو نص مقترح، موسوم بأنه مولَّد بالذكاء الاصطناعي ويتطلب التحقق.' } },
       { id: 'rev', kind: 'human', icon: 'search', x: 800, y: 140, name: { en: 'Human review', ar: 'المراجعة البشرية' }, sub: { en: 'Tests against the evidence', ar: 'يختبره في ضوء الأدلة' },
         role: { en: 'The responsible person (the investigator, commander, analyst or examiner) examines the indication, its sources and its limits, and tests it against the evidence.', ar: 'يفحص الشخص المسؤول (المحقق أو القائد أو المحلل أو الفاحص) المؤشر ومصادره وقيوده، ويختبره في ضوء الأدلة.' } },
       { id: 'dec', kind: 'human', icon: 'badge', x: 800, y: 300, name: { en: 'Human decision', ar: 'القرار البشري' }, sub: { en: 'Accept · reject · ask for more', ar: 'قبول · رفض · طلب المزيد' },
@@ -99,7 +99,7 @@
         text: { en: 'Data and evidence reach the analytics as copies. The originals stay preserved under chain of custody.', ar: 'تصل البيانات والأدلة إلى التحليلات كنسخ، وتبقى الأصول محفوظة ضمن سلسلة الحيازة.' },
         nodes: ['s1', 's2', 's3', 'an'], edges: ['e1', 'e2', 'e3'] },
       { title: { en: 'Analytics produce an indication', ar: 'تُنتج التحليلات مؤشراً' },
-        text: { en: 'A model or an analysis produces an indication: a pattern, a link, a ranking or a draft. It is labelled as AI-generated.', ar: 'يُنتج النموذج أو التحليل مؤشراً: نمطاً أو رابطاً أو ترتيباً أو مسودة، ويوسم بأنه مولَّد بالذكاء الاصطناعي.' },
+        text: { en: 'A model or an analysis produces an indication: a pattern, a link, a ranking or proposed text. It is labelled as AI-generated.', ar: 'يُنتج النموذج أو التحليل مؤشراً: نمطاً أو رابطاً أو ترتيباً أو نصاً مقترحاً، ويوسم بأنه مولَّد بالذكاء الاصطناعي.' },
         nodes: ['an', 'ind'], edges: ['e4'] },
       { title: { en: 'The indication is presented with its limits', ar: 'يُعرض المؤشر مع قيوده' },
         text: { en: 'The responsible person sees the indication together with its confidence, the data it used and its known limitations.', ar: 'يطّلع الشخص المسؤول على المؤشر مع درجة الثقة والبيانات التي استند إليها والقيود المعروفة.' },
@@ -133,7 +133,7 @@
     decision: { en: 'A point where only a named person decides (the investigator, commander, analyst or another responsible role), and the decision is recorded. Each domain names the role.', ar: 'نقطة يقرر فيها شخص محدد وحده (المحقق أو القائد أو المحلل أو أي دور مسؤول آخر)، ويُسجَّل قراره. ويحدد كل مجال صاحب الدور.' },
     illustrative: { en: 'Shows what a capability could do. It does not describe a deployed system.', ar: 'يوضح ما يمكن أن تقدمه القدرة، ولا يصف نظاماً قائماً.' },
     template: { en: 'Shows the structure a section will follow, before its content is approved.', ar: 'يعرض البنية التي سيتبعها القسم قبل اعتماد محتواه.' },
-    draft: { en: 'Proposed content, awaiting review by the programme team.', ar: 'محتوى مقترح بانتظار مراجعة فريق البرنامج.' }
+    draft: { en: 'Content awaiting validation by the programme team. An internal state, not shown to visitors.', ar: 'محتوى بانتظار تحقق فريق البرنامج، وهي حالة داخلية لا تظهر للزوار.' }
   };
 
   const UI = {

@@ -4,7 +4,7 @@
 
 This review covers the complete application now that the seven investigation domains are developed and integrated. It is written to support two next steps: visual refinement, and final content approval domain by domain. Both come before any AI intelligence layer is introduced.
 
-RAG, LLM integration, an AI copilot and external AI APIs are out of scope for this phase. Nothing in the application calls any of them, and the tests enforce this.
+RAG, LLM integration, an AI assistant and external AI APIs are out of scope for this phase. Nothing in the application calls any of them, and the tests enforce this.
 
 ## Update: programme decisions applied (6 December 2026)
 

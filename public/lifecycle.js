@@ -68,7 +68,7 @@
     return `<div class="xp lc">
       <div class="lc-head">
         <header class="xp-head"><p class="xp-kicker">${esc(U('kicker'))}<b aria-hidden="true"></b></p><h2>${esc(U('title'))}</h2><p>${esc(U('text'))}</p></header>
-        <div class="lc-head-side">${from ? `<button class="dx-back" data-action="open-domain" data-domain="${from.id}" style="--acc:${from.accent}">${ic('arrow')}<span>${esc(fill(U('backTo'), { d: L(from.title) }))}</span></button>` : ''}${kindTag('draft')}</div>
+        <div class="lc-head-side">${from ? `<button class="dx-back" data-action="open-domain" data-domain="${from.id}" style="--acc:${from.accent}">${ic('arrow')}<span>${esc(fill(U('backTo'), { d: L(from.title) }))}</span></button>` : ''}</div>
       </div>
       <section class="lc-journey" aria-label="${esc(U('title'))}">
         <div class="lc-track-scroll"><ol class="lc-track" style="${dacc()}">${LC.stages.map(stepHTML).join('')}</ol></div>
@@ -90,7 +90,6 @@
           <p class="lc-mx-key"><span><i class="lc-cell c-p"></i>${esc(U('primary'))}</span><span><i class="lc-cell c-s"></i>${esc(U('supporting'))}</span><span><b class="lc-key-n">3</b>${esc(U('keyCount'))}</span></p></header>
         <div class="lc-mx-scroll">${matrixHTML()}</div>
       </section>
-      <p class="note">${ic('info')}<span>${esc(U('draftNote'))}</span></p>
     </div>`;
   }
   const playLabel = () => `${icon(timer ? 'pause' : 'play')}<span>${esc(U(timer ? 'pause' : 'play'))}</span>`;

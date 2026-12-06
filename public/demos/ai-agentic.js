@@ -23,14 +23,14 @@
      report     report drafting with human approval: sections filled by a fixed template from
                 recorded decisions, every sentence with provenance chips; the determination
                 stays blank until the investigator records it; sign-off needs every section approved
-     statements generative AI for interview and statement summaries: a scripted summary draft of the
+     statements generative AI for interview and statement summaries: a scripted AI-prepared summary of the
                 occupant's interview, every sentence citing its transcript lines; the investigator
                 reviews each sentence against the highlighted lines and accepts, edits (scripted
                 wording) or rejects it; sentences the lines do not support, or that drop a hedge, are
                 flagged as indications, not findings; signing waits for every sentence; the signed
-                record is labelled "AI-assisted draft, reviewed by the investigator" and keeps the
-                original draft and the transcript; the Arabic translation is a draft for a qualified
-                translator's review. Nothing is generated live
+                record is labelled "AI-assisted summary, reviewed by the investigator" and keeps the
+                original AI-prepared text and the transcript; the Arabic machine translation awaits a
+                qualified translator's review. Nothing is generated live
 
    Every check or scripted output is labelled an indication; every choice is the investigator's
    (or the knowledge manager's) and is labelled a decision. Decisions are written only inside
@@ -658,7 +658,7 @@
     const decided = () => SUM.filter(s => S.dec[s.id]).length;
     const all = () => decided() === SUM.length;
     const count = v => SUM.filter(s => S.dec[s.id] === v).length;
-    /* the wording in force: the investigator's scripted edit, or the AI draft as written */
+    /* the wording in force: the investigator's scripted edit, or the AI-prepared text as written */
     const words = s => (S.dec[s.id] === 'edit' ? s.alt : s.text);
     const kept = () => SUM.filter(s => S.dec[s.id] === 'accept' || S.dec[s.id] === 'edit');
     const nextOpen = id => { const i = SUM.findIndex(s => s.id === id); return [...SUM.slice(i + 1), ...SUM.slice(0, i)].find(s => !S.dec[s.id]); };
@@ -704,7 +704,7 @@
       </li>`;
     };
 
-    /* after signing: the record, labelled as AI-assisted, with the original draft beside every sentence */
+    /* after signing: the record, labelled as AI-assisted, with the original AI-prepared text beside every sentence */
     function recordHTML() {
       const ks = kept();
       return `<p class="ag-sm-lbl">${icon('badge')}<span>${E(U('smRecLabel'))}</span></p>
@@ -723,7 +723,7 @@
         <p class="ag-sm-kept">${icon('lock')}<span>${E(fill(U('smRecKept'), { n: SUM.length, doc: q(IV.doc), m: LINES.length }))}</span></p>
         <p class="ag-sm-sig">${icon('badge')}<span>${E(fill(U('smRecSigned'), { who: who() }))}</span></p>`;
     }
-    /* the Arabic translation draft of the signed summary: the record's language beside the draft, for a translator */
+    /* the Arabic machine translation of the signed summary: the record's language beside it, for a translator */
     function translationHTML() {
       if (!S.dec.signed) return `<p class="dm-muted">${E(U('smTrWait'))}</p>`;
       const ks = kept();
@@ -765,7 +765,7 @@
           </div>
           ${signed ? box(U('smRecTitle'), ['decision'], recordHTML(), 'ag-sm-recbox') : `<p class="ag-hint">${icon('info')}<span>${E(U('smHow'))}</span></p>
           <section class="ag-sm-draft"><h6 class="ag-sm-h">${icon('aispark')}<span>${E(U('smDraft'))}</span>${kind('illustrative')}</h6><ol class="ag-sm-list">${SUM.map(sentHTML).join('')}</ol></section>`}
-          ${box(U('smTrTitle'), ['draft'], translationHTML(), 'ag-sm-trbox')}
+          ${box(U('smTrTitle'), ['indication'], translationHTML(), 'ag-sm-trbox')}
         </div>
         <aside class="dm-side">
           ${box(fill(U('smTranscript'), { doc: q(IV.doc) }), ['synthetic'], transcriptHTML(), 'ag-sm-txbox')}

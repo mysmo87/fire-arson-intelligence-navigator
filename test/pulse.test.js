@@ -25,7 +25,7 @@ test('sources are prioritised: fire investigation and fire research first, gener
   assert.equal(new Set(ids).size, ids.length);
   for (const s of P.sources) {
     assert.ok([1, 2, 3].includes(s.priority), s.id);
-    assert.ok(['feed', 'curated'].includes(s.access), s.id);
+    assert.ok(['feed', 'api', 'curated'].includes(s.access), s.id);
     assert.ok(['industry', 'general'].includes(s.scope), s.id);
     assert.ok(P.categories.some(c => c.id === s.category), s.id);
     assert.ok(Array.isArray(s.domains) && s.domains.length, s.id);

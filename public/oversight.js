@@ -61,7 +61,7 @@
       <section class="gv-sec" aria-labelledby="gvLabels">
         <h3 class="gv-h" id="gvLabels">${esc(U('labelsTitle'))}</h3>
         <p class="gv-sub">${esc(U('labelsText'))}</p>
-        <div class="gv-labels">${Object.keys(D.kinds).map((k, i) => `<div class="gv-label" style="--i:${i}">${kindTag(k)}<p>${esc(L(OV.kindNotes[k]))}</p></div>`).join('')}</div>
+        <div class="gv-labels">${Object.keys(D.kinds).filter(k => k !== 'draft' && k !== 'template').map((k, i) => `<div class="gv-label" style="--i:${i}">${kindTag(k)}<p>${esc(L(OV.kindNotes[k]))}</p></div>`).join('')}</div>
       </section>
     </div>`;
   }

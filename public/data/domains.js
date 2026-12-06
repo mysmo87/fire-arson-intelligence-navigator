@@ -16,14 +16,14 @@
    This catalogue holds each domain's identity, focus areas and the structure of its page.
    Domain content (challenges, evidence sources, use cases, scenarios, outcomes and safeguards)
    lives in one file per domain (content/<id>.js, registered in FAIN_DOMAIN_CONTENT) and is
-   reviewed and approved one domain at a time. Phase 2: all seven domains are drafts for review.
+   reviewed and approved one domain at a time. Phase 2: all seven domains await validation (an internal status, never shown to visitors).
 
    Rules for all content (checked by test/domains.test.js):
      - Data is synthetic and sanitised. No real case, person, address or record.
      - AI output is never presented as a verified forensic finding, an origin or cause
        determination, or an established determination of criminal responsibility.
      - AI informs. People decide: a named person makes every decision, at every step.
-     - Operational outcomes, not technology products or vendors.
+     - Operational outcomes, not technology products or suppliers.
    ===================================================================== */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
@@ -184,13 +184,21 @@
     decision: { en: 'Human decision point', ar: 'نقطة قرار بشري' },
     illustrative: { en: 'Illustrative capability', ar: 'قدرة توضيحية' },
     template: { en: 'Template preview', ar: 'معاينة القالب' },
-    draft: { en: 'Draft for review', ar: 'مسودة للمراجعة' }
+    draft: { en: 'Awaiting validation', ar: 'بانتظار التحقق' }
+  };
+
+  /* the four kinds of real-world and illustrative example on a use case page, always labelled apart */
+  const IMPL = {
+    operational: { title: { en: 'Operational deployment', ar: 'تطبيق تشغيلي' }, text: { en: 'In routine use by the named organisation, shown by its own or an official publication.', ar: 'قيد الاستخدام الاعتيادي لدى الجهة المذكورة، وفق ما تُظهره منشوراتها أو منشورات رسمية.' } },
+    pilot: { title: { en: 'Pilot project', ar: 'مشروع تجريبي' }, text: { en: 'A trial or early deployment, limited in time, place or scope.', ar: 'تجربة أو نشر أولي محدود في المدة أو المكان أو النطاق.' } },
+    research: { title: { en: 'Research and experimental application', ar: 'تطبيق بحثي وتجريبي' }, text: { en: 'A study, prototype or laboratory validation, not yet in operational use.', ar: 'دراسة أو نموذج أولي أو تحقق مخبري، لم يدخل الاستخدام التشغيلي بعد.' } },
+    showcase: { title: { en: 'Illustrative technology showcase', ar: 'عرض تقني توضيحي' }, text: { en: 'This portal\u2019s interactive demonstration on a synthetic case, with simulated AI. It does not describe a deployed system.', ar: 'عرض تفاعلي تقدّمه البوابة على حالة افتراضية بذكاء اصطناعي محاكى، ولا يصف نظاماً قائماً.' } }
   };
 
   /* phase-gated review status of each domain's content */
   const STATUS = {
     framework: { en: 'Framework · content in Phase 2', ar: 'إطار العمل · المحتوى في المرحلة الثانية' },
-    draft: { en: 'Draft content', ar: 'محتوى مبدئي' },
+    draft: { en: 'Awaiting validation', ar: 'بانتظار التحقق' },
     review: { en: 'In review', ar: 'قيد المراجعة' },
     approved: { en: 'Approved', ar: 'معتمد' }
   };
@@ -210,7 +218,12 @@
     helpDecision: { en: 'Who decides', ar: 'من يقرر' },
     tryShowcase: { en: 'Try the showcase', ar: 'جرّب العرض' },
     appsLead: { en: 'Published, verified implementations only, each with its organisation, source and date. Where none has been verified, the section says so.', ar: 'التطبيقات المنشورة والموثّقة فقط، مع الجهة والمصدر والتاريخ لكل منها. وحيث لم يُتحقق من أي تطبيق، يذكر القسم ذلك صراحة.' },
-    appsNone: { en: 'No published implementation has been verified for this use case yet.', ar: 'لم يُتحقق بعد من أي تطبيق منشور لهذه الحالة.' },
+    appsNone: { en: 'No published implementation has been verified for this use case yet.', ar: 'لم يُتحقق بعد من أي تطبيق منشور لحالة الاستخدام هذه.' },
+    appsOne: { en: '1 example', ar: 'مثال واحد' },
+    appsN: { en: '{n} examples', ar: 'الأمثلة: {n}' },
+    maturityTitle: { en: 'Maturity by use case', ar: 'النضج حسب حالة الاستخدام' },
+    maturityLead: { en: 'Each use case is assessed on the published evidence for that specific application, not for the technology as a whole. Where the evidence stops, the assessment says so.', ar: 'تُقيَّم كل حالة استخدام بناءً على الأدلة المنشورة عن ذلك التطبيق بعينه، لا عن التقنية ككل. وحيث تتوقف الأدلة يذكر التقييم ذلك صراحة.' },
+    maturityShort: { en: 'Real-world maturity', ar: 'النضج في التطبيق الفعلي' },
     appsNoneList: { en: 'No published implementation has been verified yet for these use cases:', ar: 'لم يُتحقق بعد من أي تطبيق منشور لحالات الاستخدام التالية:' },
     appsVerified: { en: 'Verified {date}', ar: 'تم التحقق في {date}' },
     appsReported: { en: 'Reported by {via}', ar: 'وفق ما نشرته {via}' },
@@ -225,7 +238,6 @@
     practiceRefs: { en: 'Standards and guides', ar: 'المعايير والأدلة' },
     hubTitle: { en: 'Explore Use Cases', ar: 'استكشف حالات الاستخدام' },
     hubText: { en: 'How technology addresses real operational problems across seven domains. Each use case has an interactive technology showcase on an illustrative synthetic case.', ar: 'كيف تعالج التقنية مشكلات تشغيلية حقيقية في سبعة مجالات. لكل حالة استخدام عرض تقني تفاعلي على حالة افتراضية توضيحية.' },
-    phaseNote: { en: 'All content is a draft for subject matter expert review.', ar: 'المحتوى كله مسودة بانتظار مراجعة المختصين.' },
     focusN: { en: '{n} focus areas', ar: '{n} مجالات تركيز' },
     explore: { en: 'Explore', ar: 'استكشف' },
     allDomains: { en: 'All domains', ar: 'جميع المجالات' },
@@ -261,7 +273,6 @@
     noFlow: { en: 'No information flow in this step.', ar: 'لا يوجد تدفق للمعلومات في هذه الخطوة.' },
 
     // developed domains (Phase 2)
-    draftNote: { en: 'Draft for review by subject matter experts. Showcases run on an illustrative synthetic case.', ar: 'مسودة بانتظار مراجعة المختصين. تعمل العروض على حالة افتراضية توضيحية.' },
     capLeadLive: { en: 'Each use case has an interactive technology showcase on an illustrative synthetic case. Open one to try it: the indications are simulated, and you decide.', ar: 'لكل حالة استخدام عرض تقني تفاعلي على حالة افتراضية توضيحية. افتح إحداها لتجربتها: المؤشرات محاكاة، والقرار لك.' },
     scenarioLeadLive: { en: 'The illustrative case step by step: what the analytics flag, and where only a person decides.', ar: 'الحالة التوضيحية خطوة بخطوة: ما تنبّه إليه التحليلات، والمواضع التي يقرر فيها الإنسان وحده.' },
     ucLive: { en: 'Interactive showcase', ar: 'عرض تفاعلي' },
@@ -289,5 +300,5 @@
     kitPause: { en: 'Pause', ar: 'إيقاف مؤقت' }
   };
 
-  return { version: 'FAIN_DOMAINS_V1', reviewed: '2026-12-06', ui: UI, tabs: TABS, blueprints: BLUEPRINTS, useCaseParts: USE_CASE_PARTS, kinds: KINDS, status: STATUS, domains: DOMAINS };
+  return { version: 'FAIN_DOMAINS_V1', reviewed: '2026-12-06', ui: UI, tabs: TABS, blueprints: BLUEPRINTS, useCaseParts: USE_CASE_PARTS, kinds: KINDS, status: STATUS, impl: IMPL, domains: DOMAINS };
 });

@@ -1,7 +1,7 @@
 'use strict';
 /* =====================================================================
    FIRE & ARSON INTELLIGENCE NAVIGATOR: DOMAIN 05, INSURANCE & FINANCIAL FRAUD INVESTIGATION
-   Phase 2 content. Status: DRAFT FOR REVIEW.
+   Phase 2 content. Internal status: awaiting subject matter expert validation (not shown to visitors).
 
    Contents (the six sections of every domain page):
      challenges   four operational challenges
@@ -134,7 +134,7 @@
         data: { en: 'Company and ownership records, policy and claims records, the claims register and fire incident records.', ar: 'سجلات الشركات والملكية، وسجلات الوثائق والمطالبات، والسجل المشترك، وسجلات حوادث الحريق.' },
         capability: { en: 'Proposes links from matching records, shows the basis and match quality of each, and lists the historical incidents and claims they would connect.', ar: 'يقترح روابط من السجلات المتطابقة، ويبيّن أساس كل رابط ومستوى التطابق فيه، ويعرض الحوادث والمطالبات السابقة التي يصل إليها.' },
         decision: { en: 'The analyst confirms or rejects each proposed link; only confirmed links connect history to the case.', ar: 'يؤكد المحلل كل رابط مقترح أو يرفضه، ولا تصل الوقائع السابقة بالقضية إلا عبر الروابط المؤكدة.' },
-        outcome: { en: 'A verified picture of associations, with weak matches set aside.', ar: 'صورة موثوقة للصلات، مع استبعاد المطابقات الضعيفة.' }
+        outcome: { en: 'A verified picture of associations, with weak matches set aside.', ar: 'صورة للصلات جرى التحقق منها، مع استبعاد المطابقات الضعيفة.' }
       },
       limits: { en: 'A link records an association, not involvement. Shared directors, addresses and phones are common in small businesses, and partial matches can join unrelated people.', ar: 'الرابط يسجّل صلة وليس تورطاً. والمديرون والعناوين والهواتف المشتركة شائعة في المنشآت الصغيرة، وقد تربط المطابقات الجزئية بين أشخاص لا علاقة بينهم.' } }
   ];

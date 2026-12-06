@@ -4,8 +4,8 @@
 
    Twelve technologies (data/technologies.js). Each page: what it is, how it works (a flow that
    ends with a person deciding), why it matters, where the evidence stands (one qualitative
-   assessment per application, graded proven, emerging or speculative only where a verified source
-   in data/evidence.js supports it, otherwise "not yet reviewed"), practical applications,
+   assessment per specific application, graded established, emerging or experimental only where a
+   verified source in data/evidence.js supports it, otherwise "insufficient evidence"), practical applications,
    implementation considerations, the showcases that demonstrate it, and the related Industry Pulse
    items and Outlook themes. No adoption statistics, maturity scores or market projections.
    Uses app.js helpers at run time only: esc, ic, tr, I18N, navigate.
@@ -22,6 +22,8 @@
   const ucRef = x => { const m = D().domains.find(d => d.id === x.domain), c = CT(x.domain), i = c ? c.useCases.findIndex(u => u.id === x.uc) : -1; return m && i >= 0 ? { m, i, title: L(m.focus[i]) } : null; };
   const gradeTag = g => `<span class="gr g-${g}">${esc(L((T().grades || {})[g]) || g)}</span>`;
   const pv = () => window.FAIN_PULSEVIEW;
+  /* the portal use cases an assessed application corresponds to */
+  const ucLinks = list => { const rs = (list || []).map(x => ({ x, r: ucRef(x) })).filter(y => y.r); return rs.length ? `<span class="tv-ev-ucs">${rs.map(({ x, r }) => `<button class="cx-chip" data-action="open-usecase" data-domain="${x.domain}" data-uc="${x.uc}" style="--acc:${r.m.accent}" title="${esc(r.title)}">${r.m.num}·${String(r.i + 1).padStart(2, '0')}</button>`).join('')}</span>` : ''; };
 
   function indexHTML(cur) {
     return `<nav class="tv-index" aria-label="${esc(tr('Technologies'))}"><h3>${esc(tr('Twelve technologies'))}</h3><ol>${T().items.map((t, k) => {
@@ -38,8 +40,8 @@
       <section class="tv-sec"><h3>${esc(tr('How it works'))}</h3><ol class="tv-how">${t.how.map((h, i) => `<li class="${i === t.how.length - 1 ? 'person' : ''}"><b>${String(i + 1).padStart(2, '0')}</b><span>${esc(L(h))}</span></li>`).join('')}</ol></section>
       <section class="tv-sec"><h3>${esc(tr('Why it matters'))}</h3><p>${esc(L(t.relevance))}</p></section>
       <section class="tv-sec"><h3>${esc(tr('Where the evidence stands'))}</h3><p class="tv-note">${ic('info')}<span>${esc(tr('Qualitative assessments from verified, published sources. No adoption statistics, scores or projections.'))}</span></p>
-        <div class="cx-legend tv-legend">${['proven', 'emerging', 'speculative', 'unreviewed'].map(g => `<span>${gradeTag(g)}<small>${esc(L((T().gradeNotes || {})[g]))}</small></span>`).join('')}</div>
-        <div class="tv-ev">${t.evidence.map(e => `<div class="tv-ev-row"><div class="tv-ev-app"><b>${esc(L(e.application))}</b>${gradeTag(e.grade)}</div><p>${esc(L(e.assessment))}</p>
+        <div class="cx-legend tv-legend">${['established', 'emerging', 'experimental', 'insufficient'].map(g => `<span>${gradeTag(g)}<small>${esc(L((T().gradeNotes || {})[g]))}</small></span>`).join('')}</div>
+        <div class="tv-ev">${t.evidence.map(e => `<div class="tv-ev-row"><div class="tv-ev-app"><b>${esc(L(e.application))}</b>${gradeTag(e.grade)}${ucLinks(e.useCases)}</div><p>${esc(L(e.assessment))}</p>
           <div class="tv-ev-src">${e.sources.length ? e.sources.map(E).filter(Boolean).map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer"><span>${esc(s.org)}</span><small>${esc(pv() ? pv().dateLabel(s.date) : s.date)}${s.via ? ' · ' + esc(tr('Reported by {via}', { via: s.via })) : ''}</small>${ic('ext')}</a>`).join('') : `<small>${esc(tr('No published evidence verified yet'))}</small>`}</div></div>`).join('')}</div></section>
       <div class="tv-two">
         <section class="tv-sec"><h3>${esc(tr('Practical applications'))}</h3><ul class="tv-list">${t.applications.map(a => `<li>${ic('check')}<span>${esc(L(a))}</span></li>`).join('')}</ul></section>
@@ -49,10 +51,9 @@
       <div class="tv-two">
         <section class="tv-sec"><h3>${esc(tr('In Industry Pulse'))}</h3>${pulse.length ? `<ul class="tv-pulse">${pulse.map(x => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer" lang="en" dir="auto">${esc(x.title)}</a><small>${esc(x.publisher)} · ${esc(pv().dateLabel(x.date))}</small></li>`).join('')}</ul>` : `<p class="tv-note">${ic('info')}<span>${esc(tr('No Pulse items yet.'))}</span></p>`}
           <button class="btn btn-ghost btn-sm" data-action="nav" data-view="pulse">${ic('news')} ${esc(tr('Industry Pulse'))}</button></section>
-        <section class="tv-sec"><h3>${esc(tr('In Industry Outlook'))}</h3>${themes.length ? `<ul class="tv-themes">${themes.map(th => `<li>${gradeTag(th.grade)}<span>${esc(L(th.title))}</span></li>`).join('')}</ul>` : `<p class="tv-note">${ic('info')}<span>${esc(tr('No Outlook theme yet.'))}</span></p>`}
+        <section class="tv-sec"><h3>${esc(tr('In Industry Outlook'))}</h3>${themes.length ? `<ul class="tv-themes">${themes.map(th => `<li><span>${esc(L(th.title))}</span><span class="tv-th-apps">${(th.applications || []).map(a => `<small title="${esc(L(a.note))}">${gradeTag(a.grade)}${esc(L(a.title))}</small>`).join('')}</span></li>`).join('')}</ul>` : `<p class="tv-note">${ic('info')}<span>${esc(tr('No Outlook theme yet.'))}</span></p>`}
           <button class="btn btn-ghost btn-sm" data-action="nav" data-view="outlook">${ic('horizon')} ${esc(tr('Industry Outlook'))}</button></section>
       </div>
-      <p class="note">${ic('info')}<span>${esc(tr('Draft for subject matter expert review. The portal names organisations, never products or suppliers.'))}</span></p>
     </article>`;
   }
   function html() {

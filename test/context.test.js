@@ -13,7 +13,7 @@ const C = corpus(), docs = C.documents(), byId = new Map(docs.map(d => [d.id, d]
 test('every document has a unique id, a type and text in both languages', () => {
   assert.equal(byId.size, docs.length, 'document ids are unique');
   for (const d of docs) {
-    assert.match(d.id, /^fain:(domain|case|lifecycle|principle|source|reference|technology|pulse|outlook|evidence)\/[a-z0-9-]+(\/[a-z-]+\/[a-z0-9-]+)?$/, d.id);
+    assert.match(d.id, /^fain:(domain|case|lifecycle|principle|source|reference|technology|pulse|event|outlook|evidence)\/[a-z0-9-]+(\/[a-z-]+\/[a-z0-9-]+)?$/, d.id);
     assert.ok(d.type, d.id);
     for (const k of ['title', 'text']) assert.ok(d[k] && d[k].en.trim() && d[k].ar.trim(), `${d.id}.${k}`);
     for (const l of d.labels) assert.ok(D.kinds[l] || l === 'synthetic', `${d.id}: label ${l}`);
@@ -47,11 +47,14 @@ test('the portal journeys are in the corpus, published rather than synthetic, an
     const d = byId.get(`fain:technology/${t.id}`); assert.ok(d, t.id); assert.equal(d.synthetic, false);
     t.evidence.forEach((e, k) => { const a = byId.get(`fain:technology/${t.id}/assessment/${k + 1}`); assert.ok(a, `${t.id} assessment ${k + 1}`); assert.equal(a.meta.grade, e.grade); for (const s of e.sources) assert.ok(a.links.includes(`fain:evidence/${s}`), `${t.id}: ${s}`); });
   }
-  for (const th of OUT.themes) { const d = byId.get(`fain:outlook/${th.id}`); assert.ok(d, th.id); assert.equal(d.meta.grade, th.grade); assert.ok(th.sources.every(s => d.links.includes(`fain:evidence/${s}`))); }
+  for (const th of OUT.themes) {
+    const d = byId.get(`fain:outlook/${th.id}`); assert.ok(d, th.id); assert.ok(th.sources.every(s => d.links.includes(`fain:evidence/${s}`)));
+    for (const a of th.applications) { const x = byId.get(`fain:outlook/${th.id}/application/${a.id}`); assert.ok(x, `${th.id}/${a.id}`); assert.equal(x.meta.grade, a.grade); assert.ok(a.sources.every(s => x.links.includes(`fain:evidence/${s}`))); }
+  }
   for (const x of PUL.curated) { const d = byId.get(`fain:pulse/${x.id}`); assert.ok(d, x.id); assert.equal(d.links[0], `fain:evidence/${x.evidence}`); }
   for (const e of EV.items) assert.equal(byId.get(`fain:evidence/${e.id}`).meta.url, e.url);
   for (const [dom, x] of Object.entries(IND.domains)) { for (const p of x.practice.items) assert.ok(byId.has(`fain:domain/${dom}/practice/${p.id}`)); for (const c of x.considerations.items) assert.ok(byId.has(`fain:domain/${dom}/consideration/${c.id}`)); }
-  for (const d of docs.filter(x => ['technology', 'assessment', 'pulse-item', 'outlook-theme', 'evidence', 'practice', 'consideration'].includes(x.type))) assert.equal(d.synthetic, false, d.id);
+  for (const d of docs.filter(x => ['technology', 'assessment', 'pulse-item', 'event', 'outlook-theme', 'outlook-application', 'maturity', 'evidence', 'practice', 'consideration'].includes(x.type))) assert.equal(d.synthetic, false, d.id);
   assert.ok(!docs.some(d => d.meta && /^https?:/.test(String(d.meta.url)) && d.synthetic), 'only published documents carry a source link');
 });
 

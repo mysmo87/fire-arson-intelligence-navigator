@@ -16,7 +16,7 @@
    (checked by test/industry.test.js).
 
    AI informs. People decide: no item words AI or analytics as deciding anything; a named role
-   decides. Status: draft for subject matter expert review.
+   decides. Internal status: awaiting subject matter expert validation.
    ===================================================================== */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
@@ -74,7 +74,7 @@
           C('reading-indications', 'skills', ['monitoring', 'resources', 'recon'],
             { en: 'Reading and challenging an indication', ar: 'قراءة المؤشر ومساءلته' },
             { en: 'Commanders and duty officers need the competence to read what an alert, a cover estimate or an aerial image does and does not show, to treat a missing reading as a warning, and to act on their own judgement when the indication and the scene disagree. Remote pilots need recognised qualifications for the aircraft and conditions they operate in.',
-              ar: 'يحتاج القادة والضباط المناوبون إلى الكفاءة في فهم ما يُظهره التنبيه أو تقدير التغطية أو الصورة الجوية وما لا يُظهره، وفي التعامل مع القراءة المفقودة بوصفها إنذاراً، وفي الاحتكام إلى تقديرهم حين يتعارض المؤشر مع الواقع الميداني. كما يحتاج مشغّلو الطائرات المسيّرة إلى مؤهلات معتمدة تناسب الطائرات والظروف التي يعملون فيها.' }),
+              ar: 'يحتاج القادة والضباط المناوبون إلى الكفاءة في فهم ما يُظهره التنبيه أو تقدير التغطية أو الصورة الجوية وما لا يُظهره، وفي التعامل مع القراءة المفقودة بوصفها إنذاراً، وفي الاحتكام إلى تقديرهم حين يتعارض المؤشر مع الواقع الميداني. كما يحتاج قادة الطائرات عن بُعد إلى مؤهلات معتمدة تناسب الطائرات والظروف التي يعملون فيها.' }),
           C('thresholds-log', 'governance', ['monitoring', 'resources', 'response', 'command'],
             { en: 'Owned thresholds and a decision log', ar: 'عتبات لها مالك وسجل للقرارات' },
             { en: 'Alert thresholds, cover weightings and response targets need a named owner, a documented basis and review after significant incidents. Each indication and each command decision is logged with its time, so the debrief and any later investigation can see what was known and when.',
@@ -360,11 +360,11 @@
           P('case-file', 'folder', [], ['review', 'assistant'],
             { en: 'Case files and supervisory review', ar: 'ملفات القضايا والمراجعة الإشرافية' },
             { en: 'Investigators keep the case file to the service’s standard: statements, exhibits, photographs, results and decisions. Tasks are planned and recorded in a decision log, and supervisors review the file at set points, checking it against the procedure by hand.',
-              ar: 'يحتفظ المحققون بملف القضية وفق المعيار المعتمد لدى الجهة: الإفادات والأدلة والصور والنتائج والقرارات. وتُخطَّط المهام وتُوثَّق في سجل القرارات، ويراجع المشرفون الملف في مراحل محددة ويطابقونه مع الإجراء يدوياً.' }),
+              ar: 'يحتفظ المحققون بملف القضية وفق المعيار المعتمد لدى الجهة: الإفادات والأحراز والصور والنتائج والقرارات. وتُخطَّط المهام وتُوثَّق في سجل القرارات، ويراجع المشرفون الملف في مراحل محددة ويطابقونه مع الإجراء يدوياً.' }),
           P('custody-records', 'lock', ['iso-27037', 'iso-17025'], ['custody'],
             { en: 'Chain-of-custody records', ar: 'سجلات سلسلة الحيازة' },
             { en: 'Every exhibit carries a unique reference and seal, and every transfer is signed and time-stamped. Digital copies carry their acquisition hash (ISO/IEC 27037), and laboratories record receipt and continuity within their quality system (ISO/IEC 17025).',
-              ar: 'يحمل كل دليل مرجعاً فريداً وختماً، ويُوقَّع كل نقل ويُؤرَّخ. وتحمل النسخ الرقمية بصمة استخراجها (ISO/IEC 27037)، وتسجّل المختبرات الاستلام واستمرارية الحيازة ضمن نظام الجودة لديها (ISO/IEC 17025).' }),
+              ar: 'يحمل كل حرز مرجعاً فريداً وختماً، ويُوقَّع كل نقل ويُؤرَّخ. وتحمل النسخ الرقمية بصمة استخراجها (ISO/IEC 27037)، وتسجّل المختبرات الاستلام واستمرارية الحيازة ضمن نظام الجودة لديها (ISO/IEC 17025).' }),
           P('document-control', 'openbook', ['nfpa-921', 'nfpa-1033'], ['knowledge'],
             { en: 'Controlled procedures and guidance', ar: 'الإجراءات والأدلة الإرشادية المضبوطة' },
             { en: 'Standards, procedures, forms and bulletins are held as controlled documents with an owner, a version and a review date. Investigators work to the current approved version, to the recognised method (NFPA 921) and to the qualifications of the role (NFPA 1033).',
@@ -382,7 +382,7 @@
           C('structured-records', 'data', ['review', 'custody', 'reporting', 'statements'],
             { en: 'Structured, sourced records', ar: 'سجلات منظّمة معلومة المصدر' },
             { en: 'Assistants can only check, cite and draft from what is recorded in structure: exhibits, custody events, decisions and results, each with an identifier. Recordings and transcripts used for statement summaries need verified speaker attribution and a link from every summary point back to its passage.',
-              ar: 'لا يستطيع المساعدون التدقيق أو الاستشهاد أو الصياغة إلا انطلاقاً مما هو مسجّل بصورة منظّمة: الأدلة وأحداث الحيازة والقرارات والنتائج، ولكلٍّ منها معرّف. كما تحتاج التسجيلات والنصوص المفرغة المستخدمة في تلخيص الإفادات إلى نسبة موثّقة لكل متحدث، وربط كل نقطة في الملخص بالمقطع الذي أُخذت منه.' }),
+              ar: 'لا يستطيع المساعدون التدقيق أو الاستشهاد أو الصياغة إلا انطلاقاً مما هو مسجّل بصورة منظّمة: الأحراز وأحداث الحيازة والقرارات والنتائج، ولكلٍّ منها معرّف. كما تحتاج التسجيلات ومحاضر المقابلات المستخدمة في تلخيص الإفادات إلى التحقق من نسبة الكلام إلى كل متحدث، وإلى ربط كل نقطة في الملخص بالمقطع الذي أُخذت منه.' }),
           C('supervising-tools', 'skills', ['assistant', 'statements', 'review'],
             { en: 'Supervising assistive tools', ar: 'الإشراف على الأدوات المساعِدة' },
             { en: 'Investigators and supervisors need the competence to check a flag, a summary or a drafted section against its source, to recognise automation bias, and to reject output that reads well but is not supported. A summary never replaces listening to the interview itself.',

@@ -20,7 +20,7 @@ These boards set the visual direction for the next phase. The programme team app
 
 ## Portal repositioning: concepts 09 to 13 (proposal for approval)
 
-These boards follow the repositioning plan in [`docs/REPOSITIONING.md`](../../docs/REPOSITIONING.md): the platform becomes a vendor-neutral industry intelligence and technology exploration portal. They keep the approved visual language of boards 00 to 08 and change the navigation, the copy and the journeys.
+These boards follow the repositioning plan in [`docs/REPOSITIONING.md`](../../docs/REPOSITIONING.md): the platform becomes an industry intelligence and technology exploration portal. They keep the approved visual language of boards 00 to 08 and change the navigation, the copy and the journeys.
 
 | Board | Proposal |
 |---|---|

@@ -38,16 +38,34 @@
   /* a domain may name its own decision-maker on a label (ui.kindDecision, ui.kindIndication) */
   const kindLabel = (k, id) => { const c = id && CT(id), o = c && c.ui && c.ui['kind' + k[0].toUpperCase() + k.slice(1)]; return o || D.kinds[k]; };
   const kindTag = (k, cls = '') => `<span class="kind k-${k} ${cls}">${esc(L(kindLabel(k, S.id)))}</span>`;
-  const statusTag = st => `<span class="dx-status s-${st}"><i aria-hidden="true"></i>${esc(L(D.status[st]))}</span>`;
   /* the lifecycle stages this domain leads or supports */
   /* industry intelligence: practice and considerations, technologies, verified applications */
   const IND = id => ((window.FAIN_INDUSTRY || {}).domains || {})[id] || null;
   const TECHS = () => (window.FAIN_TECH || { items: [] }).items;
   const techOf = (dom, uc) => TECHS().filter(t => (t.useCases || []).some(x => x.domain === dom && x.uc === uc));
   const EVI = id => (window.FAIN_EVIDENCE ? window.FAIN_EVIDENCE.byId(id) : null);
-  const appsOf = (dom, uc) => ((window.FAIN_PULSE || {}).curated || [])
-    .filter(c => (c.uses || []).some(u => (uc ? u === dom + '/' + uc : u.split('/')[0] === dom)))
-    .map(c => ({ c, ev: EVI(c.evidence) })).filter(x => x.ev);
+  /* verified real-world applications of a domain or a use case: implementation evidence that names the
+     use cases it illustrates (data/evidence.js `uses`), plus curated Pulse items linked to use cases.
+     Each is an operational deployment, a pilot project or a research application (`impl`). */
+  const IMPL = ['operational', 'pilot', 'research'];
+  const appsOf = (dom, uc) => {
+    const hit = list => (list || []).some(u => (uc ? u === dom + '/' + uc : u.split('/')[0] === dom));
+    const out = new Map();
+    for (const ev of ((window.FAIN_EVIDENCE || {}).items || [])) if (ev.impl && hit(ev.uses)) out.set(ev.id, { ev, impl: ev.impl, summary: ev.summary, uses: ev.uses });
+    for (const c of ((window.FAIN_PULSE || {}).curated || [])) {
+      const ev = EVI(c.evidence); if (!ev || !hit(c.uses)) continue;
+      const x = out.get(ev.id);
+      if (x) x.uses = [...new Set([...(x.uses || []), ...c.uses])];
+      else out.set(ev.id, { ev, impl: ev.impl || null, summary: ev.summary || c.summary, uses: c.uses });
+    }
+    return [...out.values()].sort((a, b) => (IMPL.indexOf(a.impl) + 9) % 9 - (IMPL.indexOf(b.impl) + 9) % 9 || String(b.ev.date).localeCompare(String(a.ev.date)));
+  };
+  /* the maturity of a use case's real-world application (data/maturity.js), assessed on its own evidence */
+  const MAT = () => window.FAIN_MATURITY || { levels: {}, items: [] };
+  const maturityOf = (dom, uc) => MAT().items.find(x => x.uc === dom + '/' + uc) || null;
+  const levelTag = lv => `<span class="gr g-${lv}">${esc(L((MAT().levels[lv] || {}).title) || lv)}</span>`;
+  const implTag = im => (im && D.impl && D.impl[im] ? `<span class="im im-${im}">${esc(L(D.impl[im].title))}</span>` : '');
+  const srcList = ids => (ids || []).map(EVI).filter(Boolean).map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" title="${esc(s.title)}"><span>${esc(s.org)}</span><small>${esc(fmtDate(s.date))}</small>${ic('ext')}</a>`).join('');
   const fmtDate = d => { const [y, mo, da] = String(d).split('-'); if (!mo) return y; const dt = new Date(Date.UTC(+y, +mo - 1, +(da || 1))); return dt.toLocaleDateString(I18N.lang === 'ar' ? 'ar-AE-u-nu-latn' : 'en-GB', { ...(da ? { day: 'numeric' } : {}), month: 'short', year: 'numeric', timeZone: 'UTC' }); };
   const techChip = t => `<button class="cx-tech" data-dx-tech="${t.id}">${icon(t.icon)}<span>${esc(L(t.title))}</span></button>`;
   const stagesOf = id => ({ primary: LC.stages.filter(s => s.domains.primary.includes(id)), supporting: LC.stages.filter(s => s.domains.supporting.includes(id)) });
@@ -57,7 +75,6 @@
     return `<div class="xp dx-hub">
       <div class="dx-hub-head">
         <header class="xp-head"><p class="xp-kicker">${esc(U('kicker'))}<b aria-hidden="true"></b></p><h2>${esc(U('hubTitle'))}</h2><p>${esc(U('hubText'))}</p></header>
-        <p class="dx-phase">${icon('route')}<span>${esc(U('phaseNote'))}</span></p>
       </div>
       <div class="dx-browse" role="group" aria-label="${esc(U('browseBy'))}"><small>${esc(U('browseBy'))}</small>${[['domain', 'grid', 'byDomain'], ['stage', 'route', 'byStage'], ['tech', 'cpu', 'byTech']].map(([k, ico, lbl]) => `<button class="dx-br${S.browse === k ? ' on' : ''}" data-dx-browse="${k}" aria-pressed="${S.browse === k}">${icon(ico)}<span>${esc(U(lbl))}</span></button>`).join('')}</div>
       ${S.browse === 'tech' ? techBrowseHTML() : `<div class="dx-grid">${D.domains.map((m, i) => `
@@ -68,7 +85,7 @@
           <span class="dx-card-body">
             <span class="dx-card-title">${esc(L(m.title))}</span>
             <span class="dx-card-text">${esc(L(m.tagline))}</span>
-            <span class="dx-card-foot"><span>${m.status === 'framework' ? esc(fill(U('focusN'), { n: m.focus.length })) : `<i class="dx-card-st s-${m.status}" aria-hidden="true"></i>${esc(L(D.status[m.status]))}`}</span><span class="dx-card-go">${esc(U('explore'))} ${ic('arrow')}</span></span>
+            <span class="dx-card-foot"><span>${esc(fill(U('focusN'), { n: m.focus.length }))}</span><span class="dx-card-go">${esc(U('explore'))} ${ic('arrow')}</span></span>
           </span>
         </button>`).join('')}
         <button class="dx-card dx-card-life" data-action="nav" data-view="lifecycle" style="--i:7">
@@ -112,7 +129,7 @@
           <h2>${esc(L(m.title))}</h2>
           <p class="dx-tagline">${esc(L(m.tagline))}</p>
           <p class="dx-intro">${esc(L(m.intro))}</p>
-          <div class="dx-hero-meta">${statusTag(m.status)}${caseChip(m)}</div>
+          <div class="dx-hero-meta">${caseChip(m)}</div>
         </div>
         <aside class="dx-focus">
           <h3>${icon(m.icon)}${esc(U('focusAreas'))}<small>${m.focus.length}</small></h3>
@@ -126,7 +143,6 @@
       <div class="dx-tabs" role="tablist" aria-label="${esc(U('sections'))}">${D.tabs.map(t => `<button class="dx-tab${S.tab === t.id ? ' on' : ''}" role="tab" id="dxt-${t.id}" aria-controls="dxPanel" aria-selected="${S.tab === t.id}" data-dx-tab="${t.id}">${icon(t.icon)}<span>${esc(L(t.title))}</span></button>`).join('')}</div>
       <section class="dx-panel" id="dxPanel" role="tabpanel" aria-labelledby="dxt-${S.tab}">${panelHTML(m)}</section>
       <footer class="dx-foot">
-        <span>${esc(U('status'))}: ${esc(L(D.status[m.status]))}</span>
         <span class="dx-foot-nav">${navBtn(m, -1)}${navBtn(m, 1)}</span>
       </footer>
     </div>`;
@@ -142,13 +158,13 @@
     if (S.tab === 'practice') return IND(m.id) ? practiceHTML(m) : blueprintHTML('practice');
     if (S.tab === 'help') return c ? helpHTML(m, c) : blueprintHTML('help');
     if (S.tab === 'applications') return applicationsHTML(m);
-    if (c) return { challenges: challengesHTML, evidence: evidenceHTML, outcomes: outcomesHTML, oversight: oversightHTML }[S.tab](c, m) + draftNote(m);
+    if (c) return { challenges: challengesHTML, evidence: evidenceHTML, outcomes: outcomesHTML, oversight: oversightHTML }[S.tab](c, m);
     return blueprintHTML(S.tab) + (S.tab === 'oversight' ? principlesHTML() : '');
   }
 
   /* ------------------------------------------------------------------ developed content (Phase 2) */
-  const draftNote = m => (m.status === 'approved' ? '' : `<p class="note">${ic('info')}<span>${esc(U('draftNote'))}</span></p>`);
-  const leadRow = (lead, k) => `<div class="dx-lead-row"><p class="dx-lead">${esc(L(lead))}</p>${kindTag(k)}</div>`;
+  /* a lead line, with a content label only where the visitor needs one (synthetic, illustrative) */
+  const leadRow = (lead, k) => `<div class="dx-lead-row"><p class="dx-lead">${esc(L(lead))}</p>${k ? kindTag(k) : ''}</div>`;
   const ucIndex = (m, id) => CT(m.id).useCases.findIndex(u => u.id === id);
   const ucChips = (m, uses) => uses.map(id => ucIndex(m, id)).map(i => `<button class="cx-chip" data-dx-focus="${i}" title="${esc(L(m.focus[i]))}" aria-label="${esc(fill(U('openUseCase'), { n: n2(i) }) + ': ' + L(m.focus[i]))}">${n2(i)}</button>`).join('');
   function caseChip(m, tag = true) {
@@ -156,7 +172,7 @@
     return `<span class="dx-case">${icon('folder')}<span>${esc(L(c.ui.caseLabel))}</span><b>${esc(k.ref)}</b><span>${esc(L(k.title))}</span></span>${tag ? kindTag('synthetic') : ''}`;
   }
   function challengesHTML(c) {
-    return leadRow(c.challenges.lead, 'draft') + `<div class="cx-ch">${c.challenges.items.map((x, i) => `
+    return leadRow(c.challenges.lead) + `<div class="cx-ch">${c.challenges.items.map((x, i) => `
       <article class="cx-card" style="--i:${i}">
         <div class="cx-top"><span class="cx-ic">${icon(x.icon)}</span><span class="cx-n">${n2(i)}</span></div>
         <h3>${esc(L(x.title))}</h3><p>${esc(L(x.text))}</p>
@@ -193,13 +209,13 @@
   const ucChipsKnown = (m, uses) => ucChips(m, (uses || []).filter(id => ucIndex(m, id) >= 0));
   function practiceHTML(m) {
     const P = IND(m.id).practice, R = (window.FAIN_REFERENCES || {}).items || [];
-    return leadRow(P.lead, 'draft') + `<div class="cx-ch cx-pr">${P.items.map((x, i) => `
+    return leadRow(P.lead) + `<div class="cx-ch cx-pr">${P.items.map((x, i) => `
       <article class="cx-card" style="--i:${i}">
         <div class="cx-top"><span class="cx-ic">${icon(x.icon)}</span><span class="cx-n">${n2(i)}</span></div>
         <h3>${esc(L(x.title))}</h3><p>${esc(L(x.text))}</p>
         ${(x.refs || []).length ? `<p class="cx-refs"><small>${esc(U('practiceRefs'))}</small>${x.refs.map(id => R.find(r => r.id === id)).filter(Boolean).map(r => `<span class="cx-ref" lang="en" dir="ltr" title="${esc(L(r.title))}">${esc(r.code)}</span>`).join('')}</p>` : ''}
         <p class="cx-uses-row"><small>${esc(U('colUses'))}</small><span>${ucChipsKnown(m, x.uses)}</span></p>
-      </article>`).join('')}</div>` + draftNote(m);
+      </article>`).join('')}</div>`;
   }
   /* --- how AI and technology can help: each use case's capability, its technologies and who decides */
   function helpHTML(m, c) {
@@ -210,30 +226,45 @@
         <div class="cx-help-side"><small>${esc(U('helpDecision'))}</small><p>${esc(L(uc.parts.decision))}</p>
           ${techOf(m.id, uc.id).length ? `<small>${esc(U('technologies'))}</small><div class="cx-techs">${techOf(m.id, uc.id).map(techChip).join('')}</div>` : ''}
           <button class="btn btn-ghost btn-sm" data-dx-focus="${i}">${icon('play')} ${esc(U('tryShowcase'))}</button></div>
-      </article>`).join('')}</div>` + draftNote(m);
+      </article>`).join('')}</div>`;
   }
   /* --- real-world applications: verified, published items only; otherwise said plainly */
   function appRow(x, m, withUses = true) {
-    const ev = x.ev, uses = (x.c.uses || []).filter(u => u.split('/')[0] === m.id).map(u => u.split('/')[1]);
-    return `<article class="cx-app">
-      <div class="cx-app-meta"><b>${esc(ev.org)}</b><span>${esc(fmtDate(ev.date))}</span>${ev.via ? `<span class="cx-app-via">${esc(fill(U('appsReported'), { via: ev.via }))}</span>` : ''}</div>
-      <p class="cx-app-sum">${esc(L(x.c.summary))}</p>
+    const ev = x.ev, uses = (x.uses || []).filter(u => u.split('/')[0] === m.id).map(u => u.split('/')[1]);
+    return `<article class="cx-app${x.impl ? ' im-' + x.impl : ''}">
+      <div class="cx-app-meta">${implTag(x.impl)}<b>${esc(ev.org)}</b>${ev.country ? `<span>${esc(I18N.tr(ev.country))}</span>` : ''}<span>${esc(fmtDate(ev.date))}</span>${ev.via ? `<span class="cx-app-via">${esc(fill(U('appsReported'), { via: ev.via }))}</span>` : ''}</div>
+      <p class="cx-app-sum">${esc(L(x.summary))}</p>
       <p class="cx-app-src"><a href="${esc(ev.url)}" target="_blank" rel="noopener noreferrer"><span lang="en" dir="ltr">${esc(ev.title)}</span>${ic('ext')}</a><small>${esc(fill(U('appsVerified'), { date: fmtDate(ev.verified) }))}</small></p>
       ${withUses && uses.length ? `<p class="cx-uses-row"><small>${esc(U('colUses'))}</small><span>${ucChipsKnown(m, uses)}</span></p>` : ''}
     </article>`;
   }
+  /* the four kinds of example, never mixed up: three kinds of verified implementation, and the portal's own showcase */
+  const implLegend = () => `<div class="cx-im-legend">${[...IMPL, 'showcase'].map(k => `<p>${implTag(k)}<span>${esc(L(D.impl[k].text))}</span></p>`).join('')}</div>`;
+  /* maturity by use case: one assessment per use case, on the evidence for that application only */
+  function maturityHTML(m) {
+    const c = CT(m.id); if (!c || !MAT().items.length) return '';
+    return `<h3 class="cx-sub">${esc(U('maturityTitle'))}</h3><p class="cx-sub-lead">${esc(U('maturityLead'))}</p>
+      <div class="cx-mat">${c.useCases.map((uc, i) => { const x = maturityOf(m.id, uc.id); if (!x) return ''; return `<article class="cx-mat-row g-${x.level}">
+        <button class="cx-chip" data-dx-focus="${i}" title="${esc(L(m.focus[i]))}">${n2(i)}</button>
+        <div class="cx-mat-uc"><b>${esc(L(m.focus[i]))}</b>${levelTag(x.level)}</div>
+        <div class="cx-mat-a"><p class="cx-mat-app">${esc(L(x.application))}</p><p>${esc(L(x.assessment))}</p>${x.sources.length ? `<p class="cx-mat-src">${srcList(x.sources)}</p>` : ''}</div>
+      </article>`; }).join('')}</div>`;
+  }
   function applicationsHTML(m) {
     const c = CT(m.id), all = appsOf(m.id), none = c ? c.useCases.map((u, i) => i).filter(i => !appsOf(m.id, c.useCases[i].id).length) : [];
+    const groups = [...IMPL, null].map(k => ({ k, xs: all.filter(x => x.impl === k) })).filter(g => g.xs.length);
     return `<div class="dx-lead-row"><p class="dx-lead">${esc(U('appsLead'))}</p></div>
-      <p class="cx-legend"><span class="cx-lg-ill">${icon('play')}${esc(U('appsIllustrative'))}</span><span class="cx-lg-real">${ic('check')}${esc(U('appsReal'))}</span></p>
-      ${all.length ? `<div class="cx-apps">${all.map(x => appRow(x, m)).join('')}</div>` : ''}
-      ${none.length ? `<div class="cx-none">${ic('info')}<div><p>${esc(U('appsNoneList'))}</p><span>${none.map(i => `<button class="cx-chip" data-dx-focus="${i}" title="${esc(L(m.focus[i]))}">${n2(i)}</button>`).join('')}</span></div></div>` : ''}`;
+      ${implLegend()}
+      ${groups.map(g => `${g.k ? `<h3 class="cx-sub cx-im-h">${implTag(g.k)}<small>${esc(fill(U(g.xs.length === 1 ? 'appsOne' : 'appsN'), { n: g.xs.length }))}</small></h3>` : ''}<div class="cx-apps">${g.xs.map(x => appRow(x, m)).join('')}</div>`).join('')}
+      ${none.length ? `<div class="cx-none">${ic('info')}<div><p>${esc(U('appsNoneList'))}</p><span>${none.map(i => `<button class="cx-chip" data-dx-focus="${i}" title="${esc(L(m.focus[i]))}">${n2(i)}</button>`).join('')}</span></div></div>` : ''}
+      ${maturityHTML(m)}`;
   }
   /* the verified implementations shown under a live showcase */
   function realBox(m, uc) {
-    const apps = appsOf(m.id, uc.id), techs = techOf(m.id, uc.id);
+    const apps = appsOf(m.id, uc.id), techs = techOf(m.id, uc.id), mt = maturityOf(m.id, uc.id);
     return `<div class="dx-real">
       <div class="dx-real-h"><h4>${ic('check')} ${esc(U('verifiedImpl'))}</h4>${techs.length ? `<div class="cx-techs">${techs.map(techChip).join('')}</div>` : ''}</div>
+      ${mt ? `<div class="dx-mat g-${mt.level}"><small>${esc(U('maturityShort'))}</small>${levelTag(mt.level)}<p><b>${esc(L(mt.application))}.</b> ${esc(L(mt.assessment))}</p></div>` : ''}
       ${apps.length ? `<div class="cx-apps">${apps.map(x => appRow(x, m, false)).join('')}</div>` : `<p class="cx-none-line">${ic('info')}<span>${esc(U('appsNone'))}</span></p>`}
     </div>`;
   }
@@ -247,7 +278,7 @@
   }
   function oversightHTML(c, m) {
     const P = IND(m.id);
-    return leadRow(P ? P.considerations.lead : c.oversight.lead, 'draft') + considerationsHTML(m) + `<div class="cx-ov">${c.oversight.items.map((x, i) => `
+    return leadRow(P ? P.considerations.lead : c.oversight.lead) + considerationsHTML(m) + `<div class="cx-ov">${c.oversight.items.map((x, i) => `
       <article class="cx-ov-row" style="--i:${i}">
         <span class="cx-ic">${icon(x.icon)}</span>
         <div class="cx-ov-risk"><small>${esc(U('risk'))}</small><b>${esc(L(x.risk))}</b></div>
@@ -323,7 +354,7 @@
     return `<article class="dx-uc open live" id="dxuc-${i}" role="region" aria-label="${esc(L(m.focus[i]))}" style="--i:0">
       <header class="dx-uc-head">
         <span class="dx-uc-ic">${icon(uc.icon)}</span>
-        <div><span class="dx-uc-n">${esc(U('useCase'))} ${n2(i)}</span>${kindTag('draft')}<h3>${esc(L(m.focus[i]))}</h3><p>${esc(L(uc.summary))}</p></div>
+        <div><span class="dx-uc-n">${esc(U('useCase'))} ${n2(i)}</span><h3>${esc(L(m.focus[i]))}</h3><p>${esc(L(uc.summary))}</p></div>
         <button class="icon-btn" data-dx-uc="${i}" aria-expanded="true" aria-label="${esc(tr('Close'))}">${ic('close')}</button>
       </header>
       <ol class="dx-uc-parts filled">${D.useCaseParts.map((p, k) => `<li class="p-${p.id}" style="--i:${k}"><span class="dx-uc-pic">${icon(p.icon)}</span><b>${esc(L(p.title))}</b><p>${esc(L(uc.parts[p.id]))}</p></li>`).join('')}</ol>
@@ -349,7 +380,7 @@
       <div class="fl-head"><div><h3>${icon('hub')} ${esc(L(A.title))}</h3><p><b>${esc(L(OV.ui.scenario))}:</b> ${esc(L(A.scenario))}</p></div>${own ? `<div class="fl-case">${caseChip(m, false)}</div>` : ''}</div>
       ${window.FAIN_FLOW.html(A, { ...flowOpts(A), step: 0 })}
       <div class="fl-limits"><h4>${ic('alert')} ${esc(L(OV.ui.limitations))}</h4><p>${esc(L(A.limitations))}</p></div>
-      ${own ? draftNote(m) : `<p class="note">${ic('info')}<span>${esc(U('templateNote'))}</span></p>`}`;
+      ${own ? '' : `<p class="note">${ic('info')}<span>${esc(U('templateNote'))}</span></p>`}`;
   }
   function legendHTML() {
     return `<div class="fl-legend"><small>${esc(L(OV.ui.flowLegend))}</small>${Object.keys(OV.layers).map(k => `<span class="lg k-${k}"><i></i>${esc(L(OV.layers[k]))}</span>`).join('')}</div>`;

@@ -112,13 +112,14 @@ test('AI is never worded as making a determination', () => {
   for (const p of ALL) assert.doesNotMatch(p.ar, /الذكاء الاصطناعي\s+(?:يقرر|يحدد|يثبت|يؤكد|يستنتج)/, `${p.at}: "${p.ar}"`);
 });
 
-test('no banned, commercial or teaching wording', () => {
+/* professional and staff training are legitimate topics; the portal never presents itself as a training product */
+test('no banned or commercial wording, and no training-product positioning', () => {
   const banned = new RegExp('\\b(?:' + ['stor' + 'age', 'ven' + 'dor', 'co' + 'pilot', 'terabytes?', 'petabytes?',
-    'train(?:ing|ee|ees|ed)?', 'exercises?', 'courses?', 'learners?'].join('|') + ')\\b', 'i');
+    'trainees?', 'learners?', 'courses?', 'training (?:platform|application|tool|session|programme)s?'].join('|') + ')\\b', 'i');
   const code = src('data/industry.js').replace(/\/\*[\s\S]*?\*\//g, '');
   assert.doesNotMatch(code, banned, 'industry.js');
   for (const p of ALL) assert.doesNotMatch(p.en, banned, `${p.at}: "${p.en}"`);
-  for (const p of ALL) assert.doesNotMatch(p.ar, /تدريب|متدرب|تمرين/, `${p.at}: Arabic teaching wording`);
+  for (const p of ALL) assert.doesNotMatch(p.ar, /متدرب|منصة تدريب/, `${p.at}: Arabic training-product wording`);
 });
 
 test('no figures and no named organisations beyond the cited standards', () => {

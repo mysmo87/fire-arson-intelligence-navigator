@@ -7,7 +7,7 @@
    same rooms, detectors, times, hypotheses and evidence, seen as the records an investigator
    keeps. It holds the document index, the exhibit register, the chain-of-custody log, the
    knowledge source register, the recorded decisions, the scripted task plan, the report
-   template and the transcript of the occupant's interview with its scripted summary draft.
+   template and the transcript of the occupant's interview with its scripted summary.
    A few issues are planted on purpose, for the checks to flag:
      - a courier holds sample EX-02 for 29 h 40 min with no further record (custody T-06 to T-07)
      - the seal of EX-01 is recorded as SB-204817 at T-03, not SB-204871
@@ -167,8 +167,8 @@
           tool: T('Index builder, on working copy WC-2', 'أداة الفهرسة، على نسخة العمل WC-2'),
           scopes: [{ id: 'a', label: T('WC-2, 01:30 to 02:30', 'WC-2، من 01:30 إلى 02:30') }, { id: 'b', label: T('WC-2, full export 23:30 to 02:30', 'WC-2، المستخرج كاملاً من 23:30 إلى 02:30') }],
           result: {
-            a: T('Index drafted: 5 segments with movement at the unit door, all after the occupant’s exit (02:10:20, CCTV clock). For the investigator to verify against the footage.', 'أُعدّت مسودة الفهرس: 5 مقاطع فيها حركة عند باب الوحدة، جميعها بعد مغادرة الساكن (02:10:20 بحسب ساعة الكاميرا). وعلى المحقق التحقق منها مقابل التسجيل.'),
-            b: T('Index drafted: 9 segments with corridor movement; none at the unit door between 23:40 and the occupant’s exit (CCTV clock). For the investigator to verify against the footage.', 'أُعدّت مسودة الفهرس: 9 مقاطع فيها حركة في الممر، ولا شيء عند باب الوحدة بين 23:40 ومغادرة الساكن (بحسب ساعة الكاميرا). وعلى المحقق التحقق منها مقابل التسجيل.')
+            a: T('Index prepared: 5 segments with movement at the unit door, all after the occupant’s exit (02:10:20, CCTV clock). For the investigator to verify against the footage.', 'أُعدّ الفهرس: 5 مقاطع فيها حركة عند باب الوحدة، جميعها بعد مغادرة الساكن (02:10:20 بحسب ساعة الكاميرا). وعلى المحقق التحقق منها مقابل التسجيل.'),
+            b: T('Index prepared: 9 segments with corridor movement; none at the unit door between 23:40 and the occupant’s exit (CCTV clock). For the investigator to verify against the footage.', 'أُعدّ الفهرس: 9 مقاطع فيها حركة في الممر، ولا شيء عند باب الوحدة بين 23:40 ومغادرة الساكن (بحسب ساعة الكاميرا). وعلى المحقق التحقق منها مقابل التسجيل.')
           } },
         { id: 'P3', risk: 'medium', proposed: 'b',
           title: T('Cross-check statement times against the alarm log', 'مقارنة الأوقات في الإفادات بسجل الإنذار'),
@@ -185,8 +185,8 @@
           tool: T('Request letter template ILL-TPL-02; sending is manual', 'قالب خطاب الطلب ILL-TPL-02، والإرسال يدوي'),
           scopes: [{ id: 'a', label: T('Unit 3B electrical records, last 24 months', 'السجلات الكهربائية للوحدة 3B، آخر 24 شهراً') }, { id: 'b', label: T('All maintenance records for the tower', 'جميع سجلات الصيانة للبرج') }],
           result: {
-            a: T('Request letter RL-0147-01 to Company K-2 drafted, limited to Unit 3B electrical records for 24 months. Not sent: the investigator checks, signs and sends it.', 'أُعدّت مسودة خطاب الطلب RL-0147-01 إلى الشركة K-2، مقصورة على السجلات الكهربائية للوحدة 3B لمدة 24 شهراً. لم يُرسَل: يراجعه المحقق ويوقّعه ويرسله.'),
-            b: T('Request letter RL-0147-01 drafted for all tower maintenance records, wider than the hypotheses need. Not sent: the investigator checks, signs and sends it.', 'أُعدّت مسودة خطاب الطلب RL-0147-01 لجميع سجلات صيانة البرج، وهو نطاق أوسع مما تحتاجه الفرضيات. لم يُرسَل: يراجعه المحقق ويوقّعه ويرسله.')
+            a: T('Request letter RL-0147-01 to Company K-2 drafted, limited to Unit 3B electrical records for 24 months. Not sent: the investigator checks, signs and sends it.', 'صِيغ خطاب الطلب RL-0147-01 إلى الشركة K-2، مقصوراً على السجلات الكهربائية للوحدة 3B لمدة 24 شهراً. لم يُرسَل: يراجعه المحقق ويوقّعه ويرسله.'),
+            b: T('Request letter RL-0147-01 drafted for all tower maintenance records, wider than the hypotheses need. Not sent: the investigator checks, signs and sends it.', 'صِيغ خطاب الطلب RL-0147-01 لجميع سجلات صيانة البرج، وهو نطاق أوسع مما تحتاجه الفرضيات. لم يُرسَل: يراجعه المحقق ويوقّعه ويرسله.')
           } },
         { id: 'P5', risk: 'low', proposed: 'b', cites: 'KS-14',
           title: T('Prepare the laboratory submission form for EX-04', 'إعداد نموذج إرسال الحرز EX-04 إلى المختبر'),
@@ -203,8 +203,8 @@
           tool: T('Report template ILL-TPL-01, fixed fields', 'قالب التقرير ILL-TPL-01، حقول ثابتة'),
           scopes: [{ id: 'a', label: T('Decision log DOC-13', 'سجل القرارات DOC-13') }, { id: 'b', label: T('Decision log, matrix and laboratory result', 'سجل القرارات والمصفوفة ونتيجة المختبر') }],
           result: {
-            a: T('Interim note filled from recorded decisions D-01 to D-06. No determination: none is recorded. Draft for the investigator to edit and send.', 'عُبّئت المذكرة المرحلية من القرارات المسجّلة D-01 إلى D-06. لا يوجد قرار بشأن السبب لأنه لم يُسجَّل بعد. مسودة يعدّلها المحقق ويرسلها.'),
-            b: T('Interim note filled from D-01 to D-06, the matrix status (E8 not yet assessed) and the EX-02 result. No determination: none is recorded. Draft for the investigator to edit and send.', 'عُبّئت المذكرة من D-01 إلى D-06 وحالة المصفوفة (E8 لم يُقيَّم بعد) ونتيجة EX-02. لا يوجد قرار بشأن السبب لأنه لم يُسجَّل بعد. مسودة يعدّلها المحقق ويرسلها.')
+            a: T('Interim note filled from recorded decisions D-01 to D-06. No determination: none is recorded. For the investigator to edit and send.', 'عُبّئت المذكرة المرحلية من القرارات المسجّلة D-01 إلى D-06. لا يوجد قرار بشأن السبب لأنه لم يُسجَّل بعد. وعلى المحقق تعديلها وإرسالها.'),
+            b: T('Interim note filled from D-01 to D-06, the matrix status (E8 not yet assessed) and the EX-02 result. No determination: none is recorded. For the investigator to edit and send.', 'عُبّئت المذكرة من D-01 إلى D-06 وحالة المصفوفة (E8 لم يُقيَّم بعد) ونتيجة EX-02. لا يوجد قرار بشأن السبب لأنه لم يُسجَّل بعد. وعلى المحقق تعديلها وإرسالها.')
           } }
       ],
       risks: { low: T('Low risk', 'مخاطر منخفضة'), medium: T('Medium risk', 'مخاطر متوسطة'), high: T('High risk', 'مخاطر عالية') }
@@ -261,7 +261,7 @@
       dueDays: 60,
       sources: [
         { id: 'KS-01', ref: 'nfpa-921', review: '2027-06-30', status: 'approved', owner: T('Fire Investigation Unit library', 'مكتبة وحدة التحقيق في الحرائق') },
-        { id: 'KS-02', ref: 'nfpa-1033', review: '2027-06-30', status: 'approved', owner: T('Professional standards and accreditation office', 'مكتب المعايير المهنية والاعتماد') },
+        { id: 'KS-02', ref: 'nfpa-1033', review: '2027-06-30', status: 'approved', owner: T('Training and accreditation office', 'مكتب التدريب والاعتماد') },
         { id: 'KS-03', ref: 'iso-27037', review: '2027-03-31', status: 'approved', owner: T('Digital forensics laboratory', 'مختبر الأدلة الرقمية') },
         { id: 'KS-04', ref: 'iso-17025', review: '2027-09-30', status: 'approved', owner: T('Laboratory quality manager', 'مدير الجودة في المختبر') },
         { id: 'KS-05', ref: 'astm-e1618', review: '2027-02-28', status: 'approved', owner: T('Forensic laboratory', 'المختبر الجنائي') },
@@ -279,7 +279,7 @@
       ],
       statuses: {
         approved: T('Approved', 'معتمد'), 'under-review': T('Under review', 'قيد المراجعة'), expired: T('Expired', 'منتهي الصلاحية'),
-        draft: T('Draft', 'مسودة'), suspended: T('Suspended', 'معلّق')
+        draft: T('Unapproved version', 'إصدار غير معتمد'), suspended: T('Suspended', 'معلّق')
       },
       kinds: { published: T('Published standard', 'معيار منشور'), internal: T('Internal document', 'وثيقة داخلية') }
     },
@@ -337,14 +337,14 @@
     },
 
     /* ------------------------------------------------------------ use case 06: the occupant's interview behind DOC-04
-       (same interviewer, date and words as the statement) and a scripted summary draft of it. No text is
-       generated: the draft is written for this showcase. Each sentence cites the lines it rests on (`cites`).
+       (same interviewer, date and words as the statement) and a scripted summary of it. No text is
+       generated: the summary is written for this showcase. Each sentence cites the lines it rests on (`cites`).
        `support` is what the scripted support check indicates, for the investigator to verify:
          supported    `keys` are details of the sentence found in its cited lines
          overstated   as supported, but `hedge` words of the cited lines are missing from the sentence
          unsupported  `claim` words appear in no line of the transcript, cited or not
        `alt` is the scripted wording used when the investigator chooses to edit. The Arabic side of each
-       sentence (text.ar, alt.ar) is also the simulated machine translation draft for the bilingual file;
+       sentence (text.ar, alt.ar) is also the simulated machine translation for the bilingual file;
        `translation` holds its status and what a qualified translator checks before it is used. */
     interview: {
       doc: 'DOC-04', person: 'P-01', interviewer: 'I-02', reviewer: 'I-02', date: '2026-11-14', start: '03:20', end: '03:41',
@@ -385,7 +385,7 @@
           hedge: { en: ['about', 'not completely sure'], ar: ['نحو', 'متأكد'] },
           text: T('The occupant was woken by the alarm at 01:55 and left the unit immediately.', 'استيقظ الساكن على صوت الإنذار عند الساعة 01:55 وغادر الوحدة على الفور.'),
           alt: T('The occupant put the time of waking to the alarm at about 01:55, while not completely sure of it, and left straight away.', 'قدّر الساكن وقت استيقاظه على صوت الإنذار بنحو الساعة 01:55 دون أن يكون متأكداً منه تماماً، وذكر أنه غادر فوراً.'),
-          flag: T('Line 03 gives the time as about 01:55, and in line 05 the occupant is not completely sure of it. The draft states the time as exact. For context, the alarm panel logged the first activation at 02:04:10.', 'يذكر السطر 03 الوقت تقريبياً «نحو الساعة 01:55»، ويقول الساكن في السطر 05 إنه ليس متأكداً منه تماماً، بينما تورده المسودة وقتاً دقيقاً. وللاطلاع، سجّلت لوحة الإنذار أول تفعيل عند 02:04:10.') },
+          flag: T('Line 03 gives the time as about 01:55, and in line 05 the occupant is not completely sure of it. The sentence states the time as exact. For context, the alarm panel logged the first activation at 02:04:10.', 'يذكر السطر 03 الوقت تقريبياً «نحو الساعة 01:55»، ويقول الساكن في السطر 05 إنه ليس متأكداً منه تماماً، بينما تورده الجملة وقتاً دقيقاً. وللاطلاع، سجّلت لوحة الإنذار أول تفعيل عند 02:04:10.') },
         { id: 'S4', cites: [9], support: 'supported',
           keys: { en: ['smoke', 'corridor', 'orange light', 'living room', 'sofa'], ar: ['دخان', 'الممر', 'برتقالي', 'غرفة المعيشة', 'الأريكة'] },
           text: T('On leaving the bedroom, the occupant saw smoke in the corridor and an orange light from the living room, near the sofa, and did not go into the living room.', 'عند خروجه من الغرفة رأى الساكن دخاناً في الممر وضوءاً برتقالياً من غرفة المعيشة قرب الأريكة، ولم يدخلها.'),
@@ -413,7 +413,7 @@
           text: T('The occupant does not remember whether the balcony door was open at bedtime, and sometimes leaves it open for air.', 'لا يتذكر الساكن إن كان باب الشرفة مفتوحاً عند ذهابه إلى النوم، وأحياناً يتركه مفتوحاً للتهوية.'),
           alt: T('The occupant could not say whether the balcony door was open at bedtime; it is sometimes left open for air.', 'لم يستطع الساكن الجزم بما إذا كان باب الشرفة مفتوحاً عند ذهابه إلى النوم، إذ يتركه مفتوحاً للتهوية أحياناً.') }
       ],
-      /* the simulated Arabic translation draft (text.ar and alt.ar of the sentences kept): a draft until a
+      /* the simulated Arabic machine translation (text.ar and alt.ar of the sentences kept): unapproved until a
          qualified translator has reviewed it; the investigator's signature covers the summary of record */
       translation: {
         from: 'en', to: 'ar', status: 'draft',

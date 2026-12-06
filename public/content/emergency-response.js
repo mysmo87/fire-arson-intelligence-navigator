@@ -1,7 +1,7 @@
 'use strict';
 /* =====================================================================
    FIRE & ARSON INTELLIGENCE NAVIGATOR: DOMAIN 01, FIREFIGHTING & EMERGENCY RESPONSE
-   Phase 2 content. Status: DRAFT FOR REVIEW.
+   Phase 2 content. Internal status: awaiting subject matter expert validation (not shown to visitors).
 
    Contents (the six sections of every domain page):
      challenges   four operational challenges
@@ -153,7 +153,7 @@
         decision: { en: 'The incident commander decides where to commit crews, whether the robot goes in before anyone approaches, and when the imagery passes to investigators.', ar: 'يقرر قائد الحادث أين يوجّه الطواقم، وهل يتقدّم الروبوت قبل اقتراب أي أحد، ومتى تُسلَّم الصور للمحققين.' },
         outcome: { en: 'A view of every side before crews are committed, and original imagery handed over with its flight log as provenance.', ar: 'رؤية جميع الجوانب قبل توجيه الطواقم، وتسليم الصور الأصلية مع سجل الطيران دليلاً على مصدرها.' }
       },
-      limits: { en: 'Apparent temperatures depend on the surface, the viewing angle and smoke, and reflections can read as heat. Imagery shows surfaces, not what lies behind them. Flights depend on the wind, airspace permission and a qualified remote pilot.', ar: 'تتأثر الحرارة الظاهرة بطبيعة السطح وزاوية الرؤية والدخان، وقد تظهر الانعكاسات كأنها حرارة. والصور تُظهر الأسطح لا ما خلفها. ويتوقف الطيران على الرياح وتصريح المجال الجوي ووجود قائد طائرة مؤهل عن بُعد.' } }
+      limits: { en: 'Apparent temperatures depend on the surface, the viewing angle and smoke, and reflections can read as heat. Imagery shows surfaces, not what lies behind them. Flights depend on the wind, airspace permission and a qualified remote pilot.', ar: 'تتأثر الحرارة الظاهرة بطبيعة السطح وزاوية الرؤية والدخان، وقد تظهر الانعكاسات كأنها حرارة. والصور تُظهر الأسطح لا ما خلفها. ويتوقف الطيران على الرياح وتصريح المجال الجوي ووجود قائد طائرة عن بُعد مؤهل.' } }
   ];
 
   /* ================================================================ 4. DECISION-SUPPORT SCENARIO (flow.js, 1000 × 560) */
@@ -259,8 +259,8 @@
     preconditions: [
       { en: 'Inspection records and pre-incident plans kept current and linked to addresses', ar: 'تحديث سجلات التفتيش وخطط ما قبل الحوادث وربطها بالعناوين' },
       { en: 'Reliable time stamps for call handling, turnout and arrival', ar: 'أختام زمنية موثوقة لمعالجة البلاغ والخروج والوصول' },
-      { en: 'Sensors and telemetry maintained, with crews trained in what alerts mean', ar: 'صيانة الحساسات وأنظمة البيانات، وطواقم مؤهّلة لفهم دلالة التنبيهات' },
-      { en: 'Qualified remote pilots, with flight rules and airspace arrangements agreed in advance', ar: 'قادة طائرات مؤهلون عن بُعد، مع الاتفاق المسبق على قواعد الطيران وترتيبات المجال الجوي' }
+      { en: 'Sensors and telemetry maintained, with crews trained in what alerts mean', ar: 'صيانة الحساسات وأنظمة البيانات، وتدريب الطواقم على دلالة التنبيهات' },
+      { en: 'Qualified remote pilots, with flight rules and airspace arrangements agreed in advance', ar: 'قادة طائرات عن بُعد مؤهلون، مع الاتفاق المسبق على قواعد الطيران وترتيبات المجال الجوي' }
     ]
   };
 
@@ -442,7 +442,7 @@
     lgRobot: { en: 'Ground robot route', ar: 'مسار الروبوت الأرضي' },
     lgDark: { en: 'Not yet imaged', ar: 'لم يُصوَّر بعد' },
     rcIntegrity: { en: 'Scene integrity: the imagery is preserved unedited, with its flight log, for investigators. Indications are drawn over it and never written into it.', ar: 'سلامة المسرح: تُحفظ الصور دون أي تعديل، مع سجل الطيران، لتكون في متناول المحققين. وتُعرض المؤشرات فوقها ولا تُدمج فيها.' },
-    rcFlightNote: { en: 'Flights follow the service’s flight rules and airspace permissions, with a qualified remote pilot. Apparent temperatures depend on the surface, the angle and smoke.', ar: 'تخضع الرحلات لقواعد الطيران لدى الجهة وتصاريح المجال الجوي، ويتولاها قائد طائرة مؤهل عن بُعد. وتتأثر الحرارة الظاهرة بطبيعة السطح وزاوية الرؤية والدخان.' },
+    rcFlightNote: { en: 'Flights follow the service’s flight rules and airspace permissions, with a qualified remote pilot. Apparent temperatures depend on the surface, the angle and smoke.', ar: 'تخضع الرحلات لقواعد الطيران لدى الجهة وتصاريح المجال الجوي، ويتولاها قائد طائرة عن بُعد مؤهل. وتتأثر الحرارة الظاهرة بطبيعة السطح وزاوية الرؤية والدخان.' },
     secTitle: { en: 'Sectors from the air', ar: 'القطاعات من الجو' },
     colSector: { en: 'Sector', ar: 'القطاع' },
     colImaged: { en: 'Imaged', ar: 'نسبة التصوير' },

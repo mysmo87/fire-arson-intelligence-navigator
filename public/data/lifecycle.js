@@ -13,7 +13,7 @@
    `domains` follows from that mapping: a domain leads a stage when at least one of its use
    cases is primary there, and supports it otherwise (kept in agreement by lifecycle.test.js).
 
-   Status: draft for review. Stage texts describe general practice at framework level; the
+   Internal status: awaiting validation (not shown to visitors). Stage texts describe general practice at framework level; the
    mapping to the use cases is proposed for review with the programme team and subject matter
    experts.
    ===================================================================== */
@@ -94,7 +94,7 @@
     { id: 'report', num: '07', icon: 'doc',
       title: { en: 'Final Investigation Report', ar: 'التقرير النهائي للتحقيق' },
       purpose: { en: 'Document the findings, the method followed and the basis for each conclusion.', ar: 'توثيق النتائج والمنهج المتبع والأساس الذي يقوم عليه كل استنتاج.' },
-      ai: { en: 'A structured draft from the approved case record, with every statement traceable to its source.', ar: 'مسودة منظمة من سجل القضية المعتمد، مع إمكانية تتبّع كل عبارة إلى مصدرها.' },
+      ai: { en: 'Structured report text prepared from the approved case record, with every statement traceable to its source.', ar: 'نص منظّم للتقرير يُعدّ من سجل القضية المعتمد، مع إمكانية تتبّع كل عبارة إلى مصدرها.' },
       human: { en: 'Every conclusion in the report, and the signature.', ar: 'كل استنتاج يرد في التقرير، والتوقيع عليه.' },
       gate: { en: 'The investigator reviews, edits and approves the report, signs it and remains accountable for it.', ar: 'يراجع المحقق التقرير ويعدّله ويعتمده ويوقّعه، ويبقى مسؤولاً عنه.' },
       decider: { en: 'Investigator', ar: 'المحقق' },
@@ -143,7 +143,6 @@
     notHere: { en: '{d} has no use case at this stage.', ar: 'لا توجد حالة استخدام لمجال {d} في هذه المرحلة.' },
     backTo: { en: 'Back to {d}', ar: 'العودة إلى {d}' },
     backToStage: { en: 'Back to lifecycle · stage {n}', ar: 'العودة إلى دورة التحقيق · المرحلة {n}' },
-    draftNote: { en: 'Draft for review. The stage mapping is now linked to the developed use cases of all seven domains and is proposed for review with the programme team and subject matter experts.', ar: 'مسودة للمراجعة. أصبح ربط المراحل مرتبطاً بحالات الاستخدام المطوّرة في المجالات السبعة، وهو مقترح للمراجعة مع فريق البرنامج والخبراء المختصين.' },
     domain: { en: 'Domain', ar: 'المجال' },
     none: { en: 'Not involved', ar: 'غير مشارك' }
   };

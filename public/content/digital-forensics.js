@@ -1,7 +1,7 @@
 'use strict';
 /* =====================================================================
    FIRE & ARSON INTELLIGENCE NAVIGATOR: DOMAIN 04, DIGITAL & FORENSIC INTELLIGENCE
-   Phase 2 content. Status: DRAFT FOR REVIEW.
+   Phase 2 content. Internal status: awaiting subject matter expert validation (not shown to visitors).
 
    Contents (the six sections of every domain page):
      challenges   four operational challenges
@@ -289,7 +289,7 @@
     lgGap: { en: 'Gap in the record', ar: 'ثغرة في السجل' },
     // digital evidence
     exTitle: { en: 'Phone extraction DX-01 within its authority', ar: 'مستخرَج الهاتف DX-01 ضمن حدود سنده' },
-    exExhibit: { en: 'Exhibit', ar: 'العينة' },
+    exExhibit: { en: 'Exhibit', ar: 'الحرز' },
     exAcquired: { en: 'Acquired', ar: 'الاستخراج' },
     exIntegrity: { en: 'Integrity', ar: 'السلامة' },
     exMatch: { en: 'Hash match', ar: 'البصمة مطابقة' },

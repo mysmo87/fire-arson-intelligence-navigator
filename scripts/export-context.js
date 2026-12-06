@@ -19,7 +19,7 @@ function bundle() {
   return {
     experience: load('data/experience.js'), domains: load('data/domains.js'), lifecycle: load('data/lifecycle.js'),
     oversight: load('data/oversight.js'), sources: load('data/sources.js'), references: load('data/references.js'), content, cases,
-    evidence: load('data/evidence.js'), technologies: load('data/technologies.js'), industry: load('data/industry.js'), pulse: load('data/pulse.js'), outlook: load('data/outlook.js')
+    evidence: load('data/evidence.js'), maturity: fs.existsSync(path.join(PUB, 'data/maturity.js')) ? load('data/maturity.js') : null, technologies: load('data/technologies.js'), industry: load('data/industry.js'), pulse: load('data/pulse.js'), outlook: load('data/outlook.js')
   };
 }
 function corpus() {

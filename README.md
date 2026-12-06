@@ -4,7 +4,7 @@
 
 **Live site:** [mysmo87.github.io/fire-arson-intelligence-navigator](https://mysmo87.github.io/fire-arson-intelligence-navigator/). It is a static build of `public/` on GitHub Pages. Industry Pulse refreshes every 6 hours. The showcases run on synthetic data, and no AI runs.
 
-The navigator is a vendor-neutral portal on how AI, advanced analytics and emerging technologies support:
+The navigator is a portal on how AI, advanced analytics and emerging technologies support:
 
 - fire investigation
 - firefighting
@@ -12,9 +12,9 @@ The navigator is a vendor-neutral portal on how AI, advanced analytics and emerg
 - law enforcement
 - emergency response
 
-It adds dated industry intelligence and an evidence-graded view of where the field is heading. It is introduced during an international fire investigation programme and remains a long-term reference for professionals afterwards. It is not a training platform, simulator or assessment, and it recommends no product or supplier.
+It adds dated industry intelligence and an evidence-graded view of where the field is heading. It is introduced during an international fire investigation programme and remains a long-term reference for professionals afterwards. It is an industry portal rather than a training application, simulator or assessment, and it recommends no product or supplier. Professional, firefighter and investigator training is covered where it is part of the subject, for example as an implementation consideration.
 
-> **Status: repositioned portal, a draft for subject matter expert review.** All four journeys are live. The seven domains hold 31 use cases, each with an interactive showcase. The technology grades, the Outlook grades and the domain content are drafts awaiting that review. The plan, decisions and open items are in [docs/REPOSITIONING.md](docs/REPOSITIONING.md).
+All four journeys are live. The seven domains hold 31 use cases, each with an interactive showcase. Visitors see no review or approval labels: the content's internal validation status stays in the data (each domain's `status` and the context layer) for reviewers, and is never shown on screen. The plan, decisions and open items are in [docs/REPOSITIONING.md](docs/REPOSITIONING.md).
 
 These rules apply everywhere:
 
@@ -25,31 +25,45 @@ These rules apply everywhere:
 
   Where nothing verified exists, the portal says so.
 - **No statistics without a source.** There are no adoption figures, maturity scores or market projections. Evidence is assessed in words, and every grade cites the sources behind it.
-- **Vendor-neutral.** The portal names organisations, such as agencies, institutes and standards bodies. It never names commercial products or suppliers, and it ranks nothing.
+- **Organisations, not products.** The portal names organisations, such as agencies, institutes and standards bodies. It never names commercial products or suppliers, and it ranks nothing.
 - **AI informs. People decide.** AI and analytics output is shown as an **indication** for the responsible person to verify. A named role makes every decision.
-- **Illustrative where it must be.** The showcases use synthetic cases and simulated AI, and a line across the top of every screen says so. Illustrative showcases and verified real-world implementations always carry different labels.
+- **Illustrative where it must be.** The showcases use synthetic cases and simulated AI, and a line across the top of every screen says so. The disclosures are kept short: synthetic data, illustrative scenario, interactive simulation, human verification required.
+- **Four kinds of example, never mixed up.** Every real-world example is labelled as an operational deployment, a pilot project or research and experimental application, and the portal's own showcases are labelled as illustrative.
 
 ## The four journeys
 
 | Journey | What it offers |
 |---|---|
-| **Explore Use Cases** | Seven domains and 31 use cases, browsed by domain, investigation stage or technology. Each use case page has eight sections:<br>1. Operational challenges<br>2. Current practice<br>3. How technology can help<br>4. Data and evidence<br>5. Interactive technology showcases, with the step-by-step scenario<br>6. Verified real-world applications<br>7. Outcomes<br>8. Implementation considerations, with safeguards |
+| **Explore Use Cases** | Seven domains and 31 use cases, browsed by domain, investigation stage or technology. Each use case page has eight sections:<br>1. Operational challenges<br>2. Current practice<br>3. How technology can help<br>4. Data and evidence<br>5. Interactive technology showcases, with the step-by-step scenario<br>6. Verified real-world applications, grouped as operational, pilot or research, with the maturity of each use case<br>7. Outcomes<br>8. Implementation considerations, with safeguards |
 | **Discover Technologies** | Twelve technologies. Each page covers:<br>- what the technology is<br>- how it works, as a flow that ends with a person deciding<br>- why it matters<br>- where the evidence stands<br>- practical applications<br>- implementation considerations<br>- the showcases that demonstrate it<br>- related Pulse items and Outlook themes |
-| **Industry Pulse** | Industry intelligence, not incident news, in five categories:<br>- Industry News<br>- Emerging Use Cases<br>- Research & Innovation<br>- Global Technology Implementations<br>- Events & Standards<br><br>Automatic items come from permitted public feeds; curated items are verified by hand. Every item has its publication date, a link to the original source and its provenance. |
-| **Industry Outlook** | Eleven themes on three horizons, set by the evidence: proven now, emerging next and speculative beyond. Each theme states:<br>- what the sources show<br>- what they do not yet show<br>- the opportunities and challenges<br>- what would change the assessment |
+| **Industry Pulse** | Industry intelligence, not incident news, in five categories:<br>- Industry News<br>- Emerging Use Cases<br>- Research & Innovation<br>- Global Technology Implementations<br>- Events & Standards<br><br>Automatic items come from publishers' own feeds and official APIs; curated items are verified by hand. Every item has its publication date, a link to the original source and its provenance. Upcoming events are listed once the organiser has published the dates on its own site. |
+| **Industry Outlook** | Twelve themes, each assessed application by application on three horizons: established now, emerging next and experimental beyond. Applications without enough evidence are listed as such. Predictive wildfire risk and predictive structural fire risk are separate themes. Each theme states:<br>- what the sources show<br>- what they do not yet show<br>- the opportunities and challenges<br>- what would change the assessment |
 
 Responsible AI is a reference page in the header. The investigation lifecycle is a way to browse use cases by stage.
 
-### Evidence grades
+### Maturity by application
+
+Maturity is assessed for each application or use case, never for a technology as a whole: the same technology can be established in one application and experimental in another.
 
 | Grade | Horizon | Meaning |
 |---|---|---|
-| Proven | Now | In routine operational use, shown by published evidence |
-| Emerging | Next | Pilots, trials, early deployments or strong research results |
-| Speculative | Beyond | Concepts, policy intentions or foresight, marked as such |
-| No verified evidence yet | | Shown on technology pages where no published source has been verified |
+| Established | Now | In routine operational use for this application, shown by published evidence |
+| Emerging | Next | Pilots, trials or early deployments of this application |
+| Experimental | Beyond | Research, concepts, policy intentions or foresight, marked as such |
+| Insufficient evidence | | No verified published source yet; a gap in the verified sources is not a finding about practice |
 
-Every grade cites entries in the evidence register, `public/data/evidence.js`. Each entry gives the organisation, the publication date, a link and the date it was verified. Sources reported through a secondary newsletter are named as such.
+The grades are words, not scores. Every grade cites entries in the evidence register, `public/data/evidence.js`. Each entry gives the organisation, the publication date, a link and the date it was verified. Sources reported through a secondary newsletter are named as such, and uncertain grades say why.
+
+### Kinds of real-world example
+
+| Kind | Meaning |
+|---|---|
+| Operational deployment | In service with a named organisation |
+| Pilot project | A trial, proof of concept or limited roll-out |
+| Research and experimental application | A study, prototype or funded research project |
+| Illustrative showcase | The portal's own demonstration on synthetic data |
+
+The kind of each verified implementation is recorded as `impl` in the evidence register, with the use cases it informs (`uses`). The maturity of each use case is in `public/data/maturity.js`.
 
 ### Generative AI and drones showcases
 
@@ -67,10 +81,13 @@ Both run on synthetic cases with simulated AI, and each is labelled as an illust
 | Public site | A GitHub Action runs every 6 hours (`.github/workflows/pages.yml`). It starts from the last deployed snapshot, reads the permitted feeds and publishes `data/pulse-feed.json` with the site. |
 | Self-hosted | The Node server refreshes every 30 minutes (`PULSE_REFRESH_MINUTES`) and serves `GET /api/pulse`. |
 | Opened from disk | Curated items only. |
-| Sources | Fire investigation, firefighting, forensic science and emergency response bodies come first. Law enforcement and climate sources appear only for directly relevant items. Sources without permitted automated access are curated. |
-| Relevance | Each item must match the industry topic. Sources outside the fire sector must also mention a technology. Incident reports, recruitment, product announcements and similar items are filtered out. |
+| Sources | Fire investigation, firefighting, forensic science and emergency response bodies come first, then peer-reviewed fire and forensic journals. Law enforcement and climate sources appear only for directly relevant items. |
+| Ingestion | Each source is read by a permitted route through its adapter: `feed` (the publisher's own RSS, Atom, RDF or JSON Feed), `crossref` (the Crossref REST API, by ISSN or DOI prefix, linked through doi.org), `json` (an official JSON endpoint on the publisher's own domain) or `curated` (no permitted automated access: no feed, the site refuses automated requests, or its terms forbid them; items are verified by hand and the site is never polled). Nothing is scraped and no access restriction is bypassed. |
+| Source health | Each source is healthy, degraded after a failure, or down after three consecutive failures, and healthy again on its next success. The scheduled run logs every source, what it kept and why items were filtered. |
+| Relevance | Each item must match the industry topic. Sources outside the fire sector must also mention a technology, and journal articles need a technology or innovation signal in the title. Incident reports, recruitment, product announcements and similar items are filtered out. |
 | Duplicates | Items with the same canonical link, or with nearly identical titles, count as one. |
-| Failure | If a source fails, its last verified items are kept and marked. The page shows the time of the last successful refresh. |
+| Failure | If a source fails, its last verified items are kept and marked. The page shows each source's health and the time of the last successful refresh. |
+| Events | Upcoming conferences and symposia are added by hand only once the organiser has published the dates on its own site, with the date that was verified. |
 
 The engine is `server/pulse.js`, which has no dependencies. `scripts/pulse-refresh.js` runs it from the command line.
 
@@ -92,7 +109,8 @@ You need Node 20 or later. There are no dependencies to install.
 npm start                      # http://localhost:3000
 npm test                       # all suites
 npm run context                # export the content as retrieval-ready documents (JSON, or -- --jsonl)
-node scripts/pulse-refresh.js  # refresh Industry Pulse once and print each source's status
+node scripts/pulse-refresh.js  # refresh Industry Pulse once and print each source's health
+node scripts/pulse-refresh.js --verbose --only nist,fire-safety-journal  # check sources (dry run)
 ```
 
 You can also open `public/index.html` straight from disk. It falls back to the default settings.
@@ -127,22 +145,23 @@ All settings are optional. See `.env.example`.
 The layers and data models are described in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ```
-server/              HTTP server (no dependencies): config, app, logging, the Pulse engine (pulse.js)
+server/              HTTP server (no dependencies): config, app, logging, the Pulse engine and its adapters (pulse.js)
 public/
   index.html         shell, home, views, overlays; loads the layers in order
   data/              portal content
     experience.js    identity, the four journeys, the disclosure line
-    domains.js       the seven domains, the eight use case sections, content labels, status
+    domains.js       the seven domains, the eight use case sections, content labels, kinds of example, status
     lifecycle.js     the seven investigation stages and their use cases
     oversight.js     Responsible AI: principles, roles, decision gate, label meanings
     sources.js       the data source catalogue (fain.sources/1)
     references.js    method references (fain.references/1)
-    evidence.js      the evidence register: verified published sources (fain.evidence/1)
-    pulse.js         Pulse categories, sources, relevance rules and curated items (fain.pulse/1)
+    evidence.js      the evidence register: verified published sources and implementations (fain.evidence/1)
+    maturity.js      maturity of each use case's real-world application (fain.maturity/1)
+    pulse.js         Pulse categories, sources and adapters, relevance rules, curated items, events (fain.pulse/1)
     pulse-feed.json  the latest automatic snapshot (written by the scheduled refresh)
-    technologies.js  the twelve technologies and their graded evidence (fain.technologies/1)
+    technologies.js  the twelve technologies and the graded evidence for each application (fain.technologies/1)
     industry.js      current practice and implementation considerations per domain (fain.industry/1)
-    outlook.js       Outlook themes, grades and lenses (fain.outlook/1)
+    outlook.js       Outlook themes, their graded applications and lenses (fain.outlook/1)
   cases/             synthetic cases (fain.case/1) and the synthetic district (district.js)
   content/           one module per domain (fain.domain/1)
   demos/             the shared showcase kit (kit.js) and each domain's showcases and styles
