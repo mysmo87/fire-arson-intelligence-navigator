@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Concept 01 · Landing</title>
+<link rel="stylesheet" href="concept.css">
+<style>
+.ld{position:absolute;inset:0;background:radial-gradient(900px 700px at 72% 46%,rgba(255,138,61,.07),transparent 65%),linear-gradient(180deg,#070A0E,#0A0F15 70%,#0C1218)}
+.ld-scene{position:absolute;right:-40px;top:110px;width:1200px;height:900px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%);mask-image:linear-gradient(90deg,transparent 0,#000 30%)}
+.ld-copy{position:absolute;left:150px;top:176px;width:900px}
+.ld h1{margin:28px 0 0;font:300 90px/.98 var(--f);letter-spacing:-.04em;color:#DCE3EA}
+.ld h1 b{display:block;font-weight:700;color:#F4F6F8}
+.ld .sub{margin:30px 0 0;max-width:780px;font:400 23px/1.5 var(--f);color:var(--text-2)}
+.ld .cta{display:flex;gap:16px;margin-top:38px}
+.ld .lsig{display:flex;align-items:center;gap:12px;margin-top:34px;font:600 15px/1 var(--f);letter-spacing:.06em;color:var(--text-2)}
+.ld .lsig .d{width:8px;height:8px;border-radius:50%;background:var(--ai)}
+.ld .lsig .g{width:9px;height:9px;background:var(--human);transform:rotate(45deg);margin-inline-start:10px}
+.ld .partners{position:absolute;right:150px;top:898px;display:flex;align-items:center;gap:12px}
+.ld .partners span{font:600 11px/1 var(--f);letter-spacing:.2em;text-transform:uppercase;color:var(--text-4);margin-inline-end:8px}
+.ld .partners em{font-style:normal;display:inline-flex;align-items:center;height:34px;padding:0 14px;border:1px dashed var(--line-2);border-radius:8px;font:600 12.5px/1 var(--f);color:var(--text-3)}
+.tl{position:absolute;left:150px;right:150px;top:948px;height:90px}
+.tl .cap{position:absolute;left:0;top:-4px;font:600 11px/1 var(--f);letter-spacing:.2em;text-transform:uppercase;color:var(--text-3)}
+.tl .cap b{color:var(--accent-400);font-weight:600}
+.tl .rail{position:absolute;left:0;right:0;top:34px;height:2px;background:var(--line-2)}
+.tl .done{position:absolute;left:0;top:34px;height:2px;width:calc(100% / 6 * 1);background:var(--accent)}
+.tl ol{position:absolute;left:0;right:0;top:26px;margin:0;padding:0;list-style:none;display:flex;justify-content:space-between}
+.tl li{position:relative;width:18px;display:flex;flex-direction:column;align-items:center}
+.tl li i{width:18px;height:18px;border-radius:50%;background:#0A0F15;border:2px solid var(--line-3)}
+.tl li.past i{border-color:var(--accent);background:var(--accent)}
+.tl li.on i{border-color:var(--accent);background:#0A0F15;box-shadow:0 0 0 6px rgba(255,138,61,.14)}
+.tl li span{position:absolute;top:28px;white-space:nowrap;font:500 14px/1.2 var(--f);color:var(--text-3);text-align:center}
+.tl li span small{display:block;font:600 11px/1.4 var(--mono);color:var(--text-4)}
+.tl li.on span{color:var(--text)}
+.tl li.on span small{color:var(--accent-400)}
+.tl li:first-child span{left:0;text-align:left}
+.tl li:last-child span{right:0;text-align:right}
+.story{display:flex;gap:14px;flex:1}
+.story figure{margin:0;flex:1;display:flex;gap:12px;align-items:center;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg1)}
+.story svg *{vector-effect:non-scaling-stroke}
+.story svg{width:150px;height:96px;flex:none;border-radius:6px;background:#080B10}
+.story figcaption{font:400 12.5px/1.45 var(--f);color:var(--text-2)}
+.story figcaption b{display:block;color:var(--text);font:600 13px/1.3 var(--f);margin-bottom:2px}
+</style></head>
+<body>
+<div class="board">
+  <header class="bd-head">
+    <div><div class="bd-kick">Visual &amp; experience refinement · concept 01 of 08</div><div class="bd-title">Landing: a cinematic, authoritative entry into the training lab</div></div>
+    <div class="bd-meta"><span class="pill ember"><i></i>Proposal for approval</span><span class="pill">Not implemented</span></div>
+  </header>
+
+  <div class="frame"><div class="screen">
+    <div class="ld">
+      <div class="notice"><span class="tr"><i></i>Training</span><span>Synthetic, sanitised data</span><span class="sep"></span><span>AI is simulated in this phase</span><span class="sep"></span><span>AI outputs are indications for human review, not findings</span><span class="sig">AI informs. People decide.</span></div>
+      <div class="top"><div class="brand"><span data-emblem></span><div><b>Fire &amp; Arson</b><span>Intelligence Navigator</span></div></div>
+        <nav class="nav"><a class="on">Home</a><a>Domains</a><a>Lifecycle</a><a>Responsible AI</a></nav>
+        <div class="r"><span class="clock">23:48<small>Dubai</small></span><span class="ghost">العربية</span><span class="ghost" data-ic="expandScreen"></span><span class="ghost" style="color:var(--human);border-color:rgba(242,210,138,.35);letter-spacing:.12em;font-weight:600">IAAI · ATF</span></div></div>
+      <svg class="ld-scene" id="scene" viewBox="0 0 1200 900"></svg>
+      <div class="ld-copy">
+        <div class="kick">International fire investigation training programme</div>
+        <h1>From incident<br>response to <b>investigative intelligence</b></h1>
+        <p class="sub">Seven investigation domains, each worked through on its own synthetic case, from the first call to the signed report.</p>
+        <div class="cta"><span class="btn primary">Enter the training lab <span data-ic="arrow"></span></span><span class="btn line"><span data-ic="route"></span>Follow the lifecycle</span></div>
+        <div class="lsig"><i class="d"></i>AI informs. <i class="g"></i>People decide.</div>
+      </div>
+      <div class="partners"><span>Programme partners</span><em>IAAI</em><em>ATF</em><em>Dubai Police</em><em>Dubai Civil Defence</em><span style="margin-inline-start:6px;letter-spacing:.14em">· placeholders</span></div>
+      <div class="tl"><div class="cap">One incident · seven stages · <b>now: scene documentation</b></div><div class="rail"></div><div class="done"></div>
+        <ol><li class="past"><i></i><span><small>01</small>Incident response</span></li><li class="on"><i></i><span><small>02</small>Scene documentation</span></li><li><i></i><span><small>03</small>Evidence collection</span></li><li><i></i><span><small>04</small>Forensic analysis</span></li><li><i></i><span><small>05</small>Correlation</span></li><li><i></i><span><small>06</small>Investigative review</span></li><li><i></i><span><small>07</small>Reporting</span></li></ol></div>
+    </div>
+  </div></div>
+
+  <span class="mk" style="left:120px;top:300px">1</span>
+  <span class="mk" style="left:1300px;top:250px">2</span>
+  <span class="mk" style="left:600px;top:822px">3</span>
+  <span class="mk" style="left:118px;top:672px">4</span>
+  <span class="mk" style="left:1460px;top:126px">5</span>
+  <span class="mk" style="left:1452px;top:790px">6</span>
+
+  <aside class="notes">
+    <h4>What changes</h4>
+    <div class="note"><span class="n">1</span><div><b>Type that tells the story</b><p>Light to bold: from incident response to investigative intelligence. One idea, set large, with the space a 1920 × 1080 stage allows.</p></div></div>
+    <div class="note"><span class="n">2</span><div><b>A forensic scene, not stock imagery</b><p>Drawn in the investigator's own notation: plan, isotherms, evidence markers, a hypothesised origin. It draws itself once, then holds still.</p></div></div>
+    <div class="note"><span class="n">3</span><div><b>The hero becomes the lifecycle</b><p>Seven stages along the base. The marker steps forward every 8 s and the scene shows that stage. Select a stage to open it in the lifecycle.</p></div></div>
+    <div class="note"><span class="n">4</span><div><b>One primary action</b><p>"Enter the training lab" leads to the domains. The lifecycle is the second route. Responsible AI stays in the navigation and in the signature line.</p></div></div>
+    <div class="note"><span class="n">5</span><div><b>One quieter notice line</b><p>The training notice stays on every screen and now ends with the programme line, "AI informs. People decide."</p></div></div>
+    <div class="note"><span class="n">6</span><div><b>Partners unchanged</b><p>Placeholders stay until approved logos arrive.</p></div></div>
+    <div class="keep"><b>Kept:</b> identity, palette, semantic colours, bilingual shell, presentation mode, the synthetic-data rule. <b>Removed:</b> the three equal cards, the duplicate side rail on large screens.</div>
+  </aside>
+
+  <div class="strip"><div class="cap">Motion, once on arrival<br><span style="color:var(--text-4);letter-spacing:.1em">reduced motion: final frame only</span></div>
+    <div class="story" id="story"></div></div>
+</div>
+<script src="../../public/cases/district.js"></script>
+<script src="concept.js"></script>
+<script>
+/* the landing scene: a synthetic unit plan with isotherms around a hypothesised origin. t: 0 to 1 */
+function scene(t = 1, small = false) {
+  const O = { x: 640, y: 440 }, n = (a, k) => Math.sin(a * 3 + k * 1.7) * .08 + Math.sin(a * 5 - k) * .05;
+  const contour = (r, k) => { let d = ''; for (let i = 0; i <= 72; i++) { const a = i / 72 * Math.PI * 2, rr = r * (1 + n(a, k)) * (1 + .18 * Math.cos(a - .6)); d += (i ? 'L' : 'M') + (O.x + Math.cos(a) * rr * 1.22).toFixed(1) + ' ' + (O.y + Math.sin(a) * rr).toFixed(1); } return d + 'Z'; };
+  const draw = Math.min(1, t / .3), spread = Math.max(0, Math.min(1, (t - .25) / .45)), mark = Math.max(0, Math.min(1, (t - .65) / .3));
+  const radii = [34, 64, 100, 142, 190, 244, 304, 370];
+  let g = '';
+  for (let x = 0; x <= 1200; x += 40) g += `<path d="M${x} 0V900" stroke="rgba(127,166,201,.035)"/>`;
+  for (let y = 0; y <= 900; y += 40) g += `<path d="M0 ${y}H1200" stroke="rgba(127,166,201,.035)"/>`;
+  const walls = `<g fill="none" stroke="rgba(160,190,220,.55)" stroke-width="2.4" stroke-linecap="square" stroke-dasharray="3000" stroke-dashoffset="${3000 * (1 - draw)}">
+      <path d="M260 170H1080V720H260Z"/><path d="M260 420H470M540 420H560V720"/><path d="M560 170V330M560 390V420"/><path d="M820 170V300M820 370V560H1080"/><path d="M900 560V720"/></g>
+    <g fill="none" stroke="rgba(160,190,220,.35)" stroke-width="1.4" opacity="${draw}"><path d="M470 420A70 70 0 0 1 540 350"/><path d="M820 300A70 70 0 0 1 890 370"/><path d="M560 330A60 60 0 0 1 620 390"/></g>`;
+  const rooms = small ? '' : [['Office', 310, 205], ['Store room', 600, 205], ['Plant room', 860, 205], ['Workshop', 310, 455], ['Main floor', 860, 600], ['Loading bay', 935, 700]].map(r => `<text x="${r[1]}" y="${r[2]}" font-size="14" font-weight="600" letter-spacing="1.5" fill="rgba(180,191,203,${.55 * draw})" font-family="Inter Variable">${r[0].toUpperCase()}</text>`).join('');
+  const iso = radii.map((r, i) => { const on = spread * radii.length > i; return `<path d="${contour(r * (.6 + .4 * spread), i)}" fill="${i < 2 ? 'rgba(255,138,61,.06)' : 'none'}" stroke="rgba(255,138,61,${on ? (.62 - i * .065).toFixed(2) : 0})" stroke-width="${i < 2 ? 1.6 : 1.2}"/>`; }).join('');
+  const markers = [[455, 520, 1], [770, 262, 2], [700, 610, 3], [980, 470, 4], [590, 300, 5]].map(([x, y, k], i) => { const on = mark * 5 > i; return on ? `<g transform="translate(${x} ${y})"><path d="M0 -15L14 10H-14Z" fill="#0A0F15" stroke="#E6EBF0" stroke-width="1.8" stroke-linejoin="round"/><text y="7" text-anchor="middle" font-size="12" font-weight="700" fill="#E6EBF0" font-family="Inter Variable">${k}</text></g>` : ''; }).join('');
+  const origin = mark > .6 ? `<g transform="translate(${O.x} ${O.y})" fill="none"><circle r="15" stroke="#FF8A3D" stroke-width="2"/><circle r="28" stroke="rgba(255,138,61,.7)" stroke-width="1.4" stroke-dasharray="4 5"/><path d="M0 -42V-30M0 30V42M-42 0H-30M30 0H42" stroke="#FF8A3D" stroke-width="1.6"/><circle r="4.5" fill="#FF8A3D"/></g>
+    ${small ? '' : `<g transform="translate(${O.x + 58} ${O.y - 74})"><rect width="270" height="64" rx="8" fill="rgba(8,11,16,.88)" stroke="rgba(255,138,61,.45)" stroke-dasharray="4 4"/><text x="16" y="25" font-size="12.5" font-weight="700" letter-spacing="2.2" fill="#FFA566" font-family="Inter Variable">AREA OF ORIGIN</text><text x="16" y="48" font-size="15" fill="#B4BFCB" font-family="Inter Variable">Hypothesis · investigator review</text></g>`}` : '';
+  const furniture = small ? '' : `<g font-family="ui-monospace,Menlo,monospace" font-size="12.5" fill="rgba(180,191,203,.6)" opacity="${draw}">
+      <path d="M260 140H1080M260 134V146M1080 134V146" stroke="rgba(160,190,220,.35)"/><text x="670" y="128" text-anchor="middle">24.0 m</text>
+      <path d="M1112 170V720M1106 170H1118M1106 720H1118" stroke="rgba(160,190,220,.35)"/><text x="1124" y="450" transform="rotate(90 1124 450)" text-anchor="middle">16.0 m</text>
+      <g transform="translate(1030 70)"><path d="M0 18L8 -8L16 18L8 12Z" fill="none" stroke="rgba(180,191,203,.7)"/><text x="8" y="36" text-anchor="middle">N</text></g>
+      <text x="260" y="760">SYNTHETIC SCENE · FOR TRAINING · NOT TO SCALE OF ANY REAL PREMISES</text></g>`;
+  const fade = ''; /* the left-edge fade is a CSS mask on .ld-scene, so it shows the page background without a seam */
+  return g + walls + rooms + iso + markers + origin + furniture + fade;
+}
+document.getElementById('scene').innerHTML = scene(1);
+const frames = [[.12, '0.0 s · the plan draws', 'Walls and openings trace in, as a scene sketch would.'], [.5, '1.2 s · heat patterns', 'Isotherms spread from the hypothesised area, once.'], [.85, '3.0 s · evidence marked', 'Markers and the hypothesis label appear, in order.'], [1, 'Idle · holds still', 'Only the lifecycle marker steps on, every 8 s.']];
+document.getElementById('story').innerHTML = frames.map(f => `<figure><svg viewBox="240 120 900 640">${scene(f[0], true)}</svg><figcaption><b>${f[1]}</b>${f[2]}</figcaption></figure>`).join('');
+CX.boot();
+</script>
+</body></html>

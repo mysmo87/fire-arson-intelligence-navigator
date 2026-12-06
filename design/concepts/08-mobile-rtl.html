@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Concept 08 · Mobile and Arabic</title>
+<link rel="stylesheet" href="concept.css">
+<style>
+.phones{position:absolute;inset:0;display:flex;justify-content:space-around;align-items:center;padding-bottom:22px;background:radial-gradient(900px 500px at 50% 40%,rgba(127,166,201,.05),transparent 70%),#06090D}
+.ph{width:360px;height:744px;border-radius:46px;border:1px solid var(--line-3);background:#030507;padding:10px;box-shadow:0 30px 60px rgba(0,0,0,.6)}
+.scr{position:relative;width:100%;height:100%;border-radius:37px;overflow:hidden;background:linear-gradient(180deg,#070A0E,#0A0F15)}
+.pcap{position:absolute;bottom:-26px;left:0;right:0;text-align:center;font:600 12px/1 var(--f);letter-spacing:.16em;text-transform:uppercase;color:var(--text-3)}
+.wrap{position:relative}
+.sb{height:36px;display:flex;align-items:center;justify-content:space-between;padding:0 26px;font:600 13px/1 var(--f);color:var(--text)}
+.nt{height:30px;display:flex;align-items:center;gap:8px;padding:0 16px;border-bottom:1px solid var(--line);font:600 10px/1 var(--f);letter-spacing:.12em;text-transform:uppercase;color:var(--text-3);white-space:nowrap;overflow:hidden}
+.nt .tr{color:var(--accent-400);display:inline-flex;gap:6px;align-items:center}
+.nt .tr i{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.hd{height:56px;display:flex;align-items:center;gap:10px;padding:0 16px;border-bottom:1px solid var(--line)}
+.hd b{font:650 15px/1.1 var(--f)}
+.hd .r{margin-inline-start:auto;display:flex;gap:8px}
+.hd .r span{height:34px;padding:0 10px;display:inline-flex;align-items:center;border:1px solid var(--line-2);border-radius:9px;font:500 13px/1 var(--f);color:var(--text-2)}
+.pad{padding:18px 18px 0}
+.tabbar{position:absolute;z-index:5;left:0;right:0;bottom:0;height:70px;display:flex;justify-content:space-around;align-items:center;border-top:1px solid var(--line);background:#070A0E}
+.tabbar span{display:flex;flex-direction:column;align-items:center;gap:5px;font:500 11px/1 var(--f);color:var(--text-4)}
+.tabbar span .ic{width:22px;height:22px}
+.tabbar span.on{color:var(--accent-400)}
+[dir=rtl]{font-family:var(--f-ar)}
+[dir=rtl] .nt{letter-spacing:0;font:600 12px/1 var(--f-ar)}
+.ltr{direction:ltr;unicode-bidi:isolate;font-family:var(--mono)}
+.sheet{position:absolute;left:0;right:0;bottom:0;border-radius:24px 24px 0 0;border-top:1px solid rgba(242,210,138,.4);background:#0E141B;padding:12px 16px 20px;box-shadow:0 -20px 40px rgba(0,0,0,.5)}
+.grab{width:44px;height:5px;border-radius:3px;background:var(--line-3);margin:0 auto 12px}
+.opt{display:flex;align-items:center;height:52px;padding:0 16px;border:1px solid var(--line-3);border-radius:12px;font:600 16px/1 var(--f-ar);margin-top:8px}
+.rules2{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.rules2 div{padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg1);font:400 13px/1.45 var(--f);color:var(--text-2)}
+.rules2 b{display:block;font:600 13.5px/1.3 var(--f);color:var(--text);margin-bottom:4px}
+</style></head>
+<body>
+<div class="board">
+  <header class="bd-head">
+    <div><div class="bd-kick">Visual &amp; experience refinement · concept 08 of 08</div><div class="bd-title">Phone and Arabic: a layout of their own, not a squeezed desktop</div></div>
+    <div class="bd-meta"><span class="pill ember"><i></i>Proposal for approval</span><span class="pill">Not implemented</span></div>
+  </header>
+  <div class="frame"><div class="phones">
+
+    <!-- 1 · English landing -->
+    <div class="wrap"><div class="ph"><div class="scr">
+      <div class="sb"><span>23:48</span><span>●●● ▮</span></div>
+      <div class="nt"><span class="tr"><i></i>Training</span>· Synthetic data · AI simulated</div>
+      <div class="hd"><span data-emblem style="width:30px;height:30px;display:block"></span><b>Fire &amp; Arson<br><span style="font-weight:450;font-size:12.5px;color:var(--text-3)">Intelligence Navigator</span></b><div class="r"><span>ع</span></div></div>
+      <svg viewBox="0 0 372 170" style="position:absolute;top:118px;left:0;width:100%;opacity:.9" id="mini"></svg>
+      <div class="pad" style="padding-top:140px;position:relative">
+        <div class="kick" style="font-size:10.5px;letter-spacing:.2em">Training programme</div>
+        <div style="margin-top:10px;font:300 30px/1.04 var(--f);letter-spacing:-.035em">From incident response to <b style="font-weight:700">investigative intelligence</b></div>
+        <div class="btn primary" style="margin-top:18px;height:50px;width:100%;justify-content:center;font-size:16px">Enter the training lab <span data-ic="arrow"></span></div>
+        <div style="margin-top:20px;font:600 10.5px/1 var(--f);letter-spacing:.2em;text-transform:uppercase;color:var(--text-3)">Seven domains</div>
+        <div id="dl" style="margin-top:8px"></div>
+      </div>
+      <div class="tabbar"><span class="on"><span data-ic="home"></span>Home</span><span><span data-ic="grid"></span>Domains</span><span><span data-ic="route"></span>Lifecycle</span><span><span data-ic="badge"></span>Responsible AI</span></div>
+    </div></div><div class="pcap">English · landing</div></div>
+
+    <!-- 2 · Arabic domain page -->
+    <div class="wrap"><div class="ph"><div class="scr" dir="rtl" lang="ar">
+      <div class="sb" dir="ltr"><span>23:48</span><span>●●● ▮</span></div>
+      <div class="nt"><span class="tr"><i></i>تدريب</span>· بيانات افتراضية · ذكاء اصطناعي محاكى</div>
+      <div class="hd"><span data-emblem style="width:30px;height:30px;display:block"></span><b style="font:600 15px/1.25 var(--f-ar)">مستكشف ذكاء الحرائق<br><span style="font-weight:400;font-size:12.5px;color:var(--text-3)">وجرائم الحرق العمد</span></b><div class="r"><span style="font-family:var(--f)">EN</span></div></div>
+      <div class="pad">
+        <div style="display:flex;gap:6px;overflow:hidden" id="sw"></div>
+        <div style="margin-top:16px;font:600 13px/1 var(--f-ar);color:var(--accent)">الاستخبارات الرقمية والجنائية</div>
+        <div style="margin-top:8px;font:700 27px/1.3 var(--f-ar)">جميع المصادر على خط زمني واحد.</div>
+        <div style="margin-top:10px;display:flex;align-items:center;gap:8px;font:400 14px/1.5 var(--f-ar);color:var(--text-2)"><span class="ltr" style="flex:none;font-size:13px;padding:4px 7px;border:1px solid var(--line-2);border-radius:6px;color:var(--text)">DF-0412</span><span>حريق مركبة في موقف متعدد الطوابق</span></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px" id="facts"></div>
+        <div style="display:flex;gap:6px;margin-top:16px;overflow:hidden" id="rail"></div>
+        <div class="card" style="margin-top:14px;padding:14px">
+          <div style="font:600 11px/1 var(--f-ar);color:var(--text-4)">المحاكاة <bdi class="ltr">01</bdi></div>
+          <div style="margin-top:6px;font:700 17px/1.35 var(--f-ar)">تحليل الأدلة الرقمية</div>
+          <div style="margin-top:6px;font:400 14px/1.55 var(--f-ar);color:var(--text-2)">صنّف <bdi>19</bdi> عنصراً مقترحاً ضمن النافذة المأذون بها، ثم سلّم ما راجعته.</div>
+          <div style="display:flex;gap:6px;margin-top:10px"><span class="tag hu" style="letter-spacing:0;font:600 12px/1 var(--f-ar)"><i></i>الفاحص يقرر</span><span class="tag sim" style="letter-spacing:0;font:600 12px/1 var(--f-ar)">محاكاة</span></div>
+        </div>
+      </div>
+      <div class="tabbar"><span><span data-ic="home"></span>الرئيسية</span><span class="on"><span data-ic="grid"></span>المجالات</span><span><span data-ic="route"></span>دورة التحقيق</span><span><span data-ic="badge"></span>المسؤول</span></div>
+    </div></div><div class="pcap">Arabic · domain page, right to left</div></div>
+
+    <!-- 3 · Arabic simulation with a decision sheet -->
+    <div class="wrap"><div class="ph"><div class="scr" dir="rtl" lang="ar">
+      <div class="sb" dir="ltr"><span>23:49</span><span>●●● ▮</span></div>
+      <div class="nt"><span class="tr"><i></i>تدريب</span>· محاكاة تفاعلية · دون ذكاء اصطناعي فعلي</div>
+      <div class="hd"><span style="font:500 13px/1 var(--f-ar);color:var(--text-3)"><bdi class="ltr">04</bdi> · المحاكاة <bdi class="ltr">01</bdi></span><div class="r"><span>رجوع</span></div></div>
+      <div class="pad" style="padding-top:12px">
+        <div style="font:700 19px/1.3 var(--f-ar)">تحليل الأدلة الرقمية</div>
+        <div style="display:flex;gap:6px;margin-top:10px"><span class="tag" style="letter-spacing:0;font:600 12px/1 var(--f-ar);color:var(--ok);border-color:rgba(111,211,160,.35)"><bdi>1</bdi> الإذن ✓</span><span class="tag" style="letter-spacing:0;font:600 12px/1 var(--f-ar);color:var(--text);border-color:rgba(255,138,61,.55)"><bdi>2</bdi> مراجعة المقترحات</span><span class="tag sim" style="letter-spacing:0;font:600 12px/1 var(--f-ar)"><bdi>3</bdi> التسليم</span></div>
+        <div style="margin:12px -18px 0;height:136px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#080C11;position:relative" dir="ltr"><svg viewBox="0 0 360 136" style="width:100%;height:100%" id="tl"></svg></div>
+        <div style="display:flex;align-items:center;gap:8px;margin-top:8px;font:400 12.5px/1.4 var(--f-ar);color:var(--text-3)"><span data-ic="phone"></span>أدر الهاتف لعرض الخط الزمني كاملاً</div>
+        <div class="card" style="margin-top:12px;padding:12px;border-color:rgba(180,156,255,.45);background:rgba(180,156,255,.06)">
+          <div style="display:flex;justify-content:space-between;align-items:center"><span class="ltr" style="color:var(--ai);font-size:13px">S1 · 01:19:24</span><span class="tag ai" style="letter-spacing:0;font:600 11px/1 var(--f-ar)">قرب زمني</span></div>
+          <div style="margin-top:8px;font:500 15px/1.5 var(--f-ar)">تطبيق المركبة: إشعار «تم تفعيل الإنذار»</div>
+          <div style="margin-top:4px;font:400 13.5px/1.5 var(--f-ar);color:var(--ai)">بعد ثانيتين من إنذار نظام التتبع عند <bdi class="ltr">01:19:22</bdi></div>
+        </div>
+      </div>
+      <div class="sheet"><div class="grab"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center"><span style="font:700 16px/1.3 var(--f-ar)">هل العنصر <bdi class="ltr">S1</bdi> ذو صلة؟</span><span class="tag hu" style="letter-spacing:0;font:600 11px/1 var(--f-ar)"><i></i>نقطة قرار الفاحص</span></div>
+        <div class="opt">ذو صلة</div><div class="opt">غير ذي صلة</div><div class="opt">إحالة للمراجعة القانونية</div>
+        <div style="margin-top:12px;font:400 12.5px/1.4 var(--f-ar);color:var(--text-3)">تم البت في <bdi>1</bdi> من <bdi>5</bdi> · لا شيء محدد مسبقاً</div>
+      </div>
+    </div></div><div class="pcap">Arabic · decision in a bottom sheet</div></div>
+  </div></div>
+
+  <span class="mk" style="left:70px;top:186px">1</span>
+  <span class="mk" style="left:552px;top:432px">2</span>
+  <span class="mk" style="left:1034px;top:400px">3</span>
+  <span class="mk" style="left:1034px;top:690px">4</span>
+  <span class="mk" style="left:552px;top:216px">5</span>
+
+  <aside class="notes">
+    <h4>What changes</h4>
+    <div class="note"><span class="n">1</span><div><b>The notice survives on a phone</b><p>One line with the training chip that opens the full notice on tap. A tab bar replaces the top navigation.</p></div></div>
+    <div class="note"><span class="n">2</span><div><b>Arabic mirrors the layout, not the data</b><p>Reading order, navigation and cards flow right to left. Codes, times and numbers stay Latin and isolated so sentences never reorder.</p></div></div>
+    <div class="note"><span class="n">3</span><div><b>Wide visuals go full width</b><p>Timelines and plans keep their direction (time runs left to right), use full-bleed space, label on tap and suggest landscape.</p></div></div>
+    <div class="note"><span class="n">4</span><div><b>Decisions in a bottom sheet</b><p>Within thumb reach, with the decision label and progress. The evidence stays visible above it.</p></div></div>
+    <div class="note"><span class="n">5</span><div><b>The full name, in two lines</b><p>The wordmark keeps both lines on phones, in both languages (open item 8).</p></div></div>
+    <div class="keep"><b>Floors:</b> body 15 px, labels 12 px, touch targets 44 px, no page-level horizontal scroll, Arabic line height 1.5 or more.</div>
+  </aside>
+  <div class="strip"><div class="cap">Arabic checks</div>
+    <div class="rules2"><div><b>Typography</b>IBM Plex Sans Arabic, about 8% larger than Latin at the same role, no letter spacing, no uppercase transforms.</div>
+      <div><b>Bidirectional text</b>Every code, unit, time and identifier isolated. Punctuation follows Arabic rules («» quotes, Arabic comma).</div>
+      <div><b>Mirroring</b>Arrows, steppers, progress and drawers mirror. Maps, plans, charts and time axes do not.</div>
+      <div><b>Language</b>Meaning-based, reviewed by native speakers from both services before release.</div></div></div>
+</div>
+<script src="concept.js"></script>
+<script>
+document.getElementById('dl').innerHTML = [['01', 'Firefighting & Emergency Response'], ['02', 'Fire Origin & Cause'], ['03', 'Arson & Criminal Intelligence'], ['04', 'Digital & Forensic Intelligence']].map(d => `<div style="display:flex;align-items:center;gap:12px;height:44px;border-bottom:1px solid var(--line);font:500 15px/1.2 var(--f)"><span class="mono" style="font-size:12.5px;color:var(--text-4)">${d[0]}</span>${d[1]}<span style="margin-inline-start:auto;color:var(--text-4)">${CX.icon('next')}</span></div>`).join('');
+document.getElementById('sw').innerHTML = ['01', '02', '03', '04', '05', '06', '07'].map(n => `<span class="ltr" style="flex:none;width:38px;height:34px;display:grid;place-items:center;border:1px solid ${n === '04' ? 'rgba(255,138,61,.55)' : 'var(--line)'};border-radius:8px;font-size:12px;color:${n === '04' ? 'var(--accent-400)' : 'var(--text-4)'}">${n}</span>`).join('');
+document.getElementById('facts').innerHTML = [['1', 'هاتف استُخرجت بياناته بموجب إذن'], ['6', 'كاميرات على 3 مسجلات'], ['9', 'أحراز في المختبر'], ['7', 'مصادر على ساعة واحدة']].map(f => `<div style="padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:rgba(17,24,32,.55)"><b style="font:650 24px/1 var(--f)">${f[0]}</b><div style="margin-top:6px;font:400 12.5px/1.45 var(--f-ar);color:var(--text-3)">${f[1]}</div></div>`).join('');
+document.getElementById('rail').innerHTML = [['01', 'التحدي'], ['02', 'الأدلة'], ['03', 'المحاكاة', 1], ['04', 'الحالة خطوة بخطوة']].map(r => `<span style="flex:none;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:999px;border:1px solid ${r[2] ? 'rgba(255,138,61,.55)' : 'var(--line)'};background:${r[2] ? 'rgba(255,138,61,.08)' : 'none'};font:500 13px/1 var(--f-ar);color:${r[2] ? 'var(--text)' : 'var(--text-3)'}"><bdi class="ltr" style="font-size:11px;color:var(--text-4)">${r[0]}</bdi>${r[1]}</span>`).join('');
+/* phone landing: a small version of the scene */
+(function () { let s = ''; s += '<rect x="150" y="20" width="200" height="130" fill="none" stroke="rgba(160,190,220,.4)" stroke-width="1.6"/><path d="M150 85H210M235 85H240V150M240 20V60" fill="none" stroke="rgba(160,190,220,.3)" stroke-width="1.4"/>';
+  for (let i = 0; i < 6; i++) { const r = 10 + i * 14; s += `<ellipse cx="270" cy="88" rx="${r * 1.25}" ry="${r}" fill="none" stroke="rgba(255,138,61,${.6 - i * .09})" stroke-width="1.1"/>`; }
+  s += '<circle cx="270" cy="88" r="4" fill="#FF8A3D"/><defs><linearGradient id="mf" x1="0" x2="1"><stop offset=".2" stop-color="#080B10"/><stop offset=".6" stop-color="#080B10" stop-opacity="0"/></linearGradient></defs><rect width="372" height="170" fill="url(#mf)"/>';
+  document.getElementById('mini').innerHTML = s; })();
+/* phone timeline: the axis is not mirrored (time runs left to right); row labels sit on the reading side */
+(function () { let s = ''; const rows = ['المكالمات', 'الرسائل', 'الموقع', 'التطبيق', 'الصور']; rows.forEach((r, i) => { const y = 20 + i * 24; s += `<text x="352" y="${y + 4}" text-anchor="end" font-size="11" fill="#7C8997" font-family="IBM Plex Sans Arabic">${r}</text><path d="M8 ${y}H296" stroke="rgba(160,190,220,.1)"/>`; });
+  s += '<rect x="40" y="8" width="220" height="108" rx="4" fill="rgba(127,166,201,.07)" stroke="rgba(127,166,201,.45)"/><text x="44" y="132" font-size="10" fill="#7C8997" font-family="JetBrains Mono, monospace">00:40</text><text x="256" y="132" text-anchor="end" font-size="10" fill="#7C8997" font-family="JetBrains Mono, monospace">01:40</text>';
+  [[0, 70], [0, 130], [1, 60], [1, 150], [1, 180], [2, 50], [2, 100], [2, 120], [2, 210], [3, 190], [4, 110], [4, 200]].forEach(([r, x]) => s += `<circle cx="${x}" cy="${20 + r * 24}" r="4" fill="#080C11" stroke="rgba(160,190,220,.6)" stroke-width="1.4"/>`);
+  s += '<circle cx="242" cy="92" r="7" fill="#B49CFF"/><text x="242" y="79" text-anchor="middle" font-size="12" font-weight="700" fill="#B49CFF" stroke="#080C11" stroke-width="4" paint-order="stroke" font-family="Inter Variable">S1</text>';
+  document.getElementById('tl').innerHTML = s; })();
+CX.boot();
+</script>
+</body></html>

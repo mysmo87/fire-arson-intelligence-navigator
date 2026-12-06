@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Concept 07 · Presentation mode</title>
+<link rel="stylesheet" href="concept.css">
+<style>
+.pm{position:absolute;inset:0;background:#06090D}
+.ph{height:64px;display:flex;align-items:center;gap:16px;padding:0 40px;border-bottom:1px solid var(--line)}
+.ph .t{font:650 22px/1 var(--f)}
+.ph .t small{font:500 16px/1 var(--f);color:var(--text-3);margin-inline-start:12px}
+.ph .r{margin-inline-start:auto;display:flex;gap:10px;align-items:center}
+.stage{position:absolute;left:40px;top:122px;width:1200px;height:800px;border:1px solid var(--line);border-radius:18px;background:#080C11;overflow:hidden}
+.stage svg{width:100%;height:100%}
+.dim{position:absolute;inset:0;pointer-events:none}
+.side{position:absolute;left:1268px;right:40px;top:122px;height:800px;display:flex;flex-direction:column;gap:16px}
+.ind{position:relative;padding:28px;border:1px solid rgba(180,156,255,.5);border-radius:18px;background:rgba(180,156,255,.06);box-shadow:0 0 0 2000px rgba(6,9,13,0)}
+.ind .when{font:600 16px/1 var(--mono);color:var(--ai)}
+.ind h3{margin:14px 0 0;font:650 32px/1.2 var(--f);letter-spacing:-.015em}
+.ind p{margin:14px 0 0;font:400 21px/1.5 var(--f);color:var(--text-2)}
+.ind .basis{margin-top:16px;font:500 16px/1.4 var(--f);color:var(--text-3)}
+.choices{display:flex;flex-direction:column;gap:12px;margin-top:22px}
+.choices span{display:flex;align-items:center;height:68px;padding:0 24px;border:1.5px solid var(--line-3);border-radius:14px;font:650 22px/1 var(--f)}
+.choices span kbd{margin-inline-start:auto;font:600 14px/1 var(--mono);color:var(--text-4);border:1px solid var(--line-2);border-radius:6px;padding:5px 8px}
+.later{opacity:.35;padding:22px 28px;border:1px solid var(--line);border-radius:18px}
+.later b{display:block;font:600 20px/1.3 var(--f);color:var(--text-2)}
+.later small{font:600 14px/1 var(--mono);color:var(--text-4)}
+.bar{position:absolute;left:40px;right:40px;bottom:36px;height:88px;display:flex;align-items:center;gap:16px;padding:0 20px;border:1px solid var(--line-2);border-radius:18px;background:rgba(12,17,23,.92)}
+.bar .nav{display:flex;gap:8px;margin:0}
+.bar .nb{width:56px;height:56px;border-radius:14px;border:1px solid var(--line-3);display:grid;place-items:center;color:var(--text)}
+.chips{display:flex;gap:8px;flex:1}
+.chips span{flex:1;display:flex;align-items:center;gap:10px;height:56px;padding:0 16px;border-radius:12px;border:1px solid var(--line);font:500 17px/1.2 var(--f);color:var(--text-3)}
+.chips span b{font:600 14px/1 var(--mono);color:var(--text-4)}
+.chips span.done{color:var(--text-2)}
+.chips span.done b{color:var(--accent-600)}
+.chips span.on{border-color:rgba(255,138,61,.6);background:rgba(255,138,61,.09);color:var(--text)}
+.chips span.on b{color:var(--accent-400)}
+.spot{display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 18px;border-radius:12px;border:1px solid rgba(242,210,138,.45);color:var(--human);font:600 16px/1 var(--f)}
+.keys{flex:1;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.keys span{display:inline-flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg1);font:500 13.5px/1 var(--f);color:var(--text-2)}
+.keys kbd{font:600 12.5px/1 var(--mono);color:var(--text);border:1px solid var(--line-3);border-radius:5px;padding:4px 7px}
+</style></head>
+<body>
+<div class="board">
+  <header class="bd-head">
+    <div><div class="bd-kick">Visual &amp; experience refinement · concept 07 of 08</div><div class="bd-title">Presentation mode for 1920 × 1080: one thing at a time, read from the back of the room</div></div>
+    <div class="bd-meta"><span class="pill ember"><i></i>Proposal for approval</span><span class="pill">Not implemented</span></div>
+  </header>
+  <div class="frame"><div class="screen"><div class="pm">
+    <div class="notice"><span class="tr"><i></i>Training</span><span>Synthetic, sanitised data</span><span class="sep"></span><span>AI is simulated in this phase</span><span class="sep"></span><span>AI outputs are indications for human review, not findings</span><span class="sig">AI informs. People decide.</span></div>
+    <div class="ph"><span data-emblem style="width:32px;height:32px;display:block"></span><span class="t">01 · Incident command<small>FI-2291 · warehouse fire, Industrial Road · +18 min</small></span>
+      <div class="r"><span class="tag sim">Interactive simulation · no live AI</span><span class="ghost">العربية</span><span class="ghost">Exit stage mode <kbd style="font:600 12px var(--mono);margin-inline-start:6px">Esc</kbd></span></div></div>
+    <div class="stage"><svg id="site" viewBox="0 0 1200 800"></svg></div>
+    <div class="side">
+      <div class="ind"><div class="when">+18 min · indication 3 of 3</div><h3>Smoke likely to reach Harbour Road within 15 minutes</h3>
+        <p>Wind from the north-west at 18 km/h. The plume model places smoke over Harbour Road and the pallet yard.</p>
+        <div class="basis">Basis: weather feed and plume model · <span style="color:var(--ai)">AI indication · requires command verification</span></div>
+        <div class="choices"><span>Request closure and public warning<kbd>1</kbd></span><span>Monitor for now<kbd>2</kbd></span></div></div>
+      <div class="later"><small>Next · command decision point</small><b>Set the exclusion zone</b></div>
+    </div>
+    <div class="bar"><div class="nav"><span class="nb" data-ic="prev"></span><span class="nb" data-ic="next"></span></div>
+      <div class="chips"><span class="done"><b>1</b>Arrival</span><span class="done"><b>2</b>Hazards on record</span><span class="on"><b>3</b>Spread and plume</span><span><b>4</b>Exclusion zone</span><span><b>5</b>Tactical mode</span><span><b>6</b>Handover</span></div>
+      <span class="spot"><span data-ic="target"></span>Spotlight · S</span></div>
+  </div></div></div>
+
+  <span class="mk" style="left:1000px;top:150px">1</span>
+  <span class="mk" style="left:640px;top:560px">2</span>
+  <span class="mk" style="left:1462px;top:300px">3</span>
+  <span class="mk" style="left:420px;top:830px">4</span>
+
+  <aside class="notes">
+    <h4>What changes</h4>
+    <div class="note"><span class="n">1</span><div><b>Stage mode folds the chrome away</b><p>Navigation, clock and side rail leave the screen; the training notice and the simulation label stay. F enters and Esc leaves, as today.</p></div></div>
+    <div class="note"><span class="n">2</span><div><b>A spotlight, not effects</b><p>S dims everything except the element being discussed, with a 300 ms fade. No glow and no motion beyond that.</p></div></div>
+    <div class="note"><span class="n">3</span><div><b>Type sized for distance</b><p>About 20% larger on the stage: body 21 px, decisions 22 px, labels at least 15 px. One indication is shown at a time; the next waits, dimmed.</p></div></div>
+    <div class="note"><span class="n">4</span><div><b>Authored presenter steps</b><p>Each simulation gets a short sequence of steps, moved with the arrow keys or a clicker. The audience sees the story, not the interface.</p></div></div>
+    <div class="keep"><b>Same decisions, same safeguards:</b> nothing is decided by the presenter bar. The decision still waits for a person's click, now made large enough to make in front of a room.</div>
+  </aside>
+  <div class="strip"><div class="cap">Presenter keys</div>
+    <div class="keys"><span><kbd>←</kbd><kbd>→</kbd>previous and next step, clicker friendly</span><span><kbd>S</kbd>spotlight</span><span><kbd>1</kbd>to<kbd>9</kbd>answer the open decision</span><span><kbd>L</kbd>English and Arabic</span><span><kbd>F</kbd>/<kbd>Esc</kbd>enter and leave stage mode</span><span><kbd>R</kbd>restart the simulation</span><span style="border-style:dashed;color:var(--text-3)">Scales from 1280 × 720 projectors to 4K walls (rem-based layout already in place)</span></div></div>
+</div>
+<script src="concept.js"></script>
+<script>
+(function () {
+  let s = '';
+  for (let x = 0; x <= 1200; x += 40) s += `<path d="M${x} 0V800" stroke="rgba(127,166,201,.03)"/>`;
+  const bld = (x, y, w, h, label, o = {}) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${o.fill || 'rgba(160,190,220,.04)'}" stroke="${o.stroke || 'rgba(160,190,220,.5)'}" stroke-width="2" ${o.dash ? 'stroke-dasharray="8 6"' : ''}/>` + CX.halo(x + 14, y + 30, label, { size: 21, w: 650 });
+  s += `<rect x="0" y="690" width="1200" height="60" fill="rgba(160,190,220,.05)"/>` + CX.halo(30, 730, 'Industrial Road', { size: 20, fill: '#B4BFCB' });
+  s += `<rect x="0" y="40" width="1200" height="44" fill="rgba(160,190,220,.05)"/>` + CX.halo(30, 70, 'Harbour Road', { size: 20, fill: '#ECF0F4', w: 650 });
+  s += `<defs><radialGradient id="fire" cx=".5" cy=".55" r=".6"><stop offset="0" stop-color="#FF8A3D" stop-opacity=".55"/><stop offset="1" stop-color="#FF8A3D" stop-opacity=".12"/></radialGradient></defs>`;
+  s += bld(150, 300, 240, 170, 'Office block');
+  s += bld(430, 280, 320, 230, 'Warehouse 14', { fill: 'url(#fire)', stroke: '#FF8A3D' });
+  s += bld(790, 290, 210, 210, 'Warehouse 15', { stroke: 'rgba(255,194,102,.8)', dash: true });
+  s += bld(920, 560, 210, 110, 'Pallet yard', { stroke: 'rgba(255,194,102,.6)', dash: true });
+  /* plume towards Harbour Road */
+  s += `<path d="M640 330 L 1080 70 L 1200 110 L 1200 210 Z" fill="rgba(236,240,244,.07)" stroke="rgba(236,240,244,.35)" stroke-dasharray="6 6"/>`;
+  s += CX.halo(930, 160, 'Plume · +15 min', { size: 18, fill: '#ECF0F4', w: 600 });
+  s += `<circle cx="590" cy="395" r="300" fill="none" stroke="rgba(180,156,255,.55)" stroke-width="2" stroke-dasharray="3 8"/>` + CX.halo(370, 140, 'Suggested exclusion · 200 m', { size: 18, fill: '#B49CFF', w: 600 });
+  s += `<g transform="translate(470 560)"><path d="M0 -18L16 12H-16Z" fill="#0A0F15" stroke="#FF6B5A" stroke-width="2.4"/><text y="7" text-anchor="middle" font-size="15" font-weight="800" fill="#FF6B5A" font-family="Inter Variable">!</text></g>` + CX.halo(496, 568, 'LPG store', { size: 19, fill: '#FF8F80', w: 650 });
+  [['E22', 250, 600], ['L21', 650, 600], ['E41', 520, 650], ['C1', 360, 655]].forEach(([u, x, y]) => s += `<g transform="translate(${x} ${y})"><rect x="-30" y="-18" width="60" height="36" rx="8" fill="#0C1117" stroke="${u === 'C1' ? '#F2D28A' : 'rgba(127,166,201,.8)'}" stroke-width="2"/><text y="7" text-anchor="middle" font-size="17" font-weight="700" fill="#ECF0F4" font-family="Inter Variable">${u}</text></g>`);
+  s += `<g transform="translate(1110 280)"><circle r="38" fill="#0C1117" stroke="rgba(160,190,220,.4)"/><path d="M-16 -16 L14 14 M14 14 L14 -2 M14 14 L-2 14" stroke="#ECF0F4" stroke-width="3" fill="none" stroke-linecap="round"/></g>` + CX.halo(1062, 344, '18 km/h', { size: 17, fill: '#B4BFCB' });
+  /* spotlight: dim outside the plume region */
+  s += `<defs><mask id="sp"><rect width="1200" height="800" fill="white"/><path d="M600 300 L 1090 40 L 1200 60 L 1200 230 L 700 420 Z" fill="black"/><rect x="0" y="30" width="1200" height="64" fill="black"/></mask></defs><rect width="1200" height="800" fill="rgba(6,9,13,.62)" mask="url(#sp)"/>`;
+  document.getElementById('site').innerHTML = s;
+})();
+CX.boot();
+</script>
+</body></html>

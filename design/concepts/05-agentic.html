@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Concept 05 · Domain 07, less text</title>
+<link rel="stylesheet" href="concept.css">
+<style>
+.ag{position:absolute;inset:0;background:linear-gradient(180deg,#070A0E,#0A0F15)}
+.lb-head{position:absolute;left:64px;right:64px;top:128px;height:64px;display:flex;align-items:center;gap:18px}
+.lb-head h2{margin:0;font:650 30px/1.1 var(--f);letter-spacing:-.02em}
+.lb-head .crumb{font:500 14px/1 var(--f);color:var(--text-3)}
+.steps{margin-inline-start:auto;display:flex;align-items:center;gap:8px}
+.steps span{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);font:500 14px/1 var(--f);color:var(--text-3)}
+.steps span b{font:600 12px/1 var(--mono)}
+.steps span.on{color:var(--text);border-color:rgba(255,138,61,.55);background:rgba(255,138,61,.08)}
+.steps i{width:22px;height:1px;background:var(--line-2)}
+.col{position:absolute;top:214px;bottom:40px;border:1px solid var(--line);border-radius:16px;background:rgba(17,24,32,.55);padding:22px}
+.col h5{margin:0 0 14px;display:flex;align-items:center;gap:10px;font:600 12px/1 var(--f);letter-spacing:.18em;text-transform:uppercase;color:var(--text-3)}
+.col h5 .tag{margin-inline-start:auto;letter-spacing:.1em}
+.c1{left:64px;width:640px}.c2{left:724px;width:620px}.c3{left:1364px;right:64px}
+.plan{position:relative;display:flex;flex-direction:column;gap:8px}
+.plan::before{content:"";position:absolute;left:21px;top:20px;bottom:20px;width:2px;background:var(--line-2)}
+.st{position:relative;display:grid;grid-template-columns:44px 1fr auto auto;align-items:center;gap:12px;min-height:58px;padding:0 14px 0 0}
+.st .p{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#0B1016;border:1.5px solid var(--line-3);font:600 13px/1 var(--mono);color:var(--text-2);z-index:1}
+.st b{font:500 16px/1.3 var(--f);color:var(--text)}
+.st .risk{display:inline-flex;align-items:center;gap:6px;font:500 12.5px/1 var(--f);color:var(--text-3)}
+.st .risk i{width:8px;height:8px;border-radius:50%}
+.st .s{font:500 13px/1 var(--f);color:var(--text-4);min-width:88px;text-align:end}
+.st.ok .p{border-color:var(--human);color:var(--human)}
+.st.ok .s{color:var(--human)}
+.st.on{grid-template-columns:44px 1fr;align-items:start;padding:16px 16px 18px 0;border:1px solid rgba(180,156,255,.45);border-radius:12px;background:rgba(180,156,255,.05);margin-inline-start:-6px;padding-inline-start:6px}
+.st.on .p{border-color:var(--ai);color:var(--ai)}
+.st.on .bd{display:flex;flex-direction:column;gap:12px}
+.st.on .row{display:flex;align-items:center;gap:10px;font:500 14px/1.3 var(--f);color:var(--text-2)}
+.seg{display:flex;border:1px solid var(--line-3);border-radius:10px;overflow:hidden}
+.seg span{flex:1;padding:11px 14px;font:500 14px/1.3 var(--f);color:var(--text-2)}
+.seg span small{display:block;font:500 12px/1.3 var(--f);color:var(--text-4);margin-top:3px}
+.seg span+span{border-inline-start:1px solid var(--line-3)}
+.seg span.sel{background:rgba(242,210,138,.08);color:var(--text)}
+.acts{display:flex;gap:8px}
+.acts .tag{height:auto!important;padding:6px 10px!important;font:600 10.5px/1 var(--f)!important;border-radius:6px!important;border-color:rgba(242,210,138,.35)!important}
+.acts span{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px;border:1px solid var(--line-3);border-radius:10px;font:600 15px/1 var(--f)}
+.file{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.doc{height:74px;border:1px solid var(--line);border-radius:9px;padding:10px;display:flex;flex-direction:column;justify-content:space-between;background:#0B1016}
+.doc b{font:600 12.5px/1 var(--mono);color:var(--text-3)}
+.doc span{font:400 12px/1.25 var(--f);color:var(--text-4)}
+.doc.read{border-color:rgba(127,166,201,.6);background:rgba(127,166,201,.08)}
+.doc.read b{color:var(--steel)}
+.doc.broad{border-style:dashed;border-color:rgba(160,190,220,.35)}
+.doc .lk{align-self:flex-end;color:var(--text-4)}
+.leg{display:flex;gap:18px;margin-top:14px;font:500 13px/1 var(--f);color:var(--text-3)}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:7px;vertical-align:-2px}
+.sub{margin-top:22px}
+.sub h6{margin:0 0 10px;font:600 12px/1 var(--f);letter-spacing:.18em;text-transform:uppercase;color:var(--text-3)}
+.ref{display:flex;align-items:center;gap:10px;height:48px;padding:0 14px;border:1px solid var(--line);border-radius:9px;margin-bottom:8px;font:500 14px/1.2 var(--f);color:var(--text-2)}
+.ref .tag{margin-inline-start:auto}
+.stop{display:flex;align-items:center;justify-content:center;gap:10px;height:58px;border-radius:12px;border:1px solid rgba(255,107,90,.55);color:#FF8F80;font:650 17px/1 var(--f);background:rgba(255,107,90,.06)}
+.run{margin-top:10px;display:flex;align-items:center;justify-content:center;gap:10px;height:52px;border-radius:12px;border:1px dashed var(--line-2);font:600 15px/1 var(--f);color:var(--text-4)}
+.prog{margin-top:18px}
+.prog .bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.prog .bar b{display:block;width:33%;height:100%;background:var(--human)}
+.prog p{margin:10px 0 0;font:500 14px/1.4 var(--f);color:var(--text-3)}
+.log{margin-top:20px;border-top:1px solid var(--line);padding-top:16px}
+.log div{display:grid;grid-template-columns:78px 1fr;gap:10px;padding:7px 0;font:400 13.5px/1.35 var(--f);color:var(--text-2)}
+.log div b{font:500 12.5px/1.35 var(--mono);color:var(--text-4)}
+.log .all{display:flex;justify-content:space-between;margin-top:6px;font:500 13.5px/1 var(--f);color:var(--text-3)}
+.cmp{flex:1;display:flex;gap:16px;align-items:stretch}
+.cmp figure{margin:0;display:flex;gap:12px;align-items:center;padding:8px 14px 8px 8px;border:1px solid var(--line);border-radius:10px;background:var(--bg1)}
+.cmp img{width:170px;height:96px;object-fit:cover;object-position:0 20%;border-radius:6px;opacity:.85}
+.cmp figcaption{font:400 13px/1.45 var(--f);color:var(--text-2);max-width:250px}
+.cmp figcaption b{display:block;font:600 13px/1.3 var(--f);color:var(--text)}
+.cmp .rules{flex:1;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg1);font:400 13px/1.5 var(--f);color:var(--text-2)}
+.cmp .rules b{color:var(--text);font-weight:600}
+</style></head>
+<body>
+<div class="board">
+  <header class="bd-head">
+    <div><div class="bd-kick">Visual &amp; experience refinement · concept 05 of 08</div><div class="bd-title">Domain 07 with less text: the plan as a sequence, the case file as a map</div></div>
+    <div class="bd-meta"><span class="pill ember"><i></i>Proposal for approval</span><span class="pill">Not implemented</span></div>
+  </header>
+  <div class="frame"><div class="screen"><div class="ag">
+    <div class="notice"><span class="tr"><i></i>Training</span><span>Synthetic, sanitised data</span><span class="sep"></span><span>AI is simulated in this phase</span><span class="sep"></span><span>AI outputs are indications for human review, not findings</span><span class="sig">AI informs. People decide.</span></div>
+    <div class="top"><div class="brand"><span data-emblem></span><div><b>Fire &amp; Arson</b><span>Intelligence Navigator</span></div></div>
+      <nav class="nav"><a>Home</a><a class="on">Domains</a><a>Lifecycle</a><a>Responsible AI</a></nav>
+      <div class="r"><span class="clock">09:00<small>Dubai</small></span><span class="ghost">العربية</span><span class="ghost" data-ic="expandScreen"></span></div></div>
+    <div class="lb-head"><span class="ghost" data-ic="prev">07 · Simulations</span><div><div class="crumb">Simulation 01 · CF-0147 · next phase: corroboration and laboratory follow-up</div><h2>Investigation assistant: the proposed plan</h2></div>
+      <span class="tag sim" style="margin-inline-start:10px">Interactive simulation · no live AI</span>
+      <div class="steps"><span class="on"><b>1</b>Decide each step</span><i></i><span><b>2</b>Run what you approved</span><i></i><span><b>3</b>Record the results</span></div></div>
+
+    <div class="col c1"><h5><span data-ic="route"></span>Plan · 6 steps<span class="tag ai"><i></i>AI indication · requires verification</span></h5>
+      <div class="plan">
+        <div class="st ok"><span class="p">P1</span><b>Check the alarm export against the panel clock</b><span class="risk"><i style="background:var(--ok)"></i>Low</span><span class="s">◆ Approved</span></div>
+        <div class="st on"><span class="p">P2</span><div class="bd"><b style="font-size:18px">Compile the CCTV viewing index</b>
+          <div class="row"><span data-ic="search"></span>Index builder, on working copy WC-2 · read-only<span class="risk" style="margin-inline-start:auto"><i style="background:var(--warn)"></i>Medium risk</span></div>
+          <div class="seg"><span class="sel">WC-2, 01:30 to 02:30<small>Narrower · enough for the task</small></span><span>WC-2, full export 23:30 to 02:30<small>As proposed</small></span></div>
+          <div class="acts"><span>Approve</span><span>Decline</span><span class="tag hu" style="margin-inline-start:auto;height:auto"><i></i>Investigator decision point</span></div></div></div>
+        <div class="st"><span class="p">P3</span><b>Cross-check statement times against the alarm log</b><span class="risk"><i style="background:var(--warn)"></i>Medium</span><span class="s">Not decided</span></div>
+        <div class="st"><span class="p">P4</span><b>Request the building's maintenance records</b><span class="risk"><i style="background:var(--ok)"></i>Low</span><span class="s">Not decided</span></div>
+        <div class="st"><span class="p">P5</span><b>Prepare the laboratory submission form for EX-04</b><span class="risk"><i style="background:var(--ok)"></i>Low</span><span class="s">Not decided</span></div>
+        <div class="st"><span class="p">P6</span><b>Fill the interim progress note for the supervisor</b><span class="risk"><i style="background:var(--ok)"></i>Low</span><span class="s">Not decided</span></div>
+      </div>
+    </div>
+
+    <div class="col c2"><h5><span data-ic="folder"></span>What the approved steps would read</h5>
+      <div class="file" id="file"></div>
+      <div class="leg"><span><i style="background:rgba(127,166,201,.25);border:1px solid #7FA6C9"></i>Read by approved steps</span><span><i style="border:1px dashed rgba(160,190,220,.5)"></i>Only with the proposed scope</span><span><span data-ic="lock"></span> Originals never altered</span></div>
+      <div class="sub"><h6>References the plan relies on</h6>
+        <div class="ref"><span data-ic="doc"></span>NFPA 921 · guide for fire and explosion investigations<span class="tag ok"><i></i>Published standard</span></div>
+        <div class="ref"><span data-ic="doc"></span>ILL-SOP-02 · CCTV viewing index template<span class="tag" style="color:var(--warn);border-color:rgba(255,194,102,.4)"><i></i>Illustrative · pending validation</span></div>
+        <div class="ref"><span data-ic="doc"></span>ILL-STD-01 · case file standard<span class="tag" style="color:var(--warn);border-color:rgba(255,194,102,.4)"><i></i>Illustrative · pending validation</span></div>
+      </div>
+    </div>
+
+    <div class="col c3"><h5><span data-ic="badge"></span>Control</h5>
+      <div class="stop"><span data-ic="pause"></span>Stop all</div>
+      <div class="run"><span data-ic="play"></span>Run approved steps · after all six are decided</div>
+      <div class="prog"><div class="bar"><b></b></div><p>2 of 6 steps decided · nothing runs until you decide</p></div>
+      <div class="log"><h5 style="margin-bottom:6px"><span data-ic="list"></span>Audit log · latest</h5>
+        <div><b>09:00:41</b><span>Investigator approved P1, scope DX-01 only</span></div>
+        <div><b>09:00:38</b><span>Investigator narrowed P2 to 01:30 to 02:30</span></div>
+        <div><b>09:00:06</b><span>Assistant (scripted) proposed P6</span></div>
+        <div class="all"><span>Show all 9 entries</span><span data-ic="next"></span></div></div>
+    </div>
+  </div></div></div>
+
+  <span class="mk" style="left:60px;top:300px">1</span>
+  <span class="mk" style="left:400px;top:516px">2</span>
+  <span class="mk" style="left:1060px;top:300px">3</span>
+  <span class="mk" style="left:1060px;top:600px">4</span>
+  <span class="mk" style="left:1440px;top:300px">5</span>
+
+  <aside class="notes">
+    <h4>What changes</h4>
+    <div class="note"><span class="n">1</span><div><b>The plan reads as a sequence</b><p>Six steps, one line each: title, risk, decision. The open step shows its tool and scope; the rest wait.</p></div></div>
+    <div class="note"><span class="n">2</span><div><b>Scope as a clear choice</b><p>The narrower and the proposed scope side by side. The investigator picks one, then approves or declines.</p></div></div>
+    <div class="note"><span class="n">3</span><div><b>The case file as a map</b><p>What each approved step would read, at a glance. The originals are locked, and the scope's footprint replaces paragraphs of text.</p></div></div>
+    <div class="note"><span class="n">4</span><div><b>Honest references</b><p>Published standards by name only. Local documents carry "Illustrative · pending validation" (decision 5).</p></div></div>
+    <div class="note"><span class="n">5</span><div><b>Control stays in reach</b><p>Stop all is always one press away. The log shows the latest three entries, and the full log is one tap away.</p></div></div>
+    <div class="keep"><b>Applied across domain 07:</b> the case file review, custody, knowledge register and report drafting follow the same sequence, map and control pattern.</div>
+  </aside>
+  <div class="strip"><div class="cap">Today and proposed</div>
+    <div class="cmp"><figure><img src="current/07-task-plan-today.png" alt=""><figcaption><b>Today</b>Every step fully open: tool, scope, buttons, then a long audit log and side notes.</figcaption></figure>
+      <figure><img src="current/04-extraction-today.png" alt=""><figcaption><b>Domain 04 today</b>Seven text blocks on first view. Concept 04 applies the same disclosure rules.</figcaption></figure>
+      <div class="rules"><b>Same content, less at once.</b> Nothing is removed and no safeguard is hidden. The decision label, simulation label and indication label stay visible. Details move behind labelled controls that the presenter can open on the stage.</div></div></div>
+</div>
+<script src="concept.js"></script>
+<script>
+const D = [['DOC-01', 'Incident report', 0], ['DOC-04', 'Statement A', 0], ['DOC-05', 'Statement B', 0], ['DX-01', 'Alarm export', 1], ['DOC-09', 'Panel service', 1], ['WC-2', 'CCTV 01:30 to 02:30', 1], ['WC-2*', 'CCTV 23:30 to 01:30', 2], ['EX-04', 'Debris sample', 0], ['DOC-11', 'Maintenance', 0], ['DOC-12', 'Lab form', 0]];
+document.getElementById('file').innerHTML = D.map(d => `<div class="doc${d[2] === 1 ? ' read' : d[2] === 2 ? ' broad' : ''}"><b>${d[0]}</b><span>${d[1]}</span><span class="lk">${CX.icon('lock')}</span></div>`).join('');
+CX.boot();
+</script>
+</body></html>

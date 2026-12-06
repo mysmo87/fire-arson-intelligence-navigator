@@ -1,0 +1,256 @@
+'use strict';
+/* =====================================================================
+   FIRE & ARSON INTELLIGENCE NAVIGATOR: INVESTIGATION DOMAINS (catalogue)
+
+   The data-driven domain template (domain.js) reads everything from here. Nothing about a
+   domain is written in the page code.
+
+   This file holds:
+     - the seven domains in the agreed order, with their focus areas exactly as briefed
+     - the six sections every domain page follows
+     - the content labels every item declares, so a trainee can always tell synthetic data,
+       an AI indication, an investigator decision and an illustrative capability apart
+     - the review status of each domain (phase-gated: framework, draft, in review, approved)
+     - the interface strings of the domain pages (English and Arabic)
+
+   This catalogue holds each domain's identity, focus areas and the structure of its page.
+   Domain content (challenges, evidence sources, use cases, scenarios, outcomes and safeguards)
+   lives in one file per domain (content/<id>.js, registered in FAIN_DOMAIN_CONTENT) and is
+   reviewed and approved one domain at a time. Phase 2: all seven domains are drafts for review.
+
+   Rules for all content (checked by test/domains.test.js):
+     - Data is synthetic and sanitised. No real case, person, address or record.
+     - AI output is never presented as a verified forensic finding, an origin or cause
+       determination, or an established determination of criminal responsibility.
+     - AI informs. People decide: a named person makes every decision, at every step.
+     - Operational outcomes, not technology products or vendors.
+   ===================================================================== */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.FAIN_DOMAINS = factory();
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  /* the seven domains, in the agreed order. `focus` lists the areas from the programme brief, in
+     order (British spelling). `motif` names the schematic visual drawn by motifs.js. Accents run
+     from warm (the fire scene) to cool (intelligence), following the investigative journey. */
+  const DOMAINS = [
+    { id: 'emergency-response', num: '01', icon: 'siren', motif: 'command', accent: '#FF6B3D', status: 'draft',
+      title: { en: 'Firefighting & Emergency Response', ar: 'مكافحة الحرائق والاستجابة للطوارئ' },
+      tagline: { en: 'Command clarity from the first call.', ar: 'وضوح القيادة منذ البلاغ الأول.' },
+      intro: { en: 'How analytics and decision support can give incident commanders a shared, current picture of the incident, the resources and the risks, from the first call to the handover of the scene to investigators.',
+        ar: 'كيف يمكن للتحليلات وأنظمة دعم القرار أن تمنح قادة الحوادث صورة موحدة ومحدّثة عن الحادث والموارد والمخاطر، منذ البلاغ الأول وحتى تسليم الموقع للمحققين.' },
+      focus: [
+        { en: 'Incident command and situational awareness', ar: 'القيادة الميدانية والوعي بالموقف' },
+        { en: 'Emergency resource optimisation', ar: 'تحسين توزيع موارد الطوارئ' },
+        { en: 'Response time analytics', ar: 'تحليلات زمن الاستجابة' },
+        { en: 'Fire incident monitoring', ar: 'رصد حوادث الحريق' }
+      ] },
+    { id: 'origin-cause', num: '02', icon: 'origin', motif: 'origin', accent: '#FF9A3D', status: 'draft',
+      title: { en: 'Fire Origin & Cause Investigation', ar: 'التحقيق في منشأ الحريق وسببه' },
+      tagline: { en: 'Systematic, documented, defensible.', ar: 'منهجية موثّقة وقابلة للدفاع عنها.' },
+      intro: { en: 'How scene documentation, evidence correlation and reconstruction tools can support the systematic method investigators use to test hypotheses about where and how a fire started. The origin and cause determination remains the investigator’s.',
+        ar: 'كيف يمكن لأدوات توثيق المسرح وربط الأدلة وإعادة البناء أن تدعم المنهج العلمي الذي يتبعه المحققون لاختبار الفرضيات حول مكان نشوب الحريق وكيفيته. ويبقى تحديد المنشأ والسبب من اختصاص المحقق.' },
+      focus: [
+        { en: 'Fire scene documentation', ar: 'توثيق مسرح الحريق' },
+        { en: 'Evidence correlation', ar: 'ربط الأدلة' },
+        { en: 'Investigative hypothesis assessment', ar: 'تقييم الفرضيات التحقيقية' },
+        { en: 'Incident reconstruction', ar: 'إعادة بناء الحادث' }
+      ] },
+    { id: 'arson-intelligence', num: '03', icon: 'network', motif: 'network', accent: '#E9B949', status: 'draft',
+      title: { en: 'Arson & Criminal Intelligence', ar: 'الحرق العمد والاستخبارات الجنائية' },
+      tagline: { en: 'Connecting incidents into intelligence.', ar: 'ربط الحوادث لبناء الصورة الاستخبارية.' },
+      intro: { en: 'How link analysis and pattern detection can help analysts see connections across cases, places and times that individual investigations may not reveal. A suggested link is a lead for investigation, never proof of involvement.',
+        ar: 'كيف يمكن لتحليل الروابط واكتشاف الأنماط أن يساعد المحللين على رؤية الصلات بين القضايا والأماكن والأوقات التي قد لا تكشفها التحقيقات منفردة. والرابط المقترح خيط للتحقيق، وليس دليلاً على التورط.' },
+      focus: [
+        { en: 'Cross-case linkage analysis', ar: 'تحليل الربط بين القضايا' },
+        { en: 'Relationship and network analysis', ar: 'تحليل العلاقات والشبكات' },
+        { en: 'Geographic and temporal patterns', ar: 'الأنماط الجغرافية والزمنية' },
+        { en: 'Criminal intelligence integration', ar: 'تكامل المعلومات الجنائية' }
+      ] },
+    { id: 'digital-forensics', num: '04', icon: 'video', motif: 'timeline', accent: '#5FC4E6', status: 'draft',
+      title: { en: 'Digital & Forensic Intelligence', ar: 'الاستخبارات الرقمية والجنائية' },
+      tagline: { en: 'Every source on one timeline.', ar: 'جميع المصادر على خط زمني واحد.' },
+      intro: { en: 'How digital evidence, CCTV and multimedia, and laboratory findings can be brought together on one timeline, with every item traceable to its source and examined by qualified specialists.',
+        ar: 'كيف يمكن جمع الأدلة الرقمية وتسجيلات المراقبة والوسائط المتعددة ونتائج المختبر على خط زمني واحد، مع إمكانية تتبّع كل عنصر إلى مصدره وفحصه من قِبل مختصين مؤهلين.' },
+      focus: [
+        { en: 'Digital evidence analysis', ar: 'تحليل الأدلة الرقمية' },
+        { en: 'CCTV and multimedia intelligence', ar: 'تحليل تسجيلات المراقبة والوسائط المتعددة' },
+        { en: 'Forensic laboratory findings', ar: 'نتائج المختبر الجنائي' },
+        { en: 'Evidence timeline reconstruction', ar: 'إعادة بناء الخط الزمني للأدلة' }
+      ] },
+    { id: 'insurance-fraud', num: '05', icon: 'ledger', motif: 'ledger', accent: '#7DCFB6', status: 'draft',
+      title: { en: 'Insurance & Financial Fraud Investigation', ar: 'التحقيق في احتيال التأمين والاحتيال المالي' },
+      tagline: { en: 'Following the motive behind the fire.', ar: 'تتبّع الدافع وراء الحريق.' },
+      intro: { en: 'How analytics can surface indicators in claims, finances and entity histories that may warrant investigation. An indicator prompts a question for the investigator; it does not establish fraud or intent.',
+        ar: 'كيف يمكن للتحليلات أن تكشف مؤشرات في المطالبات والبيانات المالية وسجلات الجهات قد تستدعي التحقيق. والمؤشر يطرح سؤالاً أمام المحقق، ولا يثبت الاحتيال أو القصد.' },
+      focus: [
+        { en: 'Suspicious insurance claims', ar: 'مطالبات التأمين المشبوهة' },
+        { en: 'Financial motive analysis', ar: 'تحليل الدوافع المالية' },
+        { en: 'Fraud risk indicators', ar: 'مؤشرات مخاطر الاحتيال' },
+        { en: 'Connections between entities and historical incidents', ar: 'الصلات بين الجهات والحوادث السابقة' }
+      ] },
+    { id: 'prevention-risk', num: '06', icon: 'building', motif: 'risk', accent: '#8FB0FF', status: 'draft',
+      title: { en: 'Fire Prevention & Risk Assessment', ar: 'الوقاية من الحرائق وتقييم المخاطر' },
+      tagline: { en: 'From lessons learned to risks reduced.', ar: 'من الدروس المستفادة إلى الحد من المخاطر.' },
+      intro: { en: 'How predictive analytics and historical incident patterns can help prioritise inspections and prevention work, so that what investigations learn informs where the next risk is addressed.',
+        ar: 'كيف يمكن للتحليلات التنبؤية وأنماط الحوادث السابقة أن تساعد في ترتيب أولويات التفتيش وأعمال الوقاية، بحيث تسهم نتائج التحقيقات في توجيه معالجة المخاطر القادمة.' },
+      focus: [
+        { en: 'Predictive fire risk analytics', ar: 'التحليلات التنبؤية لمخاطر الحريق' },
+        { en: 'Building and facility risk profiling', ar: 'تحديد ملفات مخاطر المباني والمنشآت' },
+        { en: 'Inspection prioritisation', ar: 'ترتيب أولويات التفتيش' },
+        { en: 'Historical incident pattern analysis', ar: 'تحليل أنماط الحوادث السابقة' }
+      ] },
+    { id: 'ai-agentic', num: '07', icon: 'agent', motif: 'agent', accent: '#B49CFF', status: 'draft',
+      title: { en: 'AI & Agentic Investigation', ar: 'الذكاء الاصطناعي والتحقيق بالوكلاء الأذكياء' },
+      tagline: { en: 'AI that assists. Investigators who decide.', ar: 'ذكاء اصطناعي يساعد، ومحققون يقررون.' },
+      intro: { en: 'How AI assistants and agents can take on review, cross-checking and drafting work across the case file, with every output reviewed and approved by the investigator before it is used.',
+        ar: 'كيف يمكن للمساعدين والوكلاء الأذكياء تولّي أعمال المراجعة والتدقيق والصياغة في ملف القضية، مع مراجعة كل مخرَج واعتماده من المحقق قبل استخدامه.' },
+      focus: [
+        { en: 'AI-powered investigation assistants', ar: 'مساعدو التحقيق المدعومون بالذكاء الاصطناعي' },
+        { en: 'Intelligent case file review', ar: 'المراجعة الذكية لملفات القضايا' },
+        { en: 'Chain-of-custody verification support', ar: 'دعم التحقق من سلسلة حيازة الأدلة' },
+        { en: 'Investigative knowledge assistants', ar: 'مساعدو المعرفة التحقيقية' },
+        { en: 'Automated report drafting with human approval', ar: 'الصياغة الآلية للتقارير مع الاعتماد البشري' }
+      ] }
+  ];
+
+  /* the six sections of every domain page, covering the seven elements of the domain brief
+     (use case demonstrations open inside the capability cards) */
+  const TABS = [
+    { id: 'challenges', icon: 'target', title: { en: 'Operational Challenges', ar: 'التحديات التشغيلية' } },
+    { id: 'evidence', icon: 'folder', title: { en: 'Data & Evidence Sources', ar: 'مصادر البيانات والأدلة' } },
+    { id: 'capabilities', icon: 'aispark', title: { en: 'AI & Analytics Capabilities', ar: 'قدرات الذكاء الاصطناعي والتحليلات' } },
+    { id: 'scenario', icon: 'hub', title: { en: 'Decision-Support Scenario', ar: 'سيناريو دعم القرار' } },
+    { id: 'outcomes', icon: 'award', title: { en: 'Operational Outcomes', ar: 'النتائج التشغيلية' } },
+    { id: 'oversight', icon: 'badge', title: { en: 'Responsible AI & Oversight', ar: 'الذكاء الاصطناعي المسؤول والرقابة' } }
+  ];
+
+  /* what each section will hold once the domain is developed (shown as a blueprint until then) */
+  const BLUEPRINTS = {
+    challenges: { lead: { en: 'The operational problems this domain faces, as investigators and responders describe them.', ar: 'المشكلات التشغيلية في هذا المجال كما يصفها المحققون والمستجيبون.' },
+      items: [
+        { en: 'Four key operational challenges, agreed with subject matter experts', ar: 'أربعة تحديات تشغيلية رئيسية يُتفق عليها مع الخبراء المختصين' },
+        { en: 'Where time, information or coordination is lost today', ar: 'مواضع هدر الوقت أو المعلومات أو التنسيق حالياً' },
+        { en: 'The decisions that carry the most operational risk', ar: 'القرارات الأعلى من حيث المخاطر التشغيلية' }
+      ] },
+    evidence: { lead: { en: 'The data and evidence this domain draws on, and how each is handled.', ar: 'البيانات والأدلة التي يعتمد عليها هذا المجال، وكيفية التعامل مع كل منها.' },
+      items: [
+        { en: 'A map of data and evidence sources, physical and digital', ar: 'خريطة لمصادر البيانات والأدلة المادية والرقمية' },
+        { en: 'Sensitivity, retention and chain-of-custody needs for each', ar: 'متطلبات الحساسية والاحتفاظ وسلسلة الحيازة لكل مصدر' },
+        { en: 'Synthetic sample records used in the demonstrations', ar: 'سجلات نموذجية افتراضية تُستخدم في العروض التوضيحية' }
+      ] },
+    capabilities: { lead: { en: 'Each focus area becomes an interactive use case. Select one to see the structure it will follow.', ar: 'يتحول كل مجال تركيز إلى حالة استخدام تفاعلية. اختر أحدها لعرض الهيكل الذي سيتبعه.' } },
+    scenario: { lead: { en: 'A step-by-step scenario on synthetic data, with the points where a person decides. Until the domain scenario is approved, the template below shows the decision pattern every scenario follows.', ar: 'سيناريو تفاعلي على بيانات افتراضية، يتضمن نقاط القرار البشري. وإلى حين اعتماد سيناريو المجال، يعرض القالب أدناه نمط القرار الذي تتبعه جميع السيناريوهات.' } },
+    outcomes: { lead: { en: 'The operational outcomes the domain aims for, stated as measures a service can track.', ar: 'النتائج التشغيلية التي يستهدفها المجال، مصاغة كمؤشرات يمكن للجهة متابعتها.' },
+      items: [
+        { en: 'Expected outcomes for responders, investigators and the public', ar: 'النتائج المتوقعة للمستجيبين والمحققين والجمهور' },
+        { en: 'Indicators to track them, with no promised figures', ar: 'مؤشرات لمتابعتها، دون أرقام موعودة' },
+        { en: 'Preconditions: data quality, skills, governance', ar: 'المتطلبات المسبقة: جودة البيانات، والمهارات، والحوكمة' }
+      ] },
+    oversight: { lead: { en: 'The safeguards that apply in this domain, on top of the six principles that apply everywhere.', ar: 'الضمانات الخاصة بهذا المجال، إضافة إلى المبادئ الستة التي تنطبق في كل مكان.' },
+      items: [
+        { en: 'Where the human decision points sit in this domain', ar: 'مواضع نقاط القرار البشري في هذا المجال' },
+        { en: 'Known limitations and failure modes of the analytics', ar: 'القيود المعروفة للتحليلات وأنماط إخفاقها' },
+        { en: 'Bias, privacy and legal considerations specific to the domain', ar: 'اعتبارات التحيز والخصوصية والقانون الخاصة بالمجال' }
+      ] }
+  };
+
+  /* the structure every use case follows once developed */
+  const USE_CASE_PARTS = [
+    { id: 'challenge', icon: 'target', title: { en: 'Operational challenge', ar: 'التحدي التشغيلي' } },
+    { id: 'data', icon: 'folder', title: { en: 'Data and evidence', ar: 'البيانات والأدلة' } },
+    { id: 'capability', icon: 'aispark', title: { en: 'AI and analytics capability', ar: 'قدرة الذكاء الاصطناعي والتحليلات' } },
+    { id: 'decision', icon: 'badge', title: { en: 'Human decision point', ar: 'نقطة القرار البشري' } },
+    { id: 'outcome', icon: 'award', title: { en: 'Expected outcome', ar: 'النتيجة المتوقعة' } }
+  ];
+
+  /* every piece of content declares one of these; the label is always shown with it */
+  const KINDS = {
+    synthetic: { en: 'Synthetic training data', ar: 'بيانات تدريبية افتراضية' },
+    indication: { en: 'AI indication · requires human verification', ar: 'مؤشر من الذكاء الاصطناعي · يتطلب تحققاً بشرياً' },
+    simulation: { en: 'Interactive simulation · no live AI', ar: 'محاكاة تفاعلية · دون ذكاء اصطناعي فعلي' },
+    decision: { en: 'Human decision point', ar: 'نقطة قرار بشري' },
+    illustrative: { en: 'Illustrative capability', ar: 'قدرة توضيحية' },
+    template: { en: 'Template preview', ar: 'معاينة القالب' },
+    draft: { en: 'Draft for review', ar: 'مسودة للمراجعة' }
+  };
+
+  /* phase-gated review status of each domain's content */
+  const STATUS = {
+    framework: { en: 'Framework · content in Phase 2', ar: 'إطار العمل · المحتوى في المرحلة الثانية' },
+    draft: { en: 'Draft content', ar: 'محتوى مبدئي' },
+    review: { en: 'In review', ar: 'قيد المراجعة' },
+    approved: { en: 'Approved', ar: 'معتمد' }
+  };
+
+  const UI = {
+    kicker: { en: 'Explore', ar: 'استكشف' },
+    hubTitle: { en: 'Investigation Domains', ar: 'مجالات التحقيق' },
+    hubText: { en: 'Seven operational and investigative domains, each developed on its own synthetic training case. Choose one to explore its use cases, interactive simulations and decision-support scenario.', ar: 'سبعة مجالات تشغيلية وتحقيقية، طُوِّر كلٌّ منها على حالة تدريبية افتراضية خاصة به. اختر مجالاً لاستكشاف حالات الاستخدام والمحاكاة التفاعلية وسيناريو دعم القرار.' },
+    phaseNote: { en: 'Phase 2: all seven domains are drafts for review. The programme team reviews and approves each one individually before release.', ar: 'المرحلة الثانية: المجالات السبعة جميعها مسودات للمراجعة، ويراجع فريق البرنامج كل مجال ويعتمده على حدة قبل إصداره.' },
+    focusN: { en: '{n} focus areas', ar: '{n} مجالات تركيز' },
+    explore: { en: 'Explore', ar: 'استكشف' },
+    allDomains: { en: 'All domains', ar: 'جميع المجالات' },
+    domains: { en: 'Domains', ar: 'المجالات' },
+    sections: { en: 'Sections', ar: 'الأقسام' },
+    focusAreas: { en: 'Capability focus areas', ar: 'مجالات التركيز' },
+    lifecycleCard: { en: 'See how the seven domains connect', ar: 'كيف تترابط المجالات السبعة' },
+    lifecycleCardText: { en: 'Follow one investigation from the first call to the final report.', ar: 'تابع تحقيقاً واحداً من البلاغ الأول حتى التقرير النهائي.' },
+    stagesN: { en: '{n} stages', ar: '{n} مراحل' },
+    primaryIn: { en: 'Leads in', ar: 'دور رئيسي في' },
+    supportsIn: { en: 'Supports', ar: 'دور داعم في' },
+    blueprintTitle: { en: 'What this section will contain', ar: 'ما سيتضمنه هذا القسم' },
+    blueprintPhase: { en: 'Developed and approved in Phase 2', ar: 'يُطوَّر ويُعتمد في المرحلة الثانية' },
+    useCase: { en: 'Use case', ar: 'حالة استخدام' },
+    useCaseStatus: { en: 'Use case for Phase 2 review', ar: 'حالة استخدام للمراجعة في المرحلة الثانية' },
+    ucStructure: { en: 'Structure of this use case', ar: 'هيكل حالة الاستخدام' },
+    ucPart: { en: 'To be developed and approved with the domain', ar: 'يُطوَّر ويُعتمد مع المجال' },
+    ucDemo: { en: 'Interactive demonstration on synthetic data', ar: 'عرض تفاعلي على بيانات افتراضية' },
+    ucDemoText: { en: 'An interactive view of the capability, such as a map, a timeline, a network or a dashboard, appears here once the use case is approved.', ar: 'تظهر هنا واجهة تفاعلية للقدرة، مثل خريطة أو خط زمني أو شبكة أو لوحة متابعة، بعد اعتماد حالة الاستخدام.' },
+    principlesApply: { en: 'The six principles that apply in every domain', ar: 'المبادئ الستة المطبّقة في جميع المجالات' },
+    openOversight: { en: 'Open Responsible AI & Oversight', ar: 'افتح قسم الذكاء الاصطناعي المسؤول والرقابة' },
+    openLifecycle: { en: 'Open the Investigation Lifecycle', ar: 'افتح دورة التحقيق' },
+    templateNote: { en: 'Scenario template. The domain’s own scenario, on synthetic data, is developed and approved in Phase 2.', ar: 'قالب السيناريو. يُطوَّر سيناريو المجال الخاص، على بيانات افتراضية، ويُعتمد في المرحلة الثانية.' },
+    prevDomain: { en: 'Previous domain', ar: 'المجال السابق' },
+    nextDomain: { en: 'Next domain', ar: 'المجال التالي' },
+    status: { en: 'Status', ar: 'الحالة' },
+    step: { en: 'Step {n} of {t}', ar: 'الخطوة {n} من {t}' },
+    play: { en: 'Play', ar: 'تشغيل' },
+    pause: { en: 'Pause', ar: 'إيقاف مؤقت' },
+    prev: { en: 'Previous step', ar: 'الخطوة السابقة' },
+    next: { en: 'Next step', ar: 'الخطوة التالية' },
+    restart: { en: 'Restart', ar: 'إعادة من البداية' },
+    noFlow: { en: 'No information flow in this step.', ar: 'لا يوجد تدفق للمعلومات في هذه الخطوة.' },
+
+    // developed domains (Phase 2)
+    draftNote: { en: 'Draft for review. Developed in Phase 2 on a synthetic training case, for review and approval by the programme team.', ar: 'مسودة للمراجعة، طُوّرت في المرحلة الثانية على حالة تدريبية افتراضية، ليراجعها فريق البرنامج ويعتمدها.' },
+    capLeadLive: { en: 'Each focus area is an interactive use case on the training case. Open one to see its five parts and try the demonstration.', ar: 'كل مجال تركيز حالة استخدام تفاعلية على الحالة التدريبية. افتح إحداها لعرض أجزائها الخمسة وتجربة العرض التوضيحي.' },
+    scenarioLeadLive: { en: 'The training case step by step: what the analytics flag, and where only a person decides.', ar: 'الحالة التدريبية خطوة بخطوة: ما تنبّه إليه التحليلات، والمواضع التي يقرر فيها الإنسان وحده.' },
+    ucLive: { en: 'Interactive demonstration', ar: 'عرض تفاعلي' },
+    openUseCase: { en: 'Open use case {n}', ar: 'افتح حالة الاستخدام {n}' },
+    limits: { en: 'Limits of this capability', ar: 'حدود هذه القدرة' },
+    simText: { en: 'Scripted on synthetic data to show how AI support would look and where a person makes each decision. No AI model, retrieval or external service runs in this phase.', ar: 'مُعدّة مسبقاً على بيانات افتراضية لتوضيح شكل دعم الذكاء الاصطناعي ومواضع القرار البشري، ولا يعمل في هذه المرحلة أي نموذج ذكاء اصطناعي أو استرجاع أو خدمة خارجية.' },
+    atStake: { en: 'At stake', ar: 'ما هو على المحك' },
+    colSource: { en: 'Source', ar: 'المصدر' },
+    colGives: { en: 'What it provides', ar: 'ما يقدمه' },
+    colHandling: { en: 'Handling', ar: 'طريقة التعامل' },
+    colUses: { en: 'Use cases', ar: 'حالات الاستخدام' },
+    today: { en: 'Today', ar: 'الوضع الحالي' },
+    target: { en: 'With decision support', ar: 'مع دعم القرار' },
+    measure: { en: 'Measure', ar: 'المؤشر' },
+    preconditions: { en: 'Preconditions', ar: 'المتطلبات المسبقة' },
+    risk: { en: 'Risk', ar: 'الخطر' },
+    safeguard: { en: 'Safeguard', ar: 'الضمانة' },
+    appliesTo: { en: 'Applies to', ar: 'ينطبق على' },
+    personalData: { en: 'Personal data', ar: 'بيانات شخصية' },
+    evidential: { en: 'Evidential', ar: 'دليل إثبات' },
+
+    // shared demonstration kit (demos/kit.js)
+    kitSector: { en: 'Sector {id}', ar: 'القطاع {id}' },
+    kitPlay: { en: 'Play', ar: 'تشغيل' },
+    kitPause: { en: 'Pause', ar: 'إيقاف مؤقت' }
+  };
+
+  return { version: 'FAIN_DOMAINS_V1', reviewed: '2026-12-06', ui: UI, tabs: TABS, blueprints: BLUEPRINTS, useCaseParts: USE_CASE_PARTS, kinds: KINDS, status: STATUS, domains: DOMAINS };
+});

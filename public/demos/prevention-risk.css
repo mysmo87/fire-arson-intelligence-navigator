@@ -1,0 +1,240 @@
+/* =====================================================================
+   DOMAIN 06, FIRE PREVENTION & RISK ASSESSMENT: styles for demos/prevention-risk.js (prefix pv-)
+   Builds on the shared demonstration classes in content.css (dm-*, kt-*, km-*, mx-*, cv-legend).
+   Violet (--ai) marks indications, gold (--human) the planner's and the inspector's decisions.
+   Risk bands: low steel, medium amber, high orange, very high red.
+   Maps and charts are laid out left to right in both languages.
+   ===================================================================== */
+.dm.pv{--pv-low:#7FA6C9;--pv-medium:#FFC266;--pv-high:#FF8A3D;--pv-vhigh:#FF5A4A}
+.pv .b-low{--pv-c:var(--pv-low);--pv-s:rgba(127,166,201,.12)}
+.pv .b-medium{--pv-c:var(--pv-medium);--pv-s:rgba(255,194,102,.12)}
+.pv .b-high{--pv-c:var(--pv-high);--pv-s:rgba(255,138,61,.13)}
+.pv .b-vhigh{--pv-c:var(--pv-vhigh);--pv-s:rgba(255,90,74,.15)}
+
+/* ------------------------------------------------------------ shared pieces */
+.pv .pv-scroll{position:relative;overflow-x:auto;max-width:100%}
+.pv .pv-id{font:700 .9rem/1.2 var(--f-mono);letter-spacing:.02em;color:var(--text)}
+.pv .pv-mono{font-family:var(--f-mono);font-size:.78rem;white-space:nowrap}
+.pv .kt-table td.mono{white-space:nowrap}
+.pv .pv-small{margin-top:.5rem;font-size:.76rem;line-height:1.5;color:var(--text-3)}
+.pv .pv-text{font-size:.8rem;line-height:1.55;color:var(--text-2)}
+.pv .pv-count{font-size:.78rem;font-weight:600;line-height:1.45;color:var(--text-2)}
+.pv .pv-hint{font-size:.74rem}
+.pv .pv-sum{margin-top:.55rem;font:600 .78rem/1.45 var(--f-mono);color:var(--text-2)}
+.pv .pv-flag{display:flex;gap:.45rem;margin-top:.55rem;padding:.5rem .6rem;border-radius:.45rem;font-size:.79rem;line-height:1.5;color:var(--text-2);border:1px dashed rgba(180,156,255,.45);background:rgba(180,156,255,.06)}
+.pv .pv-flag .ic{width:.95rem;height:.95rem;flex:none;margin-top:.15rem;color:var(--ai)}
+.pv .pv-stale{display:flex;gap:.4rem;margin:.5rem 0 .2rem;padding:.45rem .55rem;border-radius:.45rem;font-size:.78rem;line-height:1.45;color:var(--warn);border:1px solid rgba(255,194,102,.3);background:rgba(255,194,102,.05)}
+.pv .pv-stale .ic{width:.9rem;height:.9rem;flex:none;margin-top:.15rem}
+.pv .pv-kv{display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:.38rem 0;border-bottom:1px solid var(--line);font-size:.8rem;color:var(--text-2)}
+.pv .pv-kv:last-child{border-bottom:0}
+.pv .pv-kv>span:first-child{color:var(--text-3)}
+.pv .pv-kv>span:last-child{display:inline-flex;align-items:center;flex-wrap:wrap;justify-content:flex-end;gap:.35rem;text-align:end;color:var(--text)}
+.pv .pv-dec-body{display:flex;flex-direction:column;align-items:flex-start;gap:.5rem}
+.pv .pv-dec-body .dm-sub{margin-top:.15rem}
+.pv .pv-dec-body .dm-acts{margin-top:0}
+.pv .pv-dec-body .mx-note{margin-top:0}
+.pv .pv-dec-body .pv-kv{width:100%}
+
+/* score chip: number on the band colour, band name beside it */
+.pv .pv-score{display:inline-flex;align-items:center;gap:.4rem;padding:.2rem .5rem .2rem .22rem;border-radius:.5rem;border:1px solid var(--pv-c);background:var(--pv-s);white-space:nowrap}
+.pv .pv-score b{display:inline-grid;place-items:center;min-width:2rem;height:1.6rem;padding:0 .25rem;border-radius:.34rem;font:700 .92rem/1 var(--f-mono);color:#160A04;background:var(--pv-c)}
+.pv .pv-score small{font-size:.74rem;font-weight:650;color:var(--pv-c)}
+.pv .pv-score.sm b{min-width:1.7rem;height:1.3rem;font-size:.76rem}
+.pv .pv-score.sm small{font-size:.68rem}
+html[dir="rtl"] .pv .pv-score{padding:.2rem .22rem .2rem .5rem}
+.pv .kt-pill.pv-pill{text-transform:none;letter-spacing:0}
+.pv .pv-dotkey{display:inline-block;width:.6rem;height:.6rem;border-radius:50%;background:var(--pv-c);margin-inline-end:.45rem;vertical-align:middle}
+
+/* chips (filters, occupancy types, sectors) */
+.pv .pv-chips{display:flex;flex-wrap:wrap;gap:.35rem}
+.pv .pv-chip{padding:.3rem .65rem;border-radius:2rem;font-size:.76rem;font-weight:600;line-height:1.3;color:var(--text-3);border:1px solid var(--line-2);background:rgba(8,11,16,.5);cursor:pointer;transition:color .2s,border-color .2s,background .2s}
+.pv .pv-chip:hover{color:var(--text)}
+.pv .pv-chip.on{color:var(--text);border-color:rgba(180,156,255,.5);background:rgba(180,156,255,.16)}
+.pv .pv-chip.h.on{color:var(--human);border-color:var(--human);background:var(--human-soft)}
+.pv .pv-chip.sq{min-width:2.1rem;padding:.3rem .5rem;border-radius:.4rem;font-family:var(--f-mono);text-align:center}
+
+/* legend keys (inside .cv-legend) */
+.pv .cv-legend i.pv-lg{width:.7rem;height:.7rem;border:0;border-radius:50%;background:var(--pv-c)}
+.pv .cv-legend i.pv-lg-conf{width:.8rem;height:.8rem;border-radius:50%;border:1.5px dashed var(--warn);background:transparent}
+.pv .cv-legend i.pv-lg-scope,.pv .cv-legend i.pv-lg-week{width:.85rem;height:.85rem;border-radius:50%;border:1.5px solid var(--human);background:rgba(242,210,138,.16)}
+.pv .cv-legend i.pv-lg-dim{width:.7rem;height:.7rem;border:0;border-radius:50%;background:var(--text-3);opacity:.35}
+.pv .cv-legend i.pv-lg[class*="pv-k-"]{border-radius:.15rem;width:.8rem;height:.6rem;background:var(--pv-k)}
+
+/* ------------------------------------------------------------ the district map and its pins */
+.pv .pv-map .km,.pv .pv-mini .km{direction:ltr}
+.pv-pin{outline:none}
+.pv-pin[role=button]{cursor:pointer}
+.pv-pin .pv-hit{fill:transparent;stroke:none;pointer-events:all}
+.pv-pin .pv-dot{fill:var(--pv-c);stroke:#0B1017;stroke-width:1.5;transition:r .2s}
+.pv-pin .pv-conf{fill:none;stroke:var(--warn);stroke-width:1.4;stroke-dasharray:3 2.2}
+.pv-pin .pv-ring{fill:rgba(242,210,138,.12);stroke:var(--human);stroke-width:1.7}
+.pv-pin .pv-ring.week{fill:rgba(242,210,138,.16);stroke-width:1.9}
+.pv-pin.dim{opacity:.3}
+.pv-pin.dim .pv-ring{opacity:1}
+.pv-pin.sel .pv-dot{stroke:#fff;stroke-width:2.4}
+.pv-pin[role=button]:hover .pv-dot{stroke:var(--text);stroke-width:2}
+.pv-pin:focus-visible .pv-dot{stroke:#fff;stroke-width:3}
+.pv-pl{font:700 11.5px var(--f-mono);fill:var(--text);paint-order:stroke;stroke:#0B1017;stroke-width:3px;stroke-linejoin:round;pointer-events:none;direction:ltr}
+.pv-pin.sel .pv-pl{fill:#fff}
+.pv-zn{font:700 34px var(--f-mono);fill:var(--text-2);text-anchor:middle;paint-order:stroke;stroke:#0B1017;stroke-width:3px;direction:ltr}
+.pv-zn.on{fill:#fff}
+.pv-zsel{fill:none;stroke:#fff;stroke-width:4}
+.pv-pin.big .pv-pl{font-size:20px;stroke-width:4px}
+.pv-pin.big .pv-ring,.pv-pin.big .pv-conf{stroke-width:2.6}
+.pv-pin.big .pv-dot{stroke-width:2.2}
+.pv .pv-mini .km-zl{font-size:19px}
+.pv-hi .pv-mini .km-zl{fill:var(--text-2);paint-order:stroke;stroke:#0B1017;stroke-width:3px}
+
+/* ------------------------------------------------------------ 1. predictive risk map */
+.pv-rm .pv-thr{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem .8rem}
+.pv-rm .pv-thr .dm-sub{margin:0}
+.pv-rm .pv-thr input[type=range]{max-width:24rem}
+html[dir="rtl"] .pv-rm .pv-thr{flex-direction:row-reverse;justify-content:flex-end}
+.pv-rm .pv-stats .kt-stat span{line-height:1.35}
+.pv .pv-sel-top{display:flex;justify-content:space-between;align-items:flex-start;gap:.6rem;margin-bottom:.3rem}
+.pv .pv-sel-top>div{display:flex;flex-direction:column;gap:.15rem;min-width:0}
+.pv .pv-sel-top>div>span{font-size:.78rem;color:var(--text-3)}
+.pv .pv-cal th[scope=row]{white-space:nowrap}
+.pv .pv-cal td .kt-pill{margin-inline-start:.3rem}
+
+/* ------------------------------------------------------------ 2. building risk profile */
+.pv-pf .pv-pf-head{display:grid;grid-template-columns:minmax(0,1.2fr) auto auto;align-items:center;gap:.8rem 1.4rem;padding:.8rem .95rem;border-radius:var(--r-md);border:1px solid var(--line);background:rgba(8,11,16,.55)}
+.pv-pf .pv-pf-id{display:flex;flex-direction:column;gap:.2rem;min-width:0}
+.pv-pf .pv-pf-id .pv-id{font-size:1.3rem}
+.pv-pf .pv-pf-id span{font-size:.8rem;color:var(--text-3)}
+.pv-pf .pv-pf-score,.pv-pf .pv-pf-cat{display:flex;flex-direction:column;align-items:flex-start;gap:.3rem}
+.pv-pf .pv-pf-score>small,.pv-pf .pv-pf-cat>small{font-size:.64rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3)}
+.pv-pf .pv-pf-score em{font-size:.72rem;font-style:normal;color:var(--ai)}
+.pv .pv-cat{display:inline-flex;align-items:center;gap:.4rem;padding:.28rem .65rem;border-radius:.45rem;font-size:.82rem;font-weight:700;color:var(--human);border:1px solid var(--human);background:var(--human-soft)}
+.pv .pv-cat::before{content:'';width:.55rem;height:.55rem;border-radius:50%;background:var(--pv-c)}
+.pv .pv-k{display:block;margin-bottom:.1rem;font-size:.64rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text-3)}
+.pv .kt-list .pv-why{display:flex;gap:.4rem;padding:.35rem .5rem;border-radius:.4rem;background:rgba(180,156,255,.06)}
+.pv .kt-list .pv-why .ic{width:.9rem;height:.9rem;flex:none;margin-top:.15rem;color:var(--ai)}
+.pv .kt-list>li.done{opacity:1;border-color:rgba(242,210,138,.32)}
+.pv .pv-log{margin:0;padding-inline-start:1.2rem;display:flex;flex-direction:column;gap:.35rem;font-size:.78rem;line-height:1.45;color:var(--text-2)}
+.pv .pv-log li.over{color:var(--human)}
+.pv .pv-stale-row>*{background:rgba(255,194,102,.04)}
+.pv .pv-note{min-width:11rem;font-size:.76rem;line-height:1.45;color:var(--text-2)}
+
+/* ------------------------------------------------------------ 3. inspection prioritisation */
+.pv-in .pv-cap{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem .6rem}
+.pv-in .pv-cap .dm-sub{margin:0}
+.pv-in .pv-load{display:flex;align-items:baseline;gap:.45rem;font-size:.78rem;color:var(--text-3)}
+.pv-in .pv-load b{font:700 1.15rem/1 var(--f-mono);color:var(--text);direction:ltr;unicode-bidi:isolate}
+.pv-in .pv-load.over b{color:#FFB3A5}
+.pv-in .pv-week{min-width:38rem}
+.pv-in .pv-week td,.pv-in .pv-week th{vertical-align:top}
+.pv-in .pv-week th[scope=row] small{display:block;margin-top:.1rem;font-size:.7rem;font-weight:500;color:var(--text-3);white-space:nowrap}
+.pv-in .pv-week tbody th[scope=row]{font-weight:600}
+.pv-in .pv-removed>*{opacity:.5}
+.pv-in .pv-removed>.pv-act{opacity:1}
+.pv-in .pv-removed .pv-id{text-decoration:line-through}
+.pv-in .pv-added>*{background:rgba(242,210,138,.05)}
+.pv-in .pv-why-row>td{padding-top:.1rem;background:rgba(242,210,138,.05)}
+.pv-in .pv-why-row .dm-sub{display:block;margin:.1rem 0 0;color:var(--human)}
+.pv-in .pv-rs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.15rem;min-width:11rem;font-size:.74rem;line-height:1.35;color:var(--text-2)}
+.pv-in .pv-rs li{position:relative;padding-inline-start:.65rem}
+.pv-in .pv-rs li::before{content:'';position:absolute;inset-inline-start:0;top:.45em;width:.28rem;height:.28rem;border-radius:50%;background:var(--ai)}
+.pv-in .pv-rs li.h{color:var(--human)}
+.pv-in .pv-rs li.h::before{background:var(--human)}
+.pv-in .pv-act{min-width:7rem}
+.pv-in .pv-act .btn{margin-top:.15rem}
+.pv-in .pv-reason{display:block;margin:.25rem 0 .1rem;font-size:.72rem;line-height:1.35;color:var(--human)}
+.pv-in .pv-need{display:block;margin:.25rem 0 .1rem;font-size:.72rem;color:var(--warn)}
+.pv-in .pv-due .pv-mono{display:block;margin-bottom:.2rem}
+.pv-in .pv-pool{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.35rem}
+.pv-in .pv-poolbox .pv-pool{max-height:21rem;overflow-y:auto;padding-inline-end:.25rem}
+.pv-in .pv-pool li{display:grid;grid-template-columns:minmax(8rem,1fr) auto minmax(0,1.3fr) auto;align-items:center;gap:.6rem;padding:.4rem .55rem;border-radius:.45rem;border:1px solid var(--line);background:rgba(160,190,220,.02)}
+.pv-in .pv-pool-id{display:flex;flex-direction:column;gap:.1rem;min-width:0}
+.pv-in .pv-pool-id small{font-size:.7rem;color:var(--text-3)}
+.pv-in .pv-pool-tags{display:flex;flex-wrap:wrap;gap:.3rem}
+.pv-in .pv-checks b{align-items:center}
+.pv-in .pv-checks b>span:last-child{flex:1;min-width:0}
+.pv-in .pv-mini{margin-bottom:.55rem}
+
+/* ------------------------------------------------------------ 4. historical incident patterns */
+.pv-hi .pv-heat .kt-heat{min-width:36rem;font-size:.72rem}
+.pv-hi .pv-heat .kt-heat tbody th{width:1%;font-size:.74rem}
+.pv-hi .kt-cell.pv-hl{border-color:var(--ai);box-shadow:0 0 0 1px var(--ai)}
+.pv-hi .kt-cell.sel.pv-hl{border-color:#fff}
+.pv-hi .pv-cols .kt-cols{max-height:15rem}
+.pv .pv-k-cooking{--pv-k:#FF8A3D}.pv .pv-k-electrical{--pv-k:#FFD166}.pv .pv-k-smoking{--pv-k:#C9A27F}.pv .pv-k-deliberate{--pv-k:#FF5A7A}
+.pv .pv-k-hotworks{--pv-k:#8FD0C4}.pv .pv-k-vehicle{--pv-k:#7FA6C9}.pv .pv-k-other{--pv-k:#6B7889}
+.pv .kt-col[class*="pv-k-"]{fill:var(--pv-k)}
+.pv .kt-col.pv-fade{opacity:.3}
+.pv-hi .pv-trend{margin-top:.45rem;font-size:.8rem;line-height:1.5;color:var(--text-2)}
+.pv-hi .pv-cell-top{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.3rem .6rem;margin-bottom:.55rem}
+.pv-hi .pv-cell-top b{font-size:.92rem}
+.pv-hi .pv-cell-top span{font-size:.76rem;color:var(--text-3)}
+.pv-hi .kt-stats{grid-template-columns:repeat(auto-fit,minmax(4.6rem,1fr));gap:.45rem}
+.pv-hi .kt-stat{padding:.5rem .6rem}
+.pv-hi .kt-stat b{font-size:1.1rem}
+.pv-hi .kt-list>li.sel{border-color:rgba(180,156,255,.6)}
+.pv-hi .pv-themes{list-style:none;margin:.55rem 0 .5rem;padding:0;display:flex;flex-direction:column;gap:.45rem}
+.pv-hi .pv-themes>li{border-radius:.55rem;border:1px solid var(--line);background:rgba(160,190,220,.02)}
+.pv-hi .pv-themes>li.on{border-color:rgba(242,210,138,.5);background:rgba(242,210,138,.05)}
+.pv-hi .pv-theme{display:flex;align-items:center;gap:.55rem;width:100%;padding:.55rem .65rem;font-size:.84rem;font-weight:600;line-height:1.35;color:var(--text-2);text-align:start;background:none;border:0;cursor:pointer}
+.pv-hi .pv-theme i{display:inline-grid;place-items:center;flex:none;width:1.1rem;height:1.1rem;border-radius:.3rem;border:1.5px solid var(--line-2)}
+.pv-hi .pv-theme i .ic{width:.8rem;height:.8rem}
+.pv-hi .pv-theme[aria-pressed=true]{color:var(--human)}
+.pv-hi .pv-theme[aria-pressed=true] i{border-color:var(--human);background:var(--human);color:#1A1405}
+.pv-hi .pv-theme:disabled{opacity:.45;cursor:not-allowed}
+.pv-hi .pv-areas{padding:0 .65rem .65rem}
+.pv-hi .pv-areas .dm-sub{display:block;margin:0 0 .35rem}
+.pv-hi .pv-base{margin-top:.5rem;font-size:.76rem;line-height:1.45;color:var(--human)}
+
+/* ------------------------------------------------------------ decision record (kit recordLock)
+   The banner, the reopening panel and the change record; the same rules as in insurance-fraud.css. */
+.pv-lk{display:flex;flex-direction:column;gap:.6rem;min-width:0}
+.pv-lk .kt-lk-banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem .75rem;padding:.7rem .85rem;border-radius:var(--r-md);border:1px solid var(--human);background:var(--human-soft)}
+.pv-lk .kt-lk-banner p{display:flex;flex-direction:column;gap:.25rem;flex:1 1 12rem;min-width:0}
+.pv-lk .kt-lk-tag{display:inline-flex;align-items:center;gap:.35rem;font-size:.64rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--human)}
+.pv-lk .kt-lk-tag .ic{width:.85rem;height:.85rem;flex:none}
+.pv-lk .kt-lk-banner b{font-size:.84rem;font-weight:650;line-height:1.4;color:var(--text);overflow-wrap:anywhere}
+.pv-lk .kt-lk-panel{display:flex;flex-direction:column;gap:.55rem;padding:.8rem .9rem;border-radius:var(--r-md);border:1px dashed rgba(242,210,138,.55);background:rgba(8,11,16,.7)}
+.pv-lk .kt-lk-panel h6{display:flex;align-items:center;gap:.4rem;margin:0;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--human)}
+.pv-lk .kt-lk-panel h6 .ic{width:.95rem;height:.95rem;flex:none}
+.pv-lk .kt-lk-sup{font-size:.78rem;line-height:1.5;color:var(--text-2)}
+.pv-lk .kt-lk-panel .mx-field textarea{min-height:3rem}
+.pv-lk .kt-lk-acts{display:flex;flex-wrap:wrap;gap:.45rem}
+.pv-lk .kt-lk-need{font-size:.74rem;line-height:1.4;color:var(--text-3)}
+.pv-lk .kt-lk-need[hidden]{display:none}
+.pv-lk .kt-lk-log{padding:.75rem .85rem;border-radius:var(--r-md);border:1px solid var(--line);background:rgba(8,11,16,.55)}
+.pv-lk .kt-lk-log h6{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin:0 0 .5rem;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--text-3)}
+.pv-lk .kt-lk-log h6>span{display:inline-flex;align-items:center;gap:.4rem;min-width:0}
+.pv-lk .kt-lk-log h6 .ic{width:.9rem;height:.9rem;flex:none}
+.pv-lk .kt-lk-log h6 small{font:700 .72rem/1 var(--f-mono);letter-spacing:0;color:var(--human)}
+.pv-lk .kt-lk-log ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.4rem}
+.pv-lk .kt-lk-log ol>li{padding:.45rem .6rem;border-radius:.35rem;border-inline-start:2px solid var(--human);background:rgba(242,210,138,.04)}
+.pv-lk .kt-lk-log ol>li.kt-lk-o{border-inline-start-color:var(--line-2);background:rgba(160,190,220,.04)}
+.pv-lk .kt-lk-log ol>li:focus-visible{outline:2px solid var(--human);outline-offset:2px}
+.pv-lk .kt-lk-log li b{display:flex;align-items:flex-start;gap:.35rem;font-size:.78rem;font-weight:650;line-height:1.4;color:var(--text)}
+.pv-lk .kt-lk-log li b .ic{width:.85rem;height:.85rem;flex:none;margin-top:.12rem;color:var(--human)}
+.pv-lk .kt-lk-log li.kt-lk-o b .ic{color:var(--text-3)}
+.pv-lk .kt-lk-log li p,.pv-lk .kt-lk-log li ul{margin:.25rem 0 0;font-size:.76rem;line-height:1.45;color:var(--text-2);overflow-wrap:anywhere}
+.pv-lk .kt-lk-log li ul{padding-inline-start:1.1rem}
+.pv-lk .kt-lk-empty,.pv-lk .kt-lk-note{font-size:.76rem;line-height:1.45;color:var(--text-3)}
+.pv-lk .kt-lk-note{margin-top:.5rem}
+/* locked decision controls: read-only, still readable; the person's choices keep their highlight */
+.pv-lk-on .kt-locked{cursor:not-allowed}
+.pv-lk-on .kt-locked:disabled{opacity:.5}
+.pv-lk-on .kt-locked:disabled.on,.pv-lk-on .kt-locked:disabled[aria-pressed="true"],.pv-lk-on textarea.kt-locked:disabled,.pv-lk-on input.kt-locked:disabled:checked{opacity:.9}
+html[lang="ar"] .pv-lk .kt-lk-tag,html[lang="ar"] .pv-lk h6{letter-spacing:0}
+
+/* ------------------------------------------------------------ Arabic */
+html[lang="ar"] .pv .pv-sum{font-family:var(--f-ar);letter-spacing:0}
+html[lang="ar"] .pv .pv-k,html[lang="ar"] .pv-pf .pv-pf-score>small,html[lang="ar"] .pv-pf .pv-pf-cat>small{letter-spacing:0}
+html[lang="ar"] .pv .pv-score small{letter-spacing:0}
+
+/* ------------------------------------------------------------ responsive */
+@media (max-width:760px){
+  .pv-pf .pv-pf-head{grid-template-columns:1fr 1fr}
+  .pv-pf .pv-pf-id{grid-column:1/-1}
+  .pv .pv-k{display:block;min-width:0;margin-bottom:.1rem}
+  .pv-in .pv-pool li{grid-template-columns:minmax(0,1fr) auto auto}
+  .pv-in .pv-pool-tags{grid-column:1/-1;grid-row:2}
+  .pv-in .pv-pool li .pv-score{grid-column:2;grid-row:1}
+  .pv-in .pv-pool li .btn{grid-column:3;grid-row:1}
+  .pv-rm .pv-thr input[type=range]{max-width:none}
+  .pv .pv-sel-top{flex-wrap:wrap}
+}

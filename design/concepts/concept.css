@@ -1,0 +1,98 @@
+/* Visual concepts for review: shared board layout and the proposed visual language.
+   Not part of the application. Each board shows one proposed screen at 75% inside a
+   1920 x 1080 review board with numbered notes; open a board with ?bare to see the screen
+   alone at full size. */
+@font-face{font-family:"Inter Variable";font-weight:100 900;src:url(../../public/fonts/inter-latin-opsz-normal.woff2) format("woff2-variations")}
+@font-face{font-family:"Inter Variable";font-weight:100 900;src:url(../../public/fonts/inter-latin-ext-opsz-normal.woff2) format("woff2-variations");unicode-range:U+0100-02BA,U+1E00-1EFF,U+2020,U+20A0-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:400;src:url(../../public/fonts/plex-arabic-400.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:600;src:url(../../public/fonts/plex-arabic-600.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:700;src:url(../../public/fonts/plex-arabic-700.woff2) format("woff2")}
+
+:root{
+  /* the current tokens, kept: the refinement deepens the base and quietens the surfaces */
+  --ink:#06090D; --bg0:#080B10; --bg1:#0C1117; --bg2:#111820;
+  --surface:rgba(18,25,34,.72); --surface-solid:#111820; --surface-2:#0B1016;
+  --line:rgba(160,190,220,.10); --line-2:rgba(160,190,220,.22); --line-3:rgba(160,190,220,.38);
+  --text:#ECF0F4; --text-2:#B4BFCB; --text-3:#7C8997; --text-4:#56626F;
+  --accent:#FF8A3D; --accent-600:#E06F25; --accent-400:#FFA566; --accent-soft:rgba(255,138,61,.10);
+  --steel:#7FA6C9; --steel-soft:rgba(127,166,201,.14);
+  --ai:#B49CFF; --ai-soft:rgba(180,156,255,.12);
+  --human:#F2D28A; --human-soft:rgba(242,210,138,.12);
+  --ok:#6FD3A0; --ok-soft:rgba(111,211,160,.12); --warn:#FFC266; --risk:#FF6B5A;
+  --f:"Inter Variable","Inter",system-ui,sans-serif; --f-ar:"IBM Plex Sans Arabic",sans-serif;
+  --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:#05070A;color:var(--text);font-family:var(--f);-webkit-font-smoothing:antialiased}
+svg{display:block}
+.ic{width:1.15em;height:1.15em;flex:none;display:inline-block;vertical-align:middle}
+
+/* ------------------------------------------------------------ review board */
+.board{position:relative;width:1920px;height:1080px;overflow:hidden;background:
+  radial-gradient(1200px 700px at 10% -10%,rgba(127,166,201,.06),transparent 60%),#05070A}
+.bd-head{position:absolute;inset:0 0 auto 0;height:96px;padding:0 48px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.bd-kick{font:600 12px/1 var(--f);letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
+.bd-title{font:650 30px/1.15 var(--f);letter-spacing:-.015em;margin-top:9px}
+.bd-meta{display:flex;gap:10px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid var(--line-2);border-radius:999px;font:600 11px/1 var(--f);letter-spacing:.14em;text-transform:uppercase;color:var(--text-2)}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--human)}
+.pill.ember{border-color:rgba(255,138,61,.45);color:var(--accent-400)}
+.pill.ember i{background:var(--accent)}
+.frame{position:absolute;left:48px;top:120px;width:1440px;height:810px;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px var(--line-2),0 30px 80px rgba(0,0,0,.55)}
+.screen{position:absolute;left:0;top:0;width:1920px;height:1080px;transform:scale(.75);transform-origin:0 0;overflow:hidden;background:var(--bg0)}
+.notes{position:absolute;left:1520px;top:120px;width:352px;height:810px;display:flex;flex-direction:column;gap:14px}
+.notes h4{margin:0 0 2px;font:600 11px/1 var(--f);letter-spacing:.2em;text-transform:uppercase;color:var(--text-3)}
+.note{display:grid;grid-template-columns:26px 1fr;gap:12px;align-items:start}
+.note b{display:block;font:600 15px/1.3 var(--f);margin-bottom:3px}
+.note p{margin:0;font:400 13.5px/1.45 var(--f);color:var(--text-2)}
+.n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--human);color:#1A1406;font:700 13px/1 var(--f)}
+.mk{position:absolute;z-index:30;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--human);color:#1A1406;font:700 17px/1 var(--f);box-shadow:0 0 0 5px rgba(5,7,10,.65)}
+.strip{position:absolute;left:48px;right:48px;top:950px;bottom:28px;display:flex;gap:16px;align-items:stretch}
+.strip .cap{width:180px;flex:none;font:600 11px/1.5 var(--f);letter-spacing:.18em;text-transform:uppercase;color:var(--text-3);padding-top:6px}
+.keep{margin-top:auto;padding:14px 16px;border:1px dashed var(--line-2);border-radius:10px;font:400 12.5px/1.5 var(--f);color:var(--text-3)}
+.keep b{color:var(--text-2);font-weight:600}
+
+/* bare mode: the proposed screen alone, at 1:1 */
+body.bare .board{background:var(--bg0)}
+body.bare .bd-head,body.bare .notes,body.bare .strip,body.bare .mk{display:none}
+body.bare .frame{left:0;top:0;width:1920px;height:1080px;border-radius:0;box-shadow:none}
+body.bare .screen{transform:none}
+
+/* ------------------------------------------------------------ proposed application chrome */
+.notice{height:34px;display:flex;align-items:center;gap:18px;white-space:nowrap;padding:0 28px;border-bottom:1px solid var(--line);font:600 11px/1 var(--f);letter-spacing:.16em;text-transform:uppercase;color:var(--text-3);background:rgba(5,7,10,.6)}
+.notice .tr{display:inline-flex;align-items:center;gap:7px;color:var(--accent-400)}
+.notice .tr i{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.notice .sep{width:3px;height:3px;border-radius:50%;background:var(--text-4)}
+.notice .sig{margin-inline-start:auto;color:var(--human);letter-spacing:.12em}
+.top{height:76px;display:flex;align-items:center;padding:0 44px;gap:40px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:14px}
+.brand .mark{width:38px;height:38px}
+.brand b{display:block;font:650 17px/1.1 var(--f)}
+.brand span{display:block;font:450 13px/1.2 var(--f);color:var(--text-3)}
+.nav{display:flex;gap:34px;margin-inline-start:28px}
+.nav a{font:500 16px/1 var(--f);color:var(--text-2);padding:28px 0;position:relative}
+.nav a.on{color:var(--text)}
+.nav a.on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--accent)}
+.top .r{margin-inline-start:auto;display:flex;align-items:center;gap:14px}
+.ghost{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border:1px solid var(--line-2);border-radius:10px;font:500 14px/1 var(--f);color:var(--text-2)}
+.clock{font:600 22px/1 var(--f);font-variant-numeric:tabular-nums;color:var(--text);margin-inline-end:6px}
+.clock small{font-size:12px;color:var(--text-3);margin-inline-start:4px}
+
+/* tags and labels: unchanged meaning, quieter form */
+.tag{display:inline-flex;align-items:center;gap:7px;padding:5px 9px;border-radius:6px;font:600 10.5px/1 var(--f);letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line-2);color:var(--text-2)}
+.tag i{width:6px;height:6px;border-radius:50%;background:currentColor}
+.tag.ai{color:var(--ai);border-color:rgba(180,156,255,.35);background:var(--ai-soft)}
+.tag.hu{color:var(--human);border-color:rgba(242,210,138,.35);background:var(--human-soft)}
+.tag.hu i{border-radius:1px;transform:rotate(45deg);width:6px;height:6px}
+.tag.syn{color:var(--steel);border-color:rgba(127,166,201,.3)}
+.tag.sim{color:var(--text-2);border-style:dashed}
+.tag.ok{color:var(--ok);border-color:rgba(111,211,160,.35);background:var(--ok-soft)}
+
+.btn{display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 24px;border-radius:12px;font:600 17px/1 var(--f)}
+.btn.primary{background:var(--accent);color:#170A02}
+.btn.line{border:1px solid var(--line-3);color:var(--text)}
+.kick{font:600 13px/1 var(--f);letter-spacing:.24em;text-transform:uppercase;color:var(--accent)}
+.mono{font-family:var(--mono)}
+.muted{color:var(--text-3)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.ar{font-family:var(--f-ar)}

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Concept 02 · Domain navigation</title>
+<link rel="stylesheet" href="concept.css">
+<style>
+.dn{position:absolute;inset:0;background:linear-gradient(180deg,#070A0E,#0A0F15)}
+.dn-head{position:absolute;left:64px;right:64px;top:140px;display:flex;align-items:flex-end;justify-content:space-between}
+.dn-head h2{margin:14px 0 0;font:300 52px/1.05 var(--f);letter-spacing:-.03em}
+.dn-head h2 b{font-weight:700}
+.stats{display:flex;gap:34px}
+.stats div{font:400 14px/1.3 var(--f);color:var(--text-3)}
+.stats b{display:block;font:650 34px/1 var(--f);color:var(--text);letter-spacing:-.02em;margin-bottom:6px}
+.map{position:absolute;left:64px;top:282px;width:1160px;height:760px;border:1px solid var(--line);border-radius:16px;background:#080C11;overflow:hidden}
+.map svg{position:absolute;left:0;top:0;width:100%;height:100%}
+.legend{position:absolute;left:22px;bottom:18px;display:flex;gap:20px;font:500 13px/1 var(--f);color:var(--text-3)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:8px;vertical-align:-1px}
+.zoom{position:absolute;right:18px;top:18px;display:flex;gap:8px}
+.zoom span{display:inline-flex;align-items:center;height:34px;padding:0 12px;border:1px solid var(--line-2);border-radius:8px;background:rgba(8,12,17,.85);font:500 13px/1 var(--f);color:var(--text-2)}
+.list{position:absolute;left:1252px;right:64px;top:282px;height:760px;display:flex;flex-direction:column;gap:8px}
+.row{display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:6px;height:72px;padding:0 20px;border:1px solid var(--line);border-radius:12px;background:rgba(17,24,32,.55)}
+.row .num{font:600 15px/1 var(--mono);color:var(--text-4)}
+.row b{font:600 18px/1.2 var(--f);color:var(--text-2)}
+.row small{display:block;font:500 13px/1.3 var(--mono);color:var(--text-4);margin-top:4px}
+.row .go{font:500 13px/1 var(--f);color:var(--text-4)}
+.row.on{height:auto;padding:22px 22px 24px;border-color:rgba(255,138,61,.5);background:linear-gradient(180deg,rgba(255,138,61,.07),rgba(17,24,32,.75) 40%)}
+.row.on .num{color:var(--accent-400);align-self:start;padding-top:4px}
+.row.on b{font-size:24px;color:var(--text)}
+.row.on .body{grid-column:2 / 4}
+.row.on .tagline{margin:6px 0 0;font:400 16px/1.45 var(--f);color:var(--text-2)}
+.ucs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.ucs span{display:flex;align-items:center;gap:10px;height:44px;padding:0 12px;border:1px solid var(--line-2);border-radius:9px;font:500 14px/1.2 var(--f);color:var(--text)}
+.ucs span .ic{color:var(--accent-400)}
+.who{display:flex;align-items:center;gap:10px;margin-top:14px;font:500 13.5px/1.3 var(--f);color:var(--text-2)}
+.enter{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
+.enter .btn{height:46px;font-size:15px}
+</style></head>
+<body>
+<div class="board">
+  <header class="bd-head">
+    <div><div class="bd-kick">Visual &amp; experience refinement · concept 02 of 08</div><div class="bd-title">Domain navigation: one district, seven ways to investigate it</div></div>
+    <div class="bd-meta"><span class="pill ember"><i></i>Proposal for approval</span><span class="pill">Not implemented</span></div>
+  </header>
+  <div class="frame"><div class="screen"><div class="dn">
+    <div class="notice"><span class="tr"><i></i>Training</span><span>Synthetic, sanitised data</span><span class="sep"></span><span>AI is simulated in this phase</span><span class="sep"></span><span>AI outputs are indications for human review, not findings</span><span class="sig">AI informs. People decide.</span></div>
+    <div class="top"><div class="brand"><span data-emblem></span><div><b>Fire &amp; Arson</b><span>Intelligence Navigator</span></div></div>
+      <nav class="nav"><a>Home</a><a class="on">Domains</a><a>Lifecycle</a><a>Responsible AI</a></nav>
+      <div class="r"><span class="clock">23:48<small>Dubai</small></span><span class="ghost">العربية</span><span class="ghost" data-ic="expandScreen"></span></div></div>
+    <div class="dn-head">
+      <div><div class="kick">Investigation domains</div><h2>One district. <b>Seven ways to investigate it.</b></h2></div>
+      <div class="stats"><div><b>7</b>domains</div><div><b>7</b>synthetic cases</div><div><b>29</b>interactive simulations</div></div>
+    </div>
+    <div class="map"><svg id="map" viewBox="-20 -20 1040 660" preserveAspectRatio="xMidYMid meet"></svg>
+      <div class="zoom"><span>Training district · synthetic</span><span>12 km × 7.4 km</span></div>
+      <div class="legend"><span><i style="background:var(--accent)"></i>Selected domain's case</span><span><i style="background:rgba(236,240,244,.55)"></i>Other cases</span><span><i style="background:transparent;border:1.5px solid #7FA6C9;border-radius:3px"></i>Fire station</span></div>
+    </div>
+    <div class="list" id="list"></div>
+  </div></div></div>
+
+  <span class="mk" style="left:300px;top:322px">1</span>
+  <span class="mk" style="left:560px;top:640px">2</span>
+  <span class="mk" style="left:1000px;top:342px">3</span>
+  <span class="mk" style="left:1430px;top:560px">4</span>
+  <span class="mk" style="left:735px;top:520px">5</span>
+
+  <aside class="notes">
+    <h4>What changes</h4>
+    <div class="note"><span class="n">1</span><div><b>One world, seven cases</b><p>The cases already sit in the shared training district (FI-2291, SR-0310, DF-0412, CL-7730, RP-2027). Navigation starts from that world, not from a grid of cards.</p></div></div>
+    <div class="note"><span class="n">2</span><div><b>Select a domain, its case comes forward</b><p>The other cases recede and the map eases towards the case (400 ms, once). Here: the twelve SR-0310 incidents in Sectors C and D.</p></div></div>
+    <div class="note"><span class="n">3</span><div><b>Labels that read on a stage</b><p>Fewer, larger labels with a halo; only the selected case is labelled. Stations and roads stay quiet.</p></div></div>
+    <div class="note"><span class="n">4</span><div><b>The list is the index</b><p>Number, domain, case and four simulations. The open row shows the use cases and who decides, with one action: enter the domain.</p></div></div>
+    <div class="note"><span class="n">5</span><div><b>Placements to confirm</b><p>FC-0147 (Unit 3B) has no district position yet. It is shown dashed in Sector B and linked to CF-0147, pending content approval.</p></div></div>
+    <div class="keep"><b>Kept:</b> the seven domains, their order, numbering, cases and the route into each domain. <b>Phone:</b> the list becomes the page, and each row opens to a small map of its case.</div>
+  </aside>
+  <div class="strip"><div class="cap">Selected domain<br><span style="color:var(--text-4);letter-spacing:.1em">one at a time, by click, key or touch</span></div>
+    <div style="flex:1;display:flex;gap:10px;align-items:center" id="chips"></div></div>
+</div>
+<script src="../../public/cases/district.js"></script>
+<script src="../../public/cases/sr-0310.js"></script>
+<script src="../../public/cases/rp-2027.js"></script>
+<script src="concept.js"></script>
+<script>
+const DOM = [
+  ['01', 'Firefighting & Emergency Response', 'FI-2291 · warehouse fire', 'siren'],
+  ['02', 'Fire Origin & Cause Investigation', 'FC-0147 · apartment fire', 'origin'],
+  ['03', 'Arson & Criminal Intelligence', 'SR-0310 · series of 12 small fires', 'network'],
+  ['04', 'Digital & Forensic Intelligence', 'DF-0412 · car park vehicle fire', 'camera'],
+  ['05', 'Insurance & Financial Fraud Investigation', 'CL-7730 · fire claim, unit G-14', 'ledger'],
+  ['06', 'Fire Prevention & Risk Assessment', 'RP-2027 · 44 premises', 'building'],
+  ['07', 'AI & Agentic Investigation', 'CF-0147 · case file of FC-0147', 'doc']
+];
+const ON = 2;
+const SHORT = ['Response', 'Origin and cause', 'Intelligence', 'Digital', 'Fraud', 'Prevention', 'Agentic'];
+document.getElementById('list').innerHTML = DOM.map((d, i) => i === ON
+  ? `<div class="row on"><span class="num">${d[0]}</span><div class="body"><b>${d[1]}</b><p class="tagline">Connecting incidents into intelligence. Twelve small deliberate fires over six weeks: are they a series?</p>
+      <div class="ucs"><span>${CX.icon('target')}Cross-case linkage</span><span>${CX.icon('network')}Relationships and networks</span><span>${CX.icon('map')}Geographic and temporal patterns</span><span>${CX.icon('shield')}Intelligence integration</span></div>
+      <div class="who"><span class="tag hu"><i></i>Analyst decides</span><span class="tag sim">4 simulations</span><span class="muted mono" style="font-size:13px">SR-0310</span></div>
+      <div class="enter"><span class="muted" style="font:500 13.5px var(--f)">Leads at: correlation · supports: review</span><span class="btn primary">Enter domain ${CX.icon('arrow')}</span></div></div></div>`
+  : `<div class="row"><span class="num">${d[0]}</span><div><b>${d[1]}</b><small>${d[2]}</small></div><span class="go">${CX.icon('arrow')}</span></div>`).join('');
+
+/* the map: district, then each case; the selected one forward */
+const S = window.FAIN_CASES || {}, sr = (window.FAIN_CASE_SR0310 || null);
+function cases() { const c = {}; for (const k in (window.FAIN_CASES || {})) c[k] = window.FAIN_CASES[k]; return c; }
+const srInc = (window.FAIN_CASES && window.FAIN_CASES['sr-0310'] || {}).incidents || [];
+const rpB = (window.FAIN_CASES && window.FAIN_CASES['rp-2027'] || {}).buildings || [];
+const pin = (x, y, num, on, label, sub, dashed) => `<g transform="translate(${x} ${y})" opacity="${on ? 1 : .8}">
+  <circle r="${on ? 15 : 12}" fill="${on ? '#FF8A3D' : '#0C1117'}" stroke="${on ? '#FF8A3D' : 'rgba(236,240,244,.6)'}" stroke-width="1.6" ${dashed ? 'stroke-dasharray="3 3"' : ''}/>
+  <text y="4.5" text-anchor="middle" font-size="12" font-weight="700" fill="${on ? '#170A02' : 'rgba(236,240,244,.85)'}" font-family="ui-monospace,Menlo,monospace">${num}</text>
+  ${label ? CX.halo(20, 5, label, { size: 15, fill: on ? '#ECF0F4' : 'rgba(180,191,203,.75)', w: on ? 650 : 500 }) : ''}
+  ${sub ? CX.halo(20, 24, sub, { size: 12.5, fill: '#7C8997', w: 500 }) : ''}</g>`;
+let m = CX.district({ dim: true });
+m += rpB.map(b => `<rect x="${b.x - 3}" y="${b.y - 3}" width="6" height="6" rx="1" fill="rgba(236,240,244,.22)"/>`).join('');
+/* SR-0310: the selected case; a soft hull and every incident, labelled by date only on the latest */
+if (srInc.length) {
+  const xs = srInc.map(i => i.x), ys = srInc.map(i => i.y);
+  m += `<ellipse cx="${(Math.min(...xs) + Math.max(...xs)) / 2 - 20}" cy="${(Math.min(...ys) + Math.max(...ys)) / 2}" rx="${(Math.max(...xs) - Math.min(...xs)) / 2 + 20}" ry="${(Math.max(...ys) - Math.min(...ys)) / 2 + 34}" fill="rgba(255,138,61,.06)" stroke="rgba(255,138,61,.45)" stroke-dasharray="5 6"/>`;
+  m += srInc.map(i => `<circle cx="${i.x}" cy="${i.y}" r="6.5" fill="#FF8A3D" stroke="#080C11" stroke-width="2"/>`).join('');
+  m += CX.halo(34, 452, 'SR-0310 · 12 incidents, Sectors C and D', { size: 18, w: 650 });
+  m += CX.halo(34, 476, '10 September to 22 October 2026 · evenings', { size: 14, fill: '#B4BFCB', w: 500 });
+  m += `<path d="M150 430 L 160 402" stroke="rgba(255,138,61,.55)"/>`;
+}
+m += pin(884, 552, '01', false, 'FI-2291', 'Warehouse fire');
+m += pin(470, 120, '02', false, 'FC-0147', 'Placement to confirm', true);
+m += `<path d="M482 128 Q 540 150 548 160" fill="none" stroke="rgba(236,240,244,.35)" stroke-dasharray="3 4"/>` + pin(560, 166, '07', false, '', '');
+m += pin(690, 300, '04', false, 'DF-0412', 'Car park MP-5');
+m += pin(560, 478, '05', false, 'CL-7730', 'Unit G-14');
+m += pin(150, 70, '06', false, 'RP-2027', '44 premises');
+document.getElementById('map').innerHTML = m;
+document.getElementById('chips').innerHTML = DOM.map((d, i) => `<span class="tag ${i === ON ? '' : 'sim'}" style="height:44px;padding:0 16px;font-size:12px;${i === ON ? 'border-color:rgba(255,138,61,.6);color:#FFA566;background:rgba(255,138,61,.08)' : ''}">${d[0]} · ${SHORT[i]}</span>`).join('') + `<span class="muted" style="margin-inline-start:auto;font:500 13px var(--f)">Keys 1 to 7 select a domain on the stage · Enter opens it</span>`;
+CX.boot();
+</script>
+</body></html>

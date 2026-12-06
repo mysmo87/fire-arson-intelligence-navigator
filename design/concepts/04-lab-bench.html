@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Concept 04 · The lab bench</title>
+<link rel="stylesheet" href="concept.css">
+<style>
+.lb{position:absolute;inset:0;background:linear-gradient(180deg,#070A0E,#0A0F15)}
+.lb-head{position:absolute;left:64px;right:64px;top:128px;height:64px;display:flex;align-items:center;gap:18px}
+.lb-head h2{margin:0;font:650 30px/1.1 var(--f);letter-spacing:-.02em}
+.lb-head .crumb{font:500 14px/1 var(--f);color:var(--text-3)}
+.steps{margin-inline-start:auto;display:flex;align-items:center;gap:8px}
+.steps span{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);font:500 14px/1 var(--f);color:var(--text-3)}
+.steps span b{font:600 12px/1 var(--mono)}
+.steps span.done{color:var(--ok);border-color:rgba(111,211,160,.35)}
+.steps span.on{color:var(--text);border-color:rgba(255,138,61,.55);background:rgba(255,138,61,.08)}
+.steps i{width:22px;height:1px;background:var(--line-2)}
+.col{position:absolute;top:214px;bottom:40px;border:1px solid var(--line);border-radius:16px;background:rgba(17,24,32,.55);padding:22px}
+.col h5{margin:0 0 14px;display:flex;align-items:center;gap:10px;font:600 12px/1 var(--f);letter-spacing:.18em;text-transform:uppercase;color:var(--text-3)}
+.col h5 .tag{margin-inline-start:auto;letter-spacing:.1em}
+.c1{left:64px;width:400px}.c2{left:484px;width:860px}.c3{left:1364px;right:64px}
+.auth{padding:16px;border:1px solid var(--line-2);border-radius:12px;background:#0B1016}
+.auth .id{display:flex;justify-content:space-between;align-items:center;font:600 18px/1 var(--mono)}
+.auth .id small{font:500 13px/1 var(--f);color:var(--ok);display:inline-flex;align-items:center;gap:6px}
+.win{margin-top:16px;height:34px;position:relative;border-radius:6px;background:repeating-linear-gradient(135deg,rgba(160,190,220,.06) 0 6px,transparent 6px 12px)}
+.win b{position:absolute;left:24%;right:30%;top:0;bottom:0;border:1px solid rgba(127,166,201,.6);border-radius:6px;background:rgba(127,166,201,.12)}
+.win span{position:absolute;top:42px;font:500 12px/1 var(--mono);color:var(--text-3)}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:52px}
+.cats div{display:flex;align-items:center;gap:10px;height:44px;padding:0 12px;border:1px solid var(--line);border-radius:9px;font:500 14px/1.2 var(--f);color:var(--text-2)}
+.cats div b{margin-inline-start:auto;font:650 18px/1 var(--f);color:var(--text)}
+.cats .ic{color:var(--steel)}
+.held{margin-top:12px;display:flex;align-items:center;gap:10px;padding:12px;border:1px dashed var(--line-2);border-radius:9px;font:500 14px/1.3 var(--f);color:var(--text-3)}
+.held b{font:650 18px/1 var(--f);color:var(--text-2)}
+.more{margin-top:16px;display:flex;flex-direction:column;gap:8px}
+.more span{display:flex;align-items:center;justify-content:space-between;height:44px;padding:0 14px;border:1px solid var(--line);border-radius:9px;font:500 14px/1 var(--f);color:var(--text-2)}
+.viz{height:330px;border:1px solid var(--line);border-radius:12px;background:#080C11;overflow:hidden}
+.viz svg{width:100%;height:100%}
+.list{margin-top:16px;display:flex;flex-direction:column;gap:8px}
+.it{display:grid;grid-template-columns:44px 96px 1fr auto;align-items:center;gap:12px;height:52px;padding:0 14px;border:1px solid var(--line);border-radius:10px;font:500 15px/1.2 var(--f);color:var(--text-2)}
+.it .sid{font:600 13px/1 var(--mono);color:var(--ai)}
+.it .t{font:500 14px/1 var(--mono);color:var(--text-3)}
+.it .st{font:500 13px/1 var(--f);color:var(--text-4)}
+.it.on{height:auto;padding:14px;grid-template-columns:44px 96px 1fr auto;border-color:rgba(180,156,255,.5);background:rgba(180,156,255,.06)}
+.it.on .why{grid-column:3 / 5;margin-top:-4px;font:400 14px/1.45 var(--f);color:var(--ai);display:flex;gap:8px;align-items:center}
+.it.done .st{color:var(--human)}
+.dec{padding:18px;border:1px solid rgba(242,210,138,.35);border-radius:12px;background:rgba(242,210,138,.05)}
+.dec .q{font:600 20px/1.3 var(--f)}
+.dec .q small{display:block;margin-top:6px;font:400 14.5px/1.45 var(--f);color:var(--text-2)}
+.choice{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+.choice span{display:flex;align-items:center;gap:12px;height:56px;padding:0 18px;border:1px solid var(--line-3);border-radius:11px;font:600 17px/1 var(--f)}
+.choice span kbd{margin-inline-start:auto;font:600 12px/1 var(--mono);color:var(--text-4);border:1px solid var(--line-2);border-radius:5px;padding:4px 6px}
+.prog{margin-top:22px}
+.prog .bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.prog .bar b{display:block;width:20%;height:100%;background:var(--human)}
+.prog p{margin:10px 0 0;font:500 14px/1.4 var(--f);color:var(--text-3)}
+.release{margin-top:20px;display:flex;align-items:center;justify-content:center;gap:10px;height:54px;border-radius:12px;border:1px dashed var(--line-2);font:600 16px/1 var(--f);color:var(--text-4)}
+.lim{margin-top:16px;display:flex;flex-direction:column;gap:8px}
+.lim span{display:flex;align-items:center;justify-content:space-between;height:44px;padding:0 14px;border:1px solid var(--line);border-radius:9px;font:500 14px/1 var(--f);color:var(--text-2)}
+.cmp{flex:1;display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.cmp div{padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg1);font:400 13px/1.45 var(--f);color:var(--text-2)}
+.cmp b{display:block;font:600 13px/1.3 var(--f);color:var(--text);margin-bottom:3px}
+</style></head>
+<body>
+<div class="board">
+  <header class="bd-head">
+    <div><div class="bd-kick">Visual &amp; experience refinement · concept 04 of 08</div><div class="bd-title">The lab bench: one simulation, three zones, details on demand (domain 04)</div></div>
+    <div class="bd-meta"><span class="pill ember"><i></i>Proposal for approval</span><span class="pill">Not implemented</span></div>
+  </header>
+  <div class="frame"><div class="screen"><div class="lb">
+    <div class="notice"><span class="tr"><i></i>Training</span><span>Synthetic, sanitised data</span><span class="sep"></span><span>AI is simulated in this phase</span><span class="sep"></span><span>AI outputs are indications for human review, not findings</span><span class="sig">AI informs. People decide.</span></div>
+    <div class="top"><div class="brand"><span data-emblem></span><div><b>Fire &amp; Arson</b><span>Intelligence Navigator</span></div></div>
+      <nav class="nav"><a>Home</a><a class="on">Domains</a><a>Lifecycle</a><a>Responsible AI</a></nav>
+      <div class="r"><span class="clock">23:48<small>Dubai</small></span><span class="ghost">العربية</span><span class="ghost" data-ic="expandScreen"></span></div></div>
+    <div class="lb-head"><span class="ghost" data-ic="prev">04 · Simulations</span><div><div class="crumb">Simulation 01 · DF-0412 · phone DX-01</div><h2>Digital evidence analysis</h2></div>
+      <span class="tag sim" style="margin-inline-start:10px">Interactive simulation · no live AI</span>
+      <div class="steps"><span class="done"><b>1</b>Check the authority</span><i></i><span class="on"><b>2</b>Review suggestions</span><i></i><span><b>3</b>Release</span></div></div>
+
+    <div class="col c1"><h5><span data-ic="lock"></span>Authority and integrity</h5>
+      <div class="auth"><div class="id">LA-0412-02<small><span data-ic="check"></span>Hash match</small></div>
+        <div class="win"><b></b><span style="left:0">18:00</span><span style="left:24%">20:00</span><span style="left:66%">02:00</span><span style="right:0">04:00</span></div>
+        <div class="cats"><div><span data-ic="phone"></span>Calls<b>3</b></div><div><span data-ic="doc"></span>Messages<b>7</b></div><div><span data-ic="map"></span>Location<b>8</b></div><div><span data-ic="siren"></span>Vehicle app<b>5</b></div><div><span data-ic="camera"></span>Photos<b>3</b></div><div style="border-style:dashed;color:var(--text-3)">In scope<b>26</b></div></div>
+        <div class="held"><span data-ic="lock"></span><span><b>29,545</b> withheld · counted, never shown</span></div></div>
+      <div class="more"><span>Authority wording and purpose <span data-ic="next"></span></span><span>Acquisition, tool and hashes <span data-ic="next"></span></span><span>Withheld, by reason <span data-ic="next"></span></span></div>
+    </div>
+
+    <div class="col c2"><h5><span data-ic="route"></span>Extraction timeline<span class="tag ai"><i></i>AI indication · requires examiner verification</span></h5>
+      <div class="viz"><svg id="tl" viewBox="0 0 812 330"></svg></div>
+      <div class="list">
+        <div class="it on"><span class="sid">S1</span><span class="t">01:19:24</span><span style="color:var(--text)">Vehicle app · notification "Alarm triggered"</span><span class="tag ai"><i></i>Time proximity</span>
+          <div class="why"><span data-ic="aispark"></span>2 s after the telematics alarm at 01:19:22</div></div>
+        <div class="it done"><span class="sid">S2</span><span class="t">01:19:31</span><span>Vehicle app · status viewed</span><span class="st">◆ Relevant</span></div>
+        <div class="it"><span class="sid">S3</span><span class="t">22:18:00</span><span>Location · fuel station, Central Avenue</span><span class="st">Not decided</span></div>
+        <div class="it"><span class="sid">S4</span><span class="t">22:47:38</span><span>Photo · parking bay sign 3-C07</span><span class="st">Not decided</span></div>
+        <div class="it"><span class="sid">S5</span><span class="t">00:12:15</span><span>Message · may be legally privileged</span><span class="st">Not decided</span></div>
+      </div>
+    </div>
+
+    <div class="col c3"><h5><span data-ic="badge"></span>Your decision<span class="tag hu"><i></i>Examiner decision point</span></h5>
+      <div class="dec"><div class="q">Is S1 relevant to the case?<small>A suggestion is a search aid, not an interpretation. You decide, and the reason is recorded.</small></div>
+        <div class="choice"><span>Relevant<kbd>R</kbd></span><span>Not relevant<kbd>N</kbd></span><span>Refer for legal review<kbd>L</kbd></span></div></div>
+      <div class="prog"><div class="bar"><b></b></div><p>1 of 5 suggestions decided · nothing is preset</p></div>
+      <div class="release"><span data-ic="lock"></span>Release reviewed items · after all five</div>
+      <div class="lim"><span>Why these five were suggested <span data-ic="next"></span></span><span>Limits of the analytics <span data-ic="next"></span></span><span>The method, in five parts <span data-ic="next"></span></span></div>
+    </div>
+  </div></div></div>
+
+  <span class="mk" style="left:880px;top:200px">1</span>
+  <span class="mk" style="left:60px;top:290px">2</span>
+  <span class="mk" style="left:880px;top:330px">3</span>
+  <span class="mk" style="left:880px;top:640px">4</span>
+  <span class="mk" style="left:1040px;top:290px">5</span>
+
+  <aside class="notes">
+    <h4>What changes</h4>
+    <div class="note"><span class="n">1</span><div><b>A simulation is a task in steps</b><p>Check the authority, review the suggestions, release. The step bar replaces the long introduction and shows where the trainee is.</p></div></div>
+    <div class="note"><span class="n">2</span><div><b>Context as a compact card</b><p>Authority, window, categories and integrity read at a glance. The wording, tool and hashes are one tap away, not on screen.</p></div></div>
+    <div class="note"><span class="n">3</span><div><b>The visual carries the evidence</b><p>A larger timeline with the authorised window, suggestions and decisions. Labels follow the legibility rules in concept 06.</p></div></div>
+    <div class="note"><span class="n">4</span><div><b>One suggestion open at a time</b><p>Each row is one line until selected; the reason opens with it. Decided rows show the decision in gold.</p></div></div>
+    <div class="note"><span class="n">5</span><div><b>The decision has its own zone</b><p>Large choices with keyboard keys, progress and a release that waits for every item. Safeguards and labels never collapse.</p></div></div>
+    <div class="keep"><b>Same pattern for all 29 simulations:</b> context · visual · decision. Applied first to domains 04 and 07, where the text is heaviest.</div>
+  </aside>
+  <div class="strip"><div class="cap">Disclosure rules</div>
+    <div class="cmp"><div><b>Never collapsed</b>Labels (synthetic, simulation, indication, decision), the decision itself, safeguards and anything withheld.</div><div><b>On first view</b>Target about 150 words: the task, the key facts as numbers, the selected item and its reason.</div><div><b>One tap away</b>Authority wording, hashes, method, limits, full lists. Nothing is removed; it moves behind a labelled control.</div></div></div>
+</div>
+<script src="concept.js"></script>
+<script>
+(function () {
+  const rows = ['Calls', 'Messages', 'Location', 'Vehicle app', 'Photos'], x0 = 120, x1 = 790, hrs = 10;
+  const X = h => x0 + (h / hrs) * (x1 - x0);
+  let s = '';
+  for (let h = 0; h <= hrs; h += 1) s += `<path d="M${X(h)} 34V300" stroke="rgba(160,190,220,.07)"/><text x="${X(h)}" y="24" text-anchor="middle" font-size="12" fill="#7C8997" font-family="ui-monospace,Menlo,monospace">${String((18 + h) % 24).padStart(2, '0')}:00</text>`;
+  s += `<rect x="${X(2)}" y="38" width="${X(8) - X(2)}" height="258" rx="6" fill="rgba(127,166,201,.07)" stroke="rgba(127,166,201,.5)"/>`;
+  s += `<rect x="${x0}" y="38" width="${X(2) - x0}" height="258" fill="url(#hz)"/><rect x="${X(8)}" y="38" width="${x1 - X(8)}" height="258" fill="url(#hz)"/>`;
+  s += `<defs><pattern id="hz" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V8" stroke="rgba(160,190,220,.06)" stroke-width="3"/></pattern></defs>`;
+  rows.forEach((r, i) => { const y = 72 + i * 50; s += `<text x="16" y="${y + 5}" font-size="14" font-weight="500" fill="#B4BFCB" font-family="Inter Variable">${r}</text><path d="M${x0} ${y}H${x1}" stroke="rgba(160,190,220,.10)"/>`; });
+  const pts = [[0, 2.6], [0, 4.6], [0, 7.4], [1, 2.2], [1, 4.1], [1, 5.0], [1, 5.3], [1, 6.2], [2, 2.4], [2, 3.6], [2, 4.0], [2, 4.4], [2, 5.6], [2, 6.9], [3, 4.9], [4, 4.7], [4, 6.1]];
+  pts.forEach(([r, h]) => s += `<circle cx="${X(h)}" cy="${72 + r * 50}" r="5.5" fill="#080C11" stroke="rgba(160,190,220,.6)" stroke-width="1.6"/>`);
+  const sug = [[3, 7.32, 'S1', true], [3, 7.33, 'S2', false, true], [2, 4.3, 'S3'], [4, 4.79, 'S4'], [1, 6.2, 'S5']];
+  sug.forEach(([r, h, id, on, done]) => { const x = X(h) + (id === 'S2' ? 16 : 0), y = 72 + r * 50;
+    s += `<circle cx="${x}" cy="${y}" r="${on ? 9 : 7}" fill="${done ? '#F2D28A' : on ? '#B49CFF' : 'rgba(180,156,255,.25)'}" stroke="${done ? '#F2D28A' : '#B49CFF'}" stroke-width="2"/>`;
+    s += CX.halo(x, id === 'S2' ? y + 26 : y - 16, id, { size: 13, anchor: 'middle', fill: done ? '#F2D28A' : '#B49CFF', halo: '#080C11', w: 700 }); });
+  s += CX.halo(X(5), 318, 'Authorised window · 20:00 to 02:00', { size: 13, anchor: 'middle', fill: '#7FA6C9', halo: '#080C11' });
+  document.getElementById('tl').innerHTML = s;
+})();
+CX.boot();
+</script>
+</body></html>

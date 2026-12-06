@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Concept 03 · Domain page</title>
+<link rel="stylesheet" href="concept.css">
+<style>
+.dp{position:absolute;inset:0;background:linear-gradient(180deg,#070A0E,#0A0F15)}
+.crumbs{position:absolute;left:64px;right:64px;top:128px;display:flex;align-items:center;gap:10px}
+.crumbs .ghost{height:38px}
+.sw{display:flex;gap:6px;margin-inline-start:14px}
+.sw span{width:42px;height:38px;display:grid;place-items:center;border:1px solid var(--line);border-radius:9px;font:600 13px/1 var(--mono);color:var(--text-4)}
+.sw span.on{border-color:rgba(255,138,61,.55);color:var(--accent-400);background:rgba(255,138,61,.08)}
+.crumbs .st{margin-inline-start:auto;display:flex;gap:8px}
+.hero{position:absolute;left:64px;top:196px;width:780px}
+.hero .big{position:absolute;left:-6px;top:-30px;font:200 210px/1 var(--f);letter-spacing:-.06em;color:rgba(160,190,220,.06)}
+.hero h1{position:relative;margin:16px 0 0;font:650 62px/1.02 var(--f);letter-spacing:-.035em}
+.hero .case{position:relative;margin-top:22px;display:flex;align-items:center;gap:12px;font:500 16px/1.4 var(--f);color:var(--text-2)}
+.hero .case b{font:600 15px/1 var(--mono);color:var(--text);padding:6px 9px;border:1px solid var(--line-2);border-radius:7px}
+.facts{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:30px}
+.facts div{padding:16px 16px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(17,24,32,.55)}
+.facts b{display:flex;align-items:center;gap:10px;font:650 34px/1 var(--f);letter-spacing:-.02em}
+.facts b .ic{width:22px;height:22px;color:var(--steel)}
+.facts span{display:block;margin-top:8px;font:400 14px/1.35 var(--f);color:var(--text-3)}
+.owners{position:relative;display:flex;align-items:center;gap:10px;margin-top:24px;font:500 14px/1 var(--f);color:var(--text-3)}
+.visual{position:absolute;left:880px;top:196px;width:976px;height:404px;border:1px solid var(--line);border-radius:16px;background:#080C11;overflow:hidden}
+.visual svg{width:100%;height:100%}
+.vtag{position:absolute;left:16px;top:14px;display:flex;gap:8px}
+.rail{position:absolute;left:64px;right:64px;top:636px;height:64px;display:flex;align-items:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.rail div{flex:1;display:flex;align-items:center;gap:12px;font:500 16px/1.2 var(--f);color:var(--text-3);position:relative;height:100%}
+.rail div small{font:600 12px/1 var(--mono);color:var(--text-4)}
+.rail div.done{color:var(--text-2)}
+.rail div.done small{color:var(--accent-600)}
+.rail div.on{color:var(--text)}
+.rail div.on small{color:var(--accent-400)}
+.rail div.on::after{content:"";position:absolute;left:0;right:24px;bottom:-1px;height:2px;background:var(--accent)}
+.rail .ic{color:var(--text-4)}
+.rail div.on .ic{color:var(--accent-400)}
+.sims{position:absolute;left:64px;right:64px;top:728px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.sim{border:1px solid var(--line);border-radius:14px;background:rgba(17,24,32,.6);overflow:hidden}
+.sim .pv{height:150px;background:#080C11;border-bottom:1px solid var(--line);position:relative}
+.sim .pv svg{width:100%;height:100%}
+.sim .bd{padding:16px 18px 18px}
+.sim .bd small{font:600 12px/1 var(--mono);color:var(--text-4)}
+.sim .bd b{display:block;margin-top:8px;font:600 19px/1.25 var(--f)}
+.sim .bd p{margin:8px 0 0;font:400 14.5px/1.45 var(--f);color:var(--text-2)}
+.sim .ft{display:flex;align-items:center;gap:8px;margin-top:14px}
+.sim .ft .go{margin-inline-start:auto;width:36px;height:36px;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center;color:var(--text-2)}
+.sim.on{border-color:rgba(255,138,61,.45)}
+.more{position:absolute;right:64px;top:700px;font:500 14px/1 var(--f);color:var(--text-3);display:flex;align-items:center;gap:8px}
+</style></head>
+<body>
+<div class="board">
+  <header class="bd-head">
+    <div><div class="bd-kick">Visual &amp; experience refinement · concept 03 of 08</div><div class="bd-title">Domain page: led by its case, read as a story, entered through its simulations</div></div>
+    <div class="bd-meta"><span class="pill ember"><i></i>Proposal for approval</span><span class="pill">Not implemented</span></div>
+  </header>
+  <div class="frame"><div class="screen"><div class="dp">
+    <div class="notice"><span class="tr"><i></i>Training</span><span>Synthetic, sanitised data</span><span class="sep"></span><span>AI is simulated in this phase</span><span class="sep"></span><span>AI outputs are indications for human review, not findings</span><span class="sig">AI informs. People decide.</span></div>
+    <div class="top"><div class="brand"><span data-emblem></span><div><b>Fire &amp; Arson</b><span>Intelligence Navigator</span></div></div>
+      <nav class="nav"><a>Home</a><a class="on">Domains</a><a>Lifecycle</a><a>Responsible AI</a></nav>
+      <div class="r"><span class="clock">23:48<small>Dubai</small></span><span class="ghost">العربية</span><span class="ghost" data-ic="expandScreen"></span></div></div>
+    <div class="crumbs"><span class="ghost" data-ic="prev">All domains</span><div class="sw"><span>01</span><span>02</span><span>03</span><span class="on">04</span><span>05</span><span>06</span><span>07</span></div>
+      <div class="st"><span class="tag syn"><i></i>Synthetic training data</span><span class="tag"><i style="background:var(--human)"></i>Draft for review</span></div></div>
+    <div class="hero"><div class="big">04</div>
+      <div class="kick" style="position:relative">Digital &amp; forensic intelligence</div>
+      <h1>Every source<br>on one timeline.</h1>
+      <div class="case"><b>DF-0412</b>Vehicle fire, car park MP-5, level 3 · night of 21 to 22 November 2026</div>
+      <div class="facts"><div><b><span data-ic="phone"></span>1</b><span>phone extracted under authority</span></div><div><b><span data-ic="cctv"></span>6</b><span>cameras on 3 recorders</span></div><div><b><span data-ic="lab"></span>9</b><span>exhibits at the laboratory</span></div><div><b><span data-ic="route"></span>7</b><span>sources on one clock</span></div></div>
+      <div class="owners">Who decides <span class="tag hu"><i></i>Examiner</span><span class="tag hu"><i></i>Analyst</span><span class="tag hu"><i></i>Investigator</span></div>
+    </div>
+    <div class="visual"><svg id="park" viewBox="0 0 976 404"></svg><div class="vtag"><span class="tag syn"><i></i>Level 3 plan · synthetic</span></div></div>
+    <div class="rail">
+      <div class="done"><span data-ic="target"></span><small>01</small>The challenge</div>
+      <div class="done"><span data-ic="folder"></span><small>02</small>Evidence</div>
+      <div class="on"><span data-ic="aispark"></span><small>03</small>Simulations</div>
+      <div><span data-ic="route"></span><small>04</small>The case, step by step</div>
+      <div><span data-ic="award"></span><small>05</small>Outcomes</div>
+      <div><span data-ic="shield"></span><small>06</small>Safeguards</div>
+    </div>
+    <div class="sims" id="sims"></div>
+  </div></div></div>
+
+  <span class="mk" style="left:282px;top:196px">1</span>
+  <span class="mk" style="left:58px;top:330px">2</span>
+  <span class="mk" style="left:1180px;top:262px">3</span>
+  <span class="mk" style="left:96px;top:580px">4</span>
+  <span class="mk" style="left:96px;top:690px">5</span>
+
+  <aside class="notes">
+    <h4>What changes</h4>
+    <div class="note"><span class="n">1</span><div><b>Move between domains in place</b><p>A numbered switcher keeps the trainee where they are. The status and synthetic-data labels stay visible.</p></div></div>
+    <div class="note"><span class="n">2</span><div><b>The hero leads with the case</b><p>The statement, the case and its facts as numbers, and the people who decide. The long introduction moves into "The challenge".</p></div></div>
+    <div class="note"><span class="n">3</span><div><b>The case visual is the stage</b><p>The same plan follows the trainee from the district map into the hero and then into each simulation, so the story holds together.</p></div></div>
+    <div class="note"><span class="n">4</span><div><b>Six tabs become a story rail</b><p>The same six sections, in reading order, numbered, with progress. The presenter can step through them with the arrow keys.</p></div></div>
+    <div class="note"><span class="n">5</span><div><b>Simulations as previews of the task</b><p>Each card shows what you will do, the data it uses and who decides. The method (challenge, data, capability, decision, outcome) opens on demand.</p></div></div>
+    <div class="keep"><b>Same for all seven domains:</b> switcher, hero with case and facts, case visual, story rail, four (or five) simulation cards. Only the case and its visual change.</div>
+  </aside>
+  <div class="strip"><div class="cap">The same structure<br>in every domain</div>
+    <div style="flex:1;display:grid;grid-template-columns:repeat(7,1fr);gap:10px" id="seven"></div></div>
+</div>
+<script src="concept.js"></script>
+<script>
+/* car park MP-5, level 3 (synthetic): bays, the burnt-out vehicle, six cameras and their fields of view */
+(function () {
+  let s = '';
+  for (let x = 0; x <= 976; x += 32) s += `<path d="M${x} 0V404" stroke="rgba(127,166,201,.03)"/>`;
+  s += `<rect x="40" y="40" width="896" height="324" rx="4" fill="none" stroke="rgba(160,190,220,.5)" stroke-width="2"/>`;
+  const bays = (y, n, x0) => { let r = ''; for (let i = 0; i < n; i++) r += `<rect x="${x0 + i * 44}" y="${y}" width="40" height="70" fill="none" stroke="rgba(160,190,220,.16)"/>`; return r; };
+  s += bays(52, 16, 200) + bays(178, 16, 200) + bays(282, 16, 200);
+  s += `<rect x="52" y="52" width="120" height="96" rx="3" fill="rgba(160,190,220,.04)" stroke="rgba(160,190,220,.3)"/>` + CX.halo(66, 104, 'Stair core', { size: 14, fill: '#B4BFCB' });
+  s += `<path d="M52 300 H172 M52 330 H172" stroke="rgba(160,190,220,.3)"/>` + CX.halo(66, 290, 'Ramp to level 2', { size: 14, fill: '#B4BFCB' });
+  s += `<path d="M900 250 V330" stroke="#7FA6C9" stroke-width="3"/>` + CX.halo(818, 238, 'Barrier B', { size: 14, fill: '#B4BFCB' });
+  const car = { x: 200 + 9 * 44, y: 178 };
+  s += `<defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V6" stroke="rgba(255,138,61,.55)" stroke-width="2"/></pattern></defs>`;
+  s += `<rect x="${car.x + 4}" y="${car.y + 8}" width="32" height="54" rx="6" fill="url(#hatch)" stroke="#FF8A3D" stroke-width="2"/>`;
+  s += `<circle cx="${car.x + 20}" cy="${car.y + 35}" r="56" fill="none" stroke="rgba(255,138,61,.35)" stroke-dasharray="4 6"/>`;
+  s += CX.halo(car.x + 64, car.y - 14, 'Bay 3-41 · burnt-out vehicle', { size: 16, w: 650 });
+  const cams = [[60, 170, 20], [470, 44, 90], [930, 60, 150], [930, 200, 180], [470, 364, -90], [180, 364, -60]];
+  cams.forEach(([x, y, a], i) => { const r = 230, w = 26 * Math.PI / 180, aa = a * Math.PI / 180;
+    s += `<path d="M${x} ${y} L${x + r * Math.cos(aa - w)} ${y + r * Math.sin(aa - w)} A${r} ${r} 0 0 1 ${x + r * Math.cos(aa + w)} ${y + r * Math.sin(aa + w)} Z" fill="rgba(127,166,201,.07)" stroke="rgba(127,166,201,.28)"/>`;
+    s += `<g transform="translate(${x} ${y})"><circle r="13" fill="#0C1117" stroke="#7FA6C9" stroke-width="1.6"/><text y="4.5" text-anchor="middle" font-size="11" font-weight="700" fill="#7FA6C9" font-family="Inter Variable">C${i + 1}</text></g>`; });
+  s += `<g transform="translate(40 384)" font-family="ui-monospace,Menlo,monospace" font-size="12" fill="#7C8997"><text>20:10</text><path d="M48 -4 H860" stroke="rgba(160,190,220,.25)"/><path d="M48 -4 H560" stroke="#FF8A3D" stroke-width="2"/><circle cx="560" cy="-4" r="5" fill="#FF8A3D"/><text x="870">23:58</text></g>`;
+  document.getElementById('park').innerHTML = s;
+})();
+/* four simulation cards with small previews of the task */
+const pv = {
+  phone: () => { let s = ''; for (let i = 0; i < 6; i++) { const sug = [1, 3, 4].includes(i); s += `<rect x="24" y="${18 + i * 20}" width="${200 + (i % 3) * 40}" height="10" rx="3" fill="rgba(180,191,203,${sug ? .0 : .14})" stroke="${sug ? 'rgba(180,156,255,.7)' : 'none'}"/>${sug ? `<circle cx="14" cy="${23 + i * 20}" r="4" fill="#B49CFF"/>` : ''}<rect x="330" y="${18 + i * 20}" width="56" height="10" rx="3" fill="${i === 1 ? 'rgba(242,210,138,.55)' : 'rgba(160,190,220,.12)'}"/>`; } return s; },
+  cctv: () => { let s = ''; for (let i = 0; i < 6; i++) { s += `<text x="12" y="${26 + i * 20}" font-size="10" fill="#7C8997" font-family="Inter Variable">C${i + 1}</text><path d="M40 ${22 + i * 20}H400" stroke="rgba(160,190,220,.12)" stroke-width="8"/>`; [[60 + i * 30, 40], [220 + i * 12, 30]].forEach(([x, w]) => s += `<rect x="${x}" y="${18 + i * 20}" width="${w}" height="8" rx="2" fill="rgba(127,166,201,.55)"/>`); } s += `<path d="M150 20 C 190 40, 220 70, 250 100" fill="none" stroke="#B49CFF" stroke-dasharray="3 3"/>`; return s; },
+  lab: () => { let s = ''; const st = ['ok', 'ok', 'pend', 'ok', 'pend', 'held']; st.forEach((k, i) => { const x = 24 + (i % 3) * 128, y = 22 + Math.floor(i / 3) * 56; s += `<rect x="${x}" y="${y}" width="116" height="44" rx="6" fill="none" stroke="rgba(160,190,220,.2)"/><text x="${x + 10}" y="${y + 18}" font-size="10" fill="#B4BFCB" font-family="ui-monospace,Menlo,monospace">EX-0${i + 1}</text><rect x="${x + 10}" y="${y + 26}" width="${k === 'ok' ? 60 : 44}" height="9" rx="3" fill="${k === 'ok' ? 'rgba(111,211,160,.55)' : k === 'pend' ? 'rgba(160,190,220,.25)' : 'rgba(255,194,102,.5)'}"/>`; }); return s; },
+  timeline: () => { let s = ''; ['Phone', 'CCTV', 'Barrier', 'Call'].forEach((l, i) => { s += `<text x="10" y="${30 + i * 26}" font-size="10" fill="#7C8997" font-family="Inter Variable">${l}</text><path d="M62 ${26 + i * 26}H400" stroke="rgba(160,190,220,.14)"/>`; [80, 160, 230, 300, 350].slice(i % 2, 4 + i % 2).forEach(x => s += `<circle cx="${x + i * 6}" cy="${26 + i * 26}" r="4.5" fill="rgba(127,166,201,.75)"/>`); }); s += `<rect x="236" y="14" width="34" height="96" fill="rgba(255,194,102,.08)" stroke="rgba(255,194,102,.5)" stroke-dasharray="3 3"/>`; return s; }
+};
+const SIMS = [['01', 'Digital evidence analysis', 'Tag 19 suggested artefacts within the authorised window, then release what you reviewed.', 'Examiner', 'phone', true],
+  ['02', 'CCTV and multimedia', 'Decide each appearance-based re-identification and each recorder clock offset.', 'Analyst', 'cctv'],
+  ['03', 'Laboratory findings', 'Record each validated finding against each hypothesis, with a reason.', 'Investigator', 'lab'],
+  ['04', 'Evidence timeline', 'Accept each offset, choose each follow-up and release the timeline.', 'Investigator', 'timeline']];
+document.getElementById('sims').innerHTML = SIMS.map(c => `<div class="sim${c[5] ? ' on' : ''}"><div class="pv"><svg viewBox="0 0 420 150">${pv[c[4]]()}</svg></div><div class="bd"><small>Simulation ${c[0]}</small><b>${c[1]}</b><p>${c[2]}</p><div class="ft"><span class="tag hu"><i></i>${c[3]} decides</span><span class="tag sim">Simulation</span><span class="go">${CX.icon('arrow')}</span></div></div></div>`).join('');
+const SEVEN = [['01', 'Response', 'FI-2291', 'Site plan, units, wind'], ['02', 'Origin and cause', 'FC-0147', 'Unit 3B plan, isotherms'], ['03', 'Intelligence', 'SR-0310', 'District, incident series'], ['04', 'Digital', 'DF-0412', 'Car park, cameras'], ['05', 'Fraud', 'CL-7730', 'Unit G-14, money flows'], ['06', 'Prevention', 'RP-2027', 'District, 44 premises'], ['07', 'Agentic', 'CF-0147', 'The case file']];
+document.getElementById('seven').innerHTML = SEVEN.map(d => `<div style="padding:10px 12px;border:1px solid ${d[0] === '04' ? 'rgba(255,138,61,.5)' : 'var(--line)'};border-radius:10px;background:var(--bg1)"><div style="font:600 11px/1 var(--mono);color:${d[0] === '04' ? 'var(--accent-400)' : 'var(--text-4)'}">${d[0]} · ${d[2]}</div><div style="font:600 14px/1.3 var(--f);margin-top:6px">${d[1]}</div><div style="font:400 12px/1.35 var(--f);color:var(--text-3);margin-top:3px">${d[3]}</div></div>`).join('');
+CX.boot();
+</script>
+</body></html>
