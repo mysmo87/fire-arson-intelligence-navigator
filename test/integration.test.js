@@ -32,7 +32,7 @@ test('synthetic cases: unique ids and references, each traceable to a developed 
   for (const k of cases) {
     assert.equal(k.synthetic, true, `${k.id}: synthetic`);
     assert.ok(k.domains.length >= 1 && k.domains.every(d => D.domains.some(m => m.id === d)), `${k.id}: names real domains`);
-    assert.ok(used.has(k.id), `${k.id}: used as the training case of a developed domain`);
+    assert.ok(used.has(k.id), `${k.id}: used as the synthetic case of a developed domain`);
     if (k.related) assert.ok(CASES[k.related], `${k.id}: related case ${k.related} exists`);
   }
   /* each case file is named after its id */
@@ -59,11 +59,11 @@ test('domain stylesheets: each is linked, scoped to its own prefix and shares no
 });
 
 test('every demonstration is presented as an interactive simulation, with no live AI', () => {
-  assert.ok(D.kinds.simulation && /simulation/i.test(D.kinds.simulation.en), 'a simulation label exists');
+  assert.ok(D.kinds.simulation && /showcase/i.test(D.kinds.simulation.en) && /AI simulated/i.test(D.kinds.simulation.en), 'a simulation label exists');
   assert.ok(OV.kindNotes.simulation && /no AI model/i.test(OV.kindNotes.simulation.en), 'and is explained');
-  assert.match(D.ui.simText.en, /No AI model, retrieval or external service runs in this phase/);
+  assert.match(D.ui.simText.en, /No AI model, retrieval or external service runs\./);
   assert.match(src('domain.js'), /class="dx-sim">\$\{kindTag\('simulation'\)\}/, 'the notice sits above every live demonstration');
-  assert.ok(XP.notice.some(n => /simulated/i.test(n.en)), 'the training notice says AI is simulated');
+  assert.ok(XP.notice.some(n => /simulated/i.test(n.en)), 'the disclosure line says AI is simulated');
   const docs = corpus().documents();
   for (const d of docs.filter(x => x.type === 'use-case')) {
     assert.ok(d.labels.includes('simulation'), `${d.id}: labelled as a simulation for any later index`);

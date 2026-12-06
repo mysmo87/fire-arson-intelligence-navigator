@@ -3,7 +3,7 @@
    FIRE & ARSON INTELLIGENCE NAVIGATOR: DEMONSTRATIONS FOR DOMAIN 06, PREVENTION & RISK
 
    Four live demonstrations, one per use case, on the synthetic inspection programme RP-2027
-   (cases/rp-2027.js) in the training district (cases/district.js). Built on the shared kit
+   (cases/rp-2027.js) in the synthetic district (cases/district.js). Built on the shared kit
    (demos/kit.js); strings come from content/prevention-risk.js.
      riskmap      predictive risk: 44 premises on the district map coloured by score band, a
                   threshold and occupancy filters, the drivers behind the selected score, data

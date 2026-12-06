@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#080B10">
 <title>Fire &amp; Arson Intelligence Navigator</title>
-<meta name="description" content="Fire &amp; Arson Intelligence Navigator: from incident response to investigative intelligence. An interactive training environment on AI, advanced analytics and intelligent decisioning in fire investigation and emergency response.">
+<meta name="description" content="Fire &amp; Arson Intelligence Navigator: a vendor-neutral industry intelligence and technology exploration portal for fire investigation, firefighting, forensic science, law enforcement and emergency response. Explore the Industry. Discover the Technology. Envision the Future.">
 <!-- Fonts are self-hosted (fonts/, SIL Open Font License) so the application renders the same offline:
      Inter for Latin script, IBM Plex Sans Arabic for Arabic. -->
 <link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="domain.css">
 <link rel="stylesheet" href="lifecycle.css">
 <link rel="stylesheet" href="content.css">
+<link rel="stylesheet" href="portal.css">
 <link rel="stylesheet" href="demos/emergency-response.css">
 <link rel="stylesheet" href="demos/arson-intelligence.css">
 <link rel="stylesheet" href="demos/digital-forensics.css">
@@ -22,15 +23,15 @@
 </head>
 <body data-view="home">
 <!-- The application's own emblem: flame contours rising from a point of origin, inside a badge outline.
-     It belongs to no organisation. Partner logos are placeholders until approved assets are supplied. -->
+     It belongs to no organisation. -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="fain-emblem" viewBox="0 0 40 40"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 2.5L35.2 11.2V28.8L20 37.5 4.8 28.8V11.2z" opacity=".55"/><path d="M20 31C12.5 28 11.6 19.2 16.4 11.2c.6 4.4 2.4 6.6 3.6 7.6 1.4-3.4 2.9-6 4.4-8.4C29.4 18.2 28 28 20 31z"/><path d="M20 31c-4.6-2.2-5.2-7.4-2.6-11.8.9 2.3 1.8 3.4 2.6 4 .9-1.8 1.9-3.2 2.9-4.6 2.5 4.4 2 10.2-2.9 12.4z" opacity=".8"/></g><circle cx="20" cy="31" r="1.9" fill="currentColor"/></symbol>
 </svg>
 <div class="bg-fx" aria-hidden="true"></div>
 
 <div class="app" id="app">
-  <!-- ================= TRAINING NOTICE: persistent across every screen ================= -->
-  <div class="notice" id="notice" role="note" aria-label="Training environment notice" data-i18n-aria="Training environment notice"></div>
+  <!-- ================= DISCLOSURE: one slim line across every screen ================= -->
+  <div class="notice" id="notice" role="note"></div>
 
   <!-- ================= HEADER ================= -->
   <header class="top">
@@ -43,9 +44,9 @@
       <div class="clock-time js-clock-time">--:--</div>
       <div class="clock-date js-clock-date">&nbsp;</div>
     </div>
+    <button class="top-rai" data-action="nav" data-view="oversight" data-icon="shield"><span data-i18n="Responsible AI">Responsible AI</span></button>
     <button class="icon-btn top-fs" data-action="fullscreen" aria-label="Presentation mode" title="Presentation mode" data-i18n-aria="Presentation mode" data-i18n-title="Presentation mode" data-icon="expandScreen"></button>
     <button class="lang-btn" data-action="lang" lang="ar" title="Switch to Arabic" aria-label="Switch to Arabic">العربية</button>
-    <span class="prog-badge js-prog-badge" lang="en" dir="ltr"></span>
   </header>
 
   <!-- ================= RAIL ================= -->
@@ -56,7 +57,7 @@
 
   <!-- ================= CONTENT ================= -->
   <main class="content" id="content">
-    <!-- HOME: the incident intelligence field. Exactly three primary sections. -->
+    <!-- HOME: the incident intelligence field, the tagline, the four journeys and what is new. -->
     <section class="view active" id="view-home" aria-labelledby="homeTitle">
       <div class="hm-stage" id="hmStage">
         <canvas class="hm-canvas" id="hmBg" aria-hidden="true"></canvas>
@@ -83,22 +84,21 @@
             </div>
             <button class="hm-fs" data-action="fullscreen" aria-label="Presentation mode" title="Presentation mode" data-i18n-aria="Presentation mode" data-i18n-title="Presentation mode" data-icon="expandScreen"></button>
             <button class="hm-lang" data-action="lang" lang="ar" title="Switch to Arabic" aria-label="Switch to Arabic">العربية</button>
-            <span class="prog-badge js-prog-badge" lang="en" dir="ltr"></span>
           </div>
         </div>
         <div class="hm-copy">
-          <p class="hm-kicker js-prog-title"></p>
+          <p class="hm-kicker js-kicker"></p>
           <h1 id="homeTitle" class="js-tagline"></h1>
           <p class="hm-lead js-headline"></p>
-          <div class="hm-partners">
-            <small data-i18n="Programme partners">Programme partners</small>
-            <div class="hm-partner-row" id="homePartners"></div>
-          </div>
         </div>
-        <nav class="hm-cards" id="homeSections" aria-label="Main sections" data-i18n-aria="Main sections"></nav>
+        <aside class="hm-latest glass" id="homeLatest" aria-label="What is new" data-i18n-aria="What is new"></aside>
+        <nav class="hm-cards" id="homeSections" aria-label="Journeys" data-i18n-aria="Journeys"></nav>
       </div>
     </section>
-    <section class="view" id="view-domains" aria-label="Investigation Domains" data-i18n-aria="Investigation Domains"><div class="view-scroll" id="domainsRoot"></div></section>
+    <section class="view" id="view-domains" aria-label="Explore Use Cases" data-i18n-aria="Explore Use Cases"><div class="view-scroll" id="domainsRoot"></div></section>
+    <section class="view" id="view-technologies" aria-label="Discover Technologies" data-i18n-aria="Discover Technologies"><div class="view-scroll" id="techRoot"></div></section>
+    <section class="view" id="view-pulse" aria-label="Industry Pulse" data-i18n-aria="Industry Pulse"><div class="view-scroll" id="pulseRoot"></div></section>
+    <section class="view" id="view-outlook" aria-label="Industry Outlook" data-i18n-aria="Industry Outlook"><div class="view-scroll" id="outlookRoot"></div></section>
     <section class="view" id="view-lifecycle" aria-label="Investigation Lifecycle" data-i18n-aria="Investigation Lifecycle"><div class="view-scroll" id="lifecycleRoot"></div></section>
     <section class="view" id="view-oversight" aria-label="Responsible AI &amp; Oversight" data-i18n-aria="Responsible AI &amp; Oversight"><div class="view-scroll" id="oversightRoot"></div></section>
   </main>
@@ -129,7 +129,13 @@
 <script src="data/oversight.js"></script>
 <script src="data/sources.js"></script>
 <script src="data/references.js"></script>
-<!-- synthetic data: the shared training district and the cases -->
+<!-- industry intelligence: the evidence register, Industry Pulse, technologies, industry practice and the Outlook -->
+<script src="data/evidence.js"></script>
+<script src="data/pulse.js"></script>
+<script src="data/technologies.js"></script>
+<script src="data/industry.js"></script>
+<script src="data/outlook.js"></script>
+<!-- synthetic data: the shared illustrative district and the cases -->
 <script src="cases/district.js"></script>
 <script src="cases/fi-2291.js"></script>
 <script src="cases/fc-0147.js"></script>
@@ -166,6 +172,9 @@
 <script src="domain.js"></script>
 <script src="lifecycle.js"></script>
 <script src="oversight.js"></script>
+<script src="tech-view.js"></script>
+<script src="pulse-view.js"></script>
+<script src="outlook-view.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

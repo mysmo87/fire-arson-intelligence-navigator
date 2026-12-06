@@ -2,8 +2,8 @@
 /* =====================================================================
    FIRE & ARSON INTELLIGENCE NAVIGATOR: DEMONSTRATIONS FOR DOMAIN 01, EMERGENCY RESPONSE
 
-   Four live demonstrations, one per use case, on the synthetic incident FI-2291
-   (cases/fi-2291.js) in the training district (cases/district.js). Built on the shared kit
+   Five live showcases, one per use case, on the synthetic incident FI-2291
+   (cases/fi-2291.js) in the synthetic district (cases/district.js). Built on the shared kit
    (demos/kit.js); strings come from content/emergency-response.js.
      command      incident command: the site plan over 40 minutes, hazards on record, the fire's
                   spread and the smoke plume, indications as conditions change, and the
@@ -17,6 +17,11 @@
      telemetry    fireground monitoring: roof temperature, radiant heat and gas readings with a
                   sensor gap, breathing apparatus crews and their air, and alerts the commander
                   answers (withdrawal is never automatic)
+     recon        drone and robotic reconnaissance: an aerial thermal overview of the site as the
+                  drone flies, sector by sector, with hotspots and a possible structural concern as
+                  indications with their confidence; the commander commits crews to a sector,
+                  decides whether the ground robot goes in first, and hands the unedited imagery to
+                  investigators with its flight log as provenance
 
    Every analytic output is labelled as an indication; every choice is a person's and is
    labelled as a decision. Nothing is stored: decisions last for the session on screen only.
@@ -42,6 +47,17 @@
     for (let i = 1; i < p.length; i++) if (t <= p[i][0]) return lerp(p[i - 1][1], p[i][1], (t - p[i - 1][0]) / (p[i][0] - p[i - 1][0]));
     return p[p.length - 1][1];
   };
+  /* the fire's extent in Warehouse 14 at time t, interpolated between the case's keyframes */
+  const fireAt = (F, t) => {
+    if (t <= F[0].t) return F[0];
+    for (let i = 1; i < F.length; i++) if (t <= F[i].t) {
+      const a = F[i - 1], b = F[i], f = (t - a.t) / (b.t - a.t);
+      return { x: lerp(a.x, b.x, f), y: lerp(a.y, b.y, f), w: lerp(a.w, b.w, f), h: lerp(a.h, b.h, f) };
+    }
+    return F[F.length - 1];
+  };
+  /* the distance from a point to a rectangle (0 inside it) */
+  const distTo = (p, r) => Math.hypot(Math.max(r.x - p.x, 0, p.x - (r.x + r.w)), Math.max(r.y - p.y, 0, p.y - (r.y + r.h)));
   /* a segmented control for one row of a table: buttons carry data-<key>="<option>" and data-id="<row>" */
   const segId = (key, id, opts, cur) => `<div class="dm-seg er-rowseg" role="group">${opts.map(o => `<button data-${key}="${E(o.id)}" data-id="${E(id)}" aria-pressed="${o.id === cur}" class="${o.id === cur ? 'on' : ''}">${E(L(o.label))}</button>`).join('')}</div>`;
   const listOr = (items, empty) => (items.length ? `<ul class="kt-list">${items.join('')}</ul>` : `<p class="dm-muted">${E(empty)}</p>`);
@@ -50,22 +66,13 @@
   const command = K.demo((el, ctx) => {
     const S = { t: 0, zone: null, mode: null, answers: {}, log: [] };
     const k = C(), site = k.site;
-
-    function fireAt(t) {
-      const F = k.fire; if (t <= F[0].t) return F[0];
-      for (let i = 1; i < F.length; i++) if (t <= F[i].t) {
-        const a = F[i - 1], b = F[i], f = (t - a.t) / (b.t - a.t);
-        return { x: lerp(a.x, b.x, f), y: lerp(a.y, b.y, f), w: lerp(a.w, b.w, f), h: lerp(a.h, b.h, f) };
-      }
-      return F[F.length - 1];
-    }
-    const distTo = (p, r) => Math.hypot(Math.max(r.x - p.x, 0, p.x - (r.x + r.w)), Math.max(r.y - p.y, 0, p.y - (r.y + r.h)));
+    const fire = t => fireAt(k.fire, t);
     const hazard = id => site.hazards.find(h => h.id === id);
     const visible = () => k.indications.filter(i => i.at <= S.t);
     const suggested = () => (k.indications.find(i => i.zone && i.at <= S.t) || {}).zone;
 
     function plan() {
-      const f = fireAt(S.t), lpg = hazard('lpg'), cx = f.x + f.w / 2, cy = f.y + f.h / 2;
+      const f = fire(S.t), lpg = hazard('lpg'), cx = f.x + f.w / 2, cy = f.y + f.h / 2;
       const grow = Math.max(0, Math.min(1, (S.t - 14) / 10)), len = 120 + 260 * grow;
       const plume = S.t >= 14 ? `<polygon class="er-plume" style="opacity:${(0.25 + 0.55 * grow).toFixed(2)}" points="${cx},${cy} ${cx + 0.707 * len + 0.707 * 70 * grow + 30},${cy + 0.707 * len - 0.707 * 70 * grow - 30} ${cx + 0.707 * len - 0.707 * 70 * grow - 30},${cy + 0.707 * len + 0.707 * 70 * grow + 30}"/>` : '';
       const sug = suggested();
@@ -96,7 +103,7 @@
     const unitsHTML = () => `<div class="er-units"><span class="dm-sub">${E(U('unitsOn'))}</span>${k.units.map(u => u.at <= S.t
       ? `<span class="er-chip on">${E(u.id)}<small>${E(L(k.unitTypes[u.type]))}</small></span>`
       : `<span class="er-chip">${E(u.id)}<small>${E(fill(U('unitsDue'), { t: mins(u.at) }))}</small></span>`).join('')}</div>`;
-    const dist = () => fill(U('distLpg'), { m: Math.round(distTo(hazard('lpg'), fireAt(S.t)) / 5) * 5 });
+    const dist = () => fill(U('distLpg'), { m: Math.round(distTo(hazard('lpg'), fire(S.t)) / 5) * 5 });
 
     function alertsHTML() {
       const items = visible().slice().reverse().map(i => {
@@ -412,6 +419,198 @@
     render();
   });
 
+  /* ================================================================== 5. DRONE AND ROBOTIC RECONNAISSANCE */
+  /* thermal colour scale for apparent surface temperatures in °C, cool to hot */
+  const HEAT = [[20, [29, 22, 64]], [60, [74, 31, 122]], [120, [161, 40, 124]], [200, [224, 83, 58]], [300, [255, 157, 46]], [400, [255, 228, 138]], [500, [255, 251, 230]]];
+  const heat = v => {
+    const n = HEAT.length, i = HEAT.findIndex(h => h[0] >= v);
+    const c = i <= 0 ? HEAT[i < 0 ? n - 1 : 0][1] : HEAT[i - 1][1].map((x, j) => x + (HEAT[i][1][j] - x) * (v - HEAT[i - 1][0]) / (HEAT[i][0] - HEAT[i - 1][0]));
+    return `rgb(${c.map(Math.round).join(',')})`;
+  };
+  const recon = K.demo((el, ctx) => {
+    const k = C(), site = k.site, rc = k.recon, fl = rc.flight, R = rc.robot, roof = k.telemetry.series.roof;
+    const S = { t: rc.window[0], show: 'ind', sector: null, robot: null, handed: null, log: [] };
+    const CONF = { high: 'confHigh', moderate: 'confModerate', low: 'confLow' };
+    const confText = c => fill(U('conf'), { c: U(CONF[c]) });
+    const deg = v => fill(U('deg'), { v: num(v) }); /* not isolated: in Arabic the unit then reads after the number, as in the case text */
+    /* the incident clock to the second (the flight log keeps seconds) */
+    const clockS = t => {
+      const [h, m] = k.clock.arrival.split(':').map(Number), s = Math.round((h * 60 + m + t) * 60) % 86400;
+      return [s / 3600, (s % 3600) / 60, s % 60].map(x => String(Math.floor(x)).padStart(2, '0')).join(':');
+    };
+    /* the drone's position and altitude at time t, and the radius on the ground its camera covers */
+    const pos = t => {
+      const p = rc.track; if (t <= p[0][0]) return { x: p[0][1], y: p[0][2], alt: p[0][3] };
+      for (let i = 1; i < p.length; i++) if (t <= p[i][0]) { const a = p[i - 1], b = p[i], f = (t - a[0]) / (b[0] - a[0]); return { x: lerp(a[1], b[1], f), y: lerp(a[2], b[2], f), alt: lerp(a[3], b[3], f) }; }
+      const z = p[p.length - 1]; return { x: z[1], y: z[2], alt: z[3] };
+    };
+    const reach = alt => alt * 1.2;
+    /* where the camera has looked, every six seconds of the flight, and when each part of each sector was first imaged */
+    const looks = [];
+    for (let i = 0, n = Math.round((fl.end - fl.start) * 10); i <= n; i++) { const t = fl.start + i / 10, p = pos(t); if (p.alt > 0) looks.push({ t, x: p.x, y: p.y, r: reach(p.alt) }); }
+    const firstSeen = rc.sectors.map(s => {
+      const pts = [];
+      for (let x = s.x + 3; x < s.x + s.w; x += 6) for (let y = s.y + 3; y < s.y + s.h; y += 6) { const m = looks.find(l => Math.hypot(l.x - x, l.y - y) <= l.r); pts.push(m ? m.t : Infinity); }
+      return { id: s.id, pts };
+    });
+    const imaged = id => { const g = firstSeen.find(x => x.id === id); return 100 * g.pts.filter(t => t <= S.t).length / g.pts.length; };
+    const sectorOf = id => rc.sectors.find(s => s.id === id);
+    const hazard = id => site.hazards.find(h => h.id === id);
+    const seen = () => rc.hotspots.filter(h => h.at <= S.t);
+    const concernSeen = () => rc.concern.at <= S.t;
+    const cage = rc.hotspots.find(h => h.hazard === R.target), cageSeen = () => cage.at <= S.t;
+    /* the robot's route, and where it is once the commander has sent it */
+    const legs = R.route.slice(1).map((p, i) => Math.hypot(p[0] - R.route[i][0], p[1] - R.route[i][1])), routeM = legs.reduce((a, b) => a + b, 0);
+    const along = d => { let i = 0; while (i < legs.length - 1 && d > legs[i]) { d -= legs[i]; i++; } const a = R.route[i], b = R.route[i + 1], f = Math.min(1, d / legs[i]); return { x: lerp(a[0], b[0], f), y: lerp(a[1], b[1], f) }; };
+    const robotNow = () => {
+      if (!S.robot || S.robot.o !== 'send') return null;
+      const d = (S.t - S.robot.t) * R.speed;
+      return d < 0 ? { st: 'later', d: 0 } : d >= routeM ? { st: 'at', d: routeM, since: S.robot.t + routeM / R.speed } : { st: 'go', d };
+    };
+    const standoff = () => { const e = R.route[R.route.length - 1], h = hazard(R.target); return Math.round(Math.hypot(e[0] - h.x, e[1] - h.y)); };
+
+    function view() {
+      const t = S.t, p = pos(t), air = t > fl.start && t < fl.end, f = fireAt(k.fire, t), ind = S.show === 'ind', lot = site.lot;
+      const mask = looks.filter(l => l.t <= t).map(l => `<circle cx="${l.x.toFixed(1)}" cy="${l.y.toFixed(1)}" r="${l.r.toFixed(1)}"/>`).join('');
+      const rects = cls => site.buildings.map(b => `<rect${cls ? ` class="${cls}"` : ''} x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="3"/>`).join('');
+      const hot = seen().map(h => `<circle cx="${h.x}" cy="${h.y}" r="${(7 + h.reading / 45).toFixed(1)}" fill="${heat(h.reading)}"/>`).join('');
+      const rv = valueAt(roof, t), fireHot = `<rect x="${f.x}" y="${f.y}" width="${f.w}" height="${f.h}" rx="6" fill="${heat(rv)}"/><rect x="${f.x + f.w * 0.2}" y="${f.y + f.h * 0.2}" width="${f.w * 0.6}" height="${f.h * 0.6}" rx="6" fill="${heat(rv + 90)}"/>`;
+      const sectors = rc.sectors.map(s => `<g class="er-rc-sec${S.sector && S.sector.id === s.id ? ' on' : ''}"><rect x="${s.x}" y="${s.y}" width="${s.w}" height="${s.h}"/><text x="${s.x + 6}" y="${s.y + 14}">${E(s.id)}</text></g>`).join('');
+      const flown = rc.track.filter(z => z[0] <= t).map(z => `${z[1]},${z[2]}`).concat(`${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+      const rb = robotNow(), rp = rb && along(rb.d);
+      const route = ind && cageSeen() ? `<polyline class="er-rc-route${rb ? ' on' : ''}" points="${R.route.map(z => z.join(',')).join(' ')}"/>` : '';
+      const bot = rp ? `<g class="er-rc-bot" transform="translate(${rp.x.toFixed(1)} ${rp.y.toFixed(1)})"><rect x="-6" y="-5" width="12" height="10" rx="2"/></g>` : '';
+      const tag = (x, y, s) => `<g class="er-rc-tag" transform="translate(${x} ${y})"><circle r="7.5"/><text y="3.4">${E(s)}</text></g>`;
+      const marks = ind ? seen().map(h => `<g class="er-rc-ind c-${h.conf}" transform="translate(${h.x} ${h.y})"><circle r="13"/>${tag(12, -12, num(rc.hotspots.indexOf(h) + 1))}</g>`).join('') : '';
+      const a = rc.concern.area, con = ind && concernSeen() ? `<g class="er-rc-con"><rect x="${a.x}" y="${a.y}" width="${a.w}" height="${a.h}" rx="4"/>${tag(a.x, a.y, '?')}</g>` : '';
+      const team = k.units.find(u => u.id === rc.team), lpg = hazard(R.target);
+      const names = site.buildings.map(b => `<text class="er-bl" x="${b.label === 'above' ? b.x + b.w : b.x + 2}" y="${b.y - 6}"${b.label === 'above' ? ' text-anchor="end"' : ''}>${E(iso(L(b.name)))}</text>`).join('');
+      return `<svg class="er-site er-rc" viewBox="0 0 ${site.box.w} ${site.box.h}" role="img" aria-label="${E(U('rcView'))}">
+        <defs><filter id="erRcBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+          <filter id="erRcSoft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5"/></filter>
+          <mask id="erRcMask" maskUnits="userSpaceOnUse" x="0" y="0" width="${site.box.w}" height="${site.box.h}"><rect width="${site.box.w}" height="${site.box.h}" fill="#000"/><g fill="#fff" filter="url(#erRcSoft)">${mask}</g></mask></defs>
+        <rect class="er-ground" width="${site.box.w}" height="${site.box.h}"/>
+        <rect class="er-road" x="0" y="346" width="${site.box.w}" height="22"/><text class="er-road-l" x="14" y="361">${E(iso(L(site.road.name)))}</text>
+        <rect class="er-lot" x="${lot.x}" y="${lot.y}" width="${lot.w}" height="${lot.h}" rx="6"/>
+        <g class="er-rc-dim">${rects()}</g>
+        <g mask="url(#erRcMask)"><rect class="er-rc-cold" width="${site.box.w}" height="${site.box.h}"/>${rects('er-rc-bld')}<g filter="url(#erRcBlur)">${fireHot}${hot}</g></g>
+        <g class="er-rc-out">${rects()}</g>
+        ${sectors}
+        <polyline class="er-rc-planned" points="${rc.track.map(z => `${z[1]},${z[2]}`).join(' ')}"/>
+        <polyline class="er-rc-flown" points="${flown}"/>
+        ${route}${con}${marks}${bot}
+        <g class="er-unit t-command" transform="translate(${team.x} ${team.y})"><title>${E(L(k.unitTypes[team.type]))}</title><rect x="-16" y="-9" width="32" height="18" rx="4"/><text y="4">${E(team.id)}</text></g>
+        ${air ? `<circle class="er-rc-foot" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${reach(p.alt).toFixed(1)}"/>` : ''}
+        <g class="er-rc-drone" transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})"><path d="M-7 -7 L7 7 M7 -7 L-7 7"/><circle cx="-7" cy="-7" r="3.2"/><circle cx="7" cy="-7" r="3.2"/><circle cx="-7" cy="7" r="3.2"/><circle cx="7" cy="7" r="3.2"/><rect x="-3" y="-3" width="6" height="6" rx="1.5"/></g>
+        ${names}<text class="er-rc-hz" x="${lpg.x + 10}" y="${lpg.y + 26}">${E(iso(L(lpg.short)))}</text>
+        <g class="er-wind" transform="translate(${site.box.w - 52} 34)"><circle r="20"/><path d="M-9 -9 L9 9 M9 9 L1 8 M9 9 L8 1"/><text y="34">${E(site.wind.kmh + ' km/h')}</text></g>
+      </svg>`;
+    }
+    function statusHTML() {
+      if (S.t < fl.start) return pill(U('rcPre'), 'warn er-nocase');
+      if (S.t >= fl.end) return pill(U('rcLanded'), 'ok er-nocase');
+      const p = pos(S.t), b = lerp(fl.battery[0], fl.battery[1], (S.t - fl.start) / (fl.end - fl.start));
+      return pill(fill(U('rcAir'), { alt: Math.round(p.alt), b: Math.round(b) }), 'er-nocase');
+    }
+    const scaleHTML = () => {
+      const lo = HEAT[0][0], span = HEAT[HEAT.length - 1][0] - lo, at = v => ((v - lo) / span * 100).toFixed(1) + '%';
+      return `<div class="er-rc-scale"><span>${E(U('rcScale'))}</span><div class="er-rc-bar" dir="ltr"><i style="background:linear-gradient(90deg,${HEAT.map(h => heat(h[0]) + ' ' + at(h[0])).join(',')})"></i><small>${[20, 100, 200, 300, 400, 500].map(v => `<em style="left:${at(v)}">${v}</em>`).join('')}</small></div></div>`;
+    };
+    function sectorsHTML() {
+      const hs = seen(), cn = concernSeen() ? rc.concern : null;
+      const rows = rc.sectors.map(s => {
+        const mine = hs.filter(h => h.sector === s.id), n = mine.length + (cn && cn.sector === s.id ? 1 : 0), hi = mine.length ? Math.max(...mine.map(h => h.reading)) : null;
+        const tags = (cn && (cn.sector === s.id || cn.affects === s.id) ? pill(U('nearConcern'), 'ai er-nocase') : '') + (s.crews === false ? pill(U('noCrews'), 'er-nocase') : '');
+        return `<tr class="${S.sector && S.sector.id === s.id ? 'sel' : ''}"><td><b class="er-rc-sn">${E(L(s.name))}</b>${tags ? `<span class="er-tags">${tags}</span>` : ''}</td><td class="mono">${E(pct(imaged(s.id)))}</td><td class="mono">${n}</td><td class="mono">${hi == null ? '-' : E(deg(hi))}</td></tr>`;
+      }).join('');
+      return `<div class="er-tw"><table class="kt-table er-rc-tab"><thead><tr><th>${E(U('colSector'))}</th><th>${E(U('colImaged'))}</th><th>${E(U('colInd'))}</th><th>${E(U('colHigh'))}</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+    }
+    function flightHTML() {
+      const es = rc.log.filter(e => e.t <= S.t);
+      return es.length ? `<div class="er-tw"><table class="kt-table er-rc-flog"><thead><tr><th>${E(U('colTime'))}</th><th>${E(U('colEntry'))}</th></tr></thead><tbody>${es.map((e, i) => `<tr class="${i === es.length - 1 ? 'sel' : ''}"><td class="mono">${E(e.at)}</td><td>${E(L(e.text))}</td></tr>`).join('')}</tbody></table></div>` : `<p class="dm-muted">${E(U('flightLogEmpty'))}</p>`;
+    }
+    /* the indications, newest first: hotspots and the possible structural concern, each with its confidence, reading, basis and how to verify it */
+    const item = (id, title, text, tags, basis, verify) => `<li><b><span class="kt-id ai">${E(id)}</span>${E(L(title))}</b><p>${E(L(text))}</p><p class="er-tags">${tags}</p><p class="er-basis">${E(fill(U('basis'), { b: L(basis) }))}</p>${verify ? `<p class="er-basis">${E(fill(U('rcVerify'), { v: L(verify) }))}</p>` : ''}</li>`;
+    function indicationsHTML() {
+      const out = seen().map(h => ({ at: h.at, html: item(num(rc.hotspots.indexOf(h) + 1), h.title, h.text,
+        pill(confText(h.conf), 'ai er-nocase') + pill(fill(U('rcReading'), { v: deg(h.reading), t: clockS(h.at) }), 'er-nocase')
+          + (h.compare ? pill(fill(U('rcSensor'), { v: deg(Math.round(valueAt(k.telemetry.series[h.compare], h.at))) }), 'er-nocase') : '')
+          + (h.hazard ? pill(fill(U('distLpg'), { m: Math.round(distTo(hazard(h.hazard), fireAt(k.fire, h.at)) / 5) * 5 }), 'stop er-nocase') : ''), h.basis, h.verify) }));
+      const c = rc.concern;
+      if (concernSeen()) out.push({ at: c.at, html: item('?', c.title, c.text, pill(confText(c.conf), 'ai er-nocase') + pill(fill(U('rcPasses'), { a: clockS(c.passes[0]), b: clockS(c.passes[1]) }), 'er-nocase'), c.basis, c.verify) });
+      return out.length ? `<ul class="kt-list">${out.sort((x, y) => y.at - x.at).map(x => x.html).join('')}</ul>` : `<p class="dm-muted">${E(U('rcIndNone'))}</p>`;
+    }
+    const robotStatus = () => {
+      const rb = robotNow();
+      if (!rb) return cageSeen() ? fill(U('robotRoute'), { m: Math.round(routeM), min: num(routeM / R.speed) }) : U('robotWait');
+      return rb.st === 'later' ? fill(U('robotLater'), { t: clockS(S.robot.t) }) : rb.st === 'go' ? fill(U('robotGo'), { d: Math.round(rb.d), m: Math.round(routeM) }) : fill(U('robotAt'), { t: clockS(rb.since), s: standoff() });
+    };
+    const robotChoice = o => U(o === 'send' ? 'robotSend' : 'robotHold');
+    function decisionsHTML() {
+      const ok = cageSeen(), sent = !!S.robot && S.robot.o === 'send';
+      return `<div class="er-field"><span>${E(U('rcCommit'))}</span>${seg('er-rc-sec', rc.sectors.filter(s => s.crews !== false).map(s => ({ id: s.id, label: fill(U('rcSectorShort'), { id: s.id }) })), S.sector ? S.sector.id : '', U('rcCommit'))}</div>
+        ${S.sector ? dec(fill(U('rcDecided'), { t: clockS(S.sector.t), o: L(sectorOf(S.sector.id).name) })) : ''}
+        <div class="er-field er-rc-rob"><span>${E(U('robotLabel'))}</span>${acts([{ key: 'er-rc-rob', val: 'send', label: U('robotSend'), icon: 'route', on: sent, disabled: !ok || sent }, { key: 'er-rc-rob', val: 'hold', label: U('robotHold'), on: !!S.robot && S.robot.o === 'hold', disabled: !ok || sent }], true)}</div>
+        ${S.robot ? dec(fill(U('rcDecided'), { t: clockS(S.robot.t), o: robotChoice(S.robot.o) })) : ''}
+        <p class="dm-muted er-rc-rstat">${E(robotStatus())}</p>
+        ${gate({ key: 'er-rc-hand', label: U('handGate'), ready: S.t >= fl.end, wait: U('handWait'), done: !!S.handed, doneText: S.handed ? fill(U('handDone'), { t: clockS(S.handed.t), n: fl.files, id: fl.id }) : '' })}
+        ${note(U('rcDecNote'), 'users')}`;
+    }
+    function robotBoxHTML() {
+      const rb = robotNow(); if (!rb || rb.st !== 'at') return '';
+      const r = R.readings, i = R.indication;
+      const reads = [fill(U('robCount'), { n: r.count, r: r.recorded }), fill(U('robGas'), { p: r.lel }), fill(U('robTemp'), { f: deg(r.front), r: deg(r.rear) })];
+      return box(U('robotReadings'), ['synthetic', 'indication'], `<ul class="er-rc-reads">${reads.map(x => `<li>${icon('data')}<span>${E(x)}</span></li>`).join('')}</ul>
+        <ul class="kt-list">${item(R.id, i.title, i.text, pill(confText(i.conf), 'ai er-nocase'), i.basis)}</ul>`);
+    }
+    function logHTML() {
+      const text = e => (e.k === 'sector' ? fill(U('logCommit'), { s: L(sectorOf(e.v).name) }) : e.k === 'robot' ? fill(U('logRobot'), { o: robotChoice(e.v) }) : fill(U('logHand'), { id: fl.id }));
+      return S.log.length ? `<ol class="er-log">${S.log.map(e => `<li><span class="kt-id">${E(clockS(e.t))}</span><span>${E(text(e))}</span></li>`).join('')}</ol>` : `<p class="dm-muted">${E(U('logEmpty'))}</p>`;
+    }
+
+    let sig = '';
+    const sigNow = () => [seen().map(h => h.id).join(), concernSeen(), cageSeen(), S.t < fl.start, S.t >= fl.end, (robotNow() || {}).st].join('|');
+    const P = K.player(el, ctx, {
+      key: 'er-rc-t', min: rc.window[0], max: rc.window[1], step: 0.1, rate: 0.1, interval: 80, label: U('cmdTime'),
+      get: () => S.t, out: v => iso(mins(v)) + ' · ' + clock(v),
+      set: v => {
+        S.t = Math.round(v * 10) / 10;
+        K.patch(el, '.er-rc-plan', view()); K.patch(el, '.er-rc-status', statusHTML()); K.patch(el, '.er-rc-secs', sectorsHTML()); K.patch(el, '.er-rc-flog-w', flightHTML());
+        if (sigNow() !== sig) { sig = sigNow(); K.patch(el, '.er-rc-inds', indicationsHTML()); K.patch(el, '.er-rc-dec', decisionsHTML()); K.patch(el, '.er-rc-robw', robotBoxHTML()); }
+        else { const r = el.querySelector('.er-rc-rstat'); if (r) r.textContent = robotStatus(); }
+      }
+    });
+    function render() {
+      sig = sigNow();
+      el.innerHTML = `<div class="dm er">
+        <div class="dm-main">
+          ${head('thermal', U('rcTitle'), ['synthetic', 'indication'])}
+          <div class="er-timebar"><span class="dm-sub">${E(U('cmdTime'))}</span>${P.html()}</div>
+          <div class="dm-tools">${seg('er-rc-show', [{ id: 'ind', label: U('rcShow') }, { id: 'raw', label: U('rcRaw') }], S.show, U('rcShowLabel'))}<span class="er-rc-status">${statusHTML()}</span></div>
+          <div class="dm-plan er-rc-plan">${view()}</div>
+          ${scaleHTML()}
+          ${legend([['er-lg-track', U('lgTrack')], ['er-lg-foot', U('lgFoot')], ['er-lg-ind', U('lgInd')], ['er-lg-con', U('lgConcern')], ['er-lg-robot', U('lgRobot')], ['er-lg-dark', U('lgDark')]])}
+          <p class="dm-muted er-wind-t">${icon('horizon')} ${E(fill(U('wind'), { from: L(site.wind.from), kmh: site.wind.kmh }))}</p>
+          ${note(U('rcIntegrity'), 'lock')}
+          ${box(U('secTitle'), ['indication'], `<div class="er-rc-secs">${sectorsHTML()}</div>`)}
+          ${box(fill(U('flightLog'), { id: fl.id }), ['synthetic'], `<div class="er-rc-flog-w">${flightHTML()}</div>${note(U('flightLogNote'), 'list')}`)}
+        </div>
+        <div class="dm-side">
+          ${box(U('rcIndTitle'), ['indication'], `<div class="er-rc-inds">${indicationsHTML()}</div>${note(U('rcIndNote'))}`)}
+          ${box(U('decisionsTitle'), ['decision'], `<div class="er-rc-dec">${decisionsHTML()}</div>`)}
+          <div class="er-rc-robw">${robotBoxHTML()}</div>
+          ${box(U('logTitle'), ['decision'], `<div class="er-rc-log">${logHTML()}</div>`)}
+          ${note(U('rcFlightNote'))}
+        </div></div>`;
+    }
+    /* every decision is the incident commander's own click; nothing here is set by the flight, a reading or an indication */
+    ctx.on('click', '[data-er-rc-show]', (e, t) => { S.show = val(t, 'er-rc-show'); K.keepFocus(el, render); });
+    ctx.on('click', '[data-er-rc-sec]', (e, t) => { const id = val(t, 'er-rc-sec'); if (S.sector && S.sector.id === id) return; S.sector = { id, t: S.t }; S.log.push({ t: S.t, k: 'sector', v: id }); K.keepFocus(el, render); });
+    ctx.on('click', '[data-er-rc-rob]', (e, t) => { const o = val(t, 'er-rc-rob'); if (!cageSeen() || (S.robot && (S.robot.o === 'send' || S.robot.o === o))) return; S.robot = { o, t: S.t }; S.log.push({ t: S.t, k: 'robot', v: o }); K.keepFocus(el, render); });
+    ctx.on('click', '[data-er-rc-hand]', () => { if (S.handed || S.t < fl.end) return; S.handed = { t: S.t }; S.log.push({ t: S.t, k: 'hand' }); K.keepFocus(el, render); });
+    render();
+  });
+
   window.FAIN_DEMOS = window.FAIN_DEMOS || {};
-  window.FAIN_DEMOS['emergency-response'] = { command, coverage, performance, telemetry };
+  window.FAIN_DEMOS['emergency-response'] = { command, coverage, performance, telemetry, recon };
 })();

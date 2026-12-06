@@ -20,10 +20,10 @@
      box(title, kinds, body, cls)    a side panel section
      note(text, icon)                a small caution line
      player(el, ctx, {...})          play button + slider (object with html(), stop(), playing())
-     map({...})                      the training district (cases/district.js) as SVG
+     map({...})                      the synthetic district (cases/district.js) as SVG
      network({...})                  a link chart with fixed node positions (node.up puts its label above)
      bars / columns / heat / spark   charts for the analytics demonstrations
-     travelMin(a, b)                 teaching travel-time model on the district
+     travelMin(a, b)                 simplified travel-time model on the district
      iso(text)                       text for an SVG: maps and charts are laid out left to right in
                                      both languages, so Arabic labels are isolated to keep their order
      recordLock(el, ctx, {...})      the decision record behind a confirm, record or approve step (object;
@@ -152,7 +152,7 @@
     };
   }
 
-  /* ------------------------------------------------------------------ the training district */
+  /* ----------------------------------------------------------------- the synthetic district */
   const W = () => window.FAIN_WORLD;
   const sector = id => fill(UI('kitSector'), { id });
   function travelMin(a, b) {

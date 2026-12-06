@@ -2,7 +2,7 @@
 /* =====================================================================
    FIRE & ARSON INTELLIGENCE NAVIGATOR: DEMONSTRATIONS FOR DOMAIN 04, DIGITAL & FORENSIC INTELLIGENCE
 
-   Four live demonstrations, one per use case, on the synthetic training case DF-0412
+   Four live demonstrations, one per use case, on the synthetic case DF-0412
    (cases/df-0412.js): a vehicle fire on level 3 of a multi-storey car park. They share one
    plan of the car park (three levels).
      extraction  digital evidence: the phone extraction with its hash check, the legal authority's

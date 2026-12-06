@@ -7,15 +7,16 @@
      challenges   four operational challenges
      evidence     the data sources, how each is handled, and which use cases use it
      useCases     one use case per focus area, in the five-part structure, each with a live
-                  demonstration (demos/emergency-response.js) on the training case
+                  showcase (demos/emergency-response.js) on the synthetic case
      scenario     the decision-support scenario, a workflow for the shared engine (flow.js)
      outcomes     shifts in practice and the measures a service can track (no promised figures)
      oversight    domain-specific risks and safeguards, on top of the six principles
 
-   The training case is entirely synthetic: a night-time warehouse fire on Industrial Road in
-   Sector F of the training district (cases/fi-2291.js, cases/district.js). The four
-   demonstrations follow the same incident: the commander's picture, the district's cover while
-   appliances are committed, the response times behind it, and live conditions on the fireground.
+   The case is entirely synthetic: a night-time warehouse fire on Industrial Road in
+   Sector F of the shared synthetic district (cases/fi-2291.js, cases/district.js). The five
+   showcases follow the same incident: the commander's picture, the district's cover while
+   appliances are committed, the response times behind it, live conditions on the fireground,
+   and the aerial and robotic view of the site, handed to investigators with its flight log.
 
    Data model (fain.domain/1): ids are unique within the domain; the context layer (context.js)
    composes them into global ids such as fain:domain/emergency-response/use-case/command.
@@ -50,7 +51,11 @@
       { id: 'conditions', icon: 'thermal',
         title: { en: 'Conditions change faster than reports', ar: 'الظروف تتغير أسرع من التقارير' },
         text: { en: 'Heat, smoke, structural condition and crew air supply change minute by minute. Radio reports lag behind, and a missing reading can look like a safe one.', ar: 'الحرارة والدخان والحالة الإنشائية ومخزون هواء الطواقم تتغير دقيقةً بدقيقة، وتتأخر البلاغات اللاسلكية عنها، وقد تبدو القراءة المفقودة كأنها قراءة آمنة.' },
-        stake: { en: 'Crews remain inside as conditions deteriorate.', ar: 'بقاء الطواقم في الداخل مع تدهور الظروف.' } }
+        stake: { en: 'Crews remain inside as conditions deteriorate.', ar: 'بقاء الطواقم في الداخل مع تدهور الظروف.' } },
+      { id: 'sight', icon: 'camera',
+        title: { en: 'Parts of the scene cannot be seen safely', ar: 'أجزاء من الموقع يتعذر رؤيتها بأمان' },
+        text: { en: 'Roofs, rear yards and areas near hazardous materials are out of sight from the road, and sending crews to look exposes them to the very risks they are trying to assess.', ar: 'الأسطح والساحات الخلفية والمناطق القريبة من المواد الخطرة بعيدة عن الرؤية من الطريق، وإرسال الطواقم لاستطلاعها يعرّضهم للمخاطر ذاتها التي يسعون إلى تقديرها.' },
+        stake: { en: 'Crews are committed without seeing what they face.', ar: 'توجيه الطواقم قبل أن يروا ما سيواجهونه.' } }
     ]
   };
 
@@ -66,11 +71,11 @@
         name: { en: 'Appliance location and status', ar: 'مواقع الآليات وحالتها' },
         gives: { en: 'Where each appliance is, whether it is available, travel routes', ar: 'موقع كل آلية وجاهزيتها ومسارات تحركها' },
         handling: { en: 'Operational data; kept for performance review under the service’s retention rules', ar: 'بيانات تشغيلية، تُحفظ لمراجعة الأداء وفق قواعد الاحتفاظ لدى الجهة' } },
-      { id: 'inspection', source: 'inspection-records', icon: 'doc', uses: ['command'],
+      { id: 'inspection', source: 'inspection-records', icon: 'doc', uses: ['command', 'recon'],
         name: { en: 'Inspection records and pre-incident plans', ar: 'سجلات التفتيش وخطط ما قبل الحوادث' },
         gives: { en: 'Recorded hazards, stored materials, fire protection systems, access', ar: 'المخاطر المسجلة والمواد المخزنة وأنظمة الحماية من الحريق ومداخل الوصول' },
         handling: { en: 'Shown with their date; older records flagged for verification on site', ar: 'تُعرض مع تاريخها، ويُنبَّه إلى السجلات القديمة للتحقق منها ميدانياً' } },
-      { id: 'building', source: 'building-records', icon: 'building', uses: ['command', 'monitoring'],
+      { id: 'building', source: 'building-records', icon: 'building', uses: ['command', 'monitoring', 'recon'],
         name: { en: 'Building information', ar: 'معلومات المبنى' },
         gives: { en: 'Layout, construction, roof type, solar installations, hydrants', ar: 'المخطط ونوع الإنشاء ونوع السقف ومنظومات الطاقة الشمسية ومواقع الحنفيات' },
         handling: { en: 'Shared with Fire Prevention & Risk Assessment', ar: 'مشتركة مع مجال الوقاية من الحرائق وتقييم المخاطر' } },
@@ -78,7 +83,11 @@
         name: { en: 'Fireground sensors and crew telemetry', ar: 'حساسات موقع الحريق وبيانات الطواقم' },
         gives: { en: 'Thermal imaging, gas readings, radiant heat, breathing apparatus air and entry times', ar: 'التصوير الحراري وقراءات الغاز والحرارة الإشعاعية وهواء أجهزة التنفس وأوقات الدخول' },
         handling: { en: 'Crew data used for safety during the incident; access limited afterwards', ar: 'تُستخدم بيانات الطواقم للسلامة أثناء الحادث، ويُقيَّد الوصول إليها بعده' } },
-      { id: 'weather', source: 'weather', icon: 'horizon', uses: ['command', 'monitoring'],
+      { id: 'aerial', source: 'aerial-imagery', icon: 'camera', uses: ['recon'],
+        name: { en: 'Drone and ground robot imagery and flight logs', ar: 'صور الطائرات المسيّرة والروبوتات الأرضية وسجلات الطيران' },
+        gives: { en: 'Thermal and visible imagery from above and from inside hazardous areas, with the flight track, altitude and times', ar: 'صور حرارية ومرئية من الأعلى ومن داخل المناطق الخطرة، مع مسار الطيران والارتفاع والأوقات' },
+        handling: { en: 'Originals kept unedited with the flight log and handed to investigators; indications are an overlay, never written into the imagery', ar: 'تُحفظ الأصول دون تعديل مع سجل الطيران وتُسلَّم للمحققين، وتُعرض المؤشرات طبقةً فوق الصور ولا تُدمج فيها' } },
+      { id: 'weather', source: 'weather', icon: 'horizon', uses: ['command', 'monitoring', 'recon'],
         name: { en: 'Weather and plume information', ar: 'بيانات الطقس وانتشار الدخان' },
         gives: { en: 'Wind direction and speed, temperature, likely smoke spread', ar: 'اتجاه الرياح وسرعتها ودرجة الحرارة والانتشار المرجح للدخان' },
         handling: { en: 'External feed; the time of each reading is shown', ar: 'مصدر خارجي، ويُعرض وقت كل قراءة' } },
@@ -134,14 +143,24 @@
         decision: { en: 'The incident commander decides whether crews withdraw or continue, and where to protect exposures.', ar: 'يقرر قائد الحادث انسحاب الطواقم أو استمرارها، ومواضع حماية المباني المجاورة.' },
         outcome: { en: 'Deteriorating conditions noticed earlier, and crew safety decisions recorded.', ar: 'ملاحظة تدهور الظروف مبكراً، وتسجيل قرارات سلامة الطواقم.' }
       },
-      limits: { en: 'Sensors cover only where they are placed and can fail. The absence of an alert does not mean conditions are safe.', ar: 'لا تغطي الحساسات إلا مواضعها وقد تتعطل. وغياب التنبيه لا يعني أن الظروف آمنة.' } }
+      limits: { en: 'Sensors cover only where they are placed and can fail. The absence of an alert does not mean conditions are safe.', ar: 'لا تغطي الحساسات إلا مواضعها وقد تتعطل. وغياب التنبيه لا يعني أن الظروف آمنة.' } },
+    { id: 'recon', demo: 'recon', icon: 'thermal',
+      summary: { en: 'An aerial thermal overview of the incident by sector and a ground robot for hazardous areas, with indications the commander weighs and imagery kept unedited for investigators.', ar: 'مشهد حراري جوي للحادث موزّع على القطاعات، وروبوت أرضي للمناطق الخطرة، مع مؤشرات يزنها القائد، وصور تُحفظ دون تعديل للمحققين.' },
+      parts: {
+        challenge: { en: 'Roofs, rear yards and hazardous areas are hard to see from the ground, and sending crews to look exposes them to the risks they are trying to assess.', ar: 'يصعب رؤية الأسطح والساحات الخلفية والمناطق الخطرة من الأرض، وإرسال الطواقم لاستطلاعها يعرّضهم للمخاطر التي يحاولون تقديرها.' },
+        data: { en: 'Drone thermal and visible imagery with its flight log, ground robot readings, building information, inspection records and the weather feed.', ar: 'الصور الحرارية والمرئية من الطائرة المسيّرة مع سجل الطيران، وقراءات الروبوت الأرضي، ومعلومات المبنى، وسجلات التفتيش، وبيانات الطقس.' },
+        capability: { en: 'Builds a thermal overview by sector, indicates hotspots and possible structural concerns with a stated confidence, and plans a robot route to a hazard.', ar: 'يبني مشهداً حرارياً شاملاً لكل قطاع، ويشير إلى البقع الساخنة والخلل الإنشائي المحتمل مع بيان درجة الثقة، ويخطط مسار الروبوت إلى موضع الخطر.' },
+        decision: { en: 'The incident commander decides where to commit crews, whether the robot goes in before anyone approaches, and when the imagery passes to investigators.', ar: 'يقرر قائد الحادث أين يوجّه الطواقم، وهل يتقدّم الروبوت قبل اقتراب أي أحد، ومتى تُسلَّم الصور للمحققين.' },
+        outcome: { en: 'A view of every side before crews are committed, and original imagery handed over with its flight log as provenance.', ar: 'رؤية جميع الجوانب قبل توجيه الطواقم، وتسليم الصور الأصلية مع سجل الطيران دليلاً على مصدرها.' }
+      },
+      limits: { en: 'Apparent temperatures depend on the surface, the viewing angle and smoke, and reflections can read as heat. Imagery shows surfaces, not what lies behind them. Flights depend on the wind, airspace permission and a qualified remote pilot.', ar: 'تتأثر الحرارة الظاهرة بطبيعة السطح وزاوية الرؤية والدخان، وقد تظهر الانعكاسات كأنها حرارة. والصور تُظهر الأسطح لا ما خلفها. ويتوقف الطيران على الرياح وتصريح المجال الجوي ووجود قائد طائرة مؤهل عن بُعد.' } }
   ];
 
   /* ================================================================ 4. DECISION-SUPPORT SCENARIO (flow.js, 1000 × 560) */
   const SCENARIO = {
     id: 'warehouse-14', kind: 'synthetic',
     title: { en: 'FI-2291: from the call to the handover', ar: 'FI-2291: من البلاغ إلى التسليم' },
-    scenario: { en: 'The training incident end to end: what the analytics flag at each stage, and the decisions that stay with the dispatcher and the incident commander.', ar: 'الحادث التدريبي من البداية إلى النهاية: ما تنبّه إليه التحليلات في كل مرحلة، والقرارات التي تبقى للمرسِل وقائد الحادث.' },
+    scenario: { en: 'The synthetic incident end to end: what the analytics flag at each stage, and the decisions that stay with the dispatcher and the incident commander.', ar: 'الحادث الافتراضي من البداية إلى النهاية: ما تنبّه إليه التحليلات في كل مرحلة، والقرارات التي تبقى للمرسِل وقائد الحادث.' },
     zones: [
       { label: { en: 'Calls and records', ar: 'البلاغات والسجلات' }, tone: 'source', x: 30, y: 40, w: 180, h: 480 },
       { label: { en: 'Analytics and AI', ar: 'التحليلات والذكاء الاصطناعي' }, tone: 'ai', x: 240, y: 40, w: 370, h: 360 },
@@ -208,7 +227,7 @@
         text: { en: 'Every alert, the response to it and each decision are logged with times for the debrief, the investigation and any inquiry.', ar: 'يُسجَّل كل تنبيه والرد عليه وكل قرار مع أوقاتها، لاستخلاص الدروس وللتحقيق ولأي مساءلة.' },
         nodes: ['ai2', 'h3', 'r1'], edges: ['e10', 'e11'] }
     ],
-    limitations: { en: 'A training scenario on a synthetic incident. Actual procedures, roles, thresholds and timings follow each service’s own standard operating procedures.', ar: 'سيناريو تدريبي على حادث افتراضي. وتتبع الإجراءات والأدوار والحدود والتوقيتات الفعلية إجراءات التشغيل القياسية لكل جهة.' }
+    limitations: { en: 'An illustrative scenario on a synthetic incident. Actual procedures, roles, thresholds and timings follow each service’s own standard operating procedures.', ar: 'سيناريو توضيحي على حادث افتراضي. وتتبع الإجراءات والأدوار والحدود والتوقيتات الفعلية إجراءات التشغيل القياسية لكل جهة.' }
   };
 
   /* ================================================================ 5. OUTCOMES (shifts and measures, no promised figures) */
@@ -230,13 +249,18 @@
       { id: 'safety', icon: 'shield',
         from: { en: 'Deterioration recognised from the outside', ar: 'إدراك التدهور من الخارج' },
         to: { en: 'Readings tracked, and crew safety decisions recorded with times', ar: 'متابعة القراءات وتسجيل قرارات سلامة الطواقم مع أوقاتها' },
-        measure: { en: 'Time from a threshold alert to the commander’s recorded decision', ar: 'الوقت من تنبيه تجاوز الحد حتى قرار القائد المسجل' } }
+        measure: { en: 'Time from a threshold alert to the commander’s recorded decision', ar: 'الوقت من تنبيه تجاوز الحد حتى قرار القائد المسجل' } },
+      { id: 'sight', icon: 'camera',
+        from: { en: 'Roofs and rear yards checked by sending crews to look', ar: 'استطلاع الأسطح والساحات الخلفية بإرسال الطواقم' },
+        to: { en: 'Every side seen from the air before crews are committed, with the imagery kept for investigators', ar: 'رؤية جميع الجوانب من الجو قبل توجيه الطواقم، مع حفظ الصور للمحققين' },
+        measure: { en: 'Time from arrival to a first view of every side of the building', ar: 'الوقت من الوصول حتى أول رؤية لجميع جوانب المبنى' } }
     ],
     note: { en: 'Measures, baselines and targets are agreed with the participating services. None are claimed here.', ar: 'يُتفق على المؤشرات وخطوط الأساس والمستهدفات مع الجهات المشاركة، ولا يُدّعى أي منها هنا.' },
     preconditions: [
       { en: 'Inspection records and pre-incident plans kept current and linked to addresses', ar: 'تحديث سجلات التفتيش وخطط ما قبل الحوادث وربطها بالعناوين' },
       { en: 'Reliable time stamps for call handling, turnout and arrival', ar: 'أختام زمنية موثوقة لمعالجة البلاغ والخروج والوصول' },
-      { en: 'Sensors and telemetry maintained, with crews trained in what alerts mean', ar: 'صيانة الحساسات وأنظمة البيانات، وتدريب الطواقم على دلالة التنبيهات' }
+      { en: 'Sensors and telemetry maintained, with crews trained in what alerts mean', ar: 'صيانة الحساسات وأنظمة البيانات، وطواقم مؤهّلة لفهم دلالة التنبيهات' },
+      { en: 'Qualified remote pilots, with flight rules and airspace arrangements agreed in advance', ar: 'قادة طائرات مؤهلون عن بُعد، مع الاتفاق المسبق على قواعد الطيران وترتيبات المجال الجوي' }
     ]
   };
 
@@ -244,7 +268,7 @@
   const OVERSIGHT = {
     lead: { en: 'The risks specific to emergency response, and the safeguard built into each use case.', ar: 'المخاطر الخاصة بالاستجابة للطوارئ، والضمانة المدمجة في كل حالة استخدام.' },
     items: [
-      { id: 'automation', icon: 'alert', uses: ['command', 'monitoring'],
+      { id: 'automation', icon: 'alert', uses: ['command', 'monitoring', 'recon'],
         risk: { en: 'Alerts followed without judgement, or ignored after false alarms', ar: 'اتباع التنبيهات دون تقدير، أو تجاهلها بعد إنذارات كاذبة' },
         safeguard: { en: 'Every alert shows its basis and the reading behind it, and needs the commander’s response. Thresholds are reviewed after incidents.', ar: 'يعرض كل تنبيه أساسه والقراءة التي استند إليها، ويتطلب رد القائد. وتُراجع الحدود بعد الحوادث.' } },
       { id: 'stale', icon: 'clock', uses: ['command'],
@@ -262,7 +286,13 @@
       { id: 'privacy', icon: 'lock', uses: ['monitoring'],
         risk: { en: 'Crew telemetry used beyond safety', ar: 'استخدام بيانات الطواقم لأغراض غير السلامة' },
         safeguard: { en: 'Crew data is used for safety during the incident; later access is limited, logged and agreed with staff representatives.', ar: 'تُستخدم بيانات الطواقم للسلامة أثناء الحادث، ويكون الوصول اللاحق إليها مقيّداً ومسجلاً ومتفقاً عليه مع ممثلي العاملين.' } },
-      { id: 'log', icon: 'list', uses: ['command', 'resources', 'response', 'monitoring'],
+      { id: 'provenance', icon: 'evidence', uses: ['recon'],
+        risk: { en: 'Imagery altered, or separated from its flight log, before investigators receive it', ar: 'تعديل الصور أو فصلها عن سجل الطيران قبل وصولها إلى المحققين' },
+        safeguard: { en: 'Originals are sealed with the flight log as their provenance and handed over unedited. Indications are an overlay and are never written into the imagery.', ar: 'تُختم الأصول مع سجل الطيران بوصفه دليل مصدرها وتُسلَّم دون تعديل، وتبقى المؤشرات طبقة عرض لا تُدمج في الصور.' } },
+      { id: 'overflight', icon: 'face', uses: ['recon'],
+        risk: { en: 'Flights capturing people and neighbouring property beyond the need of the incident', ar: 'التقاط الرحلات صوراً للأشخاص والممتلكات المجاورة بما يتجاوز حاجة الحادث' },
+        safeguard: { en: 'Flights stay over the incident area under the service’s flight rules, and people in frame are protected in any copy shared beyond the investigation.', ar: 'تقتصر الرحلات على نطاق الحادث وفق قواعد الطيران لدى الجهة، وتُحمى هوية الأشخاص الظاهرين في أي نسخة تُشارَك خارج نطاق التحقيق.' } },
+      { id: 'log', icon: 'list', uses: ['command', 'resources', 'response', 'monitoring', 'recon'],
         risk: { en: 'Decisions not traceable after the incident', ar: 'تعذّر تتبّع القرارات بعد الحادث' },
         safeguard: { en: 'Each suggestion, whether it was accepted or declined, and each decision are logged with times for the debrief and the investigation.', ar: 'يُسجَّل كل اقتراح، وقبوله أو رفضه، وكل قرار، مع أوقاتها، لاستخلاص الدروس وللتحقيق.' } }
     ]
@@ -394,7 +424,71 @@
     noOutliers: { en: 'No outlying incident for this station.', ar: 'لا حوادث شاذة لهذه المحطة.' },
     telLog: { en: 'Safety decisions', ar: 'قرارات السلامة' },
     distLpg: { en: 'Fire to cylinder store: about {m} m', ar: 'المسافة بين الحريق ومخزن الأسطوانات: نحو {m} م' },
-    plume: { en: 'Smoke plume', ar: 'سحابة الدخان' }
+    plume: { en: 'Smoke plume', ar: 'سحابة الدخان' },
+    // drone and robotic reconnaissance
+    rcTitle: { en: 'Aerial thermal overview', ar: 'المشهد الحراري من الجو' },
+    rcView: { en: 'Aerial thermal view of Warehouse 14 and its surroundings from the drone', ar: 'مشهد حراري جوي للمستودع 14 ومحيطه من الطائرة المسيّرة' },
+    rcShowLabel: { en: 'What the view shows', ar: 'ما يعرضه المشهد' },
+    rcShow: { en: 'Imagery with indications', ar: 'الصور مع المؤشرات' },
+    rcRaw: { en: 'Imagery as captured', ar: 'الصور كما التُقطت' },
+    rcPre: { en: 'Pre-flight checks', ar: 'فحوص ما قبل الطيران' },
+    rcAir: { en: 'In flight · {alt} m · battery {b}%', ar: 'في الجو · {alt} م · البطارية {b}%' },
+    rcLanded: { en: 'Landed · flight log closed', ar: 'هبطت الطائرة · أُغلق سجل الطيران' },
+    rcScale: { en: 'Apparent surface temperature, °C', ar: 'حرارة السطح الظاهرة، °م' },
+    lgTrack: { en: 'Drone track', ar: 'مسار الطائرة' },
+    lgFoot: { en: 'Camera view', ar: 'مجال الكاميرا' },
+    lgInd: { en: 'AI indication', ar: 'مؤشر من الذكاء الاصطناعي' },
+    lgConcern: { en: 'Possible structural concern', ar: 'خلل إنشائي محتمل' },
+    lgRobot: { en: 'Ground robot route', ar: 'مسار الروبوت الأرضي' },
+    lgDark: { en: 'Not yet imaged', ar: 'لم يُصوَّر بعد' },
+    rcIntegrity: { en: 'Scene integrity: the imagery is preserved unedited, with its flight log, for investigators. Indications are drawn over it and never written into it.', ar: 'سلامة المسرح: تُحفظ الصور دون أي تعديل، مع سجل الطيران، لتكون في متناول المحققين. وتُعرض المؤشرات فوقها ولا تُدمج فيها.' },
+    rcFlightNote: { en: 'Flights follow the service’s flight rules and airspace permissions, with a qualified remote pilot. Apparent temperatures depend on the surface, the angle and smoke.', ar: 'تخضع الرحلات لقواعد الطيران لدى الجهة وتصاريح المجال الجوي، ويتولاها قائد طائرة مؤهل عن بُعد. وتتأثر الحرارة الظاهرة بطبيعة السطح وزاوية الرؤية والدخان.' },
+    secTitle: { en: 'Sectors from the air', ar: 'القطاعات من الجو' },
+    colSector: { en: 'Sector', ar: 'القطاع' },
+    colImaged: { en: 'Imaged', ar: 'نسبة التصوير' },
+    colInd: { en: 'Indications', ar: 'المؤشرات' },
+    colHigh: { en: 'Highest', ar: 'الأعلى' },
+    deg: { en: '{v} °C', ar: '{v} °م' },
+    nearConcern: { en: 'Possible structural concern nearby', ar: 'خلل إنشائي محتمل بالقرب' },
+    noCrews: { en: 'No crews on the roof', ar: 'لا طواقم على السطح' },
+    flightLog: { en: 'Flight log {id}', ar: 'سجل الطيران {id}' },
+    flightLogNote: { en: 'Kept with the imagery as its provenance. Times on the incident clock.', ar: 'يُحفظ مع الصور دليلاً على مصدرها، والأوقات وفق ساعة الحادث.' },
+    flightLogEmpty: { en: 'The log opens with the pre-flight checks.', ar: 'يبدأ السجل بفحوص ما قبل الطيران.' },
+    colTime: { en: 'Time', ar: 'الوقت' },
+    colEntry: { en: 'Entry', ar: 'القيد' },
+    rcIndTitle: { en: 'Indications from the imagery', ar: 'مؤشرات من الصور' },
+    rcIndNone: { en: 'No indication yet. Play the flight or move the time forward.', ar: 'لا مؤشرات بعد. شغّل الرحلة أو قدّم الوقت.' },
+    rcIndNote: { en: 'Each indication is a possibility to check, not a finding.', ar: 'كل مؤشر احتمال يستدعي التحقق، وليس نتيجة مثبتة.' },
+    conf: { en: 'Confidence: {c}', ar: 'درجة الثقة: {c}' },
+    confHigh: { en: 'high', ar: 'مرتفعة' },
+    confModerate: { en: 'moderate', ar: 'متوسطة' },
+    confLow: { en: 'low', ar: 'منخفضة' },
+    rcReading: { en: 'Apparent {v} at {t}', ar: 'قراءة ظاهرة {v} عند {t}' },
+    rcSensor: { en: 'Roof sensor at that moment: {v}', ar: 'حساس السطح في اللحظة نفسها: {v}' },
+    rcPasses: { en: 'Passes compared: {a} and {b}', ar: 'المروران المقارَنان: {a} و{b}' },
+    rcVerify: { en: 'To verify: {v}', ar: 'للتحقق: {v}' },
+    rcCommit: { en: 'Commit crews to', ar: 'توجيه الطواقم إلى' },
+    rcSectorShort: { en: 'Sector {id}', ar: 'القطاع {id}' },
+    robotLabel: { en: 'Ground robot to the cylinder store', ar: 'الروبوت الأرضي إلى مخزن الأسطوانات' },
+    robotSend: { en: 'Send the robot in first', ar: 'إرسال الروبوت أولاً' },
+    robotHold: { en: 'Hold the robot back', ar: 'إبقاء الروبوت في موقعه' },
+    robotWait: { en: 'Available once the drone has imaged the cylinder store.', ar: 'يتاح بعد أن تصوّر الطائرة مخزن الأسطوانات.' },
+    robotRoute: { en: 'Planned route: {m} m, about {min} min at walking pace', ar: 'المسار المخطط: {m} م، نحو {min} د بسرعة المشي' },
+    robotGo: { en: 'En route: {d} of {m} m', ar: 'في الطريق: {d} من {m} م' },
+    robotAt: { en: 'At the store since {t}, about {s} m from the cage', ar: 'عند المخزن منذ {t}، على بُعد نحو {s} م من القفص' },
+    robotLater: { en: 'Sent at {t}. Move the time forward to follow it.', ar: 'أُرسل عند {t}. قدّم الوقت لمتابعته.' },
+    robotReadings: { en: 'Robot readings at the store', ar: 'قراءات الروبوت عند المخزن' },
+    robCount: { en: 'Cylinders counted in the cage: {n} (inspection record: about {r})', ar: 'الأسطوانات المعدودة في القفص: {n} (سجل التفتيش: نحو {r})' },
+    robGas: { en: 'Flammable gas at the cage: {p}% of the lower explosive limit', ar: 'الغاز القابل للاشتعال عند القفص: {p}% من الحد الأدنى للانفجار' },
+    robTemp: { en: 'Cylinder surfaces: about {f} at the front, {r} at the rear', ar: 'حرارة أسطح الأسطوانات: نحو {f} في الأمام و{r} في الخلف' },
+    rcDecided: { en: 'Commander’s decision at {t}: {o}', ar: 'قرار القائد عند {t}: {o}' },
+    handGate: { en: 'Hand the imagery to investigators', ar: 'تسليم الصور للمحققين' },
+    handWait: { en: 'Available once the drone has landed and its flight log is closed', ar: 'يتاح بعد هبوط الطائرة وإغلاق سجل الطيران' },
+    handDone: { en: 'Handed to investigators by the incident commander at {t}: {n} files, unedited, with flight log {id} as provenance.', ar: 'سلّم قائد الحادث الصور للمحققين عند {t}: عدد الملفات {n}، دون أي تعديل، مع سجل الطيران {id} دليلاً على مصدرها.' },
+    logCommit: { en: 'Crews committed to {s}', ar: 'توجيه الطواقم إلى {s}' },
+    logRobot: { en: 'Ground robot: {o}', ar: 'الروبوت الأرضي: {o}' },
+    logHand: { en: 'Imagery and flight log {id} handed to investigators', ar: 'تسليم الصور وسجل الطيران {id} للمحققين' },
+    rcDecNote: { en: 'The incident commander weighs each indication against what crews report from the ground.', ar: 'يوازن قائد الحادث كل مؤشر بما تنقله الطواقم من الميدان.' }
   };
 
   return {

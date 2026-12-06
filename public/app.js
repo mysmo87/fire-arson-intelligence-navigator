@@ -3,10 +3,12 @@
    FIRE & ARSON INTELLIGENCE NAVIGATOR: APP SHELL
    Adapted from the shared navigator framework's app.js: utilities, icon set, view navigation
    and the card-to-page transition, overlays (modal, confirm, idle), toast, inactivity reset
-   (kiosk mode only), the English/Arabic switch and the clock. Added: the training notice,
-   partner placeholders and presentation mode (full screen).
-   Content comes from data/experience.js; the three sections render from domain.js,
-   lifecycle.js and oversight.js.
+   (kiosk mode only), the English/Arabic switch and the clock. Added: the slim disclosure line
+   and presentation mode (full screen).
+   Content comes from data/experience.js. The four journeys render from domain.js (Explore Use
+   Cases, with lifecycle.js as the browse-by-stage view), tech-view.js (Discover Technologies),
+   pulse-view.js (Industry Pulse) and outlook-view.js (Industry Outlook); oversight.js is the
+   Responsible AI reference page.
    ===================================================================== */
 const I18N = window.I18N, tr = I18N.tr, _t = s => s;
 const DATA = window.FAIN_EXPERIENCE;
@@ -48,6 +50,20 @@ const ICONS = {
   lab: '<path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3"/><path d="M7 15h10"/>',
   users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.5 3.5-5 6.5-5s5.5 1.5 6.5 5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 15c2 .6 3.2 2.2 3.8 5"/>',
   building: '<path d="M3 21h18M5 21V9l5-3v15M10 21V4l9 4v13M13 10h3M13 13h3M13 16h3M7 12h1M7 15h1"/>',
+  genai: "<path d=\"M5 4h9l5 5v11H5z\"/><path d=\"M14 4v5h5\"/><path d=\"M10.5 11l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z\"/>",
+  rag: "<path d=\"M4 5.5C4 4.7 4.7 4 5.5 4H11v14H5.5A1.5 1.5 0 0 0 4 19.5zM4 19.5A1.5 1.5 0 0 1 5.5 18H11\"/><circle cx=\"16.5\" cy=\"12.5\" r=\"3.5\"/><path d=\"M19 15l2.5 2.5\"/>",
+  trend: "<path d=\"M3 20h18\"/><path d=\"M4 16l5-5 4 3 7-8\"/><path d=\"M15 6h5v5\"/>",
+  eye: "<path d=\"M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>",
+  sensor: "<circle cx=\"12\" cy=\"14\" r=\"2\"/><path d=\"M8.5 10.5a5 5 0 0 1 7 0M5.6 7.6a9 9 0 0 1 12.8 0\"/><path d=\"M12 16v5\"/>",
+  drone: "<circle cx=\"5.5\" cy=\"5.5\" r=\"2.5\"/><circle cx=\"18.5\" cy=\"5.5\" r=\"2.5\"/><circle cx=\"5.5\" cy=\"18.5\" r=\"2.5\"/><circle cx=\"18.5\" cy=\"18.5\" r=\"2.5\"/><rect x=\"9.5\" y=\"9.5\" width=\"5\" height=\"5\" rx=\"1\"/><path d=\"M7.3 7.3l2.2 2.2M16.7 7.3l-2.2 2.2M7.3 16.7l2.2-2.2M16.7 16.7l-2.2-2.2\"/>",
+  forensic: "<rect x=\"3\" y=\"4\" width=\"13\" height=\"10\" rx=\"1.5\"/><path d=\"M6 18h7M9.5 14v4\"/><circle cx=\"17.5\" cy=\"15.5\" r=\"3\"/><path d=\"M19.7 17.7L22 20\"/>",
+  news: "<path d=\"M4 5h13v14H6a2 2 0 0 1-2-2z\"/><path d=\"M17 9h3v8a2 2 0 0 1-2 2\"/><path d=\"M7.5 9h6M7.5 12.5h6M7.5 16h4\"/>",
+  calendar: "<rect x=\"4\" y=\"5\" width=\"16\" height=\"15\" rx=\"2\"/><path d=\"M4 10h16M8.5 3v4M15.5 3v4\"/>",
+  scales: "<path d=\"M12 4v16M7 20h10M5 8h14\"/><path d=\"M5 8l-2.5 6a2.5 2.5 0 0 0 5 0zM19 8l-2.5 6a2.5 2.5 0 0 0 5 0z\"/>",
+  compass: "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M15.5 8.5l-2 5-5 2 2-5z\"/>",
+  rss: "<path d=\"M5 19h.01\"/><path d=\"M5 12a7 7 0 0 1 7 7M5 5a14 14 0 0 1 14 14\"/>",
+  diamond: "<path d=\"M12 3l9 9-9 9-9-9z\"/>",
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/>',
   openbook: '<path d="M12 6.5C10 4.8 7 4.3 3.5 4.8v13c3.5-.5 6.5 0 8.5 1.7 2-1.7 5-2.2 8.5-1.7v-13c-3.5-.5-6.5 0-8.5 1.7zM12 6.5v13"/>'
 };
 /* the AI mark: two filled four-point stars in the AI-indication colour, so AI is recognisable at a glance */
@@ -71,21 +87,29 @@ let state = freshState();
    ===================================================================== */
 const NAV = [
   { id: 'home', label: _t('Home'), icon: 'home' },
-  { id: 'domains', label: _t('Domains'), icon: 'grid' },
-  { id: 'lifecycle', label: _t('Lifecycle'), icon: 'route' },
-  { id: 'oversight', label: _t('Responsible AI'), icon: 'badge' }
+  { id: 'domains', label: _t('Explore Use Cases'), icon: 'grid' },
+  { id: 'technologies', label: _t('Discover Technologies'), icon: 'cpu' },
+  { id: 'pulse', label: _t('Industry Pulse'), icon: 'news' },
+  { id: 'outlook', label: _t('Industry Outlook'), icon: 'horizon' }
 ];
-const VIEWS = NAV.map(n => n.id);
+/* reached from the journeys and the header, not the main navigation: browse by investigation stage, and the Responsible AI reference page */
+const VIEWS = [...NAV.map(n => n.id), 'lifecycle', 'oversight'];
+const NAV_OF = { lifecycle: 'domains' };
 function renderNav() {
   $('#topNav').innerHTML = NAV.map(n => `<button class="tn-item" data-action="nav" data-view="${n.id}" data-label="${esc(tr(n.label))}">${esc(tr(n.label))}</button>`).join('');
   $('#railItems').innerHTML = NAV.map(n => `<button class="rail-btn" data-action="nav" data-view="${n.id}" aria-label="${esc(tr(n.label))}" title="${esc(tr(n.label))}">${ic(n.icon)}<span class="rail-label">${esc(tr(n.label))}</span></button>`).join('')
+    + `<button class="rail-btn" data-action="nav" data-view="oversight" aria-label="${esc(tr('Responsible AI'))}" title="${esc(tr('Responsible AI'))}">${ic('shield')}<span class="rail-label">${esc(tr('Responsible AI'))}</span></button>`
     + `<button class="rail-btn rail-fs" data-action="fullscreen" aria-label="${esc(tr('Presentation mode'))}" title="${esc(tr('Presentation mode'))}">${ic(isFullscreen() ? 'shrinkScreen' : 'expandScreen')}<span class="rail-label">${esc(tr('Present'))}</span></button>`;
   markNav();
 }
 function markNav() {
-  $$('.tn-item, .rail-btn[data-view]').forEach(b => { const on = b.dataset.view === state.view; b.classList.toggle('active', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+  const cur = NAV_OF[state.view] || state.view;
+  $$('.tn-item, .rail-btn[data-view], .top-rai').forEach(b => { const on = b.dataset.view === cur; b.classList.toggle('active', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
 }
-const RENDER = { home: renderHome, domains: () => window.FAIN_DOMAIN.render($('#domainsRoot')), lifecycle: () => window.FAIN_LIFE.render($('#lifecycleRoot')), oversight: () => window.FAIN_GOVERN.render($('#oversightRoot')) };
+const RENDER = {
+  home: renderHome, domains: () => window.FAIN_DOMAIN.render($('#domainsRoot')), lifecycle: () => window.FAIN_LIFE.render($('#lifecycleRoot')), oversight: () => window.FAIN_GOVERN.render($('#oversightRoot')),
+  technologies: () => window.FAIN_TECHVIEW.render($('#techRoot')), pulse: () => window.FAIN_PULSEVIEW.render($('#pulseRoot')), outlook: () => window.FAIN_OUTLOOKVIEW.render($('#outlookRoot'))
+};
 function navigate(view) {
   if (!VIEWS.includes(view)) view = 'home';
   state.view = view; document.body.dataset.view = view;
@@ -99,27 +123,23 @@ function navigate(view) {
 const pageHead = (kicker, title, text) => `<header class="xp-head"><p class="xp-kicker">${esc(kicker)}<b aria-hidden="true"></b></p><h2>${esc(title)}</h2>${text ? `<p>${esc(text)}</p>` : ''}</header>`;
 
 /* =====================================================================
-   IDENTITY: name, tagline, programme, partner placeholders, training notice
+   IDENTITY: name, tagline and the slim disclosure line
    ===================================================================== */
 function renderIdentity() {
   const id = DATA.identity;
   $$('.js-brand-name').forEach(el => { el.innerHTML = `<b>${esc(L(id.mark))}</b><span>${esc(L(id.markSub))}</span>`; el.title = L(id.name); });
-  $$('.js-prog-badge').forEach(el => { el.textContent = DATA.programme.badge; el.title = L(DATA.programme.title); });
-  $$('.js-tagline').forEach(el => { el.textContent = L(id.tagline); });
+  $$('.js-tagline').forEach(el => { el.innerHTML = id.taglineParts.map((p, i) => `<span class="tl-${i + 1}">${esc(L(p))}</span>`).join(' '); });
   $$('.js-headline').forEach(el => { el.textContent = L(id.headline); });
-  $$('.js-prog-title').forEach(el => { el.textContent = L(DATA.programme.title); });
+  $$('.js-kicker').forEach(el => { el.textContent = L(id.kicker); });
   $$('.js-origin-tag').forEach(el => { el.innerHTML = `<b>${esc(tr('Area of origin'))}</b>${esc(tr('Hypothesis · investigator review'))}`; });
   $$('.js-hud-grid').forEach(el => { el.textContent = tr('Synthetic incident grid'); });
-  $('#homePartners').innerHTML = DATA.partners.map(p => p.logo
-    ? `<span class="hm-partner has-logo"><img src="${esc(p.logo)}" alt="${esc(L(p.name))}"></span>`
-    : `<span class="hm-partner" title="${esc(L(p.name))}"><b${typeof p.mark === 'string' ? ' lang="en" dir="ltr"' : ''}>${esc(L(p.mark))}</b><small>${esc(tr('Logo placeholder'))}</small></span>`).join('');
-  $('#notice').innerHTML = `<span class="nt-flag">${ic('shield')}<span>${esc(tr('Training'))}</span></span>
-    <span class="nt-items">${DATA.notice.map(n => `<span>${esc(L(n))}</span>`).join('<i aria-hidden="true"></i>')}</span>
-    <span class="nt-phase">${esc(L(DATA.meta.statusText))}</span>`;
+  $('#notice').innerHTML = `<span class="nt-items">${DATA.notice.map(n => `<span>${esc(L(n))}</span>`).join('<i aria-hidden="true"></i>')}</span>
+    <span class="nt-sig">${esc(L(DATA.signature))}</span>`;
+  $('#notice').setAttribute('aria-label', DATA.notice.map(n => L(n)).join(' · '));
 }
 
 /* =====================================================================
-   HOME: exactly three primary sections
+   HOME: the tagline, the four journeys, the latest Industry Pulse items and one Outlook theme
    ===================================================================== */
 function renderHome() {
   $('#homeSections').innerHTML = DATA.sections.map((s, i) => `<button class="hm-card" data-action="open-section" data-view="${s.view}" style="--i:${i}">
@@ -129,6 +149,16 @@ function renderHome() {
       <span class="hm-card-title">${esc(tr(s.title))}</span>
       <span class="hm-card-text">${esc(tr(s.text))}</span>
     </button>`).join('');
+  renderLatest();
+}
+/* what is new: the three latest Pulse items (curated or automatic) and one Outlook theme; nothing is stored about the visitor */
+function renderLatest() {
+  const box = $('#homeLatest'); if (!box) return;
+  const PV = window.FAIN_PULSEVIEW, OV = window.FAIN_OUTLOOKVIEW;
+  const items = PV ? PV.latest(3) : [], theme = OV ? OV.featured() : null;
+  box.innerHTML = `<div class="hl-head"><span>${ic('news')}${esc(tr('Latest in Industry Pulse'))}</span><button class="hl-more" data-action="nav" data-view="pulse">${esc(tr('All items'))}${ic('arrow')}</button></div>
+    <ol class="hl-list">${items.map(x => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer"><span class="hl-meta"><b>${esc(PV.dateLabel(x.date))}</b>${esc(PV.catTitle(x.category))}</span><span class="hl-title" lang="${x.lang || 'en'}" dir="auto">${esc(x.title)}</span><span class="hl-org">${esc(x.publisher)}${x.auto ? '' : ` · ${esc(tr('Curated'))}`}</span></a></li>`).join('')}</ol>
+    ${theme ? `<button class="hl-outlook" data-action="nav" data-view="outlook"><span class="hl-ol-k">${ic('horizon')}${esc(tr('Industry Outlook'))}<i class="gr g-${theme.grade}">${esc(OV.gradeTitle(theme.grade))}</i></span><span class="hl-ol-t">${esc(L(theme.title))}</span></button>` : ''}`;
 }
 /* a home card opens its section by growing into the page from the card's own shape */
 let revealing = false;
@@ -213,6 +243,7 @@ function resetExperience(silent) {
   ['modal', 'confirm', 'idle'].forEach(hideOverlay);
   state = freshState();
   window.FAIN_DOMAIN.reset(); window.FAIN_LIFE.reset(); window.FAIN_GOVERN.reset();
+  [window.FAIN_TECHVIEW, window.FAIN_PULSEVIEW, window.FAIN_OUTLOOKVIEW].forEach(v => v && v.reset());
   if (I18N.lang !== START_LANG) setLang(START_LANG, { render: false });
   renderNav();
   navigate('home');
@@ -247,6 +278,9 @@ const ACTIONS = {
   },
   'open-section': (d, el) => { if (d.view === 'domains') window.FAIN_DOMAIN.reset(); openSection(d.view, el); },
   'open-domain': d => openDomain(d.domain, d.tab),
+  /* cross-links between journeys: a technology, a use case (domain and use case id) */
+  'open-tech': d => { window.FAIN_TECHVIEW.goto(d.tech); navigate('technologies'); },
+  'open-usecase': d => { if (window.FAIN_DOMAIN.goto({ id: d.domain, focus: d.uc })) navigate('domains'); },
   'close-modal': () => hideOverlay('modal'),
   lang: () => setLang(I18N.lang === 'ar' ? 'en' : 'ar'),
   fullscreen: () => toggleFullscreen(),
@@ -291,7 +325,7 @@ async function loadRuntimeConfig() {
     if (!res.ok) return;
     const c = await res.json();
     ['timezone', 'defaultLang', 'kioskMode', 'idleWarnSeconds', 'idleResetSeconds'].forEach(k => { if (c[k] !== undefined) CONFIG[k] = c[k]; });
-    if (c.preview === true) CONFIG.served = false; // static preview (GitHub Pages): no server, so no API calls
+    if (c.preview === true) { CONFIG.served = false; CONFIG.preview = true; } // static site (GitHub Pages): no server APIs; Pulse reads data/pulse-feed.json
   } catch (e) { /* offline or static hosting: keep defaults */ } finally { clearTimeout(timer); }
 }
 let HOME_FX = null;
@@ -302,6 +336,7 @@ async function init() {
   setLang(START_LANG, { render: false, force: true });
   renderNav();
   hydrateIcons(document);
+  if (window.FAIN_PULSEVIEW) window.FAIN_PULSEVIEW.load(CONFIG).then(() => { if (state.view === 'home') renderLatest(); else if (state.view === 'pulse') RENDER.pulse(); });
   HOME_FX = window.FAIN_HOMEFX.create({ stage: $('#hmStage'), bg: $('#hmBg'), fx: $('#hmFx'), reduced: REDUCED });
   const start = new URLSearchParams(location.search).get('view');
   navigate(VIEWS.includes(start) ? start : 'home');

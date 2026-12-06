@@ -52,7 +52,7 @@ function waterPolygon(d) {
 }
 const inside = ([x, y], poly) => poly.reduce((r, [xi, yi], k) => { const [xj, yj] = poly[(k + poly.length - 1) % poly.length]; return ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) ? !r : r; }, false);
 
-test('the content uses training case RP-2027 and NFPA 1730, and each decision point names the planner or the inspector', () => {
+test('the content uses synthetic case RP-2027 and NFPA 1730, and each decision point names the planner or the inspector', () => {
   assert.equal(C.case, K.id);
   assert.equal(K.ref, 'RP-2027');
   assert.equal(C.version, 'FAIN_PREVENTION_RISK_D1');

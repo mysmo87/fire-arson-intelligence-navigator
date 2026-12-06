@@ -124,11 +124,68 @@
 .er-crew.s-leaving .er-air em,.er-crew.s-out .er-air em{background:var(--human)}
 .er-crew.s-notin{opacity:.65}
 
-html[lang="ar"] .er-road-l,html[lang="ar"] .er-bl,html[lang="ar"] .er-hz-l,html[lang="ar"] .er-zone-l,html[lang="ar"] .er-gap-l,html[lang="ar"] .er-wind text{font-family:var(--f-ar);letter-spacing:0}
+/* drone and robotic reconnaissance */
+.er-rc .er-rc-cold{fill:#160F33}
+.er-rc .er-rc-bld{fill:#2A1D57}
+.er-rc-dim rect{fill:none;stroke:rgba(200,215,230,.16);stroke-width:1;stroke-dasharray:3 3}
+.er-rc-out rect{fill:none;stroke:rgba(220,230,245,.5);stroke-width:1.2}
+.er-rc-sec rect{fill:none;stroke:rgba(200,215,230,.22);stroke-width:1;stroke-dasharray:2 5}
+.er-rc-sec text{font:700 11px var(--f-mono);fill:rgba(200,215,230,.7);paint-order:stroke;stroke:#0B1017;stroke-width:3px;stroke-linejoin:round}
+.er-rc-sec.on rect{fill:rgba(242,210,138,.07);stroke:var(--human);stroke-width:2;stroke-dasharray:none}
+.er-rc-sec.on text{fill:var(--human)}
+.er-rc-planned{fill:none;stroke:rgba(95,196,230,.32);stroke-width:1.3;stroke-dasharray:3 4}
+.er-rc-flown{fill:none;stroke:#5FC4E6;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.er-rc-foot{fill:rgba(95,196,230,.06);stroke:rgba(95,196,230,.7);stroke-width:1;stroke-dasharray:4 3}
+.er-rc-drone path{stroke:#5FC4E6;stroke-width:1.6;stroke-linecap:round}
+.er-rc-drone circle{fill:#0B1017;stroke:#5FC4E6;stroke-width:1.3}
+.er-rc-drone rect{fill:#5FC4E6}
+.er-rc-ind>circle{fill:none;stroke:var(--ai);stroke-width:2}
+.er-rc-ind.c-low>circle{stroke-dasharray:3 3}
+.er-rc-tag circle{fill:#1A1233;stroke:var(--ai);stroke-width:1.4}
+.er-rc-tag text{font:700 9.5px var(--f-mono);fill:#fff;text-anchor:middle}
+.er-rc-con rect{fill:rgba(180,156,255,.1);stroke:var(--ai);stroke-width:1.6;stroke-dasharray:6 4}
+.er-rc-route{fill:none;stroke:var(--human);stroke-width:1.8;stroke-dasharray:5 4;stroke-linejoin:round}
+.er-rc-route.on{stroke-dasharray:none}
+.er-rc-bot rect{fill:#2B2410;stroke:var(--human);stroke-width:1.6}
+.er-rc-hz{font:700 9.5px var(--f-mono);fill:var(--warn)}
+.er-rc-status{display:inline-flex}
+.er-rc-scale{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .9rem;font-size:.74rem;color:var(--text-3)}
+.er-rc-bar{position:relative;flex:1;min-width:12rem;padding-bottom:1rem}
+.er-rc-bar i{display:block;height:.5rem;border-radius:1rem}
+.er-rc-bar small{position:absolute;inset:auto 0 0 0;height:.85rem}
+.er-rc-bar em{position:absolute;top:0;transform:translateX(-50%);font:600 .66rem/1 var(--f-mono);font-style:normal;color:var(--text-3)}
+.er-rc-bar em:first-child{transform:none}
+.er-rc-bar em:last-child{transform:translateX(-100%)}
+.er-rc-tab td{vertical-align:top}
+.er-tw .er-rc-tab td:nth-child(4){min-width:0}
+.er-rc-tab td.mono{white-space:nowrap}
+.er-rc-sn{display:block;font-size:.8rem;font-weight:600;line-height:1.35;color:var(--text)}
+.er-rc-tab .er-tags{margin-top:.3rem}
+.er-rc-flog td:first-child{white-space:nowrap}
+.er-rc-rob{margin-top:.7rem;margin-bottom:.2rem}
+.er-rc-rob .dm-acts{margin-top:0}
+.er-rc-rstat{margin:.35rem 0 .7rem}
+.er-rc-reads{list-style:none;margin:0 0 .6rem;padding:0;display:flex;flex-direction:column;gap:.35rem;font-size:.8rem;color:var(--text-2)}
+.er-rc-reads li{display:flex;align-items:flex-start;gap:.45rem;line-height:1.4}
+.er-rc-reads .ic{width:.95rem;height:.95rem;flex:none;margin-top:.1rem;color:var(--steel)}
+.cv-legend .er-lg-track{height:0;border:0;border-top:2px solid #5FC4E6;border-radius:0}
+.cv-legend .er-lg-foot{width:.8rem;height:.8rem;border:1px dashed #5FC4E6;border-radius:50%;background:rgba(95,196,230,.08)}
+.cv-legend .er-lg-ind{width:.8rem;height:.8rem;border:2px solid var(--ai);border-radius:50%;background:transparent}
+.cv-legend .er-lg-con{border:1.5px dashed var(--ai);background:rgba(180,156,255,.12)}
+.cv-legend .er-lg-robot{height:0;border:0;border-top:2px dashed var(--human);border-radius:0}
+.cv-legend .er-lg-dark{background:#0B1017;border-color:var(--line-2)}
+
+html[lang="ar"] .er-road-l,html[lang="ar"] .er-bl,html[lang="ar"] .er-hz-l,html[lang="ar"] .er-rc-hz,html[lang="ar"] .er-zone-l,html[lang="ar"] .er-gap-l,html[lang="ar"] .er-wind text{font-family:var(--f-ar);letter-spacing:0}
 html[lang="ar"] .er-val{font-family:var(--f-ar)}
 html[lang="ar"] .er-field>span:first-child{letter-spacing:0}
 
 @media (max-width:760px){
   .er-field>span:first-child{min-width:0;flex-basis:100%}
+  .er-rc-tag text{font-size:12px}
+  .er-rc-sec text{font-size:14px}
+  .er-rc-tab th,.er-rc-tab td{padding:.4rem .25rem}
+  .er-rc-tab thead th{font-size:.58rem;letter-spacing:.02em}
+  .er-rc-tab .kt-pill{white-space:normal;text-align:start}
+  .er-rc-tab td.mono{font-size:.74rem}
   .er-ser header small{margin-inline-start:0;flex-basis:100%}
 }

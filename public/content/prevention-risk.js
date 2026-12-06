@@ -7,13 +7,13 @@
      challenges   four operational challenges
      evidence     the data sources, how each is handled, and which use cases use it
      useCases     one use case per focus area, in the five-part structure, each with a live
-                  demonstration (demos/prevention-risk.js) on the training case
+                  demonstration (demos/prevention-risk.js) on the synthetic case
      scenario     the decision-support scenario, a workflow for the shared engine (flow.js)
      outcomes     shifts in practice and the measures a service can track (no promised figures)
      oversight    domain-specific risks and safeguards, on top of the six principles
 
-   The training case is entirely synthetic: the 2027 risk-based inspection programme for 44
-   premises in the shared training district (cases/rp-2027.js). No real building, owner,
+   The case is entirely synthetic: the 2027 risk-based inspection programme for 44
+   premises in the shared synthetic district (cases/rp-2027.js). No real building, owner,
    address or record. It is shared by all four demonstrations and the scenario.
 
    Roles: the planner (prevention planning officer) sets the programme focus, changes and
@@ -188,7 +188,7 @@
     ],
     steps: [
       { title: { en: 'The 2027 programme opens', ar: 'انطلاق برنامج 2027' },
-        text: { en: 'Records for the 44 premises in the training district pool, and three years of incidents, are scored as at 1 December 2026.', ar: 'تُحتسب درجات المنشآت الـ 44 في منطقة التدريب استناداً إلى سجلاتها وإلى حوادث ثلاث سنوات، كما هي في 1 ديسمبر 2026.' },
+        text: { en: 'Records for the 44 premises in the synthetic district pool, and three years of incidents, are scored as at 1 December 2026.', ar: 'تُحتسب درجات المنشآت الـ 44 في المنطقة الافتراضية استناداً إلى سجلاتها وإلى حوادث ثلاث سنوات، كما هي في 1 ديسمبر 2026.' },
         nodes: ['s1', 's2', 'an1'], edges: ['e1', 'e2'] },
       { title: { en: 'Scores and data gaps are flagged', ar: 'التنبيه إلى الدرجات وثغرات البيانات' },
         text: { en: 'D-207 in the old town scores 76. G-505, labour accommodation, scores 44, but four of its five records are out of date. The inspector checks the flagged records.', ar: 'تبلغ درجة D-207 في المنطقة القديمة 76. أما G-505، وهو سكن عمال، فدرجته 44، لكن أربعة من سجلاته الخمسة متقادمة. ويتحقق المفتش من السجلات المُنبَّه إليها.' },
@@ -209,7 +209,7 @@
         text: { en: 'Scores, flags, corrections, the override, the change and the approval are logged with their reasons, and can be explained to the building owners.', ar: 'تُسجَّل الدرجات والتنبيهات والتصحيحات والتجاوز والتعديل والاعتماد مع أسبابها، ويمكن شرحها لمالكي المباني.' },
         nodes: ['ai2', 'h3', 'r1'], edges: ['e11', 'e12'] }
     ],
-    limitations: { en: 'A training scenario on a synthetic case. Actual inspection frequencies, approvals and procedures follow each service’s own standards and legal powers.', ar: 'سيناريو تدريبي على حالة افتراضية. وتتبع دورية التفتيش والاعتمادات والإجراءات الفعلية معايير كل جهة وصلاحياتها القانونية.' }
+    limitations: { en: 'An illustrative scenario on a synthetic case. Actual inspection frequencies, approvals and procedures follow each service’s own standards and legal powers.', ar: 'سيناريو توضيحي على حالة افتراضية. وتتبع دورية التفتيش والاعتمادات والإجراءات الفعلية معايير كل جهة وصلاحياتها القانونية.' }
   };
 
   /* ================================================================ 5. OUTCOMES (shifts and measures, no promised figures) */
@@ -271,7 +271,7 @@
     /* content labels naming who decides in this domain (the planner or the inspector decides here) */
     kindDecision: { en: 'Planner or inspector decision point', ar: 'نقطة قرار المخطط أو المفتش' },
     kindIndication: { en: 'AI indication · requires planner or inspector review', ar: 'مؤشر من الذكاء الاصطناعي · يتطلب مراجعة المخطط أو المفتش' },
-    caseLabel: { en: 'Training case', ar: 'حالة تدريبية' },
+    caseLabel: { en: 'Synthetic case', ar: 'حالة افتراضية' },
     sep: { en: ', ', ar: '، ' },
     sepList: { en: '; ', ar: '؛ ' },
     none: { en: 'none', ar: 'لا شيء' },
@@ -291,7 +291,7 @@
 
     // predictive risk map
     rmTitle: { en: 'District risk map: 2027 programme pool', ar: 'خريطة المخاطر في المنطقة: منشآت برنامج 2027' },
-    rmMap: { en: 'Training district with 44 premises coloured by risk band', ar: 'منطقة التدريب مع 44 منشأة ملوّنة بحسب فئة المخاطر' },
+    rmMap: { en: 'Synthetic district with 44 premises coloured by risk band', ar: 'المنطقة الافتراضية مع 44 منشأة ملوّنة بحسب فئة المخاطر' },
     occFilter: { en: 'Filter by occupancy type', ar: 'التصفية بحسب نوع الإشغال' },
     allTypes: { en: 'All types', ar: 'جميع الأنواع' },
     thrLabel: { en: 'Highlight scores from', ar: 'إبراز الدرجات ابتداءً من' },
@@ -324,7 +324,7 @@
     fcWhyHint: { en: 'Why this focus, given capacity, risk and data quality', ar: 'لماذا هذا التركيز، في ضوء الطاقة الاستيعابية والمخاطر وجودة البيانات' },
     fcRecord: { en: 'Record programme focus', ar: 'تسجيل تركيز البرنامج' },
     fcNeed: { en: 'Choose at least one band or type and write the rationale', ar: 'اختر فئة أو نوعاً واحداً على الأقل واكتب المبررات' },
-    fcDone: { en: 'Programme focus recorded by the planner. Bands: {bands}. Always in scope: {types}. Buildings in scope: {n}. Training session only.', ar: 'سجّل مسؤول التخطيط تركيز البرنامج. الفئات: {bands}. المشمول دائماً: {types}. المباني المشمولة: {n}. للجلسة التدريبية فقط.' },
+    fcDone: { en: 'Programme focus recorded by the planner. Bands: {bands}. Always in scope: {types}. Buildings in scope: {n}. Showcase session only.', ar: 'سجّل مسؤول التخطيط تركيز البرنامج. الفئات: {bands}. المشمول دائماً: {types}. المباني المشمولة: {n}. لجلسة العرض فقط.' },
 
     // building risk profile
     pfTitle: { en: 'Building risk profile', ar: 'ملف مخاطر المبنى' },
@@ -396,7 +396,7 @@
     logEmpty: { en: 'No decisions yet.', ar: 'لا توجد قرارات بعد.' },
     pfSign: { en: 'Sign off the profile', ar: 'اعتماد الملف' },
     pfSignWait: { en: 'Respond to every flagged record and record the category first', ar: 'يجب الرد على كل سجل مُنبَّه إليه وتسجيل الفئة أولاً' },
-    pfDone: { en: 'Profile of {id} signed off by the inspector: {n} records checked, category {c} (model indication {m}). Training session only.', ar: 'اعتمد المفتش ملف {id}: السجلات التي جرى التحقق منها {n}، والفئة {c} (مؤشر النموذج {m}). للجلسة التدريبية فقط.' },
+    pfDone: { en: 'Profile of {id} signed off by the inspector: {n} records checked, category {c} (model indication {m}). Showcase session only.', ar: 'اعتمد المفتش ملف {id}: السجلات التي جرى التحقق منها {n}، والفئة {c} (مؤشر النموذج {m}). لجلسة العرض فقط.' },
 
     // inspection prioritisation
     inTitle: { en: 'Inspection programme: {w}', ar: 'برنامج التفتيش: {w}' },
@@ -443,7 +443,7 @@
     inWaitEmpty: { en: 'The draft is empty', ar: 'المسودة فارغة' },
     inWaitOver: { en: 'The draft has {n} inspections for a capacity of {c}: remove {x}', ar: 'عمليات التفتيش في المسودة {n} والطاقة {c}: أزل {x}' },
     inWaitReason: { en: 'Give a reason for every change', ar: 'اذكر سبباً لكل تعديل' },
-    inDone: { en: '{w}: programme approved by the planner. Inspections: {n}. Changes with reasons: {c}. Open checks acknowledged: {k}. Training session only.', ar: '{w}: اعتمد مسؤول التخطيط البرنامج. عمليات التفتيش: {n}. التعديلات المعلَّلة: {c}. الفحوص المفتوحة المُقرّ بها: {k}. للجلسة التدريبية فقط.' },
+    inDone: { en: '{w}: programme approved by the planner. Inspections: {n}. Changes with reasons: {c}. Open checks acknowledged: {k}. Showcase session only.', ar: '{w}: اعتمد مسؤول التخطيط البرنامج. عمليات التفتيش: {n}. التعديلات المعلَّلة: {c}. الفحوص المفتوحة المُقرّ بها: {k}. لجلسة العرض فقط.' },
     inOpenChecks: { en: 'Open checks: {n}. They do not block approval; the planner weighs them.', ar: 'الفحوص المفتوحة: {n}. ولا تمنع الاعتماد، بل يوازنها مسؤول التخطيط.' },
 
     // historical incident patterns
@@ -475,7 +475,7 @@
     campCount: { en: 'Themes chosen: {n} of up to {m}', ar: 'الموضوعات المختارة: {n} من {m} كحد أقصى' },
     campGate: { en: 'Record the campaign plan', ar: 'تسجيل خطة الحملات' },
     campWait: { en: 'Choose at least one theme and a target sector for each', ar: 'اختر موضوعاً واحداً على الأقل وقطاعاً مستهدفاً لكل موضوع' },
-    campDone: { en: 'Campaign plan recorded by the planner. Themes: {n} ({list}). Target sectors: {a}. Baselines noted. Training session only.', ar: 'سجّل مسؤول التخطيط خطة الحملات. الموضوعات: {n} ({list}). القطاعات المستهدفة: {a}. دُوّنت خطوط الأساس. للجلسة التدريبية فقط.' },
+    campDone: { en: 'Campaign plan recorded by the planner. Themes: {n} ({list}). Target sectors: {a}. Baselines noted. Showcase session only.', ar: 'سجّل مسؤول التخطيط خطة الحملات. الموضوعات: {n} ({list}). القطاعات المستهدفة: {a}. دُوّنت خطوط الأساس. لجلسة العرض فقط.' },
 
     /* the decision record of every demonstration (kit recordLock): the same words in domains 05 and 06 */
     lkLabel: { en: 'Decision record', ar: 'سجل القرار' },
@@ -498,7 +498,7 @@
     lkChange: { en: '{item}: {from} → {to}', ar: '{item}: من «{from}» إلى «{to}»' },
     lkNone: { en: 'Not recorded', ar: 'غير مسجَّل' },
     lkLockedTip: { en: 'Recorded and locked. Reopen to change.', ar: 'مسجَّل ومقفل، ويلزم إعادة فتحه لتعديله.' },
-    lkSessionNote: { en: 'For this training session only. Earlier versions are kept; nothing is stored or sent.', ar: 'لهذه الجلسة التدريبية فقط. تُحفظ الإصدارات السابقة على الشاشة، ولا يُخزَّن أي شيء أو يُرسَل.' },
+    lkSessionNote: { en: 'For this showcase session only. Earlier versions are kept; nothing is stored or sent.', ar: 'لجلسة العرض هذه فقط. تُحفظ الإصدارات السابقة على الشاشة، ولا يُخزَّن أي شيء أو يُرسَل.' },
     /* who records in each demonstration, and the short line kept for each version */
     lkByPlanner: { en: 'Planner', ar: 'مسؤول التخطيط' },
     lkByInspector: { en: 'Inspector', ar: 'المفتش' },

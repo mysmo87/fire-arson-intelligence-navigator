@@ -7,13 +7,13 @@
      challenges   four operational challenges
      evidence     the data and evidence sources, how each is handled, and which use cases use it
      useCases     one use case per focus area, in the five-part structure, each with a live
-                  demonstration (demos/insurance-fraud.js) on the training case
+                  demonstration (demos/insurance-fraud.js) on the synthetic case
      scenario     the decision-support scenario, a workflow for the shared engine (flow.js)
      outcomes     shifts in practice and the measures a service can track (no promised figures)
      oversight    domain-specific risks and safeguards, on top of the six principles
 
-   The training case is entirely synthetic: a property and business interruption claim after a
-   fire at a textile trading unit in Sector G of the training district (cases/cl-7730.js). Every
+   The case is entirely synthetic: a property and business interruption claim after a
+   fire at a textile trading unit in Sector G of the synthetic district (cases/cl-7730.js). Every
    party is pseudonymous and every amount invented. The picture is deliberately open: each
    indicator has a plausible innocent explanation in the records.
 
@@ -143,7 +143,7 @@
   const SCENARIO = {
     id: 'cl-7730', kind: 'synthetic',
     title: { en: 'CL-7730: from a flagged claim to a referral decision', ar: 'CL-7730: من مطالبة عليها تنبيهات إلى قرار الإحالة' },
-    scenario: { en: 'The training case end to end: what the analytics flag at each step, and the decisions only the handler, the investigator and the analyst take.', ar: 'حالة التدريب من البداية إلى النهاية: ما تنبّه إليه التحليلات في كل خطوة، والقرارات التي يتخذها مسؤول المطالبات والمحقق والمحلل وحدهم.' },
+    scenario: { en: 'The synthetic case end to end: what the analytics flag at each step, and the decisions only the handler, the investigator and the analyst take.', ar: 'الحالة الافتراضية من البداية إلى النهاية: ما تنبّه إليه التحليلات في كل خطوة، والقرارات التي يتخذها مسؤول المطالبات والمحقق والمحلل وحدهم.' },
     zones: [
       { label: { en: 'Claim and records', ar: 'المطالبة والسجلات' }, tone: 'source', x: 30, y: 40, w: 180, h: 480 },
       { label: { en: 'Analytics and AI', ar: 'التحليلات والذكاء الاصطناعي' }, tone: 'ai', x: 240, y: 40, w: 370, h: 360 },
@@ -211,7 +211,7 @@
         text: { en: 'Each flag, event mark, indicator status, link decision and the referral rationale are logged for review and disclosure.', ar: 'يُسجَّل كل تنبيه، وتصنيف كل حدث، وحالة كل مؤشر، وقرار كل رابط، ومبررات الإحالة، للمراجعة والإفصاح.' },
         nodes: ['ai2', 'h3', 'r1'], edges: ['e11', 'e12'] }
     ],
-    limitations: { en: 'A training scenario on a synthetic case. Actual procedures, legal gateways and approvals follow each insurer’s and each authority’s own procedures and the applicable law.', ar: 'سيناريو تدريبي على حالة افتراضية. وتتبع الإجراءات والمسارات القانونية والاعتمادات الفعلية الإجراءات الخاصة بكل شركة تأمين وكل جهة مختصة والقانون المعمول به.' }
+    limitations: { en: 'An illustrative scenario on a synthetic case. Actual procedures, legal gateways and approvals follow each insurer’s and each authority’s own procedures and the applicable law.', ar: 'سيناريو توضيحي على حالة افتراضية. وتتبع الإجراءات والمسارات القانونية والاعتمادات الفعلية الإجراءات الخاصة بكل شركة تأمين وكل جهة مختصة والقانون المعمول به.' }
   };
 
   /* ================================================================ 5. OUTCOMES (shifts and measures, no promised figures) */
@@ -239,7 +239,7 @@
     preconditions: [
       { en: 'An agreed indicator set, reviewed for fairness and bias before use and at intervals', ar: 'مجموعة مؤشرات متفق عليها، تُراجع من حيث الإنصاف والتحيز قبل الاستخدام وعلى فترات دورية' },
       { en: 'Legal gateways and data-sharing agreements between insurers, registries and authorities', ar: 'مسارات قانونية واتفاقيات لتبادل البيانات بين شركات التأمين وجهات التسجيل والجهات المختصة' },
-      { en: 'Training for handlers and investigators in explainable indicators and fair treatment of customers', ar: 'تدريب مسؤولي المطالبات والمحققين على المؤشرات القابلة للتفسير والمعاملة المنصفة للعملاء' }
+      { en: 'Handlers and investigators trained in explainable indicators and fair treatment of customers', ar: 'مسؤولو مطالبات ومحققون مدرَّبون على المؤشرات القابلة للتفسير والمعاملة المنصفة للعملاء' }
     ]
   };
 
@@ -276,7 +276,7 @@
     /* content labels naming who decides in this domain (the claims handler, the investigator or the analyst decides here) */
     kindDecision: { en: 'Human decision point', ar: 'نقطة قرار بشري' },
     kindIndication: { en: 'AI indication · requires human verification', ar: 'مؤشر من الذكاء الاصطناعي · يتطلب تحققاً بشرياً' },
-    caseLabel: { en: 'Training case', ar: 'حالة تدريبية' },
+    caseLabel: { en: 'Synthetic case', ar: 'حالة افتراضية' },
     chooseOne: { en: 'Select…', ar: 'اختر…' },
     // claims triage
     triTitle: { en: 'Fire claims queue', ar: 'قائمة مطالبات الحريق' },
@@ -365,7 +365,7 @@
     rationaleHint: { en: 'Why this decision, on the indicators and the innocent explanations considered', ar: 'لماذا هذا القرار، استناداً إلى المؤشرات والتفسيرات المشروعة التي نُظر فيها' },
     record: { en: 'Record decision', ar: 'تسجيل القرار' },
     recordNeed: { en: 'Choose an option and write the rationale', ar: 'اختر خياراً واكتب المبررات' },
-    recorded: { en: 'Decision recorded by the investigator: {d}. Indicators present: {p}; unknown: {u}. Training session only.', ar: 'سجّل المحقق القرار: {d}. المؤشرات القائمة: {p}، وغير المعروفة: {u}. للجلسة التدريبية فقط.' },
+    recorded: { en: 'Decision recorded by the investigator: {d}. Indicators present: {p}; unknown: {u}. Showcase session only.', ar: 'سجّل المحقق القرار: {d}. المؤشرات القائمة: {p}، وغير المعروفة: {u}. لجلسة العرض فقط.' },
     warnUnconsidered: { en: 'Present, with no innocent explanation recorded as considered: {list}.', ar: 'مؤشرات قائمة لم يُسجَّل النظر في تفسيرها المشروع: {list}.' },
     warnCause: { en: 'The origin and cause is not classified. A referral passes indicators for investigation; it does not state that the fire was deliberate.', ar: 'لم يُصنَّف المنشأ والسبب بعد. والإحالة تنقل المؤشرات للتحقيق، ولا تعني أن الحريق متعمَّد.' },
     warnUnknown: { en: 'Unknown: {list}. Note which enquiries would resolve them.', ar: 'غير معروفة: {list}. دوّن الاستفسارات التي من شأنها حسمها.' },
@@ -430,7 +430,7 @@
     lkChange: { en: '{item}: {from} → {to}', ar: '{item}: من «{from}» إلى «{to}»' },
     lkNone: { en: 'Not recorded', ar: 'غير مسجَّل' },
     lkLockedTip: { en: 'Recorded and locked. Reopen to change.', ar: 'مسجَّل ومقفل، ويلزم إعادة فتحه لتعديله.' },
-    lkSessionNote: { en: 'For this training session only. Earlier versions are kept; nothing is stored or sent.', ar: 'لهذه الجلسة التدريبية فقط. تُحفظ الإصدارات السابقة على الشاشة، ولا يُخزَّن أي شيء أو يُرسَل.' },
+    lkSessionNote: { en: 'For this showcase session only. Earlier versions are kept; nothing is stored or sent.', ar: 'لجلسة العرض هذه فقط. تُحفظ الإصدارات السابقة على الشاشة، ولا يُخزَّن أي شيء أو يُرسَل.' },
     /* who records in each demonstration, and the short line kept for each version */
     lkByHandler: { en: 'Claims handler', ar: 'مسؤول المطالبات' },
     lkByInvestigator: { en: 'Investigator', ar: 'المحقق' },

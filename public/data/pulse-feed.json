@@ -1,0 +1,218 @@
+{
+ "schema": "fain.pulse-feed/1",
+ "generatedAt": null,
+ "lastSuccessfulRefresh": null,
+ "status": "empty",
+ "sources": [
+  {
+   "id": "nist",
+   "name": "NIST",
+   "access": "feed",
+   "status": "pending",
+   "feed": null,
+   "lastAttempt": null,
+   "lastSuccess": null,
+   "fetched": 0,
+   "kept": 0
+  },
+  {
+   "id": "fsri",
+   "name": "UL FSRI",
+   "access": "feed",
+   "status": "pending",
+   "feed": null,
+   "lastAttempt": null,
+   "lastSuccess": null,
+   "fetched": 0,
+   "kept": 0
+  },
+  {
+   "id": "nfpa",
+   "name": "NFPA",
+   "access": "feed",
+   "status": "pending",
+   "feed": null,
+   "lastAttempt": null,
+   "lastSuccess": null,
+   "fetched": 0,
+   "kept": 0
+  },
+  {
+   "id": "usfa",
+   "name": "USFA",
+   "access": "feed",
+   "status": "pending",
+   "feed": null,
+   "lastAttempt": null,
+   "lastSuccess": null,
+   "fetched": 0,
+   "kept": 0
+  },
+  {
+   "id": "iaai",
+   "name": "IAAI",
+   "access": "feed",
+   "status": "pending",
+   "feed": null,
+   "lastAttempt": null,
+   "lastSuccess": null,
+   "fetched": 0,
+   "kept": 0
+  },
+  {
+   "id": "atf",
+   "name": "ATF",
+   "access": "curated",
+   "status": "curated",
+   "feed": null,
+   "lastAttempt": null,
+   "lastSuccess": null,
+   "fetched": 0,
+   "kept": 0
+  },
+  {
+   "id": "ctif",
+   "name": "CTIF",
+   "access": "feed",
+   "status": "pending",
+   "feed": null,
+   "lastAttempt": null,
+   "lastSuccess": null,
+   "fetched": 0,
+   "kept": 0
+  },
+  {
+   "id": "iafc",
+   "name": "IAFC",
+   "access": "feed",
+   "status": "pending",
+   "feed": null,
+   "lastAttempt": null,
+   "lastSuccess": null,
+   "fetched": 0,
+   "kept": 0
+  },
+  {
+   "id": "ife",
+   "name": "IFE",
+   "access": "feed",
+   "status": "pending",
+   "feed": null,
+   "lastAttempt": null,
+   "lastSuccess": null,
+   "fetched": 0,
+   "kept": 0
+  },
+  {
+   "id": "fire-safety-journal",
+   "name": "Fire Safety Journal",
+   "access": "feed",
+   "status": "pending",
+   "feed": null,
+   "lastAttempt": null,
+   "lastSuccess": null,
+   "fetched": 0,
+   "kept": 0
+  },
+  {
+   "id": "fsi",
+   "name": "Forensic Science International",
+   "access": "feed",
+   "status": "pending",
+   "feed": null,
+   "lastAttempt": null,
+   "lastSuccess": null,
+   "fetched": 0,
+   "kept": 0
+  },
+  {
+   "id": "fire-technology",
+   "name": "Fire Technology",
+   "access": "feed",
+   "status": "pending",
+   "feed": null,
+   "lastAttempt": null,
+   "lastSuccess": null,
+   "fetched": 0,
+   "kept": 0
+  },
+  {
+   "id": "eu-civil-protection",
+   "name": "EU Civil Protection",
+   "access": "feed",
+   "status": "pending",
+   "feed": null,
+   "lastAttempt": null,
+   "lastSuccess": null,
+   "fetched": 0,
+   "kept": 0
+  },
+  {
+   "id": "jrc",
+   "name": "Joint Research Centre",
+   "access": "feed",
+   "status": "pending",
+   "feed": null,
+   "lastAttempt": null,
+   "lastSuccess": null,
+   "fetched": 0,
+   "kept": 0
+  },
+  {
+   "id": "ec",
+   "name": "European Commission",
+   "access": "feed",
+   "status": "pending",
+   "feed": null,
+   "lastAttempt": null,
+   "lastSuccess": null,
+   "fetched": 0,
+   "kept": 0
+  },
+  {
+   "id": "copernicus",
+   "name": "Copernicus EMS",
+   "access": "curated",
+   "status": "curated",
+   "feed": null,
+   "lastAttempt": null,
+   "lastSuccess": null,
+   "fetched": 0,
+   "kept": 0
+  },
+  {
+   "id": "interpol",
+   "name": "INTERPOL",
+   "access": "curated",
+   "status": "curated",
+   "feed": null,
+   "lastAttempt": null,
+   "lastSuccess": null,
+   "fetched": 0,
+   "kept": 0
+  },
+  {
+   "id": "europol",
+   "name": "Europol",
+   "access": "curated",
+   "status": "curated",
+   "feed": null,
+   "lastAttempt": null,
+   "lastSuccess": null,
+   "fetched": 0,
+   "kept": 0
+  },
+  {
+   "id": "wmo",
+   "name": "WMO",
+   "access": "curated",
+   "status": "curated",
+   "feed": null,
+   "lastAttempt": null,
+   "lastSuccess": null,
+   "fetched": 0,
+   "kept": 0
+  }
+ ],
+ "items": []
+}

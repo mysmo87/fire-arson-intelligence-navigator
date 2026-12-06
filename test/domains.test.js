@@ -13,13 +13,13 @@ const src = f => fs.readFileSync(path.join(__dirname, '..', 'public', f), 'utf8'
 
 /* the programme brief, in its own words; spelling follows British usage in the application */
 const BRIEF = [
-  ['Firefighting & Emergency Response', ['Incident command and situational awareness', 'Emergency resource optimization', 'Response time analytics', 'Fire incident monitoring']],
+  ['Firefighting & Emergency Response', ['Incident command and situational awareness', 'Emergency resource optimization', 'Response time analytics', 'Fire incident monitoring', 'Drone and robotic reconnaissance']],
   ['Fire Origin & Cause Investigation', ['Fire scene documentation', 'Evidence correlation', 'Investigative hypothesis assessment', 'Incident reconstruction']],
   ['Arson & Criminal Intelligence', ['Cross-case linkage analysis', 'Relationship and network analysis', 'Geographic and temporal patterns', 'Criminal intelligence integration']],
   ['Digital & Forensic Intelligence', ['Digital evidence analysis', 'CCTV and multimedia intelligence', 'Forensic laboratory findings', 'Evidence timeline reconstruction']],
   ['Insurance & Financial Fraud Investigation', ['Suspicious insurance claims', 'Financial motive analysis', 'Fraud risk indicators', 'Connections between entities and historical incidents']],
   ['Fire Prevention & Risk Assessment', ['Predictive fire risk analytics', 'Building and facility risk profiling', 'Inspection prioritization', 'Historical incident pattern analysis']],
-  ['AI & Agentic Investigation', ['AI-powered investigation assistants', 'Intelligent case file review', 'Chain-of-custody verification support', 'Investigative knowledge assistants', 'Automated report drafting with human approval']]
+  ['AI & Agentic Investigation', ['AI-powered investigation assistants', 'Intelligent case file review', 'Chain-of-custody verification support', 'Investigative knowledge assistants', 'Automated report drafting with human approval', 'Generative AI for interview and statement summaries']]
 ];
 const british = s => s.replace(/(optimi|prioriti)z/g, '$1s');
 const LIFECYCLE = ['Incident Response', 'Scene Documentation', 'Evidence Collection', 'Forensic Analysis', 'Intelligence Correlation', 'Case Review', 'Final Investigation Report'];
@@ -54,13 +54,13 @@ test('each domain has a complete identity', () => {
 
 /* The development status of each domain is checked with its content in content.test.js. */
 
-test('every domain page has the six sections of the brief, each with a blueprint', () => {
-  assert.deepEqual(D.tabs.map(t => t.id), ['challenges', 'evidence', 'capabilities', 'scenario', 'outcomes', 'oversight']);
+test('every use case page has the eight sections of the portal, each with a blueprint', () => {
+  assert.deepEqual(D.tabs.map(t => t.id), ['challenges', 'practice', 'help', 'evidence', 'capabilities', 'applications', 'outcomes', 'oversight']);
   for (const t of D.tabs) {
     assert.ok(ICONS.has(t.icon), `tab ${t.id}: icon`);
     const b = D.blueprints[t.id];
     assert.ok(b && b.lead && b.lead.en, `tab ${t.id}: blueprint lead`);
-    if (!['capabilities', 'scenario'].includes(t.id)) assert.ok(b.items && b.items.length >= 3, `tab ${t.id}: blueprint items`);
+    if (t.id !== 'capabilities') assert.ok(b.items && b.items.length >= 3, `tab ${t.id}: blueprint items`);
   }
   assert.deepEqual(D.useCaseParts.map(p => p.id), ['challenge', 'data', 'capability', 'decision', 'outcome']);
   for (const p of D.useCaseParts) assert.ok(ICONS.has(p.icon), `use case part ${p.id}: icon`);

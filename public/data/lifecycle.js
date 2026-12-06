@@ -34,9 +34,9 @@
       human: { en: 'Tactics, crew safety and the decision to hand over the scene.', ar: 'الأساليب الميدانية، وسلامة الفرق، وقرار تسليم الموقع.' },
       gate: { en: 'The incident commander confirms the scene is safe and secured, and hands it over to investigators.', ar: 'يتأكد قائد الحادث من أن الموقع آمن ومؤمَّن، ثم يسلّمه للمحققين.' },
       decider: { en: 'Incident commander', ar: 'قائد الحادث' },
-      // Rationale: the live picture, district cover and fireground readings serve the commander during the incident; response-time analytics review it afterwards and the building profile is the pre-incident information.
+      // Rationale: the live picture, district cover, fireground readings and the aerial and robotic reconnaissance serve the commander during the incident; response-time analytics review it afterwards and the building profile is the pre-incident information.
       useCases: [uc('emergency-response', 'command', P), uc('emergency-response', 'resources', P), uc('emergency-response', 'monitoring', P),
-        uc('emergency-response', 'response', S), uc('prevention-risk', 'profile', S)],
+        uc('emergency-response', 'recon', P), uc('emergency-response', 'response', S), uc('prevention-risk', 'profile', S)],
       domains: { primary: ['emergency-response'], supporting: ['prevention-risk'] } },
     { id: 'documentation', num: '02', icon: 'camera',
       title: { en: 'Scene Documentation', ar: 'توثيق المسرح' },
@@ -45,8 +45,8 @@
       human: { en: 'What is documented, and how the scene and its patterns are interpreted.', ar: 'ما يجري توثيقه، وكيفية تفسير المسرح وأنماطه.' },
       gate: { en: 'The investigator confirms the documentation is complete before the scene is altered.', ar: 'يتأكد المحقق من اكتمال التوثيق قبل إجراء أي تغيير في المسرح.' },
       decider: { en: 'Investigator', ar: 'المحقق' },
-      // Rationale: the capture coverage check is this stage's own use case; the commander's timed log records fire development and firefighting actions before the scene changes. The assistant's follow-up plan belongs after file review, so it moves to correlation and review.
-      useCases: [uc('origin-cause', 'documentation', P), uc('emergency-response', 'command', S)],
+      // Rationale: the capture coverage check is this stage's own use case; the commander's timed log records fire development and firefighting actions before the scene changes, and the unedited aerial imagery, handed over with its flight log, records the scene from above before it is altered. The assistant's follow-up plan belongs after file review, so it moves to correlation and review.
+      useCases: [uc('origin-cause', 'documentation', P), uc('emergency-response', 'command', S), uc('emergency-response', 'recon', S)],
       domains: { primary: ['origin-cause'], supporting: ['emergency-response'] } },
     { id: 'collection', num: '03', icon: 'evidence',
       title: { en: 'Evidence Collection', ar: 'جمع الأدلة' },
@@ -55,8 +55,8 @@
       human: { en: 'What is collected, how it is collected and how it is preserved.', ar: 'ما يُجمع من الأدلة، وكيفية جمعها وحفظها.' },
       gate: { en: 'The investigator authorises each item’s collection and signs its custody record.', ar: 'يأذن المحقق بجمع كل دليل ويوقّع سجل حيازته.' },
       decider: { en: 'Investigator', ar: 'المحقق' },
-      // Rationale: custody checks are the AI support this gate relies on, and the phone is acquired and verified against its hash within its legal authority here; comparison and control samples and the documented scene support collection.
-      useCases: [uc('digital-forensics', 'device', P), uc('ai-agentic', 'custody', P), uc('digital-forensics', 'lab', S), uc('origin-cause', 'documentation', S)],
+      // Rationale: custody checks are the AI support this gate relies on, and the phone is acquired and verified against its hash within its legal authority here; witness interviews are taken and their summaries reviewed and signed against the transcript; comparison and control samples and the documented scene support collection.
+      useCases: [uc('digital-forensics', 'device', P), uc('ai-agentic', 'custody', P), uc('ai-agentic', 'statements', P), uc('digital-forensics', 'lab', S), uc('origin-cause', 'documentation', S)],
       domains: { primary: ['digital-forensics', 'ai-agentic'], supporting: ['origin-cause'] } },
     { id: 'analysis', num: '04', icon: 'lab',
       title: { en: 'Forensic Analysis', ar: 'التحليل الجنائي' },
@@ -87,8 +87,8 @@
       human: { en: 'Selecting the final hypothesis, and the assessment of the case as a whole.', ar: 'اختيار الفرضية النهائية، وتقييم القضية ككل.' },
       gate: { en: 'The investigator selects the final hypothesis, and a supervisor reviews the case.', ar: 'يختار المحقق الفرضية النهائية، ويراجع المشرف القضية.' },
       decider: { en: 'Investigator, then supervisor', ar: 'المحقق، ثم المشرف' },
-      // Rationale: hypotheses are tested against the evidence and the fire model comparison, and the file against the standard, before the final hypothesis is selected; custody, eligible guidance and the follow-up plan support the review.
-      useCases: [uc('ai-agentic', 'review', P), uc('ai-agentic', 'custody', S), uc('ai-agentic', 'knowledge', S), uc('ai-agentic', 'assistant', S),
+      // Rationale: hypotheses are tested against the evidence and the fire model comparison, and the file against the standard, before the final hypothesis is selected; custody, eligible guidance, the follow-up plan and the signed interview summaries support the review.
+      useCases: [uc('ai-agentic', 'review', P), uc('ai-agentic', 'custody', S), uc('ai-agentic', 'knowledge', S), uc('ai-agentic', 'assistant', S), uc('ai-agentic', 'statements', S),
         uc('origin-cause', 'hypotheses', P), uc('origin-cause', 'reconstruction', P)],
       domains: { primary: ['ai-agentic', 'origin-cause'], supporting: [] } },
     { id: 'report', num: '07', icon: 'doc',
@@ -98,8 +98,8 @@
       human: { en: 'Every conclusion in the report, and the signature.', ar: 'كل استنتاج يرد في التقرير، والتوقيع عليه.' },
       gate: { en: 'The investigator reviews, edits and approves the report, signs it and remains accountable for it.', ar: 'يراجع المحقق التقرير ويعدّله ويعتمده ويوقّعه، ويبقى مسؤولاً عنه.' },
       decider: { en: 'Investigator', ar: 'المحقق' },
-      // Rationale: the report is drafted only from recorded decisions and signed by the investigator; the recorded hypothesis rationale is its basis, and its findings feed the incident record that prevention analytics draw on.
-      useCases: [uc('ai-agentic', 'reporting', P), uc('origin-cause', 'hypotheses', S),
+      // Rationale: the report is drafted only from recorded decisions and signed by the investigator; the recorded hypothesis rationale is its basis, the signed interview summaries are quoted with their transcripts, and its findings feed the incident record that prevention analytics draw on.
+      useCases: [uc('ai-agentic', 'reporting', P), uc('ai-agentic', 'statements', S), uc('origin-cause', 'hypotheses', S),
         uc('prevention-risk', 'history', S), uc('prevention-risk', 'predictive', S), uc('prevention-risk', 'prioritise', S)],
       domains: { primary: ['ai-agentic'], supporting: ['origin-cause', 'prevention-risk'] } }
   ];

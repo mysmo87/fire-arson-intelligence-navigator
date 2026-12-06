@@ -2,9 +2,9 @@
 /* =====================================================================
    FIRE & ARSON INTELLIGENCE NAVIGATOR: DEMONSTRATIONS FOR DOMAIN 07, AI & AGENTIC INVESTIGATION
 
-   Five live demonstrations, one per use case, on the synthetic case file CF-0147
-   (cases/fc-0147-file.js), the file of domain 02's training case FC-0147. No AI model runs:
-   what an assistant would do is scripted for training and labelled illustrative.
+   Six live demonstrations, one per use case, on the synthetic case file CF-0147
+   (cases/fc-0147-file.js), the file of domain 02's synthetic case FC-0147. No AI model runs:
+   what an assistant would do is scripted for this showcase and labelled illustrative.
      planner    investigation assistant as a proposed task plan: each step's tool, data scope and
                 risk; the investigator approves, narrows or declines each step; approved steps
                 run deterministically with scripted results; a stop control halts everything and
@@ -23,6 +23,14 @@
      report     report drafting with human approval: sections filled by a fixed template from
                 recorded decisions, every sentence with provenance chips; the determination
                 stays blank until the investigator records it; sign-off needs every section approved
+     statements generative AI for interview and statement summaries: a scripted summary draft of the
+                occupant's interview, every sentence citing its transcript lines; the investigator
+                reviews each sentence against the highlighted lines and accepts, edits (scripted
+                wording) or rejects it; sentences the lines do not support, or that drop a hedge, are
+                flagged as indications, not findings; signing waits for every sentence; the signed
+                record is labelled "AI-assisted draft, reviewed by the investigator" and keeps the
+                original draft and the transcript; the Arabic translation is a draft for a qualified
+                translator's review. Nothing is generated live
 
    Every check or scripted output is labelled an indication; every choice is the investigator's
    (or the knowledge manager's) and is labelled a decision. Decisions are written only inside
@@ -639,6 +647,145 @@
     render();
   });
 
+  /* ================================================================== 06 GENERATIVE AI FOR INTERVIEW AND STATEMENT SUMMARIES */
+  const statements = K.demo((el, ctx) => {
+    const k = C(), IV = k.interview, SUM = IV.summary, LINES = IV.lines;
+    const S = { dec: {}, sel: SUM[0].id };
+    const sent = id => SUM.find(s => s.id === id);
+    const line = n => LINES.find(l => l.n === n);
+    const ln = n => 'L' + pad(n);
+    const flagged = s => s.support !== 'supported';
+    const decided = () => SUM.filter(s => S.dec[s.id]).length;
+    const all = () => decided() === SUM.length;
+    const count = v => SUM.filter(s => S.dec[s.id] === v).length;
+    /* the wording in force: the investigator's scripted edit, or the AI draft as written */
+    const words = s => (S.dec[s.id] === 'edit' ? s.alt : s.text);
+    const kept = () => SUM.filter(s => S.dec[s.id] === 'accept' || S.dec[s.id] === 'edit');
+    const nextOpen = id => { const i = SUM.findIndex(s => s.id === id); return [...SUM.slice(i + 1), ...SUM.slice(0, i)].find(s => !S.dec[s.id]); };
+    const who = () => pname(IV.reviewer);
+    const FLAG = { overstated: ['smFlagOver', 'warn'], unsupported: ['smFlagUnsup', 'stop'] };
+    const DEC = { accept: ['smAccepted', 'human'], edit: ['smEdited', 'human'], reject: ['smRejected', ''] };
+    const statusPill = s => { const d = DEC[S.dec[s.id]]; return d ? pill(U(d[0]), d[1]) : pill(U('smPend')); };
+    const flagPill = s => (flagged(s) ? pill(U(FLAG[s.support][0]), FLAG[s.support][1]) : '');
+    const idCls = s => (s.support === 'unsupported' ? ' hot' : s.support === 'overstated' ? ' warn' : '');
+    const chips = s => `<span class="ag-sm-cites" aria-label="${E(U('smCited'))}">${s.cites.map(c => `<span class="ag-doc">${ln(c)}</span>`).join('')}</span>`;
+    const lineHTML = l => `<li class="${l.by === IV.person ? 'w' : 'q'}${sent(S.sel).cites.includes(l.n) ? ' on' : ''}"><span class="ag-sm-ln">${ln(l.n)}</span><b class="mono">${E(l.by)}</b><span>${E(L(l.text))}</span></li>`;
+    const decText = s => {
+      const d = S.dec[s.id];
+      return d === 'accept' ? U(flagged(s) ? 'smDecAcceptedFlag' : 'smDecAccepted') : d === 'edit' ? U('smDecEdited') : d === 'reject' ? U('smDecRejected') : '';
+    };
+
+    /* the selected sentence: its cited lines, the scripted support check (an indication) and the investigator's choice */
+    function detailHTML(s) {
+      const d = S.dec[s.id], fl = flagged(s), nx = nextOpen(s.id);
+      return `<div class="ag-sm-detail">
+        <p class="ag-sm-sub">${E(U('smCited'))}</p>
+        <ol class="ag-sm-q">${s.cites.map(c => { const l = line(c); return `<li><span class="ag-sm-ln">${ln(c)}</span><b class="mono">${E(l.by)}</b><span>${E(L(l.text))}</span></li>`; }).join('')}</ol>
+        <div class="ag-sm-chk${fl ? ' fl ' + s.support : ''}">
+          <p class="ag-sm-chk-h">${icon(fl ? 'alert' : 'check')}<b>${E(U('smCheck'))}</b><span>${E(fl ? U(FLAG[s.support][0]) : U('smFlagNone'))}</span>${kind('indication')}</p>
+          <p>${E(fl ? L(s.flag) : U('smCheckOk'))}</p>
+          ${fl ? `<p class="ag-sm-nf">${E(U('smNotFinding'))}</p>` : ''}
+        </div>
+        ${d === 'edit' ? `<p class="ag-sm-was"><small>${E(U('smAiDraft'))}</small><s>${E(L(s.text))}</s></p>` : d ? '' : `<p class="ag-sm-alt"><small>${E(U('smAltLabel'))}</small><span>${E(L(s.alt))}</span></p>`}
+        ${acts([
+          { key: 'ag-sm', val: 'accept', id: s.id, label: U('smAccept'), icon: 'check', on: d === 'accept' },
+          { key: 'ag-sm', val: 'edit', id: s.id, label: U('smEdit'), icon: 'doc', on: d === 'edit' },
+          { key: 'ag-sm', val: 'reject', id: s.id, label: U('smReject'), icon: 'close', on: d === 'reject' }], true)}
+        ${d ? dec(decText(s)) : ''}
+        ${d && nx ? `<button class="btn btn-ghost btn-sm ag-sm-next" data-ag-sm-sel="${nx.id}">${icon('next')} ${E(U('smNext'))} <span class="kt-id">${nx.id}</span></button>` : ''}
+      </div>`;
+    }
+    const sentHTML = s => {
+      const d = S.dec[s.id], open = S.sel === s.id;
+      return `<li class="ag-sm-s${open ? ' sel' : ''}${d ? ' d-' + d : ''}${flagged(s) ? ' fl' : ''}">
+        <button class="ag-sm-pick" data-ag-sm-sel="${s.id}" aria-expanded="${open}"><span class="kt-id${idCls(s)}">${s.id}</span><span class="ag-sm-txt">${E(L(words(s)))}</span></button>
+        <div class="ag-sm-tags">${chips(s)}<span class="ag-pills">${flagPill(s)}${statusPill(s)}</span></div>
+        ${open ? detailHTML(s) : ''}
+      </li>`;
+    };
+
+    /* after signing: the record, labelled as AI-assisted, with the original draft beside every sentence */
+    function recordHTML() {
+      const ks = kept();
+      return `<p class="ag-sm-lbl">${icon('badge')}<span>${E(U('smRecLabel'))}</span></p>
+        <p class="ag-sm-sub">${E(U('smRecSummary'))}</p>
+        <p class="ag-sm-final">${ks.length ? ks.map(s => E(L(words(s)))).join(' ') : E(U('smRecEmpty'))}</p>
+        <p class="ag-sm-counts">${E(fill(U('smRecCounts'), { a: count('accept'), e: count('edit'), r: count('reject') }))}</p>
+        <ol class="ag-sm-rl">${SUM.map(s => {
+          const d = S.dec[s.id], open = d === 'accept' && flagged(s);
+          return `<li class="d-${d}${S.sel === s.id ? ' sel' : ''}">
+            <button class="ag-sm-pick" data-ag-sm-sel="${s.id}" aria-pressed="${S.sel === s.id}"><span class="kt-id${idCls(s)}">${s.id}</span>${statusPill(s)}${chips(s)}</button>
+            <p class="ag-sm-rw">${d === 'reject' ? `<i>${E(U('smRecRemoved'))}</i>` : E(L(words(s)))}</p>
+            <p class="ag-sm-ro"><small>${E(U('smAiDraft'))}</small><span>${E(L(s.text))}</span></p>
+            ${open ? `<p class="ag-sm-open">${icon('alert')}<span>${E(fill(U('smRecOpen'), { f: U(FLAG[s.support][0]) }))}</span></p>` : ''}
+          </li>`;
+        }).join('')}</ol>
+        <p class="ag-sm-kept">${icon('lock')}<span>${E(fill(U('smRecKept'), { n: SUM.length, doc: q(IV.doc), m: LINES.length }))}</span></p>
+        <p class="ag-sm-sig">${icon('badge')}<span>${E(fill(U('smRecSigned'), { who: who() }))}</span></p>`;
+    }
+    /* the Arabic translation draft of the signed summary: the record's language beside the draft, for a translator */
+    function translationHTML() {
+      if (!S.dec.signed) return `<p class="dm-muted">${E(U('smTrWait'))}</p>`;
+      const ks = kept();
+      return `<p class="ag-sm-trs">${pill(U('smTrStatus'), 'warn')}</p>
+        ${ks.length ? `<div class="ag-sm-tr"><p class="ag-sm-tr-h"><small>${E(U('smTrSrc'))}</small><small>${E(U('smTrAr'))}</small></p>
+          <ol>${ks.map(s => { const w = words(s); return `<li><span class="kt-id">${s.id}</span><p lang="en" dir="ltr">${E(w.en)}</p><p lang="ar" dir="rtl">${E(w.ar)}</p></li>`; }).join('')}</ol></div>` : `<p class="dm-muted">${E(U('smTrNone'))}</p>`}
+        <p class="ag-sm-sub">${E(U('smTrChecks'))}</p>
+        <ul class="ag-sm-checks">${IV.translation.checks.map(c => `<li>${icon('check')}<span>${E(L(c))}</span></li>`).join('')}</ul>
+        ${note(U('smTrNote'), 'info')}`;
+    }
+    const transcriptHTML = () => `<dl class="ag-dl ag-sm-dl">
+        <div><dt>${E(U('smWho'))}</dt><dd>${E(pname(IV.person))}</dd></div>
+        <div><dt>${E(U('smBy'))}</dt><dd>${E(pname(IV.interviewer))}</dd></div>
+        <div><dt>${E(U('smWhen'))}</dt><dd><span class="mono" dir="ltr">${IV.date}</span> · ${E(fill(U('smTime'), { a: IV.start, b: IV.end }))}</dd></div>
+        <div><dt>${E(U('smWhere'))}</dt><dd>${E(L(IV.place))}</dd></div>
+      </dl>
+      <ol class="ag-sm-tx" aria-label="${E(fill(U('smTranscript'), { doc: IV.doc }))}">${LINES.map(lineHTML).join('')}</ol>
+      ${note(U('smTxNote'), 'lock')}`;
+    /* bring the highlighted lines into view inside the transcript box (not the page) */
+    function scrollTx() {
+      const tx = el.querySelector && el.querySelector('.ag-sm-tx'), hit = tx && tx.querySelector('li.on');
+      if (hit) tx.scrollTop = Math.max(0, hit.offsetTop - 6);
+    }
+
+    function render() {
+      const dn = decided(), signed = !!S.dec.signed;
+      el.innerHTML = `<div class="dm ag ag-sm">
+        <div class="dm-main">
+          ${head('user', fill(U('smTitle'), { doc: q(IV.doc) }), ['synthetic', 'illustrative', 'indication'])}
+          <p class="ag-sm-of">${icon('doc')}<span><b class="mono">${E(IV.doc)}</b>${E(L(doc(IV.doc).title))}</span></p>
+          ${note(U('smNoLive'), 'info')}
+          <div class="ag-sm-top">
+            <div class="kt-stats">
+              <div class="kt-stat"><small>${E(U('smSentences'))}</small><b>${SUM.length}</b></div>
+              <div class="kt-stat ag-st-warn"><small>${E(U('smFlagged'))}</small><b>${SUM.filter(flagged).length}</b></div>
+              <div class="kt-stat up"><small>${E(U('smReviewed'))}</small><b>${dn}</b></div>
+            </div>
+            ${K.meter(fill(U('smProgress'), { n: dn, t: SUM.length }), Math.round(dn / SUM.length * 100))}
+          </div>
+          ${signed ? box(U('smRecTitle'), ['decision'], recordHTML(), 'ag-sm-recbox') : `<p class="ag-hint">${icon('info')}<span>${E(U('smHow'))}</span></p>
+          <section class="ag-sm-draft"><h6 class="ag-sm-h">${icon('aispark')}<span>${E(U('smDraft'))}</span>${kind('illustrative')}</h6><ol class="ag-sm-list">${SUM.map(sentHTML).join('')}</ol></section>`}
+          ${box(U('smTrTitle'), ['draft'], translationHTML(), 'ag-sm-trbox')}
+        </div>
+        <aside class="dm-side">
+          ${box(fill(U('smTranscript'), { doc: q(IV.doc) }), ['synthetic'], transcriptHTML(), 'ag-sm-txbox')}
+          ${gate({ key: 'ag-sm-sign', label: fill(U('smSign'), { who: who() }), ready: all(), wait: fill(U('smSignWait'), { n: dn, t: SUM.length }), done: signed, doneText: fill(U('smSignDone'), { who: who() }) })}
+          ${note(U('smOnlyHuman'), 'badge')}
+        </aside>
+      </div>`;
+      scrollTx();
+    }
+    ctx.on('click', '[data-ag-sm-sel]', (e, t) => { const s = sent(t.dataset.agSmSel); if (!s) return; S.sel = s.id; K.keepFocus(el, render); });
+    ctx.on('click', '[data-ag-sm]', (e, t) => {
+      const s = sent(t.dataset.id), v = t.dataset.agSm; if (!s || S.dec.signed || !DEC[v]) return;
+      S.sel = s.id;
+      if (S.dec[s.id] === v) delete S.dec[s.id]; else S.dec[s.id] = v;
+      K.keepFocus(el, render);
+    });
+    ctx.on('click', '[data-ag-sm-sign]', () => { if (!all() || S.dec.signed) return; S.dec.signed = true; K.keepFocus(el, render); });
+    render();
+  });
+
   window.FAIN_DEMOS = window.FAIN_DEMOS || {};
-  window.FAIN_DEMOS['ai-agentic'] = { planner, review, custody, knowledge, report };
+  window.FAIN_DEMOS['ai-agentic'] = { planner, review, custody, knowledge, report, statements };
 })();

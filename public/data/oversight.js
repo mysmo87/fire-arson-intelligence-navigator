@@ -114,7 +114,7 @@
         text: { en: 'Inputs, model version, output, decision and rationale are recorded for supervisors, disclosure and court.', ar: 'تُسجَّل المدخلات وإصدار النموذج والمخرَج والقرار ومبرراته، للمشرفين وللإفصاح وللمحكمة.' },
         nodes: ['ind', 'dec', 'log'], edges: ['e8', 'e9'] }
     ],
-    limitations: { en: 'A pattern for discussion and training, not a certified procedure. Each service applies its own legal framework, standard operating procedures and approval levels.', ar: 'نمط للنقاش والتدريب، وليس إجراءً معتمداً. تطبّق كل جهة إطارها القانوني وإجراءات التشغيل القياسية ومستويات الاعتماد الخاصة بها.' }
+    limitations: { en: 'A pattern for discussion and illustration, not a certified procedure. Each service applies its own legal framework, standard operating procedures and approval levels.', ar: 'نمط للنقاش والتوضيح، وليس إجراءً معتمداً. تطبّق كل جهة إطارها القانوني وإجراءات التشغيل القياسية ومستويات الاعتماد الخاصة بها.' }
   };
 
   const LAYERS = {
@@ -127,8 +127,8 @@
 
   /* what each content label means (the labels themselves are in data/domains.js) */
   const KIND_NOTES = {
-    synthetic: { en: 'Invented for training. No real case, person, address or record.', ar: 'مُعدّة لأغراض التدريب، ولا تمثل أي قضية أو شخص أو عنوان أو سجل حقيقي.' },
-    indication: { en: 'Output of an AI or analytics model. Not a finding until the responsible person has verified it. In this training phase every indication is scripted.', ar: 'مخرَج لنموذج ذكاء اصطناعي أو تحليلات، ولا يُعدّ نتيجة حتى يتحقق منه الشخص المسؤول. وفي هذه المرحلة التدريبية تُعدّ جميع المؤشرات مسبقاً.' },
+    synthetic: { en: 'Invented for illustration. No real case, person, address or record.', ar: 'مُعدّة لأغراض التوضيح، ولا تمثل أي قضية أو شخص أو عنوان أو سجل حقيقي.' },
+    indication: { en: 'Output of an AI or analytics model. Not a finding until the responsible person has verified it. In this showcase phase every indication is scripted.', ar: 'مخرَج لنموذج ذكاء اصطناعي أو تحليلات، ولا يُعدّ نتيجة حتى يتحقق منه الشخص المسؤول. وفي مرحلة العرض هذه تُعدّ جميع المؤشرات مسبقاً.' },
     simulation: { en: 'A scripted demonstration on synthetic data. It shows how AI support would behave; no AI model, retrieval or external service runs in this phase.', ar: 'عرض مُعدّ مسبقاً على بيانات افتراضية، يوضح كيف سيعمل دعم الذكاء الاصطناعي، ولا يعمل في هذه المرحلة أي نموذج ذكاء اصطناعي أو استرجاع أو خدمة خارجية.' },
     decision: { en: 'A point where only a named person decides (the investigator, commander, analyst or another responsible role), and the decision is recorded. Each domain names the role.', ar: 'نقطة يقرر فيها شخص محدد وحده (المحقق أو القائد أو المحلل أو أي دور مسؤول آخر)، ويُسجَّل قراره. ويحدد كل مجال صاحب الدور.' },
     illustrative: { en: 'Shows what a capability could do. It does not describe a deployed system.', ar: 'يوضح ما يمكن أن تقدمه القدرة، ولا يصف نظاماً قائماً.' },
@@ -146,7 +146,7 @@
     aiMay: { en: 'AI may', ar: 'يمكن للذكاء الاصطناعي' },
     humanAlways: { en: 'People always', ar: 'يتولى الإنسان دائماً' },
     labelsTitle: { en: 'How content is labelled', ar: 'كيف يُوسم المحتوى' },
-    labelsText: { en: 'Every item in this environment carries one of these labels, so a trainee always knows what they are looking at.', ar: 'يحمل كل عنصر في هذه البيئة أحد هذه الوسوم، ليعرف المتدرب دائماً طبيعة ما يراه.' },
+    labelsText: { en: 'Every item in this environment carries one of these labels, so a visitor always knows what they are looking at.', ar: 'يحمل كل عنصر في هذه البيئة أحد هذه الوسوم، ليعرف الزائر دائماً طبيعة ما يراه.' },
     flowLegend: { en: 'Legend', ar: 'دليل الرموز' },
     selectNode: { en: 'Select any component to see its role.', ar: 'اختر أي مكوّن لمعرفة دوره.' },
     role: { en: 'Role', ar: 'الدور' },

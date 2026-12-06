@@ -17,6 +17,7 @@ const OVERSIGHT = require('../public/data/oversight.js');
 const { CONTENT, CASES, WORLD, list } = require('./helpers');
 const I18N = require('../public/i18n.js');
 const DATA = { experience: XP, domains: DOMAINS, lifecycle: LIFECYCLE, oversight: OVERSIGHT, sources: require('../public/data/sources.js'), references: require('../public/data/references.js'), world: WORLD,
+  pulse: require('../public/data/pulse.js'), technologies: require('../public/data/technologies.js'), industry: require('../public/data/industry.js'), outlook: require('../public/data/outlook.js'),
   ...Object.fromEntries(Object.entries(CONTENT).map(([k, v]) => ['content.' + k, v])), ...Object.fromEntries(Object.entries(CASES).map(([k, v]) => ['case.' + k, v])) };
 
 /* every { en, ar } pair in a data tree, with its path */
@@ -38,26 +39,26 @@ function files(dir, exts) {
 const SOURCES = files(PUB, ['.js', '.html', '.css']);
 const uncommented = src => src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/<!--[\s\S]*?-->/g, '').replace(/^\s*\/\/.*$/gm, '').replace(/([;,{}()])\s*\/\/ .*$/gm, '$1');
 
-test('identity matches the programme brief', () => {
+test('identity matches the repositioned portal', () => {
   assert.equal(XP.identity.name.en, 'Fire & Arson Intelligence Navigator');
-  assert.equal(XP.identity.tagline.en, 'From Incident Response to Investigative Intelligence');
-  assert.equal(XP.identity.headline.en, 'Explore how AI, advanced analytics and intelligent decisioning are transforming fire investigation, forensic intelligence and emergency response.');
+  assert.equal(XP.identity.tagline.en, 'Explore the Industry. Discover the Technology. Envision the Future.');
+  assert.equal(XP.identity.taglineParts.map(p => p.en).join(' '), XP.identity.tagline.en, 'the tagline in three weighted parts');
+  assert.match(XP.identity.kicker.en, /^Vendor-neutral/);
+  assert.equal(XP.signature.en, 'AI informs. People decide.');
   assert.match(read('public/index.html'), /<title>Fire &amp; Arson Intelligence Navigator<\/title>/);
 });
 
-test('partner branding is placeholders until approved assets are provided', () => {
-  const ids = XP.partners.map(p => p.id);
-  assert.deepEqual(ids, ['iaai', 'atf', 'dubai-police', 'dubai-civil-defence']);
-  for (const p of XP.partners) assert.equal(p.logo, null, `${p.id}: logos only once approved assets are provided`);
-  const approved = new Set(XP.partners.filter(p => p.logo).map(p => path.join(PUB, p.logo)));
-  const images = files(PUB, ['.png', '.jpg', '.jpeg', '.svg', '.webp', '.gif']).filter(f => !approved.has(f));
-  assert.deepEqual(images, [], 'the only images shipped are approved partner logos');
+test('the portal carries no partner branding or logos', () => {
+  assert.equal(XP.partners, undefined, 'no partner strip');
+  assert.doesNotMatch(read('public/index.html'), /hm-partners|prog-badge/);
+  const images = files(PUB, ['.png', '.jpg', '.jpeg', '.svg', '.webp', '.gif']);
+  assert.deepEqual(images, [], 'no images or logos are shipped');
 });
 
-test('the landing page offers the three sections', () => {
-  assert.deepEqual(XP.sections.map(s => s.view), ['domains', 'lifecycle', 'oversight']);
+test('the landing page offers the four journeys, and every view has its section', () => {
+  assert.deepEqual(XP.sections.map(s => s.view), ['domains', 'technologies', 'pulse', 'outlook']);
   const html = read('public/index.html');
-  for (const v of ['domains', 'lifecycle', 'oversight']) assert.match(html, new RegExp(`id="view-${v}"`));
+  for (const v of ['home', 'domains', 'technologies', 'pulse', 'outlook', 'lifecycle', 'oversight']) assert.match(html, new RegExp(`id="view-${v}"`));
 });
 
 test('every content string has English and Arabic', () => {
@@ -73,7 +74,7 @@ test('every content string has English and Arabic', () => {
 
 test('every interface string has an Arabic entry', () => {
   const used = new Set();
-  for (const f of ['public/app.js', 'public/domain.js', 'public/lifecycle.js', 'public/oversight.js', ...list('demos').map(f => 'public/demos/' + f)]) {
+  for (const f of ['public/app.js', 'public/domain.js', 'public/lifecycle.js', 'public/oversight.js', 'public/tech-view.js', 'public/pulse-view.js', 'public/outlook-view.js', ...list('demos').map(f => 'public/demos/' + f)]) {
     for (const m of read(f).matchAll(/\b(?:tr|_t)\(\s*(['"])((?:\\.|(?!\1).)+)\1/g)) used.add(m[2].replace(/\\'/g, "'"));
   }
   for (const m of read('public/index.html').matchAll(/data-i18n(?:-aria|-title)?="([^"]+)"/g)) used.add(m[1].replace(/&amp;/g, '&'));
@@ -109,7 +110,7 @@ function hidden(text) {
 }
 
 test('no product setting, storage or commercial references remain', () => {
-  const generic = /\bstorage\b|\bterabytes?\b|\bpetabytes?\b|\bcopilot\b|\bvendor\b/i;
+  const generic = /\bstorage\b|\bterabytes?\b|\bpetabytes?\b|\bcopilot\b|\bvendor\b(?!-neutral)/i; // "vendor-neutral" is the one permitted use
   for (const f of SOURCES) {
     const text = uncommented(fs.readFileSync(f, 'utf8')), m = text.match(generic), h = hidden(text);
     assert.equal(m, null, `${path.relative(ROOT, f)}: "${m && m[0]}"`);
@@ -144,11 +145,21 @@ test('AI is never worded as making a determination', () => {
   for (const [k, v] of Object.entries(I18N.AR)) for (const re of determinative) assert.doesNotMatch(k, re, k + ' / ' + v);
 });
 
-test('the training notice states the content rules', () => {
+test('the disclosure line states the content rules', () => {
   const notice = XP.notice.map(n => n.en).join(' ');
-  assert.match(notice, /synthetic/i);
-  assert.match(notice, /indications/i);
-  assert.match(notice, /not findings/i);
+  assert.match(notice, /synthetic data/i);
+  assert.match(notice, /AI is simulated/i);
+  assert.match(DOMAINS.kinds.indication.en, /requires human verification/i, 'indications, not findings, are labelled where they appear');
+});
+
+test('no training wording remains in anything a visitor sees', () => {
+  const word = /\b(?:training|trainees?|exercises?|courses?|learners?)\b/i;
+  for (const p of ALL) assert.doesNotMatch(p.en, word, `${p.at}: "${p.en}"`);
+  for (const k of Object.keys(I18N.AR)) assert.doesNotMatch(k, word, k);
+  for (const f of ['public/index.html', 'public/app.js', 'public/domain.js', 'public/tech-view.js', 'public/pulse-view.js', 'public/outlook-view.js']) {
+    for (const m of uncommented(read(f)).matchAll(/\b(?:tr|_t)\(\s*'((?:\\.|[^'])+)'/g)) assert.doesNotMatch(m[1], word, `${f}: "${m[1]}"`);
+  }
+  for (const m of read('public/index.html').matchAll(/>([^<>]+)</g)) assert.doesNotMatch(m[1], word, `index.html: "${m[1].trim()}"`);
 });
 
 test('kiosk reset is off unless configured', () => {
@@ -169,14 +180,15 @@ test('every script is loaded, in layers: content, cases, domain content, engines
   const domainOrder = ['emergency-response', 'origin-cause', 'arson-intelligence', 'digital-forensics', 'insurance-fraud', 'prevention-risk', 'ai-agentic'];
   assert.deepEqual(list('content').map(f => f.replace('.js', '')).sort(), [...domainOrder].sort(), 'one content file per domain');
   const order = ['data/experience.js', 'data/domains.js', 'data/lifecycle.js', 'data/oversight.js', 'data/sources.js', 'data/references.js',
+    'data/evidence.js', 'data/pulse.js', 'data/technologies.js', 'data/industry.js', 'data/outlook.js',
     'cases/district.js', ...list('cases').filter(f => f !== 'district.js').map(f => 'cases/' + f).sort((a, b) => html.indexOf(a) - html.indexOf(b)),
     ...domainOrder.map(d => `content/${d}.js`), 'i18n.js', 'home-fx.js', 'motifs.js', 'flow.js',
-    'demos/kit.js', ...domainOrder.map(d => `demos/${d}.js`), 'context.js', 'domain.js', 'lifecycle.js', 'oversight.js', 'app.js'];
+    'demos/kit.js', ...domainOrder.map(d => `demos/${d}.js`), 'context.js', 'domain.js', 'lifecycle.js', 'oversight.js', 'tech-view.js', 'pulse-view.js', 'outlook-view.js', 'app.js'];
   assert.equal(list('demos').length, domainOrder.length + 1, 'the kit and one demonstration file per domain');
   const at = order.map(s => html.indexOf(`<script src="${s}"></script>`));
   for (const [i, s] of order.entries()) assert.ok(at[i] > 0, `${s} not loaded`);
   assert.deepEqual([...at].sort((a, b) => a - b), at, 'scripts out of order');
-  for (const css of ['styles.css', 'domain.css', 'lifecycle.css', 'content.css', ...domainOrder.filter(d => d !== 'origin-cause').map(d => `demos/${d}.css`)]) assert.match(html, new RegExp(`href="${css}"`));
+  for (const css of ['styles.css', 'domain.css', 'lifecycle.css', 'content.css', 'portal.css', ...domainOrder.filter(d => d !== 'origin-cause').map(d => `demos/${d}.css`)]) assert.match(html, new RegExp(`href="${css}"`));
   assert.doesNotMatch(html, /<script(?![^>]*\bsrc=)[^>]*>/, 'no inline scripts (CSP)');
   assert.doesNotMatch(html, /https?:\/\/(?!www\.w3\.org)/, 'no remote resources');
 });

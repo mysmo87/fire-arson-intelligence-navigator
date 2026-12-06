@@ -14,7 +14,7 @@ const both = (o, at) => bothA(assert, o, at);
 const unique = (xs, at) => assert.equal(new Set(xs).size, xs.length, `${at}: ids are unique`);
 const days = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 86400000);
 
-test('the training case CL-7730 is internally consistent', () => {
+test('the synthetic case CL-7730 is internally consistent', () => {
   assert.equal(K.ref, 'CL-7730'); assert.equal(K.synthetic, true); assert.deepEqual(K.domains, ['insurance-fraud']);
   const G = WORLD.zones.find(z => z.id === K.location.sector);
   assert.equal(G.type, 'logistics', 'the premises are in the logistics sector');
@@ -37,7 +37,7 @@ test('the training case CL-7730 is internally consistent', () => {
   assert.deepEqual(Q.options.map(o => o.id), ['proceed', 'info', 'refer'], 'the handler can proceed, request information or refer; there is no decline option');
   for (const c of Q.queue) {
     assert.ok(c.amount > 0 && c.amount % 1000 === 0, `${c.id}: round amount`);
-    assert.ok(WORLD.zones.some(z => z.id === c.sector), `${c.id}: sector of the training district`);
+    assert.ok(WORLD.zones.some(z => z.id === c.sector), `${c.id}: sector of the synthetic district`);
     assert.ok(c.notified >= c.loss, `${c.id}: notified on or after the loss`);
     for (const k of ['holder', 'type', 'trade', 'note']) both(c[k], `${c.id}.${k}`);
     for (const f of c.flags) { assert.ok(types.has(f.f), `${c.id}: flag ${f.f}`); both(f.why, `${c.id}.${f.f}.why`); both(f.data, `${c.id}.${f.f}.data`); }
@@ -99,7 +99,7 @@ test('the training case CL-7730 is internally consistent', () => {
   }
 });
 
-test('the content uses training case CL-7730 and names who decides at each point', () => {
+test('the content uses synthetic case CL-7730 and names who decides at each point', () => {
   assert.equal(C.case, K.id);
   assert.ok(D.domains.find(m => m.id === 'insurance-fraud'));
   assert.deepEqual(C.useCases.map(u => u.id), ['claims', 'motive', 'indicators', 'entities']);

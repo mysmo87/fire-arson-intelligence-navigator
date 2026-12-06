@@ -8,7 +8,7 @@
      evidence     the records an assistant would work across, how each is handled, and which
                   use cases use it
      useCases     one use case per focus area, in the five-part structure, each with a live
-                  demonstration (demos/ai-agentic.js) on the training case file
+                  demonstration (demos/ai-agentic.js) on the synthetic case file
      scenario     the decision-support scenario, a workflow for the shared engine (flow.js)
      outcomes     shifts in practice and the measures a service can track (no promised figures)
      oversight    domain-specific risks and safeguards, on top of the six principles
@@ -16,10 +16,10 @@
    Scope of this phase: no model, no retrieval, no conversational interface and no external
    service. The domain shows the controls an assistant would sit inside: proposed plans that
    need approval, deterministic checks, registers, fixed templates and audit logs. Anything that
-   illustrates assistant behaviour is scripted for training and labelled as such.
+   illustrates assistant behaviour is scripted for the showcase and labelled as such.
 
-   The training case file is entirely synthetic: the file of the Unit 3B fire (cases/fc-0147-file.js,
-   ref CF-0147), consistent with domain 02's training case FC-0147 (cases/fc-0147.js).
+   The case file is entirely synthetic: the file of the Unit 3B fire (cases/fc-0147-file.js,
+   ref CF-0147), consistent with domain 02's synthetic case FC-0147 (cases/fc-0147.js).
 
    Method references: NFPA 921 and NFPA 1033 for the investigation and the investigator's
    competence, ISO/IEC 27037 for digital evidence, ISO/IEC 17025 for laboratory results.
@@ -70,9 +70,9 @@
         name: { en: 'Exhibit register and custody log', ar: 'سجل الأحراز وسجل سلسلة الحيازة' },
         gives: { en: 'Every exhibit, its seal or hash, and every transfer', ar: 'كل حرز، ورقم ختمه أو بصمته، وكل عملية نقل' },
         handling: { en: 'Append-only: checks read it; notes are added, entries never changed', ar: 'سجل إضافي فقط: تقرأه الفحوص، وتُضاف الملاحظات، ولا تُعدَّل القيود' } },
-      { id: 'statements', source: 'statements', icon: 'users', uses: ['review', 'reporting'],
+      { id: 'statements', source: 'statements', icon: 'users', uses: ['review', 'reporting', 'statements'],
         name: { en: 'Occupant, witness and responder accounts', ar: 'إفادات الساكن والشهود والمستجيبين' },
-        gives: { en: 'Times, observations and items handed over', ar: 'الأوقات والمشاهدات والأشياء المسلَّمة' },
+        gives: { en: 'Times, observations and items handed over; interview transcripts with numbered lines', ar: 'الأوقات والمشاهدات والأشياء المسلَّمة، ومحاضر المقابلات بأسطر مرقّمة' },
         handling: { en: 'Personal data: lawful basis, minimal scope, access limited to the case', ar: 'بيانات شخصية: بسند قانوني، وبالحد الأدنى من النطاق، والوصول مقصور على القضية' } },
       { id: 'logs', source: 'building-systems', icon: 'siren', uses: ['assistant', 'review'],
         name: { en: 'Alarm panel export', ar: 'مستخرج لوحة الإنذار' },
@@ -108,7 +108,7 @@
         decision: { en: 'The investigator approves, narrows or declines each step, can stop everything at any time, and records or sets aside each result.', ar: 'يعتمد المحقق كل خطوة أو يضيّق نطاقها أو يرفضها، ويمكنه إيقاف كل شيء في أي وقت، ويسجّل كل نتيجة أو يستبعدها.' },
         outcome: { en: 'Follow-up done sooner, with every action approved, scoped and logged.', ar: 'إنجاز المتابعة أسرع، مع اعتماد كل إجراء وتحديد نطاقه وتسجيله.' }
       },
-      limits: { en: 'In this training environment the plan and its results are scripted; no model runs. A future assistant would propose; it would never act without approval or contact anyone outside the service.', ar: 'في هذه البيئة التدريبية، الخطة ونتائجها مُعدّة مسبقاً ولا يعمل أي نموذج. والمساعد المستقبلي يقترح فقط، ولا يتصرف دون اعتماد، ولا يتواصل مع أي جهة خارج الجهة المختصة.' } },
+      limits: { en: 'In this showcase the plan and its results are scripted; no model runs. A future assistant would propose; it would never act without approval or contact anyone outside the service.', ar: 'في هذا العرض، الخطة ونتائجها مُعدّة مسبقاً ولا يعمل أي نموذج. والمساعد المستقبلي يقترح فقط، ولا يتصرف دون اعتماد، ولا يتواصل مع أي جهة خارج الجهة المختصة.' } },
     { id: 'review', demo: 'review', icon: 'search',
       summary: { en: 'The file checked against the case file standard, with inconsistencies between documents flagged.', ar: 'تدقيق الملف مقابل معيار ملف القضية، مع التنبيه إلى التناقضات بين المستندات.' },
       parts: {
@@ -148,7 +148,17 @@
         decision: { en: 'The investigator records the determination, approves each section or returns it for rework, and signs off the report.', ar: 'يسجّل المحقق القرار بشأن السبب، ويعتمد كل قسم أو يعيده للتعديل، ثم يوقّع التقرير.' },
         outcome: { en: 'Reports finished sooner, every sentence traceable, the determination always the investigator’s.', ar: 'إنجاز التقارير أسرع، وكل عبارة قابلة للتتبّع، والقرار بشأن السبب دائماً للمحقق.' }
       },
-      limits: { en: 'The template restates what is recorded; it adds no analysis. The determination section stays blank until the investigator records a decision.', ar: 'يعيد القالب عرض ما هو مسجّل دون إضافة أي تحليل، ويبقى قسم القرار فارغاً حتى يسجّل المحقق قراره.' } }
+      limits: { en: 'The template restates what is recorded; it adds no analysis. The determination section stays blank until the investigator records a decision.', ar: 'يعيد القالب عرض ما هو مسجّل دون إضافة أي تحليل، ويبقى قسم القرار فارغاً حتى يسجّل المحقق قراره.' } },
+    { id: 'statements', demo: 'statements', icon: 'user',
+      summary: { en: 'A generated summary of a witness interview in which every sentence cites its transcript lines, reviewed sentence by sentence and signed by the investigator.', ar: 'ملخص مولَّد لمقابلة شاهد تستشهد فيه كل جملة بأسطر المحضر، يراجعه المحقق جملةً جملة ثم يوقّعه.' },
+      parts: {
+        challenge: { en: 'Summarising interviews and written statements takes time, and a summary can drift from what the witness said: a hedge dropped, or a detail added that was never said.', ar: 'تلخيص المقابلات والإفادات المكتوبة يستغرق وقتاً، وقد يبتعد الملخص عمّا قاله الشاهد: عبارة تحفّظ تسقط، أو تفصيل يُضاف لم يُقل قط.' },
+        data: { en: 'The interview transcript with numbered lines, which remains the record, and the case file it belongs to. Statements are personal data, used within the case only.', ar: 'محضر المقابلة بأسطر مرقّمة، ويبقى هو السجل، وملف القضية الذي ينتمي إليه. والإفادات بيانات شخصية لا تُستخدم إلا ضمن القضية.' },
+        capability: { en: 'Drafts a summary in which each sentence cites the lines it rests on, flags sentences that the cited lines do not support or that state more certainty than the witness did, and prepares an Arabic translation draft for the bilingual file.', ar: 'يصوغ ملخصاً تستشهد كل جملة فيه بالأسطر التي تستند إليها، وينبّه إلى الجمل التي لا تدعمها تلك الأسطر أو التي تُبدي يقيناً يفوق ما قاله الشاهد، ويُعدّ مسودة ترجمة عربية للملف ثنائي اللغة.' },
+        decision: { en: 'The investigator checks each sentence against its lines and accepts, edits or rejects it, then signs the reviewed summary; a qualified translator reviews the translation before it is used.', ar: 'يطابق المحقق كل جملة مع أسطرها فيقبلها أو يعدّلها أو يرفضها، ثم يوقّع الملخص بعد مراجعته، ويراجع مترجم مؤهل الترجمة قبل استخدامها.' },
+        outcome: { en: 'Summaries ready sooner that say only what the witness said, with the transcript and the original draft kept alongside.', ar: 'ملخصات تُنجز أسرع ولا تقول إلا ما قاله الشاهد، مع حفظ المحضر والمسودة الأصلية إلى جانبها.' }
+      },
+      limits: { en: 'Generated text can read fluently and still be wrong: it can add a plausible detail or drop a hedge, and a support check can miss both. In this showcase the draft, the flags and the translation are scripted on a synthetic transcript; nothing is generated live. The transcript remains the record; the summary never replaces it.', ar: 'قد يبدو النص المولَّد سلساً ويكون مع ذلك خاطئاً: فقد يضيف تفصيلاً معقول الظاهر أو يُسقط عبارة تحفّظ، وقد يفوت فحصَ الإسناد كلا الأمرين. وفي هذا العرض، المسودة والتنبيهات والترجمة مُعدّة مسبقاً على محضر افتراضي، ولا يُولَّد أي نص فعلياً. ويبقى المحضر هو السجل، ولا يحلّ الملخص محله أبداً.' } }
   ];
 
   /* ================================================================ 4. DECISION-SUPPORT SCENARIO (flow.js, 1000 × 560) */
@@ -224,7 +234,7 @@
         text: { en: 'Each proposal, flag, approval, note and the sign-off are logged with actor and time, for the supervisor, disclosure and court.', ar: 'يُسجَّل كل اقتراح وتنبيه واعتماد وملاحظة، والتوقيع، مع الفاعل والوقت، للمشرف وللإفصاح وللمحكمة.' },
         nodes: ['ai2', 'h3', 'r1'], edges: ['e11', 'e12'] }
     ],
-    limitations: { en: 'A training scenario on a synthetic case file. No AI model runs: the plan and its results are scripted. Actual procedures, approvals and timings follow each service’s own standard operating procedures.', ar: 'سيناريو تدريبي على ملف قضية افتراضي، ولا يعمل فيه أي نموذج للذكاء الاصطناعي: الخطة ونتائجها مُعدّة مسبقاً. وتتبع الإجراءات والاعتمادات والتوقيتات الفعلية إجراءات التشغيل القياسية لكل جهة.' }
+    limitations: { en: 'An illustrative scenario on a synthetic case file. No AI model runs: the plan and its results are scripted. Actual procedures, approvals and timings follow each service’s own standard operating procedures.', ar: 'سيناريو توضيحي على ملف قضية افتراضي، ولا يعمل فيه أي نموذج للذكاء الاصطناعي: الخطة ونتائجها مُعدّة مسبقاً. وتتبع الإجراءات والاعتمادات والتوقيتات الفعلية إجراءات التشغيل القياسية لكل جهة.' }
   };
 
   /* ================================================================ 5. OUTCOMES (shifts and measures, no promised figures) */
@@ -252,7 +262,7 @@
     preconditions: [
       { en: 'A case file standard and controlled procedures with named owners', ar: 'معيار لملف القضية وإجراءات مضبوطة لها مالكون محددون' },
       { en: 'Structured exhibit, custody and decision records, not free text alone', ar: 'سجلات منظمة للأحراز والحيازة والقرارات، لا نصوص حرة فقط' },
-      { en: 'Approved governance for assistive tools, with training on automation bias', ar: 'حوكمة معتمدة للأدوات المساعدة، مع التدريب على التحيز للأتمتة' }
+      { en: 'Approved governance for assistive tools, with staff trained to recognise automation bias', ar: 'حوكمة معتمدة للأدوات المساعدة، مع كوادر مدرَّبة على تمييز التحيز للأتمتة' }
     ]
   };
 
@@ -269,7 +279,7 @@
       { id: 'contact', icon: 'users', uses: ['assistant'],
         risk: { en: 'Autonomous contact with third parties', ar: 'التواصل الذاتي مع أطراف خارجية' },
         safeguard: { en: 'No step contacts anyone outside the service. Requests to third parties are drafted for the investigator to check, sign and send.', ar: 'لا تتواصل أي خطوة مع جهة خارج الجهة المختصة، وتُعدّ الطلبات الموجهة إلى أطراف خارجية مسودةً يراجعها المحقق ويوقّعها ويرسلها.' } },
-      { id: 'audit', icon: 'list', uses: ['assistant', 'review', 'custody', 'knowledge', 'reporting'],
+      { id: 'audit', icon: 'list', uses: ['assistant', 'review', 'custody', 'knowledge', 'reporting', 'statements'],
         risk: { en: 'Records changed, or assistant involvement hidden', ar: 'تعديل السجلات، أو إخفاء دور المساعد' },
         safeguard: { en: 'Every proposal, approval, run, note and sign-off is logged with actor and time and can be disclosed. Original records, the custody log included, are never edited: notes are appended.', ar: 'يُسجَّل كل اقتراح واعتماد وتنفيذ وملاحظة وتوقيع مع الفاعل والوقت، ويمكن الإفصاح عنه. ولا تُعدَّل السجلات الأصلية، ومنها سجل الحيازة، بل تُضاف الملاحظات إليها.' } },
       { id: 'sources', icon: 'openbook', uses: ['knowledge', 'assistant'],
@@ -280,13 +290,19 @@
         safeguard: { en: 'Report sentences come from a fixed template, each linked to its source record. The determination stays blank until the investigator records it, and nothing is signed until every section is approved.', ar: 'عبارات التقرير مأخوذة من قالب ثابت، وكل منها مرتبطة بسجلها المصدر. ويبقى قسم القرار فارغاً حتى يسجّله المحقق، ولا يُوقَّع شيء قبل اعتماد كل قسم.' } },
       { id: 'bias', icon: 'search', uses: ['review', 'custody', 'reporting'],
         risk: { en: 'Over-reliance and automation bias', ar: 'الإفراط في الاعتماد والتحيز للأتمتة' },
-        safeguard: { en: 'Flags are questions, not answers: explanations need a written reason, dismissals are logged, and a clean set of checks is never presented as a complete review.', ar: 'التنبيهات أسئلة وليست أجوبة: التفسير يتطلب سبباً مكتوباً، والاستبعاد يُسجَّل، ولا تُقدَّم الفحوص الخالية من التنبيهات على أنها مراجعة مكتملة.' } }
+        safeguard: { en: 'Flags are questions, not answers: explanations need a written reason, dismissals are logged, and a clean set of checks is never presented as a complete review.', ar: 'التنبيهات أسئلة وليست أجوبة: التفسير يتطلب سبباً مكتوباً، والاستبعاد يُسجَّل، ولا تُقدَّم الفحوص الخالية من التنبيهات على أنها مراجعة مكتملة.' } },
+      { id: 'fidelity', icon: 'user', uses: ['statements'],
+        risk: { en: 'A summary that adds to, or hardens, what a witness said', ar: 'ملخص يضيف إلى ما قاله الشاهد أو يجعله أكثر جزماً' },
+        safeguard: { en: 'Every sentence cites its transcript lines. Sentences the lines do not support, or that drop the witness’s hedges, are flagged as indications. Nothing is signed until the investigator has accepted, edited or rejected every sentence, and the transcript and the original draft stay with the signed summary.', ar: 'تستشهد كل جملة بأسطر المحضر، وتُعرض الجمل التي لا تدعمها الأسطر أو التي تُسقط تحفّظات الشاهد بوصفها مؤشرات للتحقق. ولا يُوقَّع شيء قبل أن يقبل المحقق كل جملة أو يعدّلها أو يرفضها، ويبقى المحضر والمسودة الأصلية مع الملخص الموقّع.' } },
+      { id: 'translation', icon: 'layers', uses: ['statements'],
+        risk: { en: 'A machine translation relied on as the official version', ar: 'الاعتماد على ترجمة آلية بوصفها النسخة الرسمية' },
+        safeguard: { en: 'The translation is marked as a draft and enters the bilingual file only once a qualified translator has reviewed it. The investigator’s signature covers the summary of record.', ar: 'تُوسم الترجمة بأنها مسودة، ولا تدخل الملف ثنائي اللغة إلا بعد أن يراجعها مترجم مؤهل، ويشمل توقيع المحقق الملخص المعتمد في السجل.' } }
     ]
   };
 
   /* ================================================================ STRINGS FOR THE DEMONSTRATIONS */
   const UI = {
-    caseLabel: { en: 'Training case file', ar: 'ملف قضية تدريبي' },
+    caseLabel: { en: 'Synthetic case file', ar: 'ملف قضية افتراضي' },
     actAssistant: { en: 'Assistant (scripted)', ar: 'المساعد (مُعدّ مسبقاً)' },
     actInvestigator: { en: 'Investigator I-01', ar: 'المحقق I-01' },
     actKM: { en: 'Knowledge manager KM-1', ar: 'مدير المعرفة KM-1' },
@@ -384,7 +400,7 @@
     // 03 chain of custody
     cuTitle: { en: 'Chain of custody by exhibit', ar: 'سلسلة الحيازة لكل حرز' },
     cuThreshold: { en: 'Gap threshold', ar: 'حد المدة' },
-    cuSop: { en: '{sop} sets {h} h; other values are for training only.', ar: 'يحدد {sop} مدة {h} ساعة، والقيم الأخرى للتدريب فقط.' },
+    cuSop: { en: '{sop} sets {h} h; other values are for this showcase only.', ar: 'يحدد {sop} مدة {h} ساعة، والقيم الأخرى لهذا العرض فقط.' },
     cuChecks: { en: 'Checks run', ar: 'الفحوص المُجراة' },
     cuPass: { en: 'No issue', ar: 'لا ملاحظات' },
     cuFlagN: { en: '{n} flagged', ar: '{n} تنبيه' },
@@ -460,7 +476,7 @@
     knEligibleN: { en: '{n} of {t} sources', ar: '{n} من {t} مصدراً' },
     knRuleTitle: { en: 'The citation rule', ar: 'قاعدة الاستشهاد' },
     knRule: { en: 'Any future answer must cite an eligible source and show its version. A source that is not eligible may not be cited.', ar: 'يجب أن تستشهد أي إجابة مستقبلية بمصدر مؤهل وأن تبيّن إصداره، ولا يجوز الاستشهاد بمصدر غير مؤهل.' },
-    knNoAnswers: { en: 'No answers are produced or retrieved in this training environment. The register is the control a future assistant would be bound to.', ar: 'لا تُنتَج أي إجابات ولا يُسترجع شيء في هذه البيئة التدريبية، والسجل هو الضابط الذي سيلتزم به أي مساعد مستقبلي.' },
+    knNoAnswers: { en: 'No answers are produced or retrieved in this showcase. The register is the control a future assistant would be bound to.', ar: 'لا تُنتَج أي إجابات ولا يُسترجع شيء في هذا العرض، والسجل هو الضابط الذي سيلتزم به أي مساعد مستقبلي.' },
     knCiteFmt: { en: 'Citation format', ar: 'صيغة الاستشهاد' },
     knEdition: { en: 'Published standards are cited by name and title only; the edition held is for the programme team to confirm. Internal documents are illustrative, with invented ILL- codes, pending validation.', ar: 'يُستشهد بالمعايير المنشورة بأسمائها وعناوينها فقط، ويؤكد فريق البرنامج الطبعة المعتمدة. أما الوثائق الداخلية فتوضيحية برموز ILL- مُفترضة، بانتظار التحقق منها.' },
     knEditionTbc: { en: 'Edition to be confirmed', ar: 'الطبعة قيد التأكيد' },
@@ -496,7 +512,7 @@
     rpRationaleHint: { en: 'Why this determination, on the evidence', ar: 'لماذا هذا القرار، استناداً إلى الأدلة' },
     rpRecordDet: { en: 'Record determination', ar: 'تسجيل القرار' },
     rpRecordNeed: { en: 'Select an option and write the rationale', ar: 'اختر خياراً واكتب المبررات' },
-    rpDetRecorded: { en: 'Recorded by the investigator as D-07. Training session only.', ar: 'سجّله المحقق برقم D-07، للجلسة التدريبية فقط.' },
+    rpDetRecorded: { en: 'Recorded by the investigator as D-07. Showcase session only.', ar: 'سجّله المحقق برقم D-07، لجلسة العرض فقط.' },
     rpDetLine1: { en: 'The investigator’s determination: {h}.', ar: 'قرار المحقق: {h}.' },
     rpDetLine2: { en: 'Classification: {c}.', ar: 'التصنيف: {c}.' },
     rpDetLine3: { en: 'Rationale recorded by the investigator: {why}', ar: 'المبررات التي سجّلها المحقق: {why}' },
@@ -515,7 +531,66 @@
     rpWatermark: { en: 'Draft', ar: 'مسودة' },
     rpSign: { en: 'Sign off the report', ar: 'توقيع التقرير' },
     rpSignWait: { en: 'Approve every section first', ar: 'يجب اعتماد كل الأقسام أولاً' },
-    rpSignDone: { en: 'Report signed off by Investigator I-01. Training session only: nothing is kept.', ar: 'وقّع المحقق I-01 التقرير، للجلسة التدريبية فقط ولا يُحفظ شيء.' }
+    rpSignDone: { en: 'Report signed off by Investigator I-01. Showcase session only: nothing is kept.', ar: 'وقّع المحقق I-01 التقرير، لجلسة العرض فقط ولا يُحفظ شيء.' },
+
+    // 06 generative AI for interview and statement summaries
+    smTitle: { en: 'Interview summary review: {doc}', ar: 'مراجعة ملخص المقابلة: {doc}' },
+    smNoLive: { en: 'The draft, the support check and the translation are scripted for this showcase on a synthetic transcript. Nothing is generated live.', ar: 'المسودة وفحص الإسناد والترجمة مُعدّة مسبقاً لهذا العرض على محضر افتراضي، ولا يُولَّد أي نص فعلياً.' },
+    smHow: { en: 'Each sentence cites the transcript lines it rests on. Select a sentence to see its lines highlighted, then accept, edit or reject it: you decide each one.', ar: 'تستشهد كل جملة بأسطر المحضر التي تستند إليها. اختر جملة لتظهر أسطرها مظلَّلة، ثم اقبلها أو عدّلها أو ارفضها، فالقرار لك في كل جملة.' },
+    smDraft: { en: 'AI draft summary', ar: 'مسودة الملخص من الذكاء الاصطناعي' },
+    smSentences: { en: 'Sentences', ar: 'الجمل' },
+    smFlagged: { en: 'Flagged', ar: 'عليها تنبيه' },
+    smReviewed: { en: 'Reviewed', ar: 'تمت مراجعتها' },
+    smProgress: { en: '{n} of {t} sentences reviewed', ar: 'روجعت {n} من {t} جمل' },
+    smCited: { en: 'Lines cited', ar: 'الأسطر المستشهد بها' },
+    smPend: { en: 'For review', ar: 'للمراجعة' },
+    smAccepted: { en: 'Accepted', ar: 'مقبولة' },
+    smEdited: { en: 'Edited', ar: 'معدّلة' },
+    smRejected: { en: 'Rejected', ar: 'مرفوضة' },
+    smCheck: { en: 'Support check', ar: 'فحص الإسناد' },
+    smFlagNone: { en: 'No issue indicated', ar: 'لا ملاحظات من الفحص' },
+    smFlagUnsup: { en: 'Not in the transcript', ar: 'غير واردة في المحضر' },
+    smFlagOver: { en: 'Overstates certainty', ar: 'مبالغة في اليقين' },
+    smCheckOk: { en: 'The cited lines contain this sentence’s details. Read them yourself: a check can miss a change of meaning.', ar: 'تتضمن الأسطر المستشهد بها تفاصيل هذه الجملة. اقرأها بنفسك، فقد يفوت الفحصَ تغيّرٌ في المعنى.' },
+    smNotFinding: { en: 'An indication for you to check against the transcript, not a finding.', ar: 'مؤشر تتحقق منه مقابل المحضر، وليس استنتاجاً.' },
+    smAltLabel: { en: 'If you edit, the wording becomes (scripted for this showcase)', ar: 'عند التعديل تصبح الصياغة (مُعدّة مسبقاً لهذا العرض)' },
+    smAccept: { en: 'Accept', ar: 'قبول' },
+    smEdit: { en: 'Edit', ar: 'تعديل' },
+    smReject: { en: 'Reject', ar: 'رفض' },
+    smDecAccepted: { en: 'Accepted by the investigator as drafted', ar: 'قبلها المحقق كما صيغت' },
+    smDecAcceptedFlag: { en: 'Accepted by the investigator as drafted, with the indication still open. The signed record shows it.', ar: 'قبلها المحقق كما صيغت مع بقاء التنبيه قائماً، ويظهر ذلك في السجل الموقّع.' },
+    smDecEdited: { en: 'Edited by the investigator. The AI draft is kept alongside in the record.', ar: 'عدّلها المحقق، وتبقى مسودة الذكاء الاصطناعي محفوظة إلى جانبها في السجل.' },
+    smDecRejected: { en: 'Rejected by the investigator: left out of the summary and kept in the record as drafted.', ar: 'رفضها المحقق: استُبعدت من الملخص، وتبقى في السجل كما صيغت.' },
+    smNext: { en: 'Next sentence to review', ar: 'الجملة التالية للمراجعة' },
+    smAiDraft: { en: 'AI draft', ar: 'مسودة الذكاء الاصطناعي' },
+    smTranscript: { en: 'Transcript {doc}', ar: 'محضر المقابلة {doc}' },
+    smTxNote: { en: 'The transcript is the record and is never changed. Highlighted lines are those the selected sentence cites.', ar: 'المحضر هو السجل ولا يُعدَّل أبداً، والأسطر المظلَّلة هي التي تستشهد بها الجملة المختارة.' },
+    smWho: { en: 'Person interviewed', ar: 'من أُجريت معه المقابلة' },
+    smBy: { en: 'Interviewer', ar: 'أجرى المقابلة' },
+    smWhen: { en: 'Date and time', ar: 'التاريخ والوقت' },
+    smWhere: { en: 'Place', ar: 'المكان' },
+    smTime: { en: '{a} to {b}', ar: 'من {a} إلى {b}' },
+    smSign: { en: 'Sign as {who}', ar: 'التوقيع باسم {who}' },
+    smSignWait: { en: 'Review every sentence first: {n} of {t} reviewed', ar: 'راجع كل الجمل أولاً: روجعت {n} من {t}' },
+    smSignDone: { en: 'Signed by {who}. Session only: nothing is kept.', ar: 'وقّعه {who}، للجلسة الحالية فقط ولا يُحفظ شيء.' },
+    smOnlyHuman: { en: 'Only the investigator signs. The assistant drafts and the check flags; neither can accept, edit or sign.', ar: 'لا يوقّع إلا المحقق. المساعد يصوغ والفحص ينبّه، ولا يملك أيٌّ منهما القبول أو التعديل أو التوقيع.' },
+    smRecTitle: { en: 'Signed record', ar: 'السجل الموقّع' },
+    smRecLabel: { en: 'AI-assisted draft, reviewed by the investigator', ar: 'مسودة بمساعدة الذكاء الاصطناعي، راجعها المحقق' },
+    smRecSummary: { en: 'Summary as signed', ar: 'الملخص كما وُقّع' },
+    smRecEmpty: { en: 'Every sentence was rejected: the summary is empty and the transcript stands alone.', ar: 'رُفضت الجمل كلها، فالملخص فارغ ويبقى المحضر وحده.' },
+    smRecCounts: { en: '{a} accepted · {e} edited · {r} rejected', ar: '{a} مقبولة · {e} معدّلة · {r} مرفوضة' },
+    smRecRemoved: { en: 'Left out of the summary', ar: 'مستبعدة من الملخص' },
+    smRecOpen: { en: 'Indication still open: {f}', ar: 'تنبيه لا يزال قائماً: {f}' },
+    smRecKept: { en: 'Kept alongside, unchanged: the original AI draft ({n} sentences) and transcript {doc} ({m} lines).', ar: 'محفوظ إلى جانبه دون تغيير: مسودة الذكاء الاصطناعي الأصلية ({n} جمل) ومحضر المقابلة {doc} ({m} سطراً).' },
+    smRecSigned: { en: 'Signed by {who}, who conducted the interview', ar: 'وقّعه {who}، الذي أجرى المقابلة' },
+    smTrTitle: { en: 'Arabic translation draft for the bilingual file', ar: 'مسودة الترجمة العربية للملف ثنائي اللغة' },
+    smTrWait: { en: 'Prepared from the signed summary only. Sign the summary first.', ar: 'تُعدّ من الملخص الموقّع فقط، فوقّع الملخص أولاً.' },
+    smTrNone: { en: 'No sentence was kept, so there is nothing to translate.', ar: 'لم تُبقَ أي جملة، فلا يوجد ما يُترجم.' },
+    smTrStatus: { en: 'Awaiting a qualified translator’s review', ar: 'بانتظار مراجعة مترجم مؤهل' },
+    smTrSrc: { en: 'English, as signed', ar: 'الإنجليزية، كما وُقّعت' },
+    smTrAr: { en: 'Arabic draft', ar: 'المسودة العربية' },
+    smTrChecks: { en: 'What the translator checks', ar: 'ما يتحقق منه المترجم' },
+    smTrNote: { en: 'Machine-drafted and scripted for this showcase. The summary of record is in the language of the interview, English here; the investigator’s signature covers it. The Arabic version enters the bilingual file only once a qualified translator has reviewed and approved it.', ar: 'مسودة آلية مُعدّة مسبقاً لهذا العرض. ملخص السجل بلغة المقابلة، وهي الإنجليزية هنا، ويشمله توقيع المحقق. ولا تدخل النسخة العربية الملف ثنائي اللغة إلا بعد أن يراجعها مترجم مؤهل ويعتمدها.' }
   };
 
   return {

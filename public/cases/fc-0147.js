@@ -19,7 +19,7 @@
     schema: 'fain.case/1', id: 'fc-0147', synthetic: true, domains: ['origin-cause'],
     ref: 'FC-0147',
     title: { en: 'Apartment fire, Unit 3B', ar: 'حريق شقة، الوحدة 3B' },
-    summary: { en: 'Third-floor apartment in a residential tower. Alarm at 02:04, one occupant escaped unhurt, fire confined to the unit. All details are invented for training.', ar: 'شقة في الطابق الثالث من برج سكني. انطلق الإنذار عند 02:04، ونجا الساكن الوحيد دون إصابة، وبقي الحريق داخل الوحدة. جميع التفاصيل مُعدّة لأغراض التدريب.' },
+    summary: { en: 'Third-floor apartment in a residential tower. Alarm at 02:04, one occupant escaped unhurt, fire confined to the unit. All details are invented for illustration.', ar: 'شقة في الطابق الثالث من برج سكني. انطلق الإنذار عند 02:04، ونجا الساكن الوحيد دون إصابة، وبقي الحريق داخل الوحدة. جميع التفاصيل مُعدّة لأغراض التوضيح.' },
 
     /* floor plan in a 600 × 380 box; not mirrored in Arabic (it is a plan of a place) */
     rooms: [
@@ -153,7 +153,7 @@
       { id: 'E7', pattern: false, text: { en: 'CCTV: no one enters or leaves the unit between 23:40 and the occupant’s exit', ar: 'الكاميرا: لم يدخل أحد إلى الوحدة أو يخرج منها بين 23:40 ومغادرة الساكن' } },
       { id: 'E8', pattern: true, text: { en: 'Balcony door found open; ventilation can move burn patterns', ar: 'باب الشرفة وُجد مفتوحاً، والتهوية قد تغيّر مواضع أنماط الاحتراق' } }
     ],
-    /* the investigator's assessments so far, a starting point for the exercise:
+    /* the investigator's assessments so far, a starting point for the showcase:
        C consistent, I inconsistent, N neutral (does not discriminate); missing = not yet assessed */
     assessments: {
       H1: { E1: 'C', E2: 'C', E3: 'C', E4: 'N', E5: 'N', E6: 'N', E7: 'N' },

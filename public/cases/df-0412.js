@@ -2,7 +2,7 @@
 /* =====================================================================
    FIRE & ARSON INTELLIGENCE NAVIGATOR: SYNTHETIC CASE DF-0412, VEHICLE FIRE, MULTI-STOREY CAR PARK
    Used by domain 04, Digital & Forensic Intelligence (content/digital-forensics.js and
-   demos/digital-forensics.js). The car park is in Sector E of the training district
+   demos/digital-forensics.js). The car park is in Sector E of the synthetic district
    (cases/district.js).
 
    Entirely synthetic: no real premises, person, vehicle, phone, account or record. People and
@@ -34,8 +34,8 @@
   return {
     schema: 'fain.case/1', id: 'df-0412', ref: 'DF-0412', synthetic: true, domains: ['digital-forensics'],
     title: T('Vehicle fire, multi-storey car park, level 3', 'حريق مركبة في الطابق الثالث من موقف سيارات متعدد الطوابق'),
-    summary: T('Night-time fire in a parked car on level 3 of a multi-storey car park in Sector E of the training district. The keeper, Person P-1, left the vehicle at 22:48; smoke was first visible on camera at 01:31 and the emergency call came at 01:38. No one was hurt. All details are invented for training.',
-      'حريق ليلي في سيارة متوقفة في الطابق الثالث من موقف سيارات متعدد الطوابق في القطاع E من منطقة التدريب. غادر حائز المركبة، الشخص P-1، عند 22:48، وظهر الدخان لأول مرة على الكاميرا عند 01:31، وورد بلاغ الطوارئ عند 01:38. لم يُصب أحد. جميع التفاصيل مُعدّة لأغراض التدريب.'),
+    summary: T('Night-time fire in a parked car on level 3 of a multi-storey car park in Sector E of the synthetic district. The keeper, Person P-1, left the vehicle at 22:48; smoke was first visible on camera at 01:31 and the emergency call came at 01:38. No one was hurt. All details are invented for illustration.',
+      'حريق ليلي في سيارة متوقفة في الطابق الثالث من موقف سيارات متعدد الطوابق في القطاع E من المنطقة الافتراضية. غادر حائز المركبة، الشخص P-1، عند 22:48، وظهر الدخان لأول مرة على الكاميرا عند 01:31، وورد بلاغ الطوارئ عند 01:38. لم يُصب أحد. جميع التفاصيل مُعدّة لأغراض التوضيح.'),
     location: { x: 690, y: 300, sector: 'E' },
     night: T('Night of 21 to 22 November 2026', 'ليلة 21 إلى 22 نوفمبر 2026'),
     reference: T('Car park management server (barrier, payment and lighting logs), synchronised to a network time source and checked at export',

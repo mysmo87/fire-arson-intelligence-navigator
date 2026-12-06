@@ -226,7 +226,7 @@ test('the linkage indications and patterns in the data agree with the narrative'
   assert.match(steps, /Nine pairs/); assert.match(steps, /Seven matches/); assert.match(steps, /Nine of the twelve incidents fall in Sector D, and nine between 20:00 and 24:00/);
 });
 
-test('the content uses training case SR-0310, and each decision point names the analyst or the investigator', () => {
+test('the content uses synthetic case SR-0310, and each decision point names the analyst or the investigator', () => {
   assert.equal(C.case, K.id); assert.equal(K.ref, 'SR-0310');
   assert.deepEqual(K.domains, ['arson-intelligence']);
   assert.deepEqual(C.references, ['nfpa-921'], 'no intelligence standard is claimed');
@@ -274,7 +274,7 @@ test('the demonstrations keep every choice with the analyst', () => {
   for (const x of [...K.intel.recipients, ...K.intel.uses]) assert.doesNotMatch(DEMOS, new RegExp(`['"\`]${x.id}['"\`]`), `the demonstration does not hard-code "${x.id}"`);
   assert.doesNotMatch(DEMOS, /['"`]H\d['"`]/, 'the demonstration does not hard-code a handling code');
   assert.doesNotMatch(intel, /\.allow\b/, 'no flag-only check is left');
-  /* a request stays pending: only the trainee's own simulated response changes it */
+  /* a request stays pending: only the visitor's own simulated response changes it */
   assert.equal((intel.match(/\[to\]: a === 'agree' \? 'agreed' : 'declined'/g) || []).length, 1);
   assert.match(intel, /else if \(a === 'agree' \|\| a === 'decline'\) \{ if \(reqOf\(r\)\[to\] === 'requested'\)/, 'a response only answers a pending request');
   assert.doesNotMatch(withoutHandlers(intel), /[^=!]=\s*'agreed'|:\s*'agreed'/, 'nothing outside a handler records an agreement');

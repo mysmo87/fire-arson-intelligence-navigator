@@ -7,13 +7,13 @@
      challenges   four operational challenges
      evidence     the data and evidence sources, how each is handled, and which use cases use it
      useCases     one use case per focus area, in the five-part structure, each with a live
-                  demonstration (demos/arson-intelligence.js) on the training case
+                  demonstration (demos/arson-intelligence.js) on the synthetic case
      scenario     the decision-support scenario, a workflow for the shared engine (flow.js)
      outcomes     shifts in practice and the measures a service can track (no promised figures)
      oversight    domain-specific risks and safeguards, on top of the six principles
 
-   The training case is entirely synthetic: a series of twelve small fires in Sectors C and D of
-   the shared training district (cases/sr-0310.js, cases/district.js). People, vehicles, phones
+   The case is entirely synthetic: a series of twelve small fires in Sectors C and D of
+   the shared synthetic district (cases/sr-0310.js, cases/district.js). People, vehicles, phones
    and addresses are pseudonymous. It is shared by all four demonstrations and the scenario.
 
    Data model (fain.domain/1): every item has an id that is unique within the domain; the
@@ -147,7 +147,7 @@
   const SCENARIO = {
     id: 'sr-0310', kind: 'synthetic',
     title: { en: 'SR-0310: from separate incidents to a tasked series', ar: 'SR-0310: من حوادث منفصلة إلى سلسلة صدر بشأنها تكليف' },
-    scenario: { en: 'The training series end to end: what the analytics flag at each step, and the decisions only the analyst and the investigator take.', ar: 'السلسلة التدريبية من البداية إلى النهاية: ما تنبّه إليه التحليلات في كل خطوة، والقرارات التي يتخذها المحلل والمحقق وحدهما.' },
+    scenario: { en: 'The synthetic series end to end: what the analytics flag at each step, and the decisions only the analyst and the investigator take.', ar: 'السلسلة الافتراضية من البداية إلى النهاية: ما تنبّه إليه التحليلات في كل خطوة، والقرارات التي يتخذها المحلل والمحقق وحدهما.' },
     zones: [
       { label: { en: 'Records and reports', ar: 'السجلات والتقارير' }, tone: 'source', x: 30, y: 40, w: 180, h: 480 },
       { label: { en: 'Analytics and AI', ar: 'التحليلات والذكاء الاصطناعي' }, tone: 'ai', x: 240, y: 40, w: 370, h: 360 },
@@ -215,7 +215,7 @@
         text: { en: 'Each suggestion, link decision, grading and dissemination choice, with its reason, is logged for supervision, review and disclosure, together with every dissemination the handling code refused.', ar: 'يُسجَّل كل اقتراح وقرار ربط وتقييم وخيار تعميم، مع مبرراته، لأغراض الإشراف والمراجعة والإفصاح، ومعه كل تعميم رفضه رمز التعامل.' },
         nodes: ['ai2', 'h3', 'r1'], edges: ['e11', 'e12'] }
     ],
-    limitations: { en: 'A training scenario on a synthetic case. Actual linkage criteria, grading schemes, legal authorities and approvals follow each service’s own procedures.', ar: 'سيناريو تدريبي على حالة افتراضية. وتتبع معايير الربط وأنظمة التقييم والسندات القانونية والاعتمادات الفعلية الإجراءات الخاصة بكل جهة.' }
+    limitations: { en: 'An illustrative scenario on a synthetic case. Actual linkage criteria, grading schemes, legal authorities and approvals follow each service’s own procedures.', ar: 'سيناريو توضيحي على حالة افتراضية. وتتبع معايير الربط وأنظمة التقييم والسندات القانونية والاعتمادات الفعلية الإجراءات الخاصة بكل جهة.' }
   };
 
   /* ================================================================ 5. OUTCOMES (shifts and measures, no promised figures) */
@@ -243,7 +243,7 @@
     preconditions: [
       { en: 'Method, access and laboratory results recorded consistently in incident records', ar: 'تسجيل طريقة الإشعال وطريقة الوصول ونتائج المختبر في سجلات الحوادث بصورة متسقة' },
       { en: 'Information-sharing agreements and legal authorities in place before data is linked', ar: 'وجود اتفاقيات لتبادل المعلومات وسندات قانونية قبل ربط البيانات' },
-      { en: 'Training in linkage analysis, intelligence grading and bias awareness', ar: 'التدريب على تحليل الربط وتقييم المعلومات الاستخبارية والوعي بالتحيز' }
+      { en: 'Staff trained in linkage analysis, intelligence grading and bias awareness', ar: 'كوادر مدرَّبة على تحليل الربط وتقييم المعلومات الاستخبارية والوعي بالتحيز' }
     ]
   };
 
@@ -274,7 +274,7 @@
 
   /* ================================================================ STRINGS FOR THE DEMONSTRATIONS */
   const UI = {
-    caseLabel: { en: 'Training case', ar: 'حالة تدريبية' },
+    caseLabel: { en: 'Synthetic case', ar: 'حالة افتراضية' },
     // shared
     stPending: { en: 'Awaiting decision', ar: 'بانتظار القرار' },
     stLow: { en: 'low', ar: 'منخفضة' },
@@ -373,7 +373,7 @@
     ptPins: { en: 'Incidents', ar: 'الحوادث' },
     ptDensity: { en: 'Incidents and density', ar: 'الحوادث والكثافة' },
     ptShown: { en: 'Up to week {w}: {n} of {t} incidents', ar: 'حتى الأسبوع {w}: الحوادث الظاهرة {n} من {t}' },
-    ptMap: { en: 'Sectors C and D of the training district', ar: 'القطاعان C وD من منطقة التدريب' },
+    ptMap: { en: 'Sectors C and D of the synthetic district', ar: 'القطاعان C وD من المنطقة الافتراضية' },
     ptWeek: { en: 'Week of the series', ar: 'أسبوع السلسلة' },
     ptWeekOut: { en: 'Week {n}', ar: 'الأسبوع {n}' },
     lgArea: { en: 'Candidate focus area', ar: 'منطقة تركيز مرشحة' },
@@ -470,7 +470,7 @@
     inHandlingCodes: { en: 'Handling codes', ar: 'رموز التعامل' },
     inGate: { en: 'Produce the intelligence summary', ar: 'إعداد الملخص الاستخباري' },
     inGateWait: { en: 'Decide every match, then grade and set dissemination for each report with an accepted match ({m} matches and {r} reports to go)', ar: 'يجب البتّ في كل تطابق، ثم تقييم كل تقرير له تطابق مقبول وتحديد تعميمه (المتبقي: تطابقات {m}، وتقارير {r})' },
-    inGateDone: { en: 'Intelligence summary assembled from the analyst’s decisions on {n} reports. Training session only.', ar: 'أُعدّ الملخص الاستخباري من قرارات المحلل بشأن التقارير ({n}). للجلسة التدريبية فقط.' },
+    inGateDone: { en: 'Intelligence summary assembled from the analyst’s decisions on {n} reports. Showcase session only.', ar: 'أُعدّ الملخص الاستخباري من قرارات المحلل بشأن التقارير ({n}). لجلسة العرض فقط.' },
     inSummary: { en: 'Intelligence summary', ar: 'الملخص الاستخباري' },
     inSumHead: { en: 'Intelligence summary, case {ref}', ar: 'الملخص الاستخباري، القضية {ref}' },
     inColReport: { en: 'Report', ar: 'التقرير' },

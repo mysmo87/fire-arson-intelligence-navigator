@@ -2,7 +2,7 @@
 /* =====================================================================
    FIRE & ARSON INTELLIGENCE NAVIGATOR: DEMONSTRATIONS FOR DOMAIN 02, ORIGIN & CAUSE
 
-   Four live demonstrations, one per use case, on the synthetic training case in
+   Four live demonstrations, one per use case, on the synthetic case in
    data/domain-origin-cause.js. They share one floor plan of Unit 3B.
      coverage   scene documentation: capture coverage, gaps, suggested annotations (shown only
                 after the investigator's own observations), and the documentation gate

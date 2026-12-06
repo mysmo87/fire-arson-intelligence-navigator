@@ -1,12 +1,16 @@
-# Static preview of the Fire & Arson Intelligence Navigator on GitHub Pages.
-# Active once this folder is its own repository (workflows only run from a repository's root).
-# Pages cannot run the Node server, so the preview uses default settings. No secrets are used or
-# published: only the public/ folder is deployed.
+# The Fire & Arson Intelligence Navigator on GitHub Pages.
+# Pages cannot run the Node server, so the site uses default settings. Industry Pulse is refreshed
+# here instead: on every push and every 6 hours the job reads the publishers' feeds
+# (scripts/pulse-refresh.js), keeps the last verified items of any source that fails (the deployed
+# site's own snapshot is the starting point), and redeploys. No secrets are used or published: only
+# the public/ folder is deployed.
 name: GitHub Pages preview
 
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '17 */6 * * *'   # Industry Pulse refresh, every 6 hours
   workflow_dispatch:
 
 permissions:
@@ -31,6 +35,12 @@ jobs:
           node-version: 22
       - name: Test
         run: npm test
+      - id: pages
+        uses: actions/configure-pages@v5
+      - name: Refresh Industry Pulse
+        env:
+          PULSE_PREVIOUS_URL: ${{ steps.pages.outputs.base_url }}/data/pulse-feed.json
+        run: node scripts/pulse-refresh.js
       - name: Build the static site
         run: |
           mkdir -p _site
@@ -38,7 +48,6 @@ jobs:
           mkdir -p _site/api
           # tells the page it is a static preview: no server APIs
           echo '{"preview":true,"timezone":"Asia/Dubai","defaultLang":"en","kioskMode":false,"idleWarnSeconds":75,"idleResetSeconds":90}' > _site/api/config
-      - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

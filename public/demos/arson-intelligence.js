@@ -3,7 +3,7 @@
    FIRE & ARSON INTELLIGENCE NAVIGATOR: DEMONSTRATIONS FOR DOMAIN 03, ARSON & CRIMINAL INTELLIGENCE
 
    Four live demonstrations, one per use case, on the synthetic series SR-0310
-   (cases/sr-0310.js): twelve small fires in Sectors C and D of the training district.
+   (cases/sr-0310.js): twelve small fires in Sectors C and D of the synthetic district.
      linkage    cross-case linkage: a pairwise similarity matrix built from recorded features,
                 a feature-by-feature comparison of the selected pair, suggested pairs that the
                 analyst marks as linked, not linked or needing more information, an arc chart of
@@ -19,7 +19,7 @@
                 (illustrative scheme) and disseminates it within its handling code: every action is
                 checked against the case's rules table, a breach is refused with the code, the
                 restriction, who can authorise a change and the compliant routes, a permission request
-                stays pending until the trainee simulates the originator's response, and every
+                stays pending until the visitor simulates the originator's response, and every
                 attempt is in a session audit; the gate assembles a structured summary from those
                 decisions only (no generated text)
 
@@ -389,7 +389,7 @@
      recipient at a level (the `full` report or a `sanitised` summary), or be put to a use (level
      `use`)? Decided by the case's rules table alone (cases/sr-0310.js, intel.handling): `share`
      gives the most each recipient may receive, `uses` the permitted uses. `agreed` lists the
-     recipients and uses the report's authority has agreed to: only the trainee's explicit,
+     recipients and uses the report's authority has agreed to: only the visitor's explicit,
      simulated response ever puts one there. */
   const RANK = { sanitised: 1, full: 2 };
   function check(rules, code, act, agreed = []) {
@@ -579,7 +579,7 @@
     ctx.on('click', '[data-ia-in-info]', (e, t) => { S.info[S.rep] = val(t, 'ia-in-info'); S.done = false; K.keepFocus(el, render); });
     /* dissemination: every attempt goes through the handling check against the case's rules table. Only
        a permitted result is recorded; a refusal shows the notice; a request stays pending until the
-       trainee, acting as the originator, simulates a response. Every attempt is in the audit. */
+       visitor, acting as the originator, simulates a response. Every attempt is in the audit. */
     ctx.on('click', '[data-ia-in-act]', (e, t) => {
       const r = S.rep, R = rep(r), a = val(t, 'ia-in-act'), to = val(t, 'id'), level = byId(N.uses, to) ? 'use' : 'full';
       let refused = false;

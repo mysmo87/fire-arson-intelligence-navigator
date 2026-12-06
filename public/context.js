@@ -8,7 +8,10 @@
 
    1. documents()  Turns the content into retrieval-ready documents: one per domain, use case,
                    challenge, evidence source, scenario, outcome, safeguard, synthetic case,
-                   lifecycle stage, principle, source type and method reference. Each has a
+                   lifecycle stage, principle, source type and method reference; and, for the
+                   portal journeys, one per current practice and implementation consideration,
+                   technology and evidence assessment, curated Industry Pulse item, Industry
+                   Outlook theme and verified published source (the evidence register). Each has a
                    stable global id (fain:...), a type, English and Arabic text, its content
                    labels, the review status of its domain, and links to related documents.
    2. current()    Describes what the user is looking at (view, domain, section, open use case,
@@ -18,7 +21,9 @@
 
    The same module runs in Node (scripts/export-context.js) to export the corpus.
    Global ids: fain:domain/<domain>[/<type>/<id>], fain:case/<id>, fain:lifecycle/<stage>,
-   fain:principle/<id>, fain:source/<id>, fain:reference/<id>.
+   fain:principle/<id>, fain:source/<id>, fain:reference/<id>, fain:technology/<id>[/assessment/<n>],
+   fain:pulse/<id>, fain:outlook/<id>, fain:evidence/<id>. Automatic Pulse items are not in the
+   corpus: they change every refresh and stay with their publishers.
    ===================================================================== */
 (function (root, factory) {
   const create = factory();
@@ -27,12 +32,16 @@
     root.FAIN_CONTEXT = create(() => ({
       experience: root.FAIN_EXPERIENCE, domains: root.FAIN_DOMAINS, lifecycle: root.FAIN_LIFECYCLE,
       oversight: root.FAIN_OVERSIGHT, sources: root.FAIN_SOURCES, references: root.FAIN_REFERENCES,
-      content: root.FAIN_DOMAIN_CONTENT || {}, cases: root.FAIN_CASES || {}
+      content: root.FAIN_DOMAIN_CONTENT || {}, cases: root.FAIN_CASES || {},
+      evidence: root.FAIN_EVIDENCE, technologies: root.FAIN_TECH, industry: root.FAIN_INDUSTRY, pulse: root.FAIN_PULSE, outlook: root.FAIN_OUTLOOK
     }), () => ({
       view: (document.body && document.body.dataset.view) || 'home',
       lang: root.I18N ? root.I18N.lang : 'en',
       domain: root.FAIN_DOMAIN ? root.FAIN_DOMAIN.current() : null,
-      lifecycle: root.FAIN_LIFE ? root.FAIN_LIFE.current() : null
+      lifecycle: root.FAIN_LIFE ? root.FAIN_LIFE.current() : null,
+      technology: root.FAIN_TECHVIEW ? root.FAIN_TECHVIEW.current() : null,
+      pulse: root.FAIN_PULSEVIEW ? root.FAIN_PULSEVIEW.current() : null,
+      outlook: root.FAIN_OUTLOOKVIEW ? root.FAIN_OUTLOOKVIEW.current() : null
     }), detail => root.dispatchEvent(new CustomEvent('fain:context', { detail })));
   }
 })(typeof self !== 'undefined' ? self : this, function () {
@@ -112,8 +121,40 @@
         for (const x of c.outcomes.items) add({ ...base, id: domainUri(m.id, 'outcome', x.id), type: 'outcome', title: x.to, text: join(line({ en: 'Today', ar: 'الوضع الحالي' }, x.from), line({ en: 'With decision support', ar: 'مع دعم القرار' }, x.to), line({ en: 'Measure', ar: 'المؤشر' }, x.measure)), labels: ['illustrative'] });
         for (const x of c.oversight.items) add({ ...base, id: domainUri(m.id, 'safeguard', x.id), type: 'safeguard', title: x.risk, text: join(x.safeguard), links: x.uses.map(ucUri) });
       }
-      for (const d of docs) d.labels = d.labels.filter(k => kinds[k] || k === 'synthetic');
+      portal(b, add, statusOf);
+      const ids = new Set(docs.map(d => d.id));
+      for (const d of docs) { d.labels = d.labels.filter(k => kinds[k] || k === 'synthetic'); if (d.portal) { d.links = [...new Set(d.links)].filter(l => ids.has(l)); delete d.portal; } }
       return docs;
+    }
+
+    /* the portal journeys: practice and considerations per domain, technologies and their evidence
+       assessments, curated Pulse items, Outlook themes and the evidence register. Published, not synthetic. */
+    const evUri = id => uri('evidence', id), techUri = id => uri('technology', id);
+    const ucUri = s => { const [d, u] = String(s).split('/'); return domainUri(d, 'use-case', u); };
+    function portal(b, add, statusOf) {
+      const real = { synthetic: false, domain: null, portal: true };
+      const E = b.evidence, T = b.technologies, P = b.pulse, O = b.outlook, I = b.industry;
+      const ev = id => (E ? E.items.find(e => e.id === id) : null);
+      if (I) for (const [d, x] of Object.entries(I.domains)) {
+        for (const p of x.practice.items) add({ ...real, domain: d, status: statusOf(d), id: domainUri(d, 'practice', p.id), type: 'practice', title: p.title, text: join(p.text), links: (p.uses || []).map(u => domainUri(d, 'use-case', u)) });
+        for (const c of x.considerations.items) add({ ...real, domain: d, status: statusOf(d), id: domainUri(d, 'consideration', c.id), type: 'consideration', title: c.title, text: join(c.text), links: (c.uses || []).map(u => domainUri(d, 'use-case', u)), meta: { area: c.area } });
+      }
+      if (E) for (const e of E.items) add({ ...real, status: 'verified', id: evUri(e.id), type: 'evidence', title: { en: e.title, ar: e.title },
+        text: { en: `${e.org}, published ${e.date}${e.via ? `, reported by ${e.via}` : ''}. Verified for the portal on ${e.verified}.`, ar: `${e.org}، نُشر بتاريخ ${e.date}${e.via ? `، بحسب ${e.via}` : ''}. جرى التحقق منه لأغراض البوابة بتاريخ ${e.verified}.` },
+        meta: { kind: e.kind, org: e.org, date: e.date, url: e.url, via: e.via || null, verified: e.verified, titleLang: 'en' } });
+      if (T) for (const t of T.items) {
+        const sources = [...new Set(t.evidence.flatMap(e => e.sources))];
+        add({ ...real, status: T.status || 'draft', id: techUri(t.id), type: 'technology', title: t.title, text: join(t.short, t.what, t.how, t.relevance, t.applications, t.considerations.map(c => c.text)),
+          links: [...(t.useCases || []).map(x => domainUri(x.domain, 'use-case', x.uc)), ...sources.map(evUri)], meta: { icon: t.icon } });
+        t.evidence.forEach((e, k) => add({ ...real, status: T.status || 'draft', id: uri('technology', t.id, 'assessment', String(k + 1)), type: 'assessment', title: e.application, text: join(e.assessment),
+          links: [techUri(t.id), ...e.sources.map(evUri)], meta: { grade: e.grade } }));
+      }
+      if (P) for (const x of P.curated) { const e = ev(x.evidence); if (!e) continue;
+        add({ ...real, status: 'curated', id: uri('pulse', x.id), type: 'pulse-item', title: { en: e.title, ar: e.title }, text: join(x.summary),
+          links: [evUri(x.evidence), ...((x.tags || {}).technologies || []).map(techUri), ...(x.uses || []).map(ucUri)], meta: { category: x.category, source: x.source, date: e.date, url: e.url, titleLang: 'en' } }); }
+      if (O) for (const th of O.themes) add({ ...real, status: O.status || 'draft', id: uri('outlook', th.id), type: 'outlook-theme', title: th.title,
+        text: join(th.statement, line({ en: 'Not yet shown', ar: 'ما لم تُظهره الأدلة بعد' }, th.limits), th.opportunities, th.challenges, line({ en: 'What would change this assessment', ar: 'ما قد يغيّر هذا التقييم' }, th.watch)),
+        links: [...th.sources.map(evUri), ...(th.technologies || []).map(techUri)], meta: { grade: th.grade, lenses: th.lenses } });
     }
 
     const documents = () => (cache = cache || build());
@@ -130,12 +171,25 @@
           if (c.case) out.documents.push(uri('case', c.case));
           const open = v.domain.open != null && c.useCases[v.domain.open];
           if (out.tab === 'capabilities' && open) { out.useCase = open.id; out.documents.push(domainUri(id, 'use-case', open.id)); }
-          if (out.tab === 'scenario' && c.scenario) out.documents.push(domainUri(id, 'scenario', c.scenario.id));
-          const each = { challenges: c.challenges.items.map(x => domainUri(id, 'challenge', x.id)), evidence: c.evidence.rows.map(x => domainUri(id, 'source', x.id)), outcomes: c.outcomes.items.map(x => domainUri(id, 'outcome', x.id)), oversight: c.oversight.items.map(x => domainUri(id, 'safeguard', x.id)) }[out.tab];
+          if ((out.tab === 'scenario' || (out.tab === 'capabilities' && v.domain.sub === 'scenario')) && c.scenario) out.documents.push(domainUri(id, 'scenario', c.scenario.id));
+          const each = { challenges: c.challenges.items.map(x => domainUri(id, 'challenge', x.id)), help: c.useCases.map(u => domainUri(id, 'use-case', u.id)), evidence: c.evidence.rows.map(x => domainUri(id, 'source', x.id)), outcomes: c.outcomes.items.map(x => domainUri(id, 'outcome', x.id)), oversight: c.oversight.items.map(x => domainUri(id, 'safeguard', x.id)) }[out.tab];
           if (each) out.documents.push(...each);
         }
+        const all = documents().filter(d => d.domain === id);
+        if (out.tab === 'practice') out.documents.push(...all.filter(d => d.type === 'practice').map(d => d.id));
+        if (out.tab === 'oversight') out.documents.push(...all.filter(d => d.type === 'consideration').map(d => d.id));
+        if (out.tab === 'applications') out.documents.push(...documents().filter(d => d.type === 'pulse-item' && d.links.some(l => l.startsWith(domainUri(id) + '/'))).flatMap(d => [d.id, d.links[0]]));
       } else if (v.view === 'lifecycle' && v.lifecycle) {
         out.stage = v.lifecycle.stage; out.documents.push(uri('lifecycle', v.lifecycle.stage));
+      } else if (v.view === 'technologies' && v.technology && v.technology.id) {
+        out.technology = v.technology.id;
+        out.documents.push(...documents().filter(d => d.id === techUri(v.technology.id) || d.id.startsWith(techUri(v.technology.id) + '/')).map(d => d.id));
+      } else if (v.view === 'pulse') {
+        const cat = v.pulse && v.pulse.cat && v.pulse.cat !== 'all' ? v.pulse.cat : null;
+        out.documents.push(...documents().filter(d => d.type === 'pulse-item' && (!cat || d.meta.category === cat)).map(d => d.id));
+      } else if (v.view === 'outlook') {
+        const lens = v.outlook && v.outlook.lens !== 'all' ? v.outlook.lens : null;
+        out.documents.push(...documents().filter(d => d.type === 'outlook-theme' && (!lens || d.meta.lenses.includes(lens))).map(d => d.id));
       } else if (v.view === 'oversight') {
         out.documents.push(...b.oversight.principles.map(p => uri('principle', p.id)));
       }

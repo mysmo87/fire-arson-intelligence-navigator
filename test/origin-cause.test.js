@@ -1,6 +1,6 @@
 'use strict';
 /* Domain 02, Fire Origin & Cause Investigation: what is specific to this domain. The synthetic
-   training case is internally consistent, and the demonstrations keep every choice with the
+   synthetic case is internally consistent, and the demonstrations keep every choice with the
    investigator. The shared data model is checked for every domain in content.test.js. */
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -12,14 +12,14 @@ const DEMOS = src('demos/origin-cause.js');
 const both = (o, at) => bothA(assert, o, at);
 const secs = t => { const [h, m, s] = t.split(':').map(Number); return h * 3600 + m * 60 + (s || 0); };
 
-test('the content uses training case FC-0147, and each decision point names the investigator', () => {
+test('the content uses synthetic case FC-0147, and each decision point names the investigator', () => {
   assert.equal(C.case, K.id);
   assert.equal(K.ref, 'FC-0147');
   for (const u of C.useCases) assert.match(u.parts.decision.en, /investigator/i, `${u.id}: the decision point names the investigator`);
   assert.ok(D.domains.find(m => m.id === 'origin-cause'));
 });
 
-test('the training case is internally consistent', () => {
+test('the synthetic case is internally consistent', () => {
   const rooms = new Map(K.rooms.map(r => [r.id, r]));
   for (const d of K.detectors) {
     const r = rooms.get(d.room);

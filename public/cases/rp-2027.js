@@ -2,7 +2,7 @@
 /* =====================================================================
    FIRE & ARSON INTELLIGENCE NAVIGATOR: SYNTHETIC CASE RP-2027, RISK-BASED INSPECTION PROGRAMME 2027
    Used by domain 06, Fire Prevention & Risk Assessment (content/prevention-risk.js and
-   demos/prevention-risk.js). The premises are in the shared training district
+   demos/prevention-risk.js). The premises are in the shared synthetic district
    (cases/district.js), each inside its sector's zone.
 
    Entirely synthetic: no real premises, owner, address or record. Building ids are invented
@@ -10,7 +10,7 @@
    programme week runs from 11 January 2027.
 
    What the file holds:
-     model        the teaching risk model: bands, drivers and the points table. A score is the
+     model        the illustrative risk model: bands, drivers and the points table. A score is the
                   district baseline plus one contribution per driver, so every score is
                   explained exactly by its parts. Calibration from a back-test is included.
      buildings    44 premises in the 2027 programme pool, with their attributes, protection
@@ -56,10 +56,10 @@
   ];
   const INTERVAL = Object.fromEntries(OCCUPANCIES.map(o => [o.id, o.interval]));
 
-  /* ------------------------------------------------------------ the teaching risk model */
+  /* ------------------------------------------------------------ the illustrative risk model */
   const MODEL = {
     id: 'RM-2027.1', base: 4, asAt: AS_AT,
-    name: T('Teaching risk model RM-2027.1', 'نموذج المخاطر التدريبي RM-2027.1'),
+    name: T('Illustrative risk model RM-2027.1', 'نموذج المخاطر التوضيحي RM-2027.1'),
     card: T('Trained on 2020 to 2025 incident and inspection records. Recalibrated September 2026; next review March 2027.',
       'دُرّب على سجلات الحوادث والتفتيش من 2020 إلى 2025. أُعيدت معايرته في سبتمبر 2026، والمراجعة التالية في مارس 2027.'),
     bands: [
@@ -407,8 +407,8 @@
   return {
     schema: 'fain.case/1', id: 'rp-2027', ref: 'RP-2027', synthetic: true, domains: ['prevention-risk'],
     title: T('Risk-based inspection programme 2027', 'برنامج التفتيش القائم على المخاطر لعام 2027'),
-    summary: T('The 2027 fire safety inspection programme for 44 premises in the training district: residential towers, villa compounds, old town buildings, shopping centres, warehouses, workshops, labour accommodation, schools and hotels, with three years of incident records. Records are dated as at 1 December 2026. All details are invented for training.',
-      'برنامج التفتيش على السلامة من الحريق لعام 2027 لـ 44 منشأة في منطقة التدريب: أبراج سكنية ومجمّعات فلل ومبانٍ في المنطقة القديمة ومراكز تسوق ومستودعات وورش ومساكن عمال ومدارس وفنادق، مع سجلات الحوادث لثلاث سنوات. والسجلات محدّثة حتى 1 ديسمبر 2026. جميع التفاصيل مُعدّة لأغراض التدريب.'),
+    summary: T('The 2027 fire safety inspection programme for 44 premises in the synthetic district: residential towers, villa compounds, old town buildings, shopping centres, warehouses, workshops, labour accommodation, schools and hotels, with three years of incident records. Records are dated as at 1 December 2026. All details are invented for illustration.',
+      'برنامج التفتيش على السلامة من الحريق لعام 2027 لـ 44 منشأة في المنطقة الافتراضية: أبراج سكنية ومجمّعات فلل ومبانٍ في المنطقة القديمة ومراكز تسوق ومستودعات وورش ومساكن عمال ومدارس وفنادق، مع سجلات الحوادث لثلاث سنوات. والسجلات محدّثة حتى 1 ديسمبر 2026. جميع التفاصيل مُعدّة لأغراض التوضيح.'),
     asAt: AS_AT,
 
     occupancies: OCCUPANCIES,

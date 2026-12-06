@@ -370,7 +370,7 @@ html[lang="ar"] .kt-table thead th{letter-spacing:0}
 html[lang="ar"] .kt-stat small{letter-spacing:0}
 .kt-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));gap:.6rem}
 
-/* the training district */
+/* the synthetic district */
 .km{display:block;width:100%;height:auto;font-family:var(--f-body)}
 .km-land{fill:#0B1017}
 .km-zone{stroke:rgba(160,190,220,.16);stroke-width:1;transition:fill .35s}

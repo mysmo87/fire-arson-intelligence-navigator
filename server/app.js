@@ -2,8 +2,9 @@
 /* HTTP layer: static application files and a small JSON API.
      GET /api/health   liveness and readiness for the host's health check
      GET /api/config   runtime settings for the browser (no secrets)
+     GET /api/pulse    Industry Pulse: the latest snapshot of automatic items and source status
    Adapted from the shared navigator framework's server/app.js (static serving, security
-   headers, gzip, path-traversal guard), without its news and AI Copilot endpoints.
+   headers, gzip, path-traversal guard), without its AI assistant endpoint; its news endpoint becomes /api/pulse (server/pulse.js).
    No framework and no dependencies: Node's http module only. */
 
 const fs = require('fs');
@@ -46,8 +47,13 @@ function sendJson(res, status, body, extraHeaders = {}) {
   res.end(data);
 }
 
-function createApp({ config, logger, publicDir, version }) {
+function createApp({ config, logger, publicDir, version, pulse = null }) {
   const root = path.resolve(publicDir);
+  /* the Pulse snapshot: the live store when the server refreshes, otherwise the file on disk */
+  function pulseSnapshot() {
+    if (pulse && pulse.snapshot()) return pulse.snapshot();
+    try { return JSON.parse(fs.readFileSync(path.join(root, 'data', 'pulse-feed.json'), 'utf8')); } catch { return { schema: 'fain.pulse-feed/1', status: 'empty', sources: [], items: [] }; }
+  }
 
   function notFound(res) { sendJson(res, 404, { error: 'Not found' }); }
 
@@ -92,6 +98,7 @@ function createApp({ config, logger, publicDir, version }) {
           idleWarnSeconds: d.idleWarnSeconds, idleResetSeconds: d.idleResetSeconds
         });
       }
+      if (pathname === '/api/pulse') return sendJson(res, 200, pulseSnapshot());
       if (pathname.startsWith('/api/')) return notFound(res);
       if (req.method !== 'GET' && req.method !== 'HEAD') return sendJson(res, 405, { error: 'Method not allowed' }, { Allow: 'GET, HEAD' });
       return serveStatic(req, res, pathname);

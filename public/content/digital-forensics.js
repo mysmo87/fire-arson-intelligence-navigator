@@ -7,14 +7,14 @@
      challenges   four operational challenges
      evidence     the data and evidence sources, how each is handled, and which use cases use it
      useCases     one use case per focus area, in the five-part structure, each with a live
-                  demonstration (demos/digital-forensics.js) on the training case
+                  demonstration (demos/digital-forensics.js) on the synthetic case
      scenario     the decision-support scenario, a workflow for the shared engine (flow.js)
      outcomes     shifts in practice and the measures a service can track (no promised figures)
      oversight    domain-specific risks and safeguards, on top of the six principles
 
-   The training case is entirely synthetic: a vehicle fire on level 3 of a multi-storey car park
-   in Sector E of the training district (cases/df-0412.js). People and vehicles carry
-   pseudonymous labels. It is shared by all four demonstrations and the scenario, so a trainee
+   The case is entirely synthetic: a vehicle fire on level 3 of a multi-storey car park
+   in Sector E of the synthetic district (cases/df-0412.js). People and vehicles carry
+   pseudonymous labels. It is shared by all four demonstrations and the scenario, so a visitor
    follows one investigation from the devices and cameras to one reviewed timeline.
 
    Data model (fain.domain/1): every item has an id that is unique within the domain; the
@@ -147,7 +147,7 @@
   const SCENARIO = {
     id: 'df-0412', kind: 'synthetic',
     title: { en: 'DF-0412: from devices and cameras to one reviewed timeline', ar: 'DF-0412: من الأجهزة والكاميرات إلى خط زمني واحد تمت مراجعته' },
-    scenario: { en: 'The training case end to end: what the analytics flag at each step, and the decisions only the examiner, the analyst and the investigator take.', ar: 'حالة التدريب من البداية إلى النهاية: ما تنبّه إليه التحليلات في كل خطوة، والقرارات التي يتخذها الفاحص والمحلل والمحقق وحدهم.' },
+    scenario: { en: 'The synthetic case end to end: what the analytics flag at each step, and the decisions only the examiner, the analyst and the investigator take.', ar: 'الحالة الافتراضية من البداية إلى النهاية: ما تنبّه إليه التحليلات في كل خطوة، والقرارات التي يتخذها الفاحص والمحلل والمحقق وحدهم.' },
     zones: [
       { label: { en: 'Devices, cameras and records', ar: 'الأجهزة والكاميرات والسجلات' }, tone: 'source', x: 30, y: 40, w: 180, h: 480 },
       { label: { en: 'Analytics and AI', ar: 'التحليلات والذكاء الاصطناعي' }, tone: 'ai', x: 240, y: 40, w: 370, h: 360 },
@@ -215,7 +215,7 @@
         text: { en: 'Each suggestion and flag, the tool and method behind it, each human response and its reason are logged for the supervisor, disclosure and court.', ar: 'يُسجَّل كل اقتراح وتنبيه، والأداة والطريقة التي أنتجته، وكل رد بشري ومبرره، للمشرف وللإفصاح وللمحكمة.' },
         nodes: ['ai2', 'h3', 'r1'], edges: ['e11', 'e12'] }
     ],
-    limitations: { en: 'A training scenario on a synthetic case. Actual legal authorities, procedures, approvals and timings follow each service’s own standard operating procedures.', ar: 'سيناريو تدريبي على حالة افتراضية. وتتبع الأسانيد القانونية والإجراءات والاعتمادات والتوقيتات الفعلية إجراءات التشغيل القياسية لكل جهة.' }
+    limitations: { en: 'An illustrative scenario on a synthetic case. Actual legal authorities, procedures, approvals and timings follow each service’s own standard operating procedures.', ar: 'سيناريو توضيحي على حالة افتراضية. وتتبع الأسانيد القانونية والإجراءات والاعتمادات والتوقيتات الفعلية إجراءات التشغيل القياسية لكل جهة.' }
   };
 
   /* ================================================================ 5. OUTCOMES (shifts and measures, no promised figures) */
@@ -274,7 +274,7 @@
 
   /* ================================================================ STRINGS FOR THE DEMONSTRATIONS */
   const UI = {
-    caseLabel: { en: 'Training case', ar: 'حالة تدريبية' },
+    caseLabel: { en: 'Synthetic case', ar: 'حالة افتراضية' },
     // shared
     planLabel: { en: 'Plan of car park MP-5, {level}', ar: 'مخطط الموقف MP-5، {level}' },
     levels: { en: 'Car park levels', ar: 'طوابق الموقف' },
@@ -357,7 +357,7 @@
     labAll: { en: 'All exhibits', ar: 'جميع العينات' },
     labUpdate: { en: 'Laboratory update {n} of {t}', ar: 'تحديث المختبر {n} من {t}' },
     labNext: { en: 'Next update', ar: 'التحديث التالي' },
-    labNextHint: { en: 'Training control: moves the case to the laboratory’s next report. Results are released by the laboratory, not by this register.', ar: 'أداة تدريب: تنقل الحالة إلى التقرير التالي للمختبر. والمختبر هو من يعتمد النتائج، لا هذا السجل.' },
+    labNextHint: { en: 'Showcase control: moves the case to the laboratory’s next report. Results are released by the laboratory, not by this register.', ar: 'أداة خاصة بالعرض: تنقل الحالة إلى التقرير التالي للمختبر. والمختبر هو من يعتمد النتائج، لا هذا السجل.' },
     labExhibit: { en: 'Exhibit', ar: 'العينة' },
     labStatus: { en: 'Status', ar: 'الحالة' },
     labTrace: { en: 'GC-MS trace', ar: 'مخطط GC-MS' },

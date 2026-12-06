@@ -1,14 +1,14 @@
 'use strict';
 /* =====================================================================
-   FIRE & ARSON INTELLIGENCE NAVIGATOR: THE TRAINING DISTRICT (synthetic)
+   FIRE & ARSON INTELLIGENCE NAVIGATOR: THE SYNTHETIC DISTRICT
    One invented district shared by the domains that work on a map (01 emergency response,
-   03 arson intelligence, 06 prevention and risk), so trainees meet the same streets, sectors
-   and stations across the programme. No real place: names are generic and the geometry is
-   drawn for teaching.
+   03 arson intelligence, 06 prevention and risk), so visitors meet the same streets, sectors
+   and stations across the domains. No real place: names are generic and the geometry is
+   drawn for illustration.
 
    Coordinates: a 1000 × 620 box, 1 unit = 12 m (the box is 12 km × 7.4 km). Maps are not
    mirrored in Arabic: a map shows a place, not reading order.
-   Travel model for teaching: Manhattan distance at an average 40 km/h, plus turnout time.
+   Simplified travel model: Manhattan distance at an average 40 km/h, plus turnout time.
    ===================================================================== */
 (function (root, factory) {
   const W = factory();
@@ -18,7 +18,7 @@
   'use strict';
   return {
     schema: 'fain.world/1', id: 'district', synthetic: true,
-    name: { en: 'Training District', ar: 'منطقة التدريب' },
+    name: { en: 'Synthetic District', ar: 'المنطقة الافتراضية' },
     box: { w: 1000, h: 620 }, metresPerUnit: 12, speedKmh: 40, turnoutMin: 1.2,
     water: 'M0 372 C 120 392 210 452 292 506 C 352 546 398 584 426 620 L 0 620 Z',
     zoneTypes: {

@@ -1,6 +1,8 @@
 # Repositioning: from training environment to industry intelligence portal
 
-**Fire & Arson Intelligence Navigator · plan for approval · 6 December 2026**
+**Fire & Arson Intelligence Navigator · approved in principle and implemented · 6 December 2026**
+
+> **Status:** the direction and concepts 09 to 13 were approved in principle, and phases B to G are implemented and deployed to the public site. The technology grades, the Outlook grades and the new use case content are drafts for subject matter expert review (section 9).
 
 The platform is introduced and demonstrated during an international fire investigation training programme, but it is not a training platform, a learning management system or a training simulator. It becomes a living, vendor-neutral industry intelligence and technology exploration portal and a long-term reference that professionals return to after the event. This document sets out the positioning, the information architecture, the content model, how Industry Pulse stays current without invented content, what changes in the existing application, and the phases with their approval gates.
 
@@ -124,15 +126,15 @@ Preserved without change in function: the seven domains, the synthetic cases, al
 
 ## 7. Phases and gates
 
-| Phase | Scope | Gate |
-|---|---|---|
-| A. Positioning and architecture | This plan; concept boards 09 to 13 for the home page, the use case page, Discover Technologies, Industry Pulse and Industry Outlook | Your approval |
-| B. Reposition what exists | New navigation and home, the slim disclosure, the eight-section use case page using existing content, removal of training wording, Responsible AI reference page | Review in the browser |
-| C. Discover Technologies | Twelve technology pages, maturity grades with sources, links to use cases | Subject matter expert review of the grades |
-| D. Industry Pulse | Engine, verified source list, curated seed items, scheduled refresh on GitHub Pages | Your approval of the source list |
-| E. Industry Outlook | Themes on three horizons, adoption map, sources | Subject matter expert review |
-| F. New use case content | Current practice, verified real-world applications and implementation considerations for the 29 use cases | Subject matter expert review |
-| G. Visual refinement | The approved concepts applied across all journeys, presentation mode, phone and Arabic | Your approval in the browser |
+| Phase | Scope | Gate | Status |
+|---|---|---|---|
+| A. Positioning and architecture | This plan; concept boards 09 to 13 for the home page, the use case page, Discover Technologies, Industry Pulse and Industry Outlook | Your approval | Approved in principle |
+| B. Reposition what exists | New navigation and home, the slim disclosure, the eight-section use case page using existing content, removal of training wording, Responsible AI reference page | Review in the browser | Done |
+| C. Discover Technologies | Twelve technology pages, qualitative evidence grades with sources, links to use cases | Subject matter expert review of the grades | Done; grades in draft |
+| D. Industry Pulse | Engine, verified source list, curated seed items, scheduled refresh on GitHub Pages | Your approval of the source list | Done; first automatic refreshes run in the Pages workflow |
+| E. Industry Outlook | Themes on three horizons, a cross-reference by technology (themes, not counts), sources | Subject matter expert review | Done; grades in draft |
+| F. New use case content | Current practice, verified real-world applications and implementation considerations; the drones (domain 01) and generative AI (domain 07) showcases, bringing the use cases to 31 | Subject matter expert review | Done; content in draft |
+| G. Visual refinement | The approved concepts applied across all journeys, presentation mode, phone and Arabic | Your approval in the browser | Done |
 
 Each phase ends with the full test suite, a browser sweep in English and Arabic across phone, laptop and stage sizes, and a push to the private branch and the public repository.
 
@@ -142,6 +144,10 @@ Each phase ends with the full test suite, a browser sweep in English and Arabic 
 2. Lifecycle becomes a way to browse use cases; Responsible AI becomes a reference page.
 3. Industry Pulse combines automatic feeds (every 6 hours on the public site, every 30 minutes self-hosted) with curated, verified items.
 4. Neutrality: the portal names organisations, never products or suppliers. "Vendor-neutral" is the only permitted use of the word "vendor".
+5. Industry Pulse is industry intelligence, not an incident news aggregator: innovation, research, technology adoption, standards and events, in five categories (Industry News, Emerging Use Cases, Research & Innovation, Global Technology Implementations, Events & Standards). Fire investigation, firefighting, forensic science and emergency response sources come first; law enforcement and climate sources only where directly relevant.
+6. No invented adoption statistics, maturity scores or market projections anywhere. Evidence is assessed in words, and every grade cites the evidence register.
+7. Generative AI and drones get their own showcases (domain 07 statement analysis, domain 01 drone reconnaissance), labelled as illustrative and kept apart from verified real-world implementations.
+8. Live retrieval, language model and assistant integrations stay disabled; the context layer remains the seam for them.
 
 ## 9. Open items
 
@@ -152,5 +158,5 @@ Each phase ends with the full test suite, a browser sweep in English and Arabic 
 | 3 | Maturity grades for the technologies and the Outlook need subject matter expert review | SMEs |
 | 4 | Automatic headlines are mostly in English; Arabic covers the interface, categories and curated summaries | Programme team |
 | 5 | Domain content still needs the formal forensic and operational validation already pending | SMEs |
-| 6 | Fire-sector feeds and 2027 events are unverified because the build environment cannot reach those publishers; verify from the GitHub Action or allow the hosts | Programme team |
+| 6 | Fire-sector feeds are read by the scheduled GitHub Action; any source that cannot be reached there shows as failed or cached in the Pulse source list and keeps its curated items. Upcoming 2027 events are still to be verified and added as curated items | Programme team |
 | 7 | Current Outlook grades reflect only the evidence that could be opened; several themes (camera networks, battery and EV fires, digital forensics in fire investigation, IoT) are likely to move up once fire-sector sources are reachable | SMEs |

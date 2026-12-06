@@ -1,23 +1,27 @@
 # Architecture
 
-The Fire & Arson Intelligence Navigator is a static, self-contained training application: vanilla
-JavaScript served from `public/`, a Node server with no dependencies, and no build step. This note
-describes how it is layered, the data models every domain follows, and the seam where a shared
-retrieval (RAG) and agentic AI layer can be added later without redesigning the application.
+The Fire & Arson Intelligence Navigator is a static, self-contained industry intelligence portal:
+vanilla JavaScript served from `public/`, a Node server with no dependencies, and no build step. This
+note describes how it is layered, the data models it follows, how Industry Pulse refreshes, and the
+seam where a shared retrieval (RAG) and agentic AI layer can be added later without redesigning the
+application.
 
 There is **no AI in the application today**: no language model, no retrieval, no external AI service,
-no chat interface. Every "indication" in a demonstration is scripted synthetic data, labelled as such.
+no chat interface. Live retrieval, language model and assistant integrations stay disabled. Every
+"indication" in a showcase is scripted synthetic data, labelled as such. Industry Pulse, the technology
+evidence and the Outlook are the opposite: published sources only, each linked, dated and attributed.
 
 ### What is simulated and what is real in this phase
 
-| Real (runs in the application) | Simulated (scripted for training) |
+| Real (runs in the application) | Simulated (scripted showcases) |
 |---|---|
-| Navigation, language switch, presentation mode, the step-by-step scenarios | Every AI or analytics output: indications, scores, suggested links, flags, model runs, agent plans |
-| The trainee's own decisions, recorded on screen for the session | The data behind them: every case, record, reading and person is synthetic |
-| Simple arithmetic shown to the trainee (coverage percentages, totals, completeness counts), computed in the browser from the synthetic data | Anything presented as learned, predicted, retrieved or generated |
+| Navigation, language switch, presentation mode, the step-by-step scenarios | Every AI or analytics output in a showcase: indications, scores, suggested links, flags, model runs, agent plans, drafts |
+| The visitor's own decisions, recorded on screen for the session | The data behind them: every case, record, reading and person is synthetic |
+| Simple arithmetic shown on screen (coverage percentages, totals, completeness counts), computed in the browser from the synthetic data | Anything presented as learned, predicted, retrieved or generated |
+| Industry Pulse items, technology evidence and Outlook sources: published, linked and dated | |
 
-Each live demonstration sits under a notice labelled **Interactive simulation · no live AI**, the
-training notice on every screen says that AI is simulated in this phase, and the context layer marks
+Each live showcase sits under a notice labelled **Interactive showcase · synthetic data · AI simulated**,
+the disclosure line on every screen says that AI is simulated, and the context layer marks
 every use case document with the `simulation` label and `meta.demoMode: 'simulation'`, so a later index
 can never mistake a scripted indication for model output. A test (`integration.test.js`) keeps it so.
 
@@ -27,12 +31,14 @@ Each layer has one job and depends only on the layers above it in this list.
 
 | Layer | Folder | Holds | Knows nothing about |
 |---|---|---|---|
-| Programme content | `public/data/` | Identity and landing content, the domain catalogue, lifecycle stages, oversight principles, the **source catalogue** (`sources.js`) and **method references** (`references.js`) | Cases, demonstrations, the interface |
-| Synthetic data | `public/cases/` | One record per training case (`fain.case/1`) and the shared training district (`district.js`) | How it is displayed |
+| Programme content | `public/data/` | Identity and the four journeys, the domain catalogue, lifecycle stages, oversight principles, the **source catalogue** (`sources.js`) and **method references** (`references.js`) | Cases, demonstrations, the interface |
+| Portal content | `public/data/` | The **evidence register** (`evidence.js`), Industry Pulse sources, rules and curated items (`pulse.js`, with the automatic snapshot in `pulse-feed.json`), the twelve **technologies** (`technologies.js`), current practice and implementation considerations per domain (`industry.js`) and the **Outlook** (`outlook.js`) | Cases, demonstrations, the interface |
+| Synthetic data | `public/cases/` | One record per synthetic case (`fain.case/1`) and the shared synthetic district (`district.js`) | How it is displayed |
 | Domain content | `public/content/` | One module per domain (`fain.domain/1`): challenges, data sources, use cases, scenario, outcomes, safeguards, demonstration strings | Layout and behaviour |
 | Demonstrations | `public/demos/` | Interactive use case demonstrations, built on a shared kit (`kit.js`), with one stylesheet per domain | Where content comes from beyond its own domain |
 | Context layer | `public/context.js` | A read-only view of all of the above as retrieval-ready documents, and a description of what is on screen | The views' internals |
-| Views | `public/domain.js`, `lifecycle.js`, `oversight.js`, `app.js` | Rendering, navigation, language | The content of any particular domain |
+| Views | `public/domain.js`, `tech-view.js`, `pulse-view.js`, `outlook-view.js`, `lifecycle.js`, `oversight.js`, `app.js` | Rendering, navigation, language | The content of any particular domain |
+| Server | `server/` | Static serving, `/api/health`, `/api/config`, `/api/pulse`, and the Pulse engine (`pulse.js`) | The interface |
 
 Files are UMD modules: in the browser they register a global (`FAIN_DOMAIN_CONTENT[id]`,
 `FAIN_CASES[id]`, `FAIN_DEMOS[id]`, `FAIN_CONTEXT`); in Node they export the same object, so tests and
@@ -83,13 +89,66 @@ address, vehicle and record is invented; people and organisations carry pseudony
   nodes only (enforced by a test).
 - `ui` holds every string the demonstrations show.
 
+### Evidence register (`fain.evidence/1`)
+
+```
+{ id: 'ev-nypd-dfr', kind, date, org, title, url, via, verified }
+```
+
+Every published source the portal cites: the organisation, the publication date, the original link,
+`via` when it was reported through a secondary source (named as such wherever it is shown), and the
+date it was verified for the portal. Technology assessments, Outlook themes and curated Pulse items
+cite these ids; tests check that every citation resolves.
+
+### Technologies (`fain.technologies/1`)
+
+```
+{ id, icon, title, short, what, how: [steps, the last one a person deciding], relevance,
+  evidence: [{ application, grade: 'proven' | 'emerging' | 'speculative' | 'unreviewed', assessment, sources }],
+  applications, considerations: [{ area, text }], useCases: [{ domain, uc }] }
+```
+
+Grades are qualitative and backed by evidence ids; `unreviewed` has no sources and says so. Only years
+appear as numbers in the text (tested), so no adoption counts, scores or projections can slip in.
+
+### Industry Pulse (`fain.pulse/1` and `fain.pulse-feed/1`)
+
+`pulse.js` holds the five categories, the sources (each with a priority, `access: 'feed' | 'curated'`,
+its scope and its feeds), the relevance rules and the curated items (each citing an evidence id, with
+technology and domain tags and the use cases it relates to). `pulse-feed.json` is the automatic
+snapshot:
+
+```
+{ schema, generatedAt, lastSuccessfulRefresh, status: 'live' | 'partial' | 'cached' | 'empty',
+  sources: [{ id, status: 'ok' | 'cached' | 'failed' | 'curated', lastAttempt, lastSuccess, kept, error }],
+  items: [{ id, source, publisher, title, url, date, category, tags, cached }] }
+```
+
+The engine (`server/pulse.js`) parses RSS, Atom and RDF, discovers a publisher's feed from its page,
+applies the relevance rules (industry topic; a technology signal for sources outside the fire sector;
+exclusions for incidents, recruitment and product announcements), categorises each item, removes
+duplicates (same canonical link, or near-identical titles), keeps the last 120 days (widened to a year
+when there are too few items), and caps each source. A source that fails keeps its last verified
+items, marked as cached; `lastSuccessfulRefresh` carries forward. It runs every 6 hours in the Pages
+workflow, starting from the deployed snapshot, and every `PULSE_REFRESH_MINUTES` in the server.
+
+### Industry and Outlook (`fain.industry/1`, `fain.outlook/1`)
+
+`industry.js` gives each domain its current practice (with method references) and five
+implementation considerations by area (data, skills, governance, legal, integration). `outlook.js`
+gives the grades with their horizons (Now, Next, Beyond), five lenses and the themes: statement,
+limits, opportunities, challenges, what would change the assessment, sources and technologies.
+The cross-reference by technology lists themes, never counts.
+
 ## 3. The context layer: the seam for a future AI layer
 
 `public/context.js` is the single integration point. It contains no AI and makes no calls.
 
 **`documents()`** composes the loaded content into documents, one per domain, use case, challenge,
 evidence source, scenario, outcome, safeguard, case, lifecycle stage, principle, source type and
-method reference:
+method reference; and one per practice, implementation consideration, technology, technology
+assessment, curated Pulse item, Outlook theme and evidence register entry. The portal documents are
+marked `synthetic: false`; automatic Pulse items are not indexed, since they change every refresh:
 
 ```
 { id: 'fain:domain/origin-cause/use-case/correlation', type: 'use-case', domain, status, version,
@@ -98,13 +157,15 @@ method reference:
 ```
 
 Global ids follow `fain:domain/<domain>[/<type>/<id>]`, `fain:case/<id>`, `fain:lifecycle/<stage>`,
-`fain:principle/<id>`, `fain:source/<id>` and `fain:reference/<id>`. Links resolve to other documents
+`fain:principle/<id>`, `fain:source/<id>`, `fain:reference/<id>`, `fain:technology/<id>[/assessment/<n>]`,
+`fain:pulse/<id>`, `fain:outlook/<id>` and `fain:evidence/<id>`. Links resolve to other documents
 (tested), so a retriever can expand from a use case to its case, sources and safeguards, and to the lifecycle
 stages where it is practised; each lifecycle stage links back to its use cases. Each
 document carries the review status of its domain, so approved and draft content can be told apart.
 
 **`current()`** describes what the user is looking at: view, language, domain, section, open use
-case, lifecycle stage, and the ids of the documents that frame it. **`publish()`** announces it as a
+case, lifecycle stage, technology, Pulse category or Outlook lens, and the ids of the documents that
+frame it. **`publish()`** announces it as a
 `fain:context` event on `window` whenever the view changes. A later assistant can follow the session
 by listening for that event; the views do not need to know the assistant exists.
 
@@ -129,7 +190,7 @@ for indexing. The corpus is rebuilt from the content files every time.
 
 `public/demos/kit.js` provides the building blocks every demonstration uses: the lifecycle (mount,
 delegated events, timers that stop on destroy), headers with content labels, segmented controls,
-decision buttons, gates, legends, a play-and-scrub player, the training district map, link charts,
+decision buttons, gates, legends, a play-and-scrub player, the synthetic district map, link charts,
 bars, stacked columns, heat tables and sparklines. Conventions:
 
 - Every analytic output is labelled as an **indication**; every choice is labelled as a **decision**
@@ -147,5 +208,8 @@ bars, stacked columns, heat tables and sparklines. Conventions:
 `npm test` runs the suites in `test/`. Shared suites check every developed domain against the data
 model (`content.test.js`), the context layer's ids, links and coverage (`context.test.js`), and the
 content rules across all files (`experience.test.js`: bilingual strings, no em dashes, no product
-references, AI never worded as determining). Each domain has its own suite for its synthetic case and
+references, AI never worded as determining, no training wording). The portal suites check the evidence
+register and Pulse engine (`pulse.test.js`: parsing, relevance, categories, duplicates, cached
+retention, the 6-hour schedule), the technologies (`technologies.test.js`) and the Outlook
+(`outlook.test.js`): every grade cites resolvable evidence, and no statistic, score or projection appears. Each domain has its own suite for its synthetic case and
 its demonstration safeguards.

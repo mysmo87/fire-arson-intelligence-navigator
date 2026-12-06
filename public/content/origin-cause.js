@@ -7,14 +7,14 @@
      challenges   four operational challenges
      evidence     the data and evidence sources, how each is handled, and which use cases use it
      useCases     one use case per focus area, in the five-part structure, each with a live
-                  demonstration (demos/origin-cause.js) on the training case
+                  demonstration (demos/origin-cause.js) on the synthetic case
      scenario     the decision-support scenario, a workflow for the shared engine (flow.js)
      outcomes     shifts in practice and the measures a service can track (no promised figures)
      oversight    domain-specific risks and safeguards, on top of the six principles
 
-   The training case is entirely synthetic: an apartment fire in "Unit 3B" (cases/fc-0147.js).
+   The case is entirely synthetic: an apartment fire in "Unit 3B" (cases/fc-0147.js).
    No real building, person, address or record. It is shared by all four demonstrations and
-   the scenario, so a trainee follows one investigation through the domain.
+   the scenario, so a visitor follows one investigation through the domain.
 
    Data model (fain.domain/1): every item has an id that is unique within the domain; the
    context layer (context.js) composes them into global ids such as
@@ -146,7 +146,7 @@
   const SCENARIO = {
     id: 'unit-3b', kind: 'synthetic',
     title: { en: 'Unit 3B: from scene to determination', ar: 'الوحدة 3B: من المسرح إلى القرار' },
-    scenario: { en: 'The training case end to end: what the analytics flag at each step, and the decisions only the investigator takes.', ar: 'حالة التدريب من البداية إلى النهاية: ما تنبّه إليه التحليلات في كل خطوة، والقرارات التي يتخذها المحقق وحده.' },
+    scenario: { en: 'The synthetic case end to end: what the analytics flag at each step, and the decisions only the investigator takes.', ar: 'الحالة الافتراضية من البداية إلى النهاية: ما تنبّه إليه التحليلات في كل خطوة، والقرارات التي يتخذها المحقق وحده.' },
     zones: [
       { label: { en: 'Scene and records', ar: 'المسرح والسجلات' }, tone: 'source', x: 30, y: 40, w: 180, h: 480 },
       { label: { en: 'Analytics and AI', ar: 'التحليلات والذكاء الاصطناعي' }, tone: 'ai', x: 240, y: 40, w: 370, h: 360 },
@@ -214,7 +214,7 @@
         text: { en: 'Each flag, the investigator’s response, the decision and its rationale are logged for the supervisor, disclosure and court.', ar: 'يُسجَّل كل تنبيه، ورد المحقق عليه، والقرار ومبرراته، للمشرف وللإفصاح وللمحكمة.' },
         nodes: ['ai2', 'h3', 'r1'], edges: ['e11', 'e12'] }
     ],
-    limitations: { en: 'A training scenario on a synthetic case. Actual procedures, approvals and timings follow each service’s own standard operating procedures.', ar: 'سيناريو تدريبي على حالة افتراضية. وتتبع الإجراءات والاعتمادات والتوقيتات الفعلية إجراءات التشغيل القياسية لكل جهة.' }
+    limitations: { en: 'An illustrative scenario on a synthetic case. Actual procedures, approvals and timings follow each service’s own standard operating procedures.', ar: 'سيناريو توضيحي على حالة افتراضية. وتتبع الإجراءات والاعتمادات والتوقيتات الفعلية إجراءات التشغيل القياسية لكل جهة.' }
   };
 
   /* ================================================================ 5. OUTCOMES (shifts and measures, no promised figures) */
@@ -242,7 +242,7 @@
     preconditions: [
       { en: 'Capture standards and plans available at the scene', ar: 'توفر معايير التوثيق والمخططات في موقع الحادث' },
       { en: 'Clock references recorded when logs and video are collected', ar: 'تسجيل المراجع الزمنية عند جمع السجلات والفيديو' },
-      { en: 'Training in hypothesis testing and in reading model outputs', ar: 'التدريب على اختبار الفرضيات وقراءة مخرجات النماذج' }
+      { en: 'Staff trained in hypothesis testing and in reading model outputs', ar: 'كوادر مدرَّبة على اختبار الفرضيات وقراءة مخرجات النماذج' }
     ]
   };
 
@@ -276,7 +276,7 @@
     /* the investigator decides throughout this domain, so the shared labels name the role */
     kindDecision: { en: 'Investigator decision point', ar: 'نقطة قرار المحقق' },
     kindIndication: { en: 'AI indication · requires investigator verification', ar: 'مؤشر من الذكاء الاصطناعي · يتطلب تحقق المحقق' },
-    caseLabel: { en: 'Training case', ar: 'حالة تدريبية' },
+    caseLabel: { en: 'Synthetic case', ar: 'حالة افتراضية' },
     plan: { en: 'Plan of Unit 3B', ar: 'مخطط الوحدة 3B' },
     // documentation
     covTitle: { en: 'Capture coverage', ar: 'شمول التوثيق' },
@@ -332,7 +332,7 @@
     rationaleHint: { en: 'Why this decision, on the evidence', ar: 'لماذا هذا القرار، استناداً إلى الأدلة' },
     record: { en: 'Record decision', ar: 'تسجيل القرار' },
     recordNeed: { en: 'Select an option and write the rationale', ar: 'اختر خياراً واكتب المبررات' },
-    recorded: { en: 'Decision recorded: {h}, {c}. Open checks acknowledged: {n}. Training session only.', ar: 'تم تسجيل القرار: {h}، {c}. الفحوص المفتوحة المُقرّ بها: {n}. للجلسة التدريبية فقط.' },
+    recorded: { en: 'Decision recorded: {h}, {c}. Open checks acknowledged: {n}. Showcase session only.', ar: 'تم تسجيل القرار: {h}، {c}. الفحوص المفتوحة المُقرّ بها: {n}. لجلسة العرض فقط.' },
     noHypothesis: { en: 'no hypothesis sufficiently supported', ar: 'لا توجد فرضية مدعومة بما يكفي' },
     warnInconsistent: { en: 'The selected hypothesis has evidence assessed as inconsistent: {list}. Record how each is explained.', ar: 'للفرضية المختارة أدلة قُيّمت بأنها غير متّسقة: {list}. سجّل تفسير كل منها.' },
     warnUnassessed: { en: 'The selected hypothesis still has items not assessed: {list}.', ar: 'ما زالت للفرضية المختارة عناصر لم تُقيَّم: {list}.' },

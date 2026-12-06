@@ -13,7 +13,7 @@ const C = corpus(), docs = C.documents(), byId = new Map(docs.map(d => [d.id, d]
 test('every document has a unique id, a type and text in both languages', () => {
   assert.equal(byId.size, docs.length, 'document ids are unique');
   for (const d of docs) {
-    assert.match(d.id, /^fain:(domain|case|lifecycle|principle|source|reference)\/[a-z0-9-]+(\/[a-z-]+\/[a-z0-9-]+)?$/, d.id);
+    assert.match(d.id, /^fain:(domain|case|lifecycle|principle|source|reference|technology|pulse|outlook|evidence)\/[a-z0-9-]+(\/[a-z-]+\/[a-z0-9-]+)?$/, d.id);
     assert.ok(d.type, d.id);
     for (const k of ['title', 'text']) assert.ok(d[k] && d[k].en.trim() && d[k].ar.trim(), `${d.id}.${k}`);
     for (const l of d.labels) assert.ok(D.kinds[l] || l === 'synthetic', `${d.id}: label ${l}`);
@@ -39,6 +39,38 @@ test('the corpus covers the programme and every developed domain', () => {
     assert.ok(byId.has(`fain:domain/${id}/scenario/${c.scenario.id}`), `${id}: scenario`);
   }
   for (const t of ['lifecycle-stage', 'principle', 'source-type', 'reference', 'case']) assert.ok(docs.some(d => d.type === t), t);
+});
+
+test('the portal journeys are in the corpus, published rather than synthetic, and linked to their evidence', () => {
+  const TECH = require('../public/data/technologies.js'), OUT = require('../public/data/outlook.js'), PUL = require('../public/data/pulse.js'), EV = require('../public/data/evidence.js'), IND = require('../public/data/industry.js');
+  for (const t of TECH.items) {
+    const d = byId.get(`fain:technology/${t.id}`); assert.ok(d, t.id); assert.equal(d.synthetic, false);
+    t.evidence.forEach((e, k) => { const a = byId.get(`fain:technology/${t.id}/assessment/${k + 1}`); assert.ok(a, `${t.id} assessment ${k + 1}`); assert.equal(a.meta.grade, e.grade); for (const s of e.sources) assert.ok(a.links.includes(`fain:evidence/${s}`), `${t.id}: ${s}`); });
+  }
+  for (const th of OUT.themes) { const d = byId.get(`fain:outlook/${th.id}`); assert.ok(d, th.id); assert.equal(d.meta.grade, th.grade); assert.ok(th.sources.every(s => d.links.includes(`fain:evidence/${s}`))); }
+  for (const x of PUL.curated) { const d = byId.get(`fain:pulse/${x.id}`); assert.ok(d, x.id); assert.equal(d.links[0], `fain:evidence/${x.evidence}`); }
+  for (const e of EV.items) assert.equal(byId.get(`fain:evidence/${e.id}`).meta.url, e.url);
+  for (const [dom, x] of Object.entries(IND.domains)) { for (const p of x.practice.items) assert.ok(byId.has(`fain:domain/${dom}/practice/${p.id}`)); for (const c of x.considerations.items) assert.ok(byId.has(`fain:domain/${dom}/consideration/${c.id}`)); }
+  for (const d of docs.filter(x => ['technology', 'assessment', 'pulse-item', 'outlook-theme', 'evidence', 'practice', 'consideration'].includes(x.type))) assert.equal(d.synthetic, false, d.id);
+  assert.ok(!docs.some(d => d.meta && /^https?:/.test(String(d.meta.url)) && d.synthetic), 'only published documents carry a source link');
+});
+
+test('the view context follows the technology, Pulse and Outlook views', () => {
+  const { create } = require('../public/context.js');
+  const { bundle } = require('../scripts/export-context.js');
+  const b = bundle();
+  let view = { view: 'technologies', lang: 'en', technology: { id: 'drones' } };
+  const ctx = create(() => b, () => view);
+  let now = ctx.current();
+  assert.equal(now.technology, 'drones'); assert.ok(now.documents.includes('fain:technology/drones'));
+  assert.ok(now.documents.some(d => d.startsWith('fain:technology/drones/assessment/')));
+  view = { view: 'outlook', lang: 'en', outlook: { lens: 'response' } }; now = ctx.current();
+  assert.ok(now.documents.length && now.documents.every(d => d.startsWith('fain:outlook/')));
+  view = { view: 'pulse', lang: 'en', pulse: { cat: 'implementations' } }; now = ctx.current();
+  assert.ok(now.documents.length && now.documents.every(d => ctx.get(d).meta.category === 'implementations'));
+  view = { view: 'domains', lang: 'en', domain: { id: 'ai-agentic', tab: 'practice' } }; now = ctx.current();
+  assert.ok(now.documents.some(d => d.includes('/practice/')));
+  for (const d of now.documents) assert.ok(ctx.get(d), `${d} resolves`);
 });
 
 test('the view context names the documents on screen', () => {

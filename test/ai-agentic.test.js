@@ -1,8 +1,8 @@
 'use strict';
 /* Domain 07, AI & Agentic Investigation: what is specific to this domain. The synthetic case file
-   CF-0147 is internally consistent and agrees with training case FC-0147, the fixed checks find
-   exactly the planted issues, and the demonstrations keep every approval and decision with the
-   investigator. Nothing in this phase runs a model, answers questions or calls out. The shared data
+   CF-0147 is internally consistent and agrees with synthetic case FC-0147, the fixed checks find
+   exactly the planted issues, the scripted interview summary cites only lines of its transcript,
+   and the demonstrations keep every approval and decision with the investigator. Nothing in this phase runs a model, answers questions or calls out. The shared data
    model is checked for every domain in content.test.js. */
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -48,10 +48,26 @@ function withoutHandlers(s) {
 
 /* a demonstration rendered without a browser: a plain stand-in for the kit, the real content, case and
    references, so what is checked is the demonstration's own markup */
-function render(name, lang = 'en') {
-  const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fill = (t, p) => String(t).replace(/\{(\w+)\}/g, (m, key) => (key in p ? p[key] : m));
+const QUIET = { on() {}, every() { return 0; }, stop() {}, cleanup() {} };
+function render(name, lang = 'en') { return standIn(lang, QUIET)[name].mount({ innerHTML: '' }).innerHTML; }
+/* the same, with the demonstration's own handlers kept, so a test can click through it as a person would */
+function drive(name, lang = 'en') {
+  const handlers = [], el = { innerHTML: '' };
+  standIn(lang, { ...QUIET, on(type, sel, fn) { handlers.push({ type, sel, fn }); } })[name].mount(el);
+  return {
+    html: () => el.innerHTML,
+    click(sel, dataset = {}) {
+      const h = handlers.find(x => x.type === 'click' && x.sel === sel);
+      assert.ok(h, `a click handler for ${sel}`);
+      h.fn({ preventDefault() {} }, { dataset, value: '' });
+      return el.innerHTML;
+    }
+  };
+}
+function standIn(lang, ctx) {
   const L = o => (o == null ? '' : typeof o === 'string' ? o : (lang === 'ar' ? o.ar : o.en));
-  const fill = (t, p) => String(t).replace(/\{(\w+)\}/g, (m, key) => (key in p ? p[key] : m));
   const kit = {
     L, E: esc, fill, iso: v => v, reduced: () => true, icon: n => `<i data-icon="${n}"></i>`,
     strings: () => key => L(C.ui[key]), caseOf: () => K,
@@ -65,22 +81,22 @@ function render(name, lang = 'en') {
     legend: items => `<p class="cv-legend">${items.map(([cls, label]) => `<span><i class="${cls}"></i>${esc(label)}</span>`).join('')}</p>`,
     pill: t => `<span class="kt-pill">${esc(t)}</span>`, meter: t => `<div>${esc(t)}</div>`,
     keepFocus: (el, fn) => fn(),
-    demo: build => ({ mount(el) { build(el, { on() {}, every() { return 0; }, stop() {}, cleanup() {} }); return el; } })
+    demo: build => ({ mount(el) { build(el, ctx); return el; } })
   };
   const window = { I18N: { lang }, FAIN_KIT: kit, FAIN_REFERENCES: REFS };
   vm.runInNewContext(DEMOS, { window });
-  return window.FAIN_DEMOS['ai-agentic'][name].mount({ innerHTML: '' }).innerHTML;
+  return window.FAIN_DEMOS['ai-agentic'];
 }
 
-test('the content uses case file CF-0147, linked to training case FC-0147, and every decision point names the investigator', () => {
+test('the content uses case file CF-0147, linked to synthetic case FC-0147, and every decision point names the investigator', () => {
   assert.equal(C.case, K.id);
   assert.equal(K.ref, 'CF-0147');
   assert.equal(K.related, 'fc-0147');
-  assert.ok(CASES[K.related], 'the related training case exists');
+  assert.ok(CASES[K.related], 'the related synthetic case exists');
   assert.ok(D.domains.find(m => m.id === 'ai-agentic'));
-  assert.deepEqual(C.useCases.map(u => u.id), ['assistant', 'review', 'custody', 'knowledge', 'reporting']);
-  assert.deepEqual(C.useCases.map(u => u.demo), ['planner', 'review', 'custody', 'knowledge', 'report']);
-  assert.deepEqual(demos('ai-agentic').exported, ['planner', 'review', 'custody', 'knowledge', 'report']);
+  assert.deepEqual(C.useCases.map(u => u.id), ['assistant', 'review', 'custody', 'knowledge', 'reporting', 'statements']);
+  assert.deepEqual(C.useCases.map(u => u.demo), ['planner', 'review', 'custody', 'knowledge', 'report', 'statements']);
+  assert.deepEqual(demos('ai-agentic').exported, ['planner', 'review', 'custody', 'knowledge', 'report', 'statements']);
   for (const u of C.useCases) assert.match(u.parts.decision.en, /investigator/i, `${u.id}: the decision point names the investigator`);
   assert.deepEqual(C.references, ['nfpa-921', 'nfpa-1033', 'iso-27037', 'iso-17025']);
   const human = new Set(C.scenario.nodes.filter(n => n.kind === 'human').map(n => n.id));
@@ -191,6 +207,112 @@ test('the case file is internally consistent and agrees with FC-0147', () => {
   assert.equal(det[0].lines.length, 0, 'the case file holds no determination');
 });
 
+test('the interview transcript and its scripted summary: every citation is a real line, the planted issues are what they claim, and names and times agree with the case', () => {
+  const IV = K.interview, P = new Map(K.parties.map(p => [p.id, p])), F1 = K.review.flags.find(f => f.id === 'F1');
+  const byN = new Map(IV.lines.map(l => [l.n, l]));
+  const times = s => s.match(/\b\d{2}:\d{2}(?::\d{2})?\b/g) || [];
+  const codes = s => s.match(/\b(?:[A-Z]{1,3}-\d{2}|H\d)\b/g) || [];
+  const fold = (s, lang) => (lang === 'en' ? s.toLowerCase() : s);
+  const has = (s, w, lang) => fold(s, lang).includes(fold(w, lang));
+
+  /* the interview behind the occupant's statement: same document, author, date and person */
+  const st = K.docs.find(d => d.id === IV.doc);
+  assert.ok(st, `${IV.doc} is in the document index`);
+  assert.equal(IV.interviewer, st.by, 'the interviewer wrote the statement');
+  assert.equal(IV.date, st.date); assert.equal(IV.date, K.incidentDate);
+  assert.ok(st.title.en.includes(IV.person) && st.title.ar.includes(IV.person), 'the statement is that of the person interviewed');
+  assert.ok(F1.docs.includes(IV.doc), 'flag F1 compares this statement with the panel log');
+  assert.equal(IV.reviewer, IV.interviewer, 'the investigator who reviews and signs is the one who interviewed');
+  for (const id of [IV.person, IV.interviewer]) assert.equal(P.get(id) && P.get(id).type, 'person', `${id}: a person in the file`);
+  both(IV.place, 'interview.place');
+
+  /* numbered lines with no gap, each spoken by the interviewer or the person interviewed */
+  assert.deepEqual(IV.lines.map(l => l.n), IV.lines.map((l, i) => i + 1));
+  const known = new Set([...P.keys(), ...K.docs.map(d => d.id), ...K.report.hypotheses.map(h => h.id)]);
+  const allowed = new Set([IV.start, IV.end, F1.statementTime]);
+  for (const l of IV.lines) {
+    assert.ok([IV.person, IV.interviewer].includes(l.by), `L${l.n}: speaker`);
+    both(l.text, `L${l.n}`);
+    assert.deepEqual(times(l.text.ar), times(l.text.en), `L${l.n}: the same times in both languages`);
+    assert.deepEqual(codes(l.text.ar).sort(), codes(l.text.en).sort(), `L${l.n}: the same codes in both languages`);
+    for (const t of times(l.text.en)) assert.ok(allowed.has(t), `L${l.n}: ${t} is the start, the end or the time in the statement`);
+    for (const c of codes(l.text.en)) assert.ok(known.has(c), `L${l.n}: ${c} is in the file`);
+  }
+  assert.ok(IV.start > K.firstAlarm && IV.start < IV.end, 'the interview follows the first alarm');
+  const [y, mo, da] = IV.date.split('-').map(Number), MONTH = { 11: ['November', 'نوفمبر'] }[mo];
+  assert.ok(MONTH, 'a month the test can spell');
+  const L1 = IV.lines[0].text, Ln = IV.lines[IV.lines.length - 1].text;
+  assert.ok(L1.en.includes(`${da} ${MONTH[0]} ${y}`) && L1.ar.includes(`${da} ${MONTH[1]} ${y}`), 'the first line gives the date of the interview');
+  assert.ok(L1.en.includes(IV.start) && Ln.en.includes(IV.end), 'the first and last lines give the start and end');
+  /* the words quoted in flag F1 are the occupant's own line of the transcript, in both languages */
+  const unq = s => s.replace(/^[“«]|[”»]$/g, '');
+  const said = IV.lines.find(l => l.text.en.includes(unq(F1.a.quote.en)));
+  assert.ok(said && said.by === IV.person && said.text.ar.includes(unq(F1.a.quote.ar)), 'the statement quoted in F1 is a line spoken by the occupant');
+
+  /* the summary: every sentence cites existing lines; its details are in those lines, in both languages */
+  assert.deepEqual(IV.summary.map(s => s.id), IV.summary.map((s, i) => 'S' + (i + 1)));
+  for (const s of IV.summary) {
+    both(s.text, `${s.id}.text`); both(s.alt, `${s.id}.alt`);
+    assert.ok(['supported', 'overstated', 'unsupported'].includes(s.support), `${s.id}: support`);
+    assert.ok(s.cites.length, `${s.id}: cites at least one line`);
+    for (const n of s.cites) assert.ok(byN.has(n), `${s.id}: line ${n} exists`);
+    assert.deepEqual([...s.cites].sort((a, b) => a - b), s.cites, `${s.id}: cites in order`);
+    for (const lang of ['en', 'ar']) {
+      const cited = s.cites.map(n => byN.get(n).text[lang]).join(' ');
+      const speakers = s.cites.map(n => byN.get(n).by);
+      assert.ok(s.keys[lang].length, `${s.id} ${lang}: details to look for`);
+      for (const w of s.keys[lang]) {
+        assert.ok(has(s.text[lang], w, lang), `${s.id} ${lang}: "${w}" is in the sentence`);
+        assert.ok(has(cited, w, lang), `${s.id} ${lang}: "${w}" is in its cited lines`);
+      }
+      for (const v of [s.text[lang], s.alt[lang]]) {
+        for (const t of times(v)) assert.ok(cited.includes(t), `${s.id} ${lang}: the time ${t} is in its cited lines`);
+        for (const c of codes(v)) assert.ok(cited.includes(c) || speakers.includes(c), `${s.id} ${lang}: ${c} is named in or speaks its cited lines`);
+      }
+    }
+    for (const f of ['text', 'alt']) {
+      assert.deepEqual(times(s[f].ar), times(s[f].en), `${s.id}.${f}: the same times in the Arabic draft`);
+      assert.deepEqual(codes(s[f].ar).sort(), codes(s[f].en).sort(), `${s.id}.${f}: the same codes in the Arabic draft`);
+    }
+    assert.equal(!!s.flag, s.support !== 'supported', `${s.id}: a flag explains each indication, and only those`);
+    if (s.flag) {
+      both(s.flag, `${s.id}.flag`);
+      const en = [...s.flag.en.matchAll(/\bline (\d{2})\b/gi)].map(m => +m[1]), ar = [...s.flag.ar.matchAll(/السطر (\d{2})/g)].map(m => +m[1]);
+      assert.ok(en.length, `${s.id}: the flag names the lines it rests on`);
+      assert.deepEqual(ar, en, `${s.id}: the same lines named in both languages`);
+      for (const n of en) assert.ok(s.cites.includes(n), `${s.id}: line ${n} named in the flag is cited`);
+      for (const c of [...codes(s.flag.en), ...codes(s.flag.ar)]) assert.ok(known.has(c), `${s.id}: ${c} is in the file`);
+    }
+  }
+
+  /* one sentence overstates certainty: the cited lines hedge, the draft does not, the scripted edit does */
+  const over = IV.summary.filter(s => s.support === 'overstated');
+  assert.deepEqual(over.map(s => s.id), ['S3']);
+  for (const lang of ['en', 'ar']) for (const w of over[0].hedge[lang]) {
+    const cited = over[0].cites.map(n => byN.get(n).text[lang]).join(' ');
+    assert.ok(has(cited, w, lang), `S3 ${lang}: the transcript hedges with "${w}"`);
+    assert.ok(!has(over[0].text[lang], w, lang), `S3 ${lang}: the draft drops "${w}"`);
+    assert.ok(has(over[0].alt[lang], w, lang), `S3 ${lang}: the edit keeps "${w}"`);
+  }
+  assert.ok(over[0].text.en.includes(F1.statementTime), 'S3 restates the time in the statement as exact');
+  assert.ok(over[0].flag.en.includes(K.firstAlarm) && over[0].flag.ar.includes(K.firstAlarm), 'S3: the flag gives the panel time for context');
+
+  /* one sentence has no support: its claim is in no line of the transcript, cited or not, and the edit drops it */
+  const un = IV.summary.filter(s => s.support === 'unsupported');
+  assert.deepEqual(un.map(s => s.id), ['S7']);
+  for (const lang of ['en', 'ar']) for (const w of un[0].claim[lang]) {
+    assert.ok(has(un[0].text[lang], w, lang), `S7 ${lang}: the draft says "${w}"`);
+    for (const l of IV.lines) assert.ok(!has(l.text[lang], w, lang), `S7 ${lang}: "${w}" is not in L${l.n}`);
+    assert.ok(!has(un[0].alt[lang], w, lang), `S7 ${lang}: the edit leaves out "${w}"`);
+  }
+
+  /* the Arabic version is a draft for a qualified translator, with what they check */
+  assert.deepEqual([IV.translation.from, IV.translation.to, IV.translation.status], ['en', 'ar', 'draft']);
+  assert.ok(IV.translation.checks.length >= 3);
+  for (const c of IV.translation.checks) both(c, 'translation check');
+  assert.match(C.ui.smTrStatus.en, /qualified translator/);
+});
+
 test('the references: real standards by name and title only, and every internal document flagged and labelled illustrative', () => {
   const KN = K.knowledge, byId = new Map(KN.sources.map(s => [s.id, s]));
   const refs = new Map(REFS.items.map(r => [r.id, r]));
@@ -274,7 +396,7 @@ test('the demonstrations keep every approval and decision with the investigator'
   assert.ok(rest.length < DEMOS.length * 0.9, 'handlers were found and cut out');
   assert.doesNotMatch(rest, /S\.dec(\[[^\]]+\]|\.\w+)\s*=(?!=)/, 'no decision is written outside a handler');
   assert.doesNotMatch(rest, /delete S\.dec/, 'no decision is withdrawn outside a handler');
-  assert.equal((DEMOS.match(/dec: \{\}/g) || []).length, 5, 'each demonstration starts with no decisions');
+  assert.equal((DEMOS.match(/dec: \{\}/g) || []).length, 6, 'each demonstration starts with no decisions');
 
   /* the run executes approved steps only; a high-risk step needs a chosen scope; stop withdraws approvals */
   assert.match(DEMOS, /if \(S\.dec\[id\] === 'approve'\) \{ S\.run\[id\] = 'running'/);
@@ -291,13 +413,71 @@ test('the demonstrations keep every approval and decision with the investigator'
   assert.match(DEMOS, /const d = S\.dec\.det; if \(!d\) return \[\]/, 'the determination section is blank until then');
   assert.match(DEMOS, /allOk = \(\) => approvedN\(\) === SECS\.length/);
   assert.match(DEMOS, /\[data-ag-rp-sign\]', \(\) => \{ if \(!allOk\(\) \|\| S\.dec\.signed\) return/, 'sign-off waits for every section');
+  assert.match(DEMOS, /\[data-ag-sm-sign\]', \(\) => \{ if \(!all\(\) \|\| S\.dec\.signed\) return/, 'the summary is signed only when every sentence is reviewed');
+  assert.match(DEMOS, /if \(!s \|\| S\.dec\.signed \|\| !DEC\[v\]\) return/, 'a signed summary cannot be changed');
 
   /* every demonstration is labelled; the shared simulation notice above it says that no model runs */
-  assert.equal((DEMOS.match(/\['synthetic', 'illustrative', 'indication'/g) || []).length, 5);
+  assert.equal((DEMOS.match(/\['synthetic', 'illustrative', 'indication'/g) || []).length, 6);
 
   /* nothing writes into the case file */
   assert.doesNotMatch(DEMOS, /\bk\.[\w.]+(\[[^\]]+\])?\s*=(?!=)/, 'no assignment into the case');
   assert.doesNotMatch(DEMOS, /\b(k\.[\w.]+|LOG|SRC|SECS|steps)\.(push|splice|pop|shift|unshift|sort|reverse)\(/, 'no in-place change to case lists');
+});
+
+test('use case 06: every sentence is reviewed before the investigator signs, and the record keeps the AI draft and the transcript', () => {
+  const IV = K.interview, SUM = IV.summary, by = id => SUM.find(s => s.id === id);
+  const plan = { S3: 'edit', S7: 'reject' }, order = SUM.map(s => s.id);
+  const between = (h, cls) => { const i = h.indexOf(`class="${cls}"`); assert.ok(i >= 0, cls); return h.slice(i, h.indexOf('</p>', i)); };
+  for (const lang of ['en', 'ar']) {
+    const u = key => C.ui[key][lang], who = K.parties.find(p => p.id === IV.reviewer).name[lang];
+    const d = drive('statements', lang);
+    let h = d.html();
+    /* the draft as written, scripted and said to be so; nothing signed and nothing translated yet */
+    assert.ok(h.includes(esc(u('smNoLive'))), `${lang}: says nothing is generated live`);
+    for (const s of SUM) assert.ok(h.includes(esc(s.text[lang])), `${lang}: ${s.id} as drafted`);
+    for (const l of IV.lines) assert.ok(h.includes(esc(l.text[lang])), `${lang}: L${l.n} in the transcript`);
+    assert.ok(h.includes(esc(u('smTrWait'))) && !h.includes(esc(u('smRecLabel'))), `${lang}: no record and no translation before signing`);
+    /* a flagged sentence is shown as an indication to check, not a finding */
+    for (const id of ['S3', 'S7']) {
+      h = d.click('[data-ag-sm-sel]', { agSmSel: id });
+      assert.ok(h.includes(esc(by(id).flag[lang])) && h.includes(esc(u('smNotFinding'))) && h.includes('k-indication'), `${lang}: ${id} flagged as an indication`);
+      assert.ok(h.includes(esc(u(id === 'S3' ? 'smFlagOver' : 'smFlagUnsup'))), `${lang}: ${id} names what the check indicates`);
+    }
+    /* a second click on the same choice withdraws it */
+    d.click('[data-ag-sm]', { agSm: 'accept', id: 'S1' });
+    h = d.click('[data-ag-sm]', { agSm: 'accept', id: 'S1' });
+    assert.ok(h.includes(esc(fill(u('smProgress'), { n: 0, t: SUM.length }))), `${lang}: withdrawn`);
+    /* signing waits until the last sentence has a decision */
+    for (const id of order) {
+      h = d.click('[data-ag-sm-sign]');
+      assert.ok(!h.includes(esc(u('smRecLabel'))), `${lang}: not signed before ${id} is reviewed`);
+      h = d.click('[data-ag-sm]', { agSm: plan[id] || 'accept', id });
+    }
+    assert.ok(h.includes(esc(fill(u('smProgress'), { n: SUM.length, t: SUM.length }))));
+    h = d.click('[data-ag-sm-sign]');
+    /* the record: labelled, the summary as decided, the AI draft beside every sentence, the transcript kept */
+    assert.ok(h.includes(esc(u('smRecLabel'))), `${lang}: labelled as an AI-assisted draft reviewed by the investigator`);
+    const fin = between(h, 'ag-sm-final');
+    assert.ok(fin.includes(esc(by('S3').alt[lang])) && !fin.includes(esc(by('S3').text[lang])), `${lang}: the edited wording is signed`);
+    assert.ok(!fin.includes(esc(by('S7').text[lang])), `${lang}: the rejected sentence is left out`);
+    for (const s of SUM) assert.ok(h.includes(esc(s.text[lang])), `${lang}: the AI draft of ${s.id} is kept`);
+    for (const l of IV.lines) assert.ok(h.includes(esc(l.text[lang])), `${lang}: L${l.n} is kept`);
+    assert.ok(h.includes(esc(fill(u('smRecCounts'), { a: SUM.length - 2, e: 1, r: 1 }))), `${lang}: counts`);
+    assert.ok(h.includes(esc(fill(u('smRecKept'), { n: SUM.length, doc: '⁦' + IV.doc + '⁩', m: IV.lines.length }))), `${lang}: what is kept`);
+    assert.ok(h.includes(esc(fill(u('smRecSigned'), { who }))) && h.includes(esc(fill(u('smSignDone'), { who }))), `${lang}: signed by the investigator only`);
+    assert.ok(h.includes(esc(u('smOnlyHuman'))));
+    /* the Arabic translation: a draft of the kept sentences, awaiting a qualified translator */
+    assert.ok(h.includes(esc(u('smTrStatus'))) && !h.includes(esc(u('smTrWait'))), `${lang}: the translation is a draft for review`);
+    for (const s of SUM.filter(x => plan[x.id] !== 'reject')) {
+      const w = plan[s.id] === 'edit' ? s.alt : s.text;
+      assert.ok(h.includes(`<p lang="ar" dir="rtl">${esc(w.ar)}</p>`) && h.includes(`<p lang="en" dir="ltr">${esc(w.en)}</p>`), `${lang}: ${s.id} in the translation draft`);
+    }
+    assert.ok(!h.includes(`<p lang="ar" dir="rtl">${esc(by('S7').text.ar)}</p>`), `${lang}: a rejected sentence is not translated`);
+    for (const c of IV.translation.checks) assert.ok(h.includes(esc(c[lang])));
+    /* once signed, nothing changes */
+    const signed = h;
+    assert.equal(d.click('[data-ag-sm]', { agSm: 'accept', id: 'S7' }), signed, `${lang}: a signed summary is locked`);
+  }
 });
 
 test('nothing in this phase looks like a chat, answers questions, runs a model or calls out', () => {

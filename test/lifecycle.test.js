@@ -38,7 +38,7 @@ test('roles are valid and no use case is mapped twice to one stage', () => {
 test('every developed use case is practised in at least one stage', () => {
   const mapped = new Set(LC.stages.flatMap(s => s.useCases.map(x => `${x.domain}/${x.uc}`)));
   const all = Object.entries(CONTENT).flatMap(([id, c]) => c.useCases.map(u => `${id}/${u.id}`));
-  assert.equal(all.length, 29, 'the 29 developed use cases');
+  assert.equal(all.length, 31, 'the 31 developed use cases');
   assert.deepEqual(all.filter(k => !mapped.has(k)), [], 'use cases not mapped to any stage');
 });
 

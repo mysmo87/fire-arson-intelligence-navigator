@@ -47,7 +47,10 @@ function loadConfig(env = process.env) {
       kioskMode: bool(env, 'KIOSK_MODE', false),
       idleWarnSeconds: int(env, 'IDLE_WARN_SECONDS', 75, 10, 3600),
       idleResetSeconds: int(env, 'IDLE_RESET_SECONDS', 90, 15, 3600)
-    }
+    },
+    // Industry Pulse: minutes between refreshes of the publishers' feeds (0 turns automatic refresh off;
+    // the last snapshot in public/data/pulse-feed.json is then served as it is).
+    pulseRefreshMinutes: int(env, 'PULSE_REFRESH_MINUTES', 30, 0, 1440)
   };
   if (cfg.display.idleResetSeconds <= cfg.display.idleWarnSeconds) throw new Error('IDLE_RESET_SECONDS must be greater than IDLE_WARN_SECONDS');
   return cfg;

@@ -2,7 +2,7 @@
 /* =====================================================================
    FIRE & ARSON INTELLIGENCE NAVIGATOR: SYNTHETIC CASE CL-7730, TEXTILE TRADING UNIT CLAIM
    Used by domain 05, Insurance & Financial Fraud Investigation (content/insurance-fraud.js and
-   demos/insurance-fraud.js). The premises are in Sector G (port and logistics) of the training
+   demos/insurance-fraud.js). The premises are in Sector G (port and logistics) of the synthetic
    district (cases/district.js).
 
    Entirely synthetic: no real company, person, address, phone, policy, account or record. All
@@ -42,8 +42,8 @@
   return {
     schema: 'fain.case/1', id: 'cl-7730', ref: 'CL-7730', synthetic: true, domains: ['insurance-fraud'],
     title: T('Fire claim, textile trading unit G-14', 'مطالبة حريق، وحدة تجارة المنسوجات G-14'),
-    summary: T('Property and business interruption claim of AED 3,000,000 after a night-time fire on 18 September 2026 at Unit G-14, a textile trading unit in Sector G of the training district. Policyholder Company K-1; directors Person P-1 and Person P-2. The origin and cause investigation is still open. All details are invented for training.',
-      'مطالبة تأمين على الممتلكات وتوقف الأعمال بقيمة 3,000,000 درهم بعد حريق ليلي في 18 سبتمبر 2026 بالوحدة G-14، وهي وحدة لتجارة المنسوجات في القطاع G من منطقة التدريب. حامل الوثيقة الشركة K-1، ومديراها الشخص P-1 والشخص P-2. وما زال التحقيق في المنشأ والسبب مفتوحاً. جميع التفاصيل مُعدّة لأغراض التدريب.'),
+    summary: T('Property and business interruption claim of AED 3,000,000 after a night-time fire on 18 September 2026 at Unit G-14, a textile trading unit in Sector G of the synthetic district. Policyholder Company K-1; directors Person P-1 and Person P-2. The origin and cause investigation is still open. All details are invented for illustration.',
+      'مطالبة تأمين على الممتلكات وتوقف الأعمال بقيمة 3,000,000 درهم بعد حريق ليلي في 18 سبتمبر 2026 بالوحدة G-14، وهي وحدة لتجارة المنسوجات في القطاع G من المنطقة الافتراضية. حامل الوثيقة الشركة K-1، ومديراها الشخص P-1 والشخص P-2. وما زال التحقيق في المنشأ والسبب مفتوحاً. جميع التفاصيل مُعدّة لأغراض التوضيح.'),
     location: { x: 560, y: 478, sector: 'G' },
     currency: 'AED',
     fire: { date: '2026-09-18', time: '02:40', incident: 'INC-0914', status: T('Origin and cause investigation open', 'التحقيق في المنشأ والسبب مفتوح') },
@@ -197,7 +197,7 @@
     },
 
     /* ------------------------------------------------------------ use case 03: fraud risk indicators
-       Weights are illustrative, for training only. The investigator sets every status. */
+       Weights are illustrative, for this showcase only. The investigator sets every status. */
     indicators: {
       groups: [
         { id: 'policy', name: T('Policy', 'الوثيقة') },

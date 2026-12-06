@@ -1,12 +1,12 @@
 'use strict';
 /* =====================================================================
    FIRE & ARSON INTELLIGENCE NAVIGATOR: CONTENT MODEL
-   The identity, the programme and its partners, and the three primary sections of the
-   landing page. Domains live in data/domains.js, the investigation lifecycle in
+   The identity, who the portal serves, the four journeys on the landing page and the slim
+   disclosure line. Domains live in data/domains.js, the investigation lifecycle in
    data/lifecycle.js and the responsible AI framework in data/oversight.js.
 
-   Branding: no organisation's logo is used. Each partner has a placeholder slot until an
-   approved asset is supplied (set `logo` to the file under assets/partners/ once approved).
+   Branding: no organisation's logo is used, and no partner strip is shown; organisations appear
+   only as attributed sources (Industry Pulse, the evidence register).
    Arabic is a meaning-based adaptation and is provisional until reviewed.
    ===================================================================== */
 (function (root, factory) {
@@ -14,7 +14,7 @@
   else root.FAIN_EXPERIENCE = factory();
 })(typeof self !== 'undefined' ? self : this, function () {
   const EXPERIENCE = {
-    meta: { phase: 2, status: 'domain review', statusText: { en: 'Phase 2 · Domain review', ar: 'المرحلة الثانية · مراجعة المجالات' } },
+    meta: { phase: 3, status: 'portal review', statusText: { en: 'Portal release · content in review', ar: 'إصدار البوابة · المحتوى قيد المراجعة' } },
 
     identity: {
       name: { en: 'Fire & Arson Intelligence Navigator', ar: 'مستكشف ذكاء الحرائق وجرائم الحرق العمد' },
@@ -22,46 +22,44 @@
       /* the two-line wordmark in the header and on the landing page; on phones only the first line shows */
       mark: { en: 'Fire & Arson', ar: 'مستكشف ذكاء الحرائق' },
       markSub: { en: 'Intelligence Navigator', ar: 'وجرائم الحرق العمد' },
-      tagline: { en: 'From Incident Response to Investigative Intelligence', ar: 'من الاستجابة للحادث إلى الذكاء التحقيقي' },
+      tagline: { en: 'Explore the Industry. Discover the Technology. Envision the Future.', ar: 'استكشف القطاع. اكتشف التقنية. استشرف المستقبل.' },
+      /* the tagline in three weights on the landing page */
+      taglineParts: [
+        { en: 'Explore the Industry.', ar: 'استكشف القطاع.' },
+        { en: 'Discover the Technology.', ar: 'اكتشف التقنية.' },
+        { en: 'Envision the Future.', ar: 'استشرف المستقبل.' }
+      ],
+      kicker: { en: 'Vendor-neutral industry intelligence', ar: 'معرفة قطاعية محايدة' },
       headline: {
-        en: 'Explore how AI, advanced analytics and intelligent decisioning are transforming fire investigation, forensic intelligence and emergency response.',
-        ar: 'اكتشف كيف يُحدث الذكاء الاصطناعي والتحليلات المتقدمة وأنظمة القرار الذكية تحولاً في تحقيقات الحرائق والاستخبارات الجنائية والاستجابة للطوارئ.'
+        en: 'How AI, advanced analytics and emerging technologies support fire investigation, firefighting, forensic science, law enforcement and emergency response, with live industry intelligence and a forward view.',
+        ar: 'كيف يدعم الذكاء الاصطناعي والتحليلات المتقدمة والتقنيات الناشئة تحقيقات الحرائق ومكافحتها والعلوم الجنائية وإنفاذ القانون والاستجابة للطوارئ، مع متابعة حية لمستجدات القطاع ونظرة إلى المستقبل.'
       }
     },
 
-    /* the training programme this application is built for; the badge stays in Latin script */
+    /* who the portal serves. It is introduced during an international fire investigation programme and
+       stays a long-term reference afterwards; it is not an instructional platform or a simulator. */
     programme: {
-      badge: 'IAAI · ATF',
-      title: { en: 'International fire investigation training programme', ar: 'برنامج دولي متخصص في تدريب محققي الحرائق' },
+      title: { en: 'Introduced at an international fire investigation programme', ar: 'أُطلقت ضمن برنامج دولي متخصص في تحقيقات الحرائق' },
       audience: {
-        en: 'For fire investigators, forensic specialists, law enforcement officers and emergency response professionals.',
-        ar: 'لمحققي الحرائق وخبراء الأدلة الجنائية وضباط إنفاذ القانون والمختصين في الاستجابة للطوارئ.'
+        en: 'For fire investigators, firefighting professionals, forensic specialists, law enforcement officers, emergency response professionals and industry decision-makers.',
+        ar: 'لمحققي الحرائق ومختصي مكافحتها وخبراء الأدلة الجنائية وضباط إنفاذ القانون ومختصي الاستجابة للطوارئ وصنّاع القرار في القطاع.'
       }
     },
 
-    /* branding placeholders: official logos are added only when approved assets are provided */
-    partners: [
-      { id: 'iaai', mark: 'IAAI', name: { en: 'International Association of Arson Investigators', ar: 'الرابطة الدولية لمحققي الحرائق المتعمدة' }, logo: null },
-      { id: 'atf', mark: 'ATF', name: { en: 'Bureau of Alcohol, Tobacco, Firearms and Explosives', ar: 'مكتب الكحول والتبغ والأسلحة النارية والمتفجرات' }, logo: null },
-      { id: 'dubai-police', mark: { en: 'Dubai Police', ar: 'شرطة دبي' }, name: { en: 'Dubai Police', ar: 'شرطة دبي' }, logo: null },
-      { id: 'dubai-civil-defence', mark: { en: 'Dubai Civil Defence', ar: 'الدفاع المدني دبي' }, name: { en: 'Dubai Civil Defence', ar: 'الدفاع المدني دبي' }, logo: null }
-    ],
-
-    /* the landing page has exactly three primary sections: what (domains), how they connect
-       (lifecycle) and under which rules (responsible AI). Card text is kept to one short line. */
+    /* the landing page offers the four journeys. Card text is kept to one short line. */
     sections: [
-      { id: 'domains', view: 'domains', icon: 'grid', title: 'Investigation Domains', text: 'Seven operational and investigative domains.' },
-      { id: 'lifecycle', view: 'lifecycle', icon: 'route', title: 'Investigation Lifecycle', text: 'From the first call to the final report.' },
-      { id: 'oversight', view: 'oversight', icon: 'badge', title: 'Responsible AI & Oversight', text: 'AI informs. People decide.' }
+      { id: 'usecases', view: 'domains', icon: 'grid', title: 'Explore Use Cases', text: 'Real operational problems, with interactive showcases.' },
+      { id: 'technologies', view: 'technologies', icon: 'cpu', title: 'Discover Technologies', text: 'Twelve technologies and where the evidence stands.' },
+      { id: 'pulse', view: 'pulse', icon: 'news', title: 'Industry Pulse', text: 'Dated, attributed intelligence from authoritative sources.' },
+      { id: 'outlook', view: 'outlook', icon: 'horizon', title: 'Industry Outlook', text: 'Proven now, emerging next, speculative beyond.' }
     ],
 
-    /* the persistent notice across the top of every screen */
+    /* the slim disclosure line across the top of every screen, and the portal's signature */
     notice: [
-      { en: 'Training environment', ar: 'بيئة تدريبية' },
-      { en: 'Synthetic, sanitised data only', ar: 'بيانات افتراضية ومنقّحة فقط' },
-      { en: 'AI outputs are indications for human review, not findings', ar: 'مخرجات الذكاء الاصطناعي مؤشرات للمراجعة البشرية، وليست نتائج' },
-      { en: 'AI is simulated in this phase', ar: 'قدرات الذكاء الاصطناعي في هذه المرحلة محاكاة فقط' }
-    ]
+      { en: 'Interactive showcases use synthetic data', ar: 'العروض التفاعلية تستخدم بيانات افتراضية' },
+      { en: 'AI is simulated', ar: 'قدرات الذكاء الاصطناعي محاكاة' }
+    ],
+    signature: { en: 'AI informs. People decide.', ar: 'الذكاء الاصطناعي يُبيّن، والقرار للإنسان.' }
   };
   return EXPERIENCE;
 });

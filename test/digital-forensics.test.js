@@ -1,6 +1,6 @@
 'use strict';
 /* Domain 04, Digital & Forensic Intelligence: what is specific to this domain. The synthetic
-   training case DF-0412 is internally consistent (cameras see what they record, clocks reconcile,
+   synthetic case DF-0412 is internally consistent (cameras see what they record, clocks reconcile,
    the extraction stays within its authority, laboratory statuses only move forward), and the
    demonstrations keep every choice with the examiner, the analyst and the investigator. The
    shared data model is checked for every domain in content.test.js. */
@@ -16,7 +16,7 @@ const both = (o, at) => bothA(assert, o, at);
 /* times on a night that runs past midnight: anything before noon belongs to the next day */
 const secs = t => { const [h, m, s] = t.split(':').map(Number), v = h * 3600 + m * 60 + (s || 0); return v < 43200 ? v + 86400 : v; };
 
-test('the content uses training case DF-0412, and each decision point names a person', () => {
+test('the content uses synthetic case DF-0412, and each decision point names a person', () => {
   assert.equal(C.case, K.id);
   assert.equal(K.ref, 'DF-0412');
   assert.equal(K.synthetic, true);
@@ -26,7 +26,7 @@ test('the content uses training case DF-0412, and each decision point names a pe
   for (const u of C.useCases) assert.match(u.parts.decision.en, /\b(examiner|analyst|investigator)\b/i, `${u.id}: the decision point names a person`);
   assert.deepEqual(C.references, ['iso-27037', 'astm-e1618', 'iso-17025', 'nfpa-921']);
   const z = WORLD.zones.find(s => s.id === K.location.sector);
-  assert.ok(z && K.location.x > z.x && K.location.x < z.x + z.w && K.location.y > z.y && K.location.y < z.y + z.h, 'the car park is inside its sector of the training district');
+  assert.ok(z && K.location.x > z.x && K.location.x < z.x + z.w && K.location.y > z.y && K.location.y < z.y + z.h, 'the car park is inside its sector of the synthetic district');
 });
 
 test('the car park, the cameras and the clocks are consistent', () => {

@@ -3,7 +3,7 @@
    FIRE & ARSON INTELLIGENCE NAVIGATOR: SYNTHETIC CASE SR-0310, SERIES OF SMALL DELIBERATE FIRES
    Used by domain 03, Arson & Criminal Intelligence (content/arson-intelligence.js and
    demos/arson-intelligence.js). Twelve small fires over ten weeks in Sector D (old town) and
-   Sector C (mixed use) of the training district (cases/district.js).
+   Sector C (mixed use) of the synthetic district (cases/district.js).
 
    Entirely synthetic: no real place, person, vehicle, phone, address or record. People and
    things are pseudonymous (Person P-01, Vehicle V-3, Phone T-11, Address AD-1). Times are
@@ -31,8 +31,8 @@
   return {
     schema: 'fain.case/1', id: 'sr-0310', ref: 'SR-0310', synthetic: true, domains: ['arson-intelligence'],
     title: T('Series of small deliberate fires, Sectors C and D', 'سلسلة حرائق صغيرة متعمَّدة، القطاعان C وD'),
-    summary: T('Twelve small fires over ten weeks in the old town (Sector D) and the mixed-use area (Sector C) of the training district: refuse bins, an abandoned vehicle, a derelict building, a construction site hoarding and a market stall. Eight classified incendiary by the investigators, the rest undetermined or under investigation. No injuries. All details are invented for training.',
-      'اثنا عشر حريقاً صغيراً خلال عشرة أسابيع في المنطقة القديمة (القطاع D) والمنطقة متعددة الاستخدامات (القطاع C) من منطقة التدريب: حاويات نفايات، ومركبة مهجورة، ومبنى مهجور، وسياج موقع إنشاء، وبسطة في السوق. صنّف المحققون ثمانية منها حرائق متعمَّدة، والبقية غير محددة السبب أو قيد التحقيق. لا إصابات. جميع التفاصيل مُعدّة لأغراض التدريب.'),
+    summary: T('Twelve small fires over ten weeks in the old town (Sector D) and the mixed-use area (Sector C) of the synthetic district: refuse bins, an abandoned vehicle, a derelict building, a construction site hoarding and a market stall. Eight classified incendiary by the investigators, the rest undetermined or under investigation. No injuries. All details are invented for illustration.',
+      'اثنا عشر حريقاً صغيراً خلال عشرة أسابيع في المنطقة القديمة (القطاع D) والمنطقة متعددة الاستخدامات (القطاع C) من المنطقة الافتراضية: حاويات نفايات، ومركبة مهجورة، ومبنى مهجور، وسياج موقع إنشاء، وبسطة في السوق. صنّف المحققون ثمانية منها حرائق متعمَّدة، والبقية غير محددة السبب أو قيد التحقيق. لا إصابات. جميع التفاصيل مُعدّة لأغراض التوضيح.'),
     period: { from: '2026-09-07', to: '2026-11-15', weeks: 10 },
     weekdays: [T('Mon', 'الإثنين'), T('Tue', 'الثلاثاء'), T('Wed', 'الأربعاء'), T('Thu', 'الخميس'), T('Fri', 'الجمعة'), T('Sat', 'السبت'), T('Sun', 'الأحد')],
 
@@ -297,7 +297,7 @@
       /* the rules table the demonstration enforces (illustrative). Per handling code: `share` gives, for
          each recipient, the most that may go to it (`full` report or `sanitised` summary; a recipient
          not listed may receive nothing); `uses` lists the uses permitted. Anything else is refused
-         unless the authority for the report agrees, which only the trainee can simulate. */
+         unless the authority for the report agrees, which only the visitor can simulate. */
       handling: {
         H1: { name: T('Share within the service', 'تُشارَك داخل الجهة'),
           rule: T('Full report to the investigation team and prevention patrols. Partner agencies receive a sanitised summary only. No wider circulation and no use in an evidential product.', 'التقرير كاملاً لفريق التحقيق والدوريات الوقائية، وملخص منقّح فقط للجهات الشريكة. ولا تعميم أوسع، ولا استخدام دليلاً في الإجراءات القضائية.'),

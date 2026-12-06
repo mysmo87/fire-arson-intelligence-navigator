@@ -7,8 +7,8 @@
 
    This file holds:
      - the seven domains in the agreed order, with their focus areas exactly as briefed
-     - the six sections every domain page follows
-     - the content labels every item declares, so a trainee can always tell synthetic data,
+     - the eight sections every use case page follows
+     - the content labels every item declares, so a visitor can always tell synthetic data,
        an AI indication, an investigator decision and an illustrative capability apart
      - the review status of each domain (phase-gated: framework, draft, in review, approved)
      - the interface strings of the domain pages (English and Arabic)
@@ -44,7 +44,8 @@
         { en: 'Incident command and situational awareness', ar: 'القيادة الميدانية والوعي بالموقف' },
         { en: 'Emergency resource optimisation', ar: 'تحسين توزيع موارد الطوارئ' },
         { en: 'Response time analytics', ar: 'تحليلات زمن الاستجابة' },
-        { en: 'Fire incident monitoring', ar: 'رصد حوادث الحريق' }
+        { en: 'Fire incident monitoring', ar: 'رصد حوادث الحريق' },
+        { en: 'Drone and robotic reconnaissance', ar: 'الاستطلاع بالطائرات المسيّرة والروبوتات' }
       ] },
     { id: 'origin-cause', num: '02', icon: 'origin', motif: 'origin', accent: '#FF9A3D', status: 'draft',
       title: { en: 'Fire Origin & Cause Investigation', ar: 'التحقيق في منشأ الحريق وسببه' },
@@ -111,23 +112,33 @@
         { en: 'Intelligent case file review', ar: 'المراجعة الذكية لملفات القضايا' },
         { en: 'Chain-of-custody verification support', ar: 'دعم التحقق من سلسلة حيازة الأدلة' },
         { en: 'Investigative knowledge assistants', ar: 'مساعدو المعرفة التحقيقية' },
-        { en: 'Automated report drafting with human approval', ar: 'الصياغة الآلية للتقارير مع الاعتماد البشري' }
+        { en: 'Automated report drafting with human approval', ar: 'الصياغة الآلية للتقارير مع الاعتماد البشري' },
+        { en: 'Generative AI for interview and statement summaries', ar: 'الذكاء الاصطناعي التوليدي لتلخيص المقابلات والإفادات' }
       ] }
   ];
 
   /* the six sections of every domain page, covering the seven elements of the domain brief
      (use case demonstrations open inside the capability cards) */
+  /* the eight sections of every use case page (Explore Use Cases) */
   const TABS = [
-    { id: 'challenges', icon: 'target', title: { en: 'Operational Challenges', ar: 'التحديات التشغيلية' } },
-    { id: 'evidence', icon: 'folder', title: { en: 'Data & Evidence Sources', ar: 'مصادر البيانات والأدلة' } },
-    { id: 'capabilities', icon: 'aispark', title: { en: 'AI & Analytics Capabilities', ar: 'قدرات الذكاء الاصطناعي والتحليلات' } },
-    { id: 'scenario', icon: 'hub', title: { en: 'Decision-Support Scenario', ar: 'سيناريو دعم القرار' } },
-    { id: 'outcomes', icon: 'award', title: { en: 'Operational Outcomes', ar: 'النتائج التشغيلية' } },
-    { id: 'oversight', icon: 'badge', title: { en: 'Responsible AI & Oversight', ar: 'الذكاء الاصطناعي المسؤول والرقابة' } }
+    { id: 'challenges', icon: 'target', title: { en: 'Operational challenges', ar: 'التحديات التشغيلية' } },
+    { id: 'practice', icon: 'openbook', title: { en: 'Current industry practice', ar: 'الممارسة الحالية في القطاع' } },
+    { id: 'help', icon: 'aispark', title: { en: 'How AI and technology can help', ar: 'كيف تساعد التقنية والذكاء الاصطناعي' } },
+    { id: 'evidence', icon: 'folder', title: { en: 'Data and evidence sources', ar: 'مصادر البيانات والأدلة' } },
+    { id: 'capabilities', icon: 'play', title: { en: 'Interactive technology showcases', ar: 'عروض تقنية تفاعلية' } },
+    { id: 'applications', icon: 'globe', title: { en: 'Real-world applications', ar: 'تطبيقات واقعية' } },
+    { id: 'outcomes', icon: 'award', title: { en: 'Potential operational outcomes', ar: 'نتائج تشغيلية محتملة' } },
+    { id: 'oversight', icon: 'badge', title: { en: 'Implementation considerations', ar: 'اعتبارات التطبيق' } }
   ];
 
   /* what each section will hold once the domain is developed (shown as a blueprint until then) */
   const BLUEPRINTS = {
+    practice: { lead: { en: 'How the work is done today, from published practice and standards.', ar: 'كيف يُنجز العمل اليوم وفق الممارسات المنشورة والمعايير.' },
+      items: [{ en: 'The established method and who carries it out', ar: 'المنهج المعتمد ومن يتولى تنفيذه' }, { en: 'The standards and guides that apply', ar: 'المعايير والأدلة المعمول بها' }, { en: 'Where the method is under pressure today', ar: 'مواضع الضغط على المنهج حالياً' }] },
+    help: { lead: { en: 'What each use case asks of the technology, what it can offer and where its limits lie.', ar: 'ما تتطلبه كل حالة استخدام من التقنية، وما يمكن أن تقدمه، وأين تقف حدودها.' },
+      items: [{ en: 'The capability, in plain language', ar: 'القدرة بلغة واضحة' }, { en: 'The technologies involved', ar: 'التقنيات المعنية' }, { en: 'The limits, and the decision that stays with a person', ar: 'الحدود، والقرار الذي يبقى بيد الإنسان' }] },
+    applications: { lead: { en: 'Published, verified implementations only, with their organisation, source and date.', ar: 'التطبيقات المنشورة والموثّقة فقط، مع الجهة والمصدر والتاريخ.' },
+      items: [{ en: 'Who implemented it, and where it was published', ar: 'من طبّقها، وأين نُشرت' }, { en: 'The date the source was verified for the portal', ar: 'تاريخ التحقق من المصدر لأغراض البوابة' }, { en: 'Or a plain statement that none is verified yet', ar: 'أو بيان صريح بأنه لم يُتحقق من أي تطبيق بعد' }] },
     challenges: { lead: { en: 'The operational problems this domain faces, as investigators and responders describe them.', ar: 'المشكلات التشغيلية في هذا المجال كما يصفها المحققون والمستجيبون.' },
       items: [
         { en: 'Four key operational challenges, agreed with subject matter experts', ar: 'أربعة تحديات تشغيلية رئيسية يُتفق عليها مع الخبراء المختصين' },
@@ -167,9 +178,9 @@
 
   /* every piece of content declares one of these; the label is always shown with it */
   const KINDS = {
-    synthetic: { en: 'Synthetic training data', ar: 'بيانات تدريبية افتراضية' },
+    synthetic: { en: 'Synthetic data', ar: 'بيانات افتراضية' },
     indication: { en: 'AI indication · requires human verification', ar: 'مؤشر من الذكاء الاصطناعي · يتطلب تحققاً بشرياً' },
-    simulation: { en: 'Interactive simulation · no live AI', ar: 'محاكاة تفاعلية · دون ذكاء اصطناعي فعلي' },
+    simulation: { en: 'Interactive showcase · synthetic data · AI simulated', ar: 'عرض تفاعلي · بيانات افتراضية · ذكاء اصطناعي محاكى' },
     decision: { en: 'Human decision point', ar: 'نقطة قرار بشري' },
     illustrative: { en: 'Illustrative capability', ar: 'قدرة توضيحية' },
     template: { en: 'Template preview', ar: 'معاينة القالب' },
@@ -186,9 +197,35 @@
 
   const UI = {
     kicker: { en: 'Explore', ar: 'استكشف' },
-    hubTitle: { en: 'Investigation Domains', ar: 'مجالات التحقيق' },
-    hubText: { en: 'Seven operational and investigative domains, each developed on its own synthetic training case. Choose one to explore its use cases, interactive simulations and decision-support scenario.', ar: 'سبعة مجالات تشغيلية وتحقيقية، طُوِّر كلٌّ منها على حالة تدريبية افتراضية خاصة به. اختر مجالاً لاستكشاف حالات الاستخدام والمحاكاة التفاعلية وسيناريو دعم القرار.' },
-    phaseNote: { en: 'Phase 2: all seven domains are drafts for review. The programme team reviews and approves each one individually before release.', ar: 'المرحلة الثانية: المجالات السبعة جميعها مسودات للمراجعة، ويراجع فريق البرنامج كل مجال ويعتمده على حدة قبل إصداره.' },
+    browseBy: { en: 'Browse by', ar: 'تصفّح حسب' },
+    byDomain: { en: 'Domain', ar: 'المجال' },
+    byStage: { en: 'Investigation stage', ar: 'مرحلة التحقيق' },
+    byTech: { en: 'Technology', ar: 'التقنية' },
+    byTechText: { en: 'The use cases whose showcase demonstrates each technology. Open a technology to see where the evidence stands.', ar: 'حالات الاستخدام التي يعرض كلٌّ منها التقنية. افتح تقنيةً لمعرفة ما تقوله الأدلة عنها.' },
+    openTechPage: { en: 'About this technology', ar: 'عن هذه التقنية' },
+    noShowcase: { en: 'No showcase yet', ar: 'لا يوجد عرض بعد' },
+    technologies: { en: 'Technologies', ar: 'التقنيات' },
+    helpLead: { en: 'What each use case asks of the technology, what it can offer and where its limits lie. The decision stays with a named person.', ar: 'ما تتطلبه كل حالة استخدام من التقنية، وما يمكن أن تقدمه، وأين تقف حدودها. ويبقى القرار لشخص مسمّى.' },
+    helpCapability: { en: 'How it can help', ar: 'كيف يمكن أن تساعد' },
+    helpDecision: { en: 'Who decides', ar: 'من يقرر' },
+    tryShowcase: { en: 'Try the showcase', ar: 'جرّب العرض' },
+    appsLead: { en: 'Published, verified implementations only, each with its organisation, source and date. Where none has been verified, the section says so.', ar: 'التطبيقات المنشورة والموثّقة فقط، مع الجهة والمصدر والتاريخ لكل منها. وحيث لم يُتحقق من أي تطبيق، يذكر القسم ذلك صراحة.' },
+    appsNone: { en: 'No published implementation has been verified for this use case yet.', ar: 'لم يُتحقق بعد من أي تطبيق منشور لهذه الحالة.' },
+    appsNoneList: { en: 'No published implementation has been verified yet for these use cases:', ar: 'لم يُتحقق بعد من أي تطبيق منشور لحالات الاستخدام التالية:' },
+    appsVerified: { en: 'Verified {date}', ar: 'تم التحقق في {date}' },
+    appsReported: { en: 'Reported by {via}', ar: 'وفق ما نشرته {via}' },
+    appsSource: { en: 'Open the source', ar: 'فتح المصدر' },
+    appsIllustrative: { en: 'The showcase is illustrative and synthetic', ar: 'العرض توضيحي وافتراضي' },
+    appsReal: { en: 'Real-world items are published and verified', ar: 'العناصر الواقعية منشورة وموثّقة' },
+    verifiedImpl: { en: 'Verified real-world implementations', ar: 'تطبيقات واقعية موثّقة' },
+    showcasesSub: { en: 'Use case showcases', ar: 'عروض حالات الاستخدام' },
+    scenarioSub: { en: 'Decision-support scenario', ar: 'سيناريو دعم القرار' },
+    considerationsTitle: { en: 'Implementation considerations', ar: 'اعتبارات التطبيق' },
+    safeguardsTitle: { en: 'Safeguards for each risk', ar: 'ضوابط كل خطر' },
+    practiceRefs: { en: 'Standards and guides', ar: 'المعايير والأدلة' },
+    hubTitle: { en: 'Explore Use Cases', ar: 'استكشف حالات الاستخدام' },
+    hubText: { en: 'How technology addresses real operational problems across seven domains. Each use case has an interactive technology showcase on an illustrative synthetic case.', ar: 'كيف تعالج التقنية مشكلات تشغيلية حقيقية في سبعة مجالات. لكل حالة استخدام عرض تقني تفاعلي على حالة افتراضية توضيحية.' },
+    phaseNote: { en: 'All content is a draft for subject matter expert review.', ar: 'المحتوى كله مسودة بانتظار مراجعة المختصين.' },
     focusN: { en: '{n} focus areas', ar: '{n} مجالات تركيز' },
     explore: { en: 'Explore', ar: 'استكشف' },
     allDomains: { en: 'All domains', ar: 'جميع المجالات' },
@@ -201,17 +238,17 @@
     primaryIn: { en: 'Leads in', ar: 'دور رئيسي في' },
     supportsIn: { en: 'Supports', ar: 'دور داعم في' },
     blueprintTitle: { en: 'What this section will contain', ar: 'ما سيتضمنه هذا القسم' },
-    blueprintPhase: { en: 'Developed and approved in Phase 2', ar: 'يُطوَّر ويُعتمد في المرحلة الثانية' },
+    blueprintPhase: { en: 'Developed with the subject matter experts', ar: 'يُعدّ بالتعاون مع المختصين' },
     useCase: { en: 'Use case', ar: 'حالة استخدام' },
-    useCaseStatus: { en: 'Use case for Phase 2 review', ar: 'حالة استخدام للمراجعة في المرحلة الثانية' },
+    useCaseStatus: { en: 'Use case in development', ar: 'حالة استخدام قيد الإعداد' },
     ucStructure: { en: 'Structure of this use case', ar: 'هيكل حالة الاستخدام' },
-    ucPart: { en: 'To be developed and approved with the domain', ar: 'يُطوَّر ويُعتمد مع المجال' },
-    ucDemo: { en: 'Interactive demonstration on synthetic data', ar: 'عرض تفاعلي على بيانات افتراضية' },
-    ucDemoText: { en: 'An interactive view of the capability, such as a map, a timeline, a network or a dashboard, appears here once the use case is approved.', ar: 'تظهر هنا واجهة تفاعلية للقدرة، مثل خريطة أو خط زمني أو شبكة أو لوحة متابعة، بعد اعتماد حالة الاستخدام.' },
+    ucPart: { en: 'In development', ar: 'قيد الإعداد' },
+    ucDemo: { en: 'Interactive showcase on synthetic data', ar: 'عرض تفاعلي على بيانات افتراضية' },
+    ucDemoText: { en: 'An interactive view of the capability, such as a map, a timeline, a network or a dashboard, appears here once the use case is developed.', ar: 'تظهر هنا واجهة تفاعلية للقدرة، كخريطة أو تسلسل زمني أو شبكة أو لوحة متابعة، عند إعداد حالة الاستخدام.' },
     principlesApply: { en: 'The six principles that apply in every domain', ar: 'المبادئ الستة المطبّقة في جميع المجالات' },
     openOversight: { en: 'Open Responsible AI & Oversight', ar: 'افتح قسم الذكاء الاصطناعي المسؤول والرقابة' },
     openLifecycle: { en: 'Open the Investigation Lifecycle', ar: 'افتح دورة التحقيق' },
-    templateNote: { en: 'Scenario template. The domain’s own scenario, on synthetic data, is developed and approved in Phase 2.', ar: 'قالب السيناريو. يُطوَّر سيناريو المجال الخاص، على بيانات افتراضية، ويُعتمد في المرحلة الثانية.' },
+    templateNote: { en: 'Scenario template. The domain’s own scenario is developed with the subject matter experts.', ar: 'قالب سيناريو. يُعدّ سيناريو المجال الخاص بالتعاون مع المختصين.' },
     prevDomain: { en: 'Previous domain', ar: 'المجال السابق' },
     nextDomain: { en: 'Next domain', ar: 'المجال التالي' },
     status: { en: 'Status', ar: 'الحالة' },
@@ -224,13 +261,13 @@
     noFlow: { en: 'No information flow in this step.', ar: 'لا يوجد تدفق للمعلومات في هذه الخطوة.' },
 
     // developed domains (Phase 2)
-    draftNote: { en: 'Draft for review. Developed in Phase 2 on a synthetic training case, for review and approval by the programme team.', ar: 'مسودة للمراجعة، طُوّرت في المرحلة الثانية على حالة تدريبية افتراضية، ليراجعها فريق البرنامج ويعتمدها.' },
-    capLeadLive: { en: 'Each focus area is an interactive use case on the training case. Open one to see its five parts and try the demonstration.', ar: 'كل مجال تركيز حالة استخدام تفاعلية على الحالة التدريبية. افتح إحداها لعرض أجزائها الخمسة وتجربة العرض التوضيحي.' },
-    scenarioLeadLive: { en: 'The training case step by step: what the analytics flag, and where only a person decides.', ar: 'الحالة التدريبية خطوة بخطوة: ما تنبّه إليه التحليلات، والمواضع التي يقرر فيها الإنسان وحده.' },
-    ucLive: { en: 'Interactive demonstration', ar: 'عرض تفاعلي' },
+    draftNote: { en: 'Draft for review by subject matter experts. Showcases run on an illustrative synthetic case.', ar: 'مسودة بانتظار مراجعة المختصين. تعمل العروض على حالة افتراضية توضيحية.' },
+    capLeadLive: { en: 'Each use case has an interactive technology showcase on an illustrative synthetic case. Open one to try it: the indications are simulated, and you decide.', ar: 'لكل حالة استخدام عرض تقني تفاعلي على حالة افتراضية توضيحية. افتح إحداها لتجربتها: المؤشرات محاكاة، والقرار لك.' },
+    scenarioLeadLive: { en: 'The illustrative case step by step: what the analytics flag, and where only a person decides.', ar: 'الحالة التوضيحية خطوة بخطوة: ما تنبّه إليه التحليلات، والمواضع التي يقرر فيها الإنسان وحده.' },
+    ucLive: { en: 'Interactive showcase', ar: 'عرض تفاعلي' },
     openUseCase: { en: 'Open use case {n}', ar: 'افتح حالة الاستخدام {n}' },
     limits: { en: 'Limits of this capability', ar: 'حدود هذه القدرة' },
-    simText: { en: 'Scripted on synthetic data to show how AI support would look and where a person makes each decision. No AI model, retrieval or external service runs in this phase.', ar: 'مُعدّة مسبقاً على بيانات افتراضية لتوضيح شكل دعم الذكاء الاصطناعي ومواضع القرار البشري، ولا يعمل في هذه المرحلة أي نموذج ذكاء اصطناعي أو استرجاع أو خدمة خارجية.' },
+    simText: { en: 'Illustrative showcase on synthetic data: it shows how AI support could look and where a person makes each decision. No AI model, retrieval or external service runs.', ar: 'عرض توضيحي على بيانات افتراضية: يبيّن كيف يمكن أن يبدو دعم الذكاء الاصطناعي وأين يتخذ الإنسان كل قرار. لا يعمل أي نموذج ذكاء اصطناعي أو استرجاع أو خدمة خارجية.' },
     atStake: { en: 'At stake', ar: 'ما هو على المحك' },
     colSource: { en: 'Source', ar: 'المصدر' },
     colGives: { en: 'What it provides', ar: 'ما يقدمه' },

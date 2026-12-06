@@ -1,13 +1,14 @@
 'use strict';
 /* =====================================================================
-   FIRE & ARSON INTELLIGENCE NAVIGATOR: SYNTHETIC CASE FILE CF-0147, THE FILE OF TRAINING CASE FC-0147
+   FIRE & ARSON INTELLIGENCE NAVIGATOR: SYNTHETIC CASE FILE CF-0147, THE FILE OF SYNTHETIC CASE FC-0147
    Used by domain 07, AI & Agentic Investigation (content/ai-agentic.js and demos/ai-agentic.js).
 
    The investigation file of the apartment fire in Unit 3B (cases/fc-0147.js, domain 02): the
    same rooms, detectors, times, hypotheses and evidence, seen as the records an investigator
    keeps. It holds the document index, the exhibit register, the chain-of-custody log, the
-   knowledge source register, the recorded decisions, the scripted task plan and the report
-   template. A few issues are planted on purpose, for the checks to flag:
+   knowledge source register, the recorded decisions, the scripted task plan, the report
+   template and the transcript of the occupant's interview with its scripted summary draft.
+   A few issues are planted on purpose, for the checks to flag:
      - a courier holds sample EX-02 for 29 h 40 min with no further record (custody T-06 to T-07)
      - the seal of EX-01 is recorded as SB-204817 at T-03, not SB-204871
      - working copy WC-3 of the CCTV export carries a different hash (T-19)
@@ -15,6 +16,8 @@
      - the occupant's statement puts the alarm at about 01:55; the panel logs 02:04:10
      - the neighbour's statement names a phone video, DX-05, that is not in the register
      - the laboratory request lists EX-02 and EX-03; the result reports EX-02 only
+     - the scripted summary of the occupant's interview states the "about 01:55" as exact (S3) and
+       adds a detail no transcript line holds, a sparking extension lead (S7)
 
    Published standards are cited by name and title only (data/references.js), with no edition or
    section number. The internal procedures, forms and templates are illustrative: invented, with
@@ -33,8 +36,8 @@
   return {
     schema: 'fain.case/1', id: 'fc-0147-file', ref: 'CF-0147', synthetic: true, domains: ['ai-agentic'], related: 'fc-0147',
     title: T('Case file of FC-0147, Unit 3B', 'ملف القضية FC-0147، الوحدة 3B'),
-    summary: T('The investigation file of the apartment fire in Unit 3B: 16 documents, 7 exhibits, 21 custody transfers, 16 knowledge sources and the decisions recorded so far. A few issues are planted for the checks to flag. All details are invented for training.',
-      'ملف التحقيق في حريق الشقة بالوحدة 3B: 16 مستنداً و7 أحراز و21 عملية نقل حيازة و16 مصدراً معرفياً والقرارات المسجّلة حتى الآن. وقد زُرعت فيه عمداً بعض الملاحظات لتنبّه إليها الفحوص. جميع التفاصيل مُعدّة لأغراض التدريب.'),
+    summary: T('The investigation file of the apartment fire in Unit 3B: 16 documents, 7 exhibits, 21 custody transfers, 16 knowledge sources, the decisions recorded so far and the transcript of the occupant’s interview. A few issues are planted for the checks to flag. All details are invented for this showcase.',
+      'ملف التحقيق في حريق الشقة بالوحدة 3B: 16 مستنداً و7 أحراز و21 عملية نقل حيازة و16 مصدراً معرفياً والقرارات المسجّلة حتى الآن ومحضر مقابلة الساكن. وقد زُرعت فيه عمداً بعض الملاحظات لتنبّه إليها الفحوص. جميع التفاصيل مُختلَقة لأغراض هذا العرض.'),
     incidentDate: '2026-11-14', today: '2026-12-06', firstAlarm: '02:04:10', firstDetector: 'D1',
 
     /* ------------------------------------------------------------ people, places and systems (pseudonymous) */
@@ -258,7 +261,7 @@
       dueDays: 60,
       sources: [
         { id: 'KS-01', ref: 'nfpa-921', review: '2027-06-30', status: 'approved', owner: T('Fire Investigation Unit library', 'مكتبة وحدة التحقيق في الحرائق') },
-        { id: 'KS-02', ref: 'nfpa-1033', review: '2027-06-30', status: 'approved', owner: T('Training and accreditation office', 'مكتب التدريب والاعتماد') },
+        { id: 'KS-02', ref: 'nfpa-1033', review: '2027-06-30', status: 'approved', owner: T('Professional standards and accreditation office', 'مكتب المعايير المهنية والاعتماد') },
         { id: 'KS-03', ref: 'iso-27037', review: '2027-03-31', status: 'approved', owner: T('Digital forensics laboratory', 'مختبر الأدلة الرقمية') },
         { id: 'KS-04', ref: 'iso-17025', review: '2027-09-30', status: 'approved', owner: T('Laboratory quality manager', 'مدير الجودة في المختبر') },
         { id: 'KS-05', ref: 'astm-e1618', review: '2027-02-28', status: 'approved', owner: T('Forensic laboratory', 'المختبر الجنائي') },
@@ -269,7 +272,7 @@
         { id: 'KS-10', illustrative: true, code: 'ILL-SOP-04', version: 'v1.4', review: '2026-10-31', status: 'expired', title: T('Digital evidence acquisition', 'استخراج الأدلة الرقمية'), owner: T('Digital forensics laboratory', 'مختبر الأدلة الرقمية') },
         { id: 'KS-11', illustrative: true, code: 'ILL-SOP-05', version: 'v3.0', review: '2027-02-28', status: 'draft', title: T('Investigation report structure', 'هيكل تقرير التحقيق'), owner: T('Investigation Standards Office', 'مكتب معايير التحقيق') },
         { id: 'KS-12', illustrative: true, code: 'ILL-GN-01', version: 'v0.9', review: '2027-01-31', status: 'under-review', title: T('Assistive tools in investigations: guidance note', 'الأدوات المساعدة في التحقيقات: مذكرة إرشادية'), owner: T('Investigation Governance Board', 'مجلس حوكمة التحقيقات') },
-        { id: 'KS-13', illustrative: true, code: 'ILL-TB-01', version: 'v1.1', review: '2027-06-30', status: 'approved', title: T('Lithium-ion battery fires: technical bulletin', 'حرائق بطاريات الليثيوم أيون: نشرة فنية'), owner: T('Fire Investigation training cell', 'خلية التدريب في التحقيق في الحرائق') },
+        { id: 'KS-13', illustrative: true, code: 'ILL-TB-01', version: 'v1.1', review: '2027-06-30', status: 'approved', title: T('Lithium-ion battery fires: technical bulletin', 'حرائق بطاريات الليثيوم أيون: نشرة فنية'), owner: T('Fire Investigation technical cell', 'الخلية الفنية للتحقيق في الحرائق') },
         { id: 'KS-14', illustrative: true, code: 'ILL-FM-01', version: 'v5', review: '2027-03-31', status: 'approved', title: T('Laboratory submission form', 'نموذج الإرسال إلى المختبر'), owner: T('Forensic laboratory', 'المختبر الجنائي') },
         { id: 'KS-15', illustrative: true, code: 'ILL-TPL-01', version: 'v1.2', review: '2027-08-31', status: 'approved', title: T('Investigation report template', 'قالب تقرير التحقيق'), owner: T('Investigation Standards Office', 'مكتب معايير التحقيق') },
         { id: 'KS-16', illustrative: true, code: 'ILL-TPL-02', version: 'v1.0', review: '2027-08-31', status: 'approved', title: T('Request letter template', 'قالب خطاب الطلب'), owner: T('Investigation Standards Office', 'مكتب معايير التحقيق') }
@@ -330,6 +333,95 @@
       classes: {
         accidental: T('Accidental', 'عرضي'), natural: T('Natural', 'طبيعي'),
         incendiary: T('Incendiary', 'متعمَّد'), undetermined: T('Undetermined', 'غير محدد')
+      }
+    },
+
+    /* ------------------------------------------------------------ use case 06: the occupant's interview behind DOC-04
+       (same interviewer, date and words as the statement) and a scripted summary draft of it. No text is
+       generated: the draft is written for this showcase. Each sentence cites the lines it rests on (`cites`).
+       `support` is what the scripted support check indicates, for the investigator to verify:
+         supported    `keys` are details of the sentence found in its cited lines
+         overstated   as supported, but `hedge` words of the cited lines are missing from the sentence
+         unsupported  `claim` words appear in no line of the transcript, cited or not
+       `alt` is the scripted wording used when the investigator chooses to edit. The Arabic side of each
+       sentence (text.ar, alt.ar) is also the simulated machine translation draft for the bilingual file;
+       `translation` holds its status and what a qualified translator checks before it is used. */
+    interview: {
+      doc: 'DOC-04', person: 'P-01', interviewer: 'I-02', reviewer: 'I-02', date: '2026-11-14', start: '03:20', end: '03:41',
+      place: T('Residential tower, Unit 3B', 'البرج السكني، الوحدة 3B'),
+      lines: [
+        { n: 1, by: 'I-02', text: T('Investigator I-02 interviewing Person P-01, the occupant of Unit 3B, at the residential tower on 14 November 2026. The interview starts at 03:20.', 'المحقق I-02 يجري مقابلة مع الشخص P-01، ساكن الوحدة 3B، في البرج السكني بتاريخ 14 نوفمبر 2026. تبدأ المقابلة عند الساعة 03:20.') },
+        { n: 2, by: 'I-02', text: T('Please tell me in your own words what happened tonight.', 'من فضلك، صِف لي بكلماتك ما حدث الليلة.') },
+        { n: 3, by: 'P-01', text: T('I was asleep in my bedroom. I woke to the alarm at about 01:55 and left straight away.', 'كنت نائماً في غرفتي. استيقظت على صوت الإنذار نحو الساعة 01:55 وغادرت فوراً.') },
+        { n: 4, by: 'I-02', text: T('How do you know it was 01:55?', 'كيف عرفت أن الساعة كانت 01:55؟') },
+        { n: 5, by: 'P-01', text: T('I think I looked at my phone. I am not completely sure; I was half asleep.', 'أظن أنني نظرت إلى هاتفي، لكنني لست متأكداً تماماً، فقد كنت بين النوم واليقظة.') },
+        { n: 6, by: 'I-02', text: T('Was your bedroom door open or closed?', 'هل كان باب غرفتك مفتوحاً أم مغلقاً؟') },
+        { n: 7, by: 'P-01', text: T('Open. I always sleep with it open.', 'مفتوحاً. أنام دائماً والباب مفتوح.') },
+        { n: 8, by: 'I-02', text: T('What did you see when you left the bedroom?', 'ماذا رأيت عندما خرجت من الغرفة؟') },
+        { n: 9, by: 'P-01', text: T('Smoke in the corridor, and an orange light from the living room, near the sofa. I did not go in there.', 'دخاناً في الممر، وضوءاً برتقالياً قادماً من غرفة المعيشة قرب الأريكة. ولم أدخلها.') },
+        { n: 10, by: 'I-02', text: T('How did you get out?', 'كيف خرجت؟') },
+        { n: 11, by: 'P-01', text: T('Along the corridor, through the entrance hall and out of the front door.', 'عبر الممر، ثم المدخل، وخرجت من الباب الرئيسي.') },
+        { n: 12, by: 'I-02', text: T('Did you notice anything in the entrance hall?', 'هل لاحظت شيئاً في المدخل؟') },
+        { n: 13, by: 'P-01', text: T('The scooter was on charge by the door, as it is every night. I saw no smoke there and nothing wrong with it.', 'كان السكوتر موصولاً بالشاحن قرب الباب كعادته كل ليلة. لم أرَ دخاناً هناك، ولم ألاحظ فيه أي خلل.') },
+        { n: 14, by: 'I-02', text: T('What was plugged in behind the sofa?', 'ما الذي كان موصولاً بالكهرباء خلف الأريكة؟') },
+        { n: 15, by: 'P-01', text: T('The extension lead. The television and a lamp run from it.', 'الوصلة الكهربائية، ويعمل منها التلفاز ومصباح.') },
+        { n: 16, by: 'I-02', text: T('Does anyone in the household smoke?', 'هل يدخّن أحد من أهل البيت؟') },
+        { n: 17, by: 'P-01', text: T('No. Nobody smokes.', 'لا، لا أحد يدخّن.') },
+        { n: 18, by: 'I-02', text: T('Was the balcony door open when you went to bed?', 'هل كان باب الشرفة مفتوحاً عندما ذهبت إلى النوم؟') },
+        { n: 19, by: 'P-01', text: T('I don’t remember. Sometimes I leave it open for air.', 'لا أتذكر. أحياناً أتركه مفتوحاً للتهوية.') },
+        { n: 20, by: 'I-02', text: T('Thank you. The interview ends at 03:41.', 'شكراً لك. تنتهي المقابلة عند الساعة 03:41.') }
+      ],
+      summary: [
+        { id: 'S1', cites: [1, 20], support: 'supported',
+          keys: { en: ['I-02', 'P-01', 'Unit 3B', '14 November 2026', '03:20', '03:41'], ar: ['I-02', 'P-01', '3B', '14 نوفمبر 2026', '03:20', '03:41'] },
+          text: T('Investigator I-02 interviewed Person P-01, the occupant of Unit 3B, on 14 November 2026, from 03:20 to 03:41.', 'أجرى المحقق I-02 مقابلة مع الشخص P-01، ساكن الوحدة 3B، في 14 نوفمبر 2026، من الساعة 03:20 إلى 03:41.'),
+          alt: T('Interview of Person P-01, the occupant of Unit 3B, by Investigator I-02 at the residential tower on 14 November 2026, 03:20 to 03:41.', 'مقابلة الشخص P-01، ساكن الوحدة 3B، أجراها المحقق I-02 في البرج السكني بتاريخ 14 نوفمبر 2026، من 03:20 إلى 03:41.') },
+        { id: 'S2', cites: [3, 7], support: 'supported',
+          keys: { en: ['asleep', 'bedroom', 'open'], ar: ['نائماً', 'غرفت', 'مفتوح'] },
+          text: T('The occupant, Person P-01, was asleep in the bedroom, with the bedroom door open.', 'كان الساكن، الشخص P-01، نائماً في غرفته وبابها مفتوح.'),
+          alt: T('In the occupant’s account, Person P-01 was asleep in the bedroom, and its door was open, as it always is at night.', 'بحسب إفادة الساكن، كان الشخص P-01 نائماً في غرفته، وبابها مفتوح كعادته كل ليلة.') },
+        { id: 'S3', cites: [3, 5], support: 'overstated',
+          keys: { en: ['alarm', '01:55', 'left'], ar: ['الإنذار', '01:55', 'غادر'] },
+          hedge: { en: ['about', 'not completely sure'], ar: ['نحو', 'متأكد'] },
+          text: T('The occupant was woken by the alarm at 01:55 and left the unit immediately.', 'استيقظ الساكن على صوت الإنذار عند الساعة 01:55 وغادر الوحدة على الفور.'),
+          alt: T('The occupant put the time of waking to the alarm at about 01:55, while not completely sure of it, and left straight away.', 'قدّر الساكن وقت استيقاظه على صوت الإنذار بنحو الساعة 01:55 دون أن يكون متأكداً منه تماماً، وذكر أنه غادر فوراً.'),
+          flag: T('Line 03 gives the time as about 01:55, and in line 05 the occupant is not completely sure of it. The draft states the time as exact. For context, the alarm panel logged the first activation at 02:04:10.', 'يذكر السطر 03 الوقت تقريبياً «نحو الساعة 01:55»، ويقول الساكن في السطر 05 إنه ليس متأكداً منه تماماً، بينما تورده المسودة وقتاً دقيقاً. وللاطلاع، سجّلت لوحة الإنذار أول تفعيل عند 02:04:10.') },
+        { id: 'S4', cites: [9], support: 'supported',
+          keys: { en: ['smoke', 'corridor', 'orange light', 'living room', 'sofa'], ar: ['دخان', 'الممر', 'برتقالي', 'غرفة المعيشة', 'الأريكة'] },
+          text: T('On leaving the bedroom, the occupant saw smoke in the corridor and an orange light from the living room, near the sofa, and did not go into the living room.', 'عند خروجه من الغرفة رأى الساكن دخاناً في الممر وضوءاً برتقالياً من غرفة المعيشة قرب الأريكة، ولم يدخلها.'),
+          alt: T('The occupant described smoke in the corridor and an orange light from the living room, near the sofa, and did not go in there.', 'وصف الساكن دخاناً في الممر وضوءاً برتقالياً قادماً من غرفة المعيشة قرب الأريكة، وذكر أنه لم يدخلها.') },
+        { id: 'S5', cites: [11], support: 'supported',
+          keys: { en: ['corridor', 'entrance hall', 'front door'], ar: ['الممر', 'المدخل', 'الباب الرئيسي'] },
+          text: T('The occupant left along the corridor, through the entrance hall and out of the front door.', 'غادر الساكن عبر الممر ثم المدخل، وخرج من الباب الرئيسي.'),
+          alt: T('In the occupant’s account, the way out was along the corridor, through the entrance hall and out of the front door.', 'بحسب إفادة الساكن، خرج عبر الممر ثم المدخل، ومنه إلى الباب الرئيسي.') },
+        { id: 'S6', cites: [13], support: 'supported',
+          keys: { en: ['scooter', 'on charge', 'smoke', 'nothing wrong'], ar: ['السكوتر', 'بالشاحن', 'دخان', 'خلل'] },
+          text: T('The e-scooter was on charge by the door, as it is every night, and the occupant saw no smoke there and nothing wrong with it.', 'كان السكوتر موصولاً بالشاحن قرب الباب كل ليلة، ولم يرَ الساكن هناك دخاناً ولا أي خلل فيه.'),
+          alt: T('The occupant said: “The scooter was on charge by the door, as it is every night. I saw no smoke there and nothing wrong with it.”', 'قال الساكن: «كان السكوتر موصولاً بالشاحن قرب الباب كعادته كل ليلة. لم أرَ دخاناً هناك، ولم ألاحظ فيه أي خلل.»') },
+        { id: 'S7', cites: [14, 15], support: 'unsupported',
+          keys: { en: ['extension lead', 'behind the sofa', 'television', 'lamp'], ar: ['الوصلة الكهربائية', 'خلف الأريكة', 'التلفاز', 'مصباح'] },
+          claim: { en: ['sparking', 'days before'], ar: ['شرر', 'الأيام'] },
+          text: T('The extension lead behind the sofa, which supplied the television and a lamp, had been sparking in the days before the fire.', 'كانت الوصلة الكهربائية خلف الأريكة، التي يعمل منها التلفاز ومصباح، تُصدر شرراً في الأيام التي سبقت الحريق.'),
+          alt: T('An extension lead behind the sofa supplied the television and a lamp.', 'كان التلفاز ومصباح يعملان من الوصلة الكهربائية خلف الأريكة.'),
+          flag: T('Line 15 names the extension lead and what runs from it, but no line in the transcript mentions sparking or the days before the fire. The detail would bear on hypothesis H1, yet the interview gives no source for it.', 'يذكر السطر 15 الوصلة الكهربائية وما يعمل منها، لكن لا يرد في أي سطر من المحضر ذكرٌ لشرر أو للأيام التي سبقت الحريق. ولهذا التفصيل صلة بالفرضية H1، ومع ذلك لا تقدّم المقابلة أي مصدر له.') },
+        { id: 'S8', cites: [16, 17], support: 'supported',
+          keys: { en: ['household', 'smoke'], ar: ['أهل البيت', 'يدخّن'] },
+          text: T('Nobody in the household smokes.', 'لا أحد من أهل البيت يدخّن.'),
+          alt: T('Asked whether anyone in the household smokes, the occupant answered: “No. Nobody smokes.”', 'عند سؤاله عمّا إذا كان أحد من أهل البيت يدخّن، أجاب الساكن: «لا، لا أحد يدخّن.»') },
+        { id: 'S9', cites: [18, 19], support: 'supported',
+          keys: { en: ['balcony door', 'remember', 'open for air'], ar: ['باب الشرفة', 'تذكر', 'للتهوية'] },
+          text: T('The occupant does not remember whether the balcony door was open at bedtime, and sometimes leaves it open for air.', 'لا يتذكر الساكن إن كان باب الشرفة مفتوحاً عند ذهابه إلى النوم، وأحياناً يتركه مفتوحاً للتهوية.'),
+          alt: T('The occupant could not say whether the balcony door was open at bedtime; it is sometimes left open for air.', 'لم يستطع الساكن الجزم بما إذا كان باب الشرفة مفتوحاً عند ذهابه إلى النوم، إذ يتركه مفتوحاً للتهوية أحياناً.') }
+      ],
+      /* the simulated Arabic translation draft (text.ar and alt.ar of the sentences kept): a draft until a
+         qualified translator has reviewed it; the investigator's signature covers the summary of record */
+      translation: {
+        from: 'en', to: 'ar', status: 'draft',
+        checks: [
+          T('Times, codes and names exactly as in the English', 'الأوقات والرموز والأسماء كما وردت في النص الإنجليزي تماماً'),
+          T('Hedges and attributions kept, such as “about”, “not completely sure” and “the occupant said”', 'الإبقاء على عبارات التحفّظ والإسناد، مثل «نحو» و«ليس متأكداً تماماً» و«ذكر الساكن»'),
+          T('Terms consistent with the rest of the file, such as extension lead and e-scooter', 'توحيد المصطلحات مع بقية الملف، مثل الوصلة الكهربائية والسكوتر الكهربائي')
+        ]
       }
     }
   };

@@ -2,7 +2,7 @@
 /* =====================================================================
    FIRE & ARSON INTELLIGENCE NAVIGATOR: DEMONSTRATIONS FOR DOMAIN 05, INSURANCE & FINANCIAL FRAUD
 
-   Four live demonstrations, one per use case, on the synthetic training case CL-7730
+   Four live demonstrations, one per use case, on the synthetic case CL-7730
    (cases/cl-7730.js), built on the shared kit (demos/kit.js). Styles: demos/insurance-fraud.css.
      triage      suspicious claims: a queue of ten fire claims with explainable flags (why each was
                  raised and from which data); the claims handler decides per claim to proceed,

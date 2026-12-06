@@ -8,7 +8,7 @@
      - who does what: what AI may do, and what always remains with the investigator
      - the decision-gate pattern, run by the shared workflow engine (flow.js); it starts
        playing the first time it comes into view
-     - the content labels, so a trainee always knows what they are looking at
+     - the content labels, so a visitor always knows what they are looking at
 
    Content: data/oversight.js (principles, split, workflow, label meanings),
    data/domains.js (the labels and the player strings).

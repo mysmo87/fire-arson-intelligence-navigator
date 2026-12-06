@@ -6,6 +6,7 @@ const path = require('path');
 const { loadConfig } = require('./config');
 const { createLogger } = require('./log');
 const { createApp } = require('./app');
+const pulseEngine = require('./pulse');
 const { version } = require('../package.json');
 
 let config;
@@ -17,7 +18,22 @@ try {
 }
 const logger = createLogger(config.logLevel);
 const publicDir = path.join(__dirname, '..', 'public');
-const server = http.createServer(createApp({ config, logger, publicDir, version }));
+/* Industry Pulse: refreshed from the publishers' feeds every PULSE_REFRESH_MINUTES, starting from the
+   snapshot shipped in public/data/pulse-feed.json; a failed source keeps its last verified items */
+const pulse = (() => {
+  let snap = null; let running = false;
+  const run = async () => {
+    if (running) return; running = true;
+    try {
+      const previous = snap || (await pulseEngine.loadPrevious(path.join(publicDir, 'data', 'pulse-feed.json')));
+      snap = await pulseEngine.refresh({ previous });
+      logger.info('pulse_refreshed', { status: snap.status, items: snap.items.length, ok: snap.sources.filter(s => s.status === 'ok').length });
+    } catch (err) { logger.warn('pulse_refresh_failed', { detail: String(err && err.message).slice(0, 200) }); } finally { running = false; }
+  };
+  if (config.pulseRefreshMinutes > 0) { setTimeout(run, 5000).unref(); setInterval(run, config.pulseRefreshMinutes * 60000).unref(); }
+  return { snapshot: () => snap };
+})();
+const server = http.createServer(createApp({ config, logger, publicDir, version, pulse }));
 server.requestTimeout = 30000;
 server.headersTimeout = 20000;
 server.keepAliveTimeout = 65000;

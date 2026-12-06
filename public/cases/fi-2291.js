@@ -2,12 +2,12 @@
 /* =====================================================================
    FIRE & ARSON INTELLIGENCE NAVIGATOR: SYNTHETIC CASE FI-2291, WAREHOUSE FIRE, INDUSTRIAL ROAD
    Used by domain 01, Firefighting & Emergency Response (content/emergency-response.js and
-   demos/emergency-response.js). The incident is in Sector F of the training district
+   demos/emergency-response.js). The incident is in Sector F of the synthetic district
    (cases/district.js).
 
    Entirely synthetic: no real premises, person, record or service. Times are minutes after
    the first appliance arrived (23:49), unless stated. The site plan is a 600 × 380 box at
-   1 unit = 1 m and is not mirrored in Arabic.
+   1 unit = 1 m and is not mirrored in Arabic. `lot` is the fenced yard around the buildings.
    ===================================================================== */
 (function (root, factory) {
   const K = factory();
@@ -19,8 +19,8 @@
   return {
     schema: 'fain.case/1', id: 'fi-2291', ref: 'FI-2291', synthetic: true, domains: ['emergency-response'],
     title: T('Warehouse fire, Industrial Road', 'حريق مستودع، الطريق الصناعي'),
-    summary: T('Night-time fire in a single-storey warehouse storing furniture and packaging, in Sector F of the training district. Call at 23:42, first appliance in attendance at 23:49, two night-shift workers accounted for. All details are invented for training.',
-      'حريق ليلي في مستودع من طابق واحد لتخزين الأثاث ومواد التغليف، في القطاع F من منطقة التدريب. ورد البلاغ عند 23:42، ووصلت أول آلية عند 23:49، وتأكدت سلامة عاملَي الوردية الليلية. جميع التفاصيل مُعدّة لأغراض التدريب.'),
+    summary: T('Night-time fire in a single-storey warehouse storing furniture and packaging, in Sector F of the synthetic district. Call at 23:42, first appliance in attendance at 23:49, two night-shift workers accounted for. All details are invented for illustration.',
+      'حريق ليلي في مستودع من طابق واحد لتخزين الأثاث ومواد التغليف، في القطاع F من المنطقة الافتراضية. ورد البلاغ عند 23:42، ووصلت أول آلية عند 23:49، وتأكدت سلامة عاملَي الوردية الليلية. جميع التفاصيل مُعدّة لأغراض التوضيح.'),
     location: { x: 884, y: 552, sector: 'F' },
     clock: { call: '23:42', arrival: '23:49' },
 
@@ -33,6 +33,7 @@
         { id: 'office', role: 'other', x: 112, y: 120, w: 76, h: 48, name: T('Office block', 'مبنى المكاتب'), use: T('Offices, unoccupied at night', 'مكاتب، غير مشغولة ليلاً') },
         { id: 'pallets', role: 'exposure', label: 'above', x: 486, y: 236, w: 92, h: 66, name: T('Pallet yard', 'ساحة المنصّات الخشبية'), use: T('Timber pallets stacked in the open', 'منصّات خشبية مكدّسة في العراء') }
       ],
+      lot: { x: 84, y: 64, w: 506, h: 276 },
       road: { y: 356, name: T('Industrial Road', 'الطريق الصناعي') },
       gate: { x: 300, y: 336 },
       hydrants: [{ id: 'H1', x: 150, y: 348 }, { id: 'H2', x: 292, y: 348 }, { id: 'H3', x: 432, y: 348 }, { id: 'H4', x: 526, y: 150 }, { id: 'H5', x: 96, y: 86 }],
@@ -158,6 +159,84 @@
           title: T('Gas monitor at Side C offline', 'جهاز رصد الغاز عند الجانب C متوقف'),
           text: T('No readings for the last minutes. The absence of an alarm does not mean the readings are safe.', 'لا قراءات خلال الدقائق الأخيرة. وغياب الإنذار لا يعني أن القراءات آمنة.'),
           options: [{ id: 'replace', text: T('Send a replacement monitor', 'إرسال جهاز بديل') }, { id: 'manual', text: T('Take manual readings', 'أخذ قراءات يدوية') }] }
+      ]
+    },
+
+    /* ------------------------------------------------------------ drone and robotic reconnaissance (minutes after arrival)
+       The drone and robot team travels with the command unit (`team`, in attendance at +14).
+       `window` is the stretch of the incident the showcase covers. The flight track is
+       [t, x, y, altitude in m] on the site plan; the sectors partition the lot, and the roof of
+       Warehouse 14 is a sector of its own where no crews are committed. Readings are apparent
+       surface temperatures from the thermal camera, in °C. Each hotspot lies in its sector and in
+       view of the drone (within `camRange` m) at the time it is indicated. Flight log times are on
+       the incident clock and agree with `t`. The robot's speed is in metres per minute. */
+    recon: {
+      team: 'C1', window: [14, 34],
+      flight: { id: 'FL-2291-01', start: 16, end: 28.5, camRange: 95, battery: [98, 41], files: 48 },
+      track: [[16, 270, 322, 0], [16.8, 290, 280, 40], [17.6, 330, 262, 50], [18.6, 410, 222, 50], [19.2, 520, 272, 50], [19.7, 510, 112, 50], [20.2, 360, 92, 50],
+        [21, 330, 92, 55], [21.8, 336, 100, 60], [22.3, 250, 120, 60], [22.8, 160, 104, 55], [23.6, 150, 214, 50], [24.6, 140, 300, 50], [25.6, 230, 296, 50],
+        [26.6, 300, 268, 50], [27.6, 284, 300, 30], [28.5, 270, 322, 0]],
+      sectors: [
+        { id: 'A', x: 220, y: 215, w: 150, h: 125, name: T('Sector A, front yard on Industrial Road', 'القطاع A، الساحة الأمامية على الطريق الصناعي') },
+        { id: 'B', x: 84, y: 64, w: 136, h: 276, name: T('Sector B, west: office block and cylinder store', 'القطاع B، الجهة الغربية: مبنى المكاتب ومخزن الأسطوانات') },
+        { id: 'C', x: 220, y: 64, w: 370, h: 56, name: T('Sector C, rear yard to the north', 'القطاع C، الساحة الخلفية شمالاً') },
+        { id: 'D', x: 370, y: 120, w: 220, h: 220, name: T('Sector D, east: Warehouse 15 and the pallet yard', 'القطاع D، الجهة الشرقية: المستودع 15 وساحة المنصّات') },
+        { id: 'R', x: 220, y: 120, w: 150, h: 95, crews: false, name: T('Roof of Warehouse 14', 'سطح المستودع 14') }
+      ],
+      /* indications from the imagery, in order of appearance; `conf` is the confidence wording shown with each */
+      hotspots: [
+        { id: 'door', at: 17.6, x: 332, y: 217, sector: 'A', kind: 'fire', reading: 280, conf: 'high',
+          title: T('Fire venting at the Side A loading door', 'لهب يخرج من باب الشحن في الجانب A'),
+          text: T('Heat and flame at the main loading door, consistent with the fire having reached the front of the building.', 'حرارة ولهب عند باب الشحن الرئيسي، بما يتسق مع وصول الحريق إلى واجهة المبنى.'),
+          basis: T('Thermal and visible imagery agree', 'الصور الحرارية والمرئية متوافقة'),
+          verify: T('the crew at the front of the building', 'الطاقم الموجود عند واجهة المبنى') },
+        { id: 'w15wall', at: 18.6, x: 380, y: 168, sector: 'D', kind: 'exposure', reading: 95, conf: 'moderate',
+          title: T('Warehouse 15 west wall warming', 'ارتفاع حرارة الجدار الغربي للمستودع 15'),
+          text: T('The wall facing the fire across the 6 m gap reads warmer than the rest of Warehouse 15, where lithium-ion batteries are on charge.', 'يظهر الجدار المقابل للحريق، عبر فاصل عرضه 6 م، أدفأ من بقية المستودع 15، حيث تُشحن بطاريات ليثيوم أيون.'),
+          basis: T('Thermal imagery of the wall surface, not of the inside', 'صور حرارية لسطح الجدار لا لداخل المبنى'),
+          verify: T('a radiant heat reading on Side D', 'قياس الحرارة الإشعاعية عند الجانب D') },
+        { id: 'roof', at: 20.2, x: 334, y: 150, sector: 'R', kind: 'fire', reading: 360, conf: 'moderate', compare: 'roof',
+          title: T('Hottest area of the roof, over the east bay', 'أشد مناطق السطح حرارة، فوق الجناح الشرقي'),
+          text: T('The hottest part of the roof imaged so far, close to the roof sensor at the same moment. Smoke can lower the apparent figure.', 'أعلى حرارة صُوّرت على السطح حتى الآن، وهي قريبة من قراءة حساس السطح في اللحظة نفسها. وقد يخفّض الدخان القيمة الظاهرة.'),
+          basis: T('Thermal imagery, compared with the roof temperature sensor', 'الصور الحرارية مقارنةً بحساس حرارة السطح'),
+          verify: T('the aerial ladder crew’s view of the roof', 'ما يراه طاقم السلّم الهوائي من السطح') },
+        { id: 'office', at: 22.8, x: 150, y: 142, sector: 'B', kind: 'uncertain', reading: 70, conf: 'low',
+          title: T('Possible hotspot on the office block roof', 'بقعة حرارية محتملة على سطح مبنى المكاتب'),
+          text: T('A warm patch away from the fire. It may be heat reflected from glazing rather than fire spread.', 'بقعة دافئة بعيدة عن الحريق، وقد تكون حرارة منعكسة عن الزجاج لا امتداداً للحريق.'),
+          basis: T('Thermal imagery at a low angle', 'صور حرارية بزاوية منخفضة'),
+          verify: T('a thermal camera check inside the office block', 'فحص بالكاميرا الحرارية داخل مبنى المكاتب') },
+        { id: 'cage', at: 23.6, x: 205, y: 229, sector: 'B', kind: 'hazard', hazard: 'lpg', reading: 48, conf: 'moderate',
+          title: T('Cylinder store warming', 'ارتفاع حرارة مخزن الأسطوانات'),
+          text: T('The cage surface is warming as the fire front nears. From above, the cage roof hides the cylinders themselves.', 'يزداد سطح القفص دفئاً مع اقتراب جبهة الحريق، بينما يحجب سقف القفص الأسطوانات نفسها عن الرؤية من الأعلى.'),
+          basis: T('Thermal imagery of the cage surface only', 'صور حرارية لسطح القفص فقط'),
+          verify: T('a close look at the cylinders, by the ground robot or a protected crew', 'معاينة الأسطوانات عن قرب، بالروبوت الأرضي أو بطاقم محمي') }
+      ],
+      /* a possible structural concern from comparing the roof between two passes (`passes` are track times) */
+      concern: { id: 'roofline', at: 21.8, passes: [20.2, 21.8], sector: 'R', affects: 'D', conf: 'moderate', area: { x: 318, y: 124, w: 50, h: 88 },
+        title: T('Possible structural concern over the east bay roof', 'احتمال خلل إنشائي في سطح الجناح الشرقي'),
+        text: T('On the second pass the roof line over the east bay appears lower, with heat concentrated along the steel beams. The roof may be deflecting. Crews on Side D would be within reach if the roof or the wall failed.', 'في المرور الثاني يبدو خط السطح فوق الجناح الشرقي أكثر انخفاضاً، مع تركّز الحرارة على امتداد العوارض الفولاذية، ما قد يعني أن السطح بدأ ينحني. وستكون الطواقم عند الجانب D في نطاق الخطر إذا انهار السطح أو الجدار.'),
+        basis: T('Roof profile compared between two passes, with the thermal pattern', 'مقارنة خط السطح بين مرورين، مع النمط الحراري'),
+        verify: T('a ground observer watching the roof line from Side A, outside the collapse zone', 'مراقب أرضي يتابع خط السطح من الجانب A، خارج نطاق الانهيار') },
+      /* the ground robot: a route from the command unit to a stand-off point by the cylinder store, and what it reads there */
+      robot: { id: 'GR-1', target: 'lpg', speed: 40, route: [[210, 332], [196, 316], [172, 290], [170, 258], [194, 238]],
+        readings: { count: 38, recorded: 40, lel: 0, front: 41, rear: 64 },
+        indication: { conf: 'moderate',
+          title: T('Rear row of cylinders warmer than the front', 'الصف الخلفي من الأسطوانات أدفأ من الأمامي'),
+          text: T('The rear row, nearest the fire, reads warmer. Cooling the rear of the cage is an option for the commander to weigh.', 'يظهر الصف الخلفي، الأقرب إلى الحريق، أكثر دفئاً. وتبريد الجهة الخلفية من القفص خيار متروك لتقدير القائد.'),
+          basis: T('The robot’s thermal camera at close range', 'الكاميرا الحرارية للروبوت من مسافة قريبة') } },
+      /* the flight log, on the incident clock; kept with the imagery as its provenance */
+      log: [
+        { t: 14.5, at: '00:03:30', kind: 'checks', text: T('Pre-flight checks at the command unit. Wind 18 km/h from the north-west, within flight limits', 'فحوص ما قبل الطيران عند وحدة القيادة. الرياح شمالية غربية بسرعة 18 كم/س، ضمن حدود الطيران') },
+        { t: 15.5, at: '00:04:30', kind: 'notice', text: T('Flight logged with the incident commander; airspace notice sent under the service’s standing permission', 'تسجيل الرحلة لدى قائد الحادث، وإرسال إشعار المجال الجوي بموجب التصريح الدائم للجهة') },
+        { t: 16, at: '00:05:00', kind: 'takeoff', text: T('Take-off beside the command unit; thermal and visible recording started', 'الإقلاع بجوار وحدة القيادة وبدء التسجيل الحراري والمرئي') },
+        { t: 17.6, at: '00:06:36', alt: 50, text: T('Sector A imaged at 50 m', 'تصوير القطاع A من ارتفاع 50 م') },
+        { t: 19.2, at: '00:08:12', text: T('Sector D imaged: Warehouse 15 and the pallet yard', 'تصوير القطاع D: المستودع 15 وساحة المنصّات') },
+        { t: 20.2, at: '00:09:12', text: T('Sector C and the roof imaged from the north', 'تصوير القطاع C والسطح من جهة الشمال') },
+        { t: 21.8, at: '00:10:48', alt: 60, text: T('Second pass over the east bay roof at 60 m', 'مرور ثانٍ فوق سطح الجناح الشرقي على ارتفاع 60 م') },
+        { t: 23.6, at: '00:12:36', text: T('Sector B imaged: office block and cylinder store', 'تصوير القطاع B: مبنى المكاتب ومخزن الأسطوانات') },
+        { t: 26.6, at: '00:15:36', text: T('Second pass over Sector A', 'مرور ثانٍ فوق القطاع A') },
+        { t: 28.5, at: '00:17:30', kind: 'landing', battery: 41, text: T('Landed beside the command unit; recording stopped, battery at 41%', 'الهبوط بجوار وحدة القيادة وإيقاف التسجيل، والبطارية عند 41%') },
+        { t: 29, at: '00:18:00', kind: 'seal', text: T('Original files and flight log sealed together; hash values recorded, no file edited', 'ختم الملفات الأصلية مع سجل الطيران معاً، وتسجيل البصمات الرقمية دون تعديل أي ملف') }
       ]
     }
   };
