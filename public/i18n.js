@@ -89,7 +89,7 @@
     "never": "لم يتم بعد",
     "Last successful refresh {time}": "آخر تحديث ناجح: {time}",
     "every {h} hours on the public site, every {m} minutes self-hosted": "كل {h} ساعات على الموقع العام، وكل {m} دقيقة في الاستضافة الذاتية",
-    "some sources show their last verified items": "بعض المصادر تعرض آخر عناصرها التي جرى التحقق منها",
+    "some sources could not be read this time (see Sources)": "تعذّرت قراءة بعض المصادر هذه المرة (راجع قائمة المصادر)",
     "the latest refresh failed; the last verified items are shown": "تعذّر التحديث الأخير، وتُعرض آخر العناصر التي جرى التحقق منها",
     "All": "الكل",
     "Automatic": "آلي",

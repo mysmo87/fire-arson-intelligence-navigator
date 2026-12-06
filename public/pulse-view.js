@@ -68,7 +68,7 @@
     if (!feed.generatedAt) return { cls: 'wait', text: tr('Automatic feeds: the first scheduled refresh is pending. Curated items are shown.') };
     const last = feed.lastSuccessfulRefresh ? timeLabel(feed.lastSuccessfulRefresh) : tr('never');
     const base = tr('Last successful refresh {time}', { time: last }) + ' · ' + tr('every {h} hours on the public site, every {m} minutes self-hosted', { h: P.refresh.publicHours, m: P.refresh.serverMinutes });
-    if (feed.status === 'partial') return { cls: 'part', text: base + ' · ' + tr('some sources show their last verified items') };
+    if (feed.status === 'partial') return { cls: 'part', text: base + ' · ' + tr('some sources could not be read this time (see Sources)') };
     if (feed.status === 'cached') return { cls: 'part', text: base + ' · ' + tr('the latest refresh failed; the last verified items are shown') };
     return { cls: 'live', text: base };
   }
