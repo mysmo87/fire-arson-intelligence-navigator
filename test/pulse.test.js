@@ -176,3 +176,13 @@ test('the shipped snapshot is valid, and the public site refreshes every 6 hours
   assert.match(wf, /PULSE_PREVIOUS_URL: \$\{\{ steps\.pages\.outputs\.base_url \}\}\/data\/pulse-feed\.json/);
   assert.equal(P.refresh.publicHours, 6); assert.equal(P.refresh.serverMinutes, 30);
 });
+
+test('relevance rules found wanting on the runner: burnout, bare evidence, journal housekeeping', () => {
+  const topic = new RegExp(P.rules.topic, 'i'), exclude = new RegExp(P.rules.exclude, 'i');
+  assert.ok(!topic.test('Occupational burnout in pathology practice'), 'burnout is not a fire topic');
+  assert.ok(topic.test('Assessing burned area trends') && topic.test('Burning rates of pool fires'), 'forms of burn still count');
+  assert.ok(!topic.test('European Skills Observatory: evidence helps define trends and forecast'), 'evidence alone is not the sector');
+  for (const t of ['Commentary on: a study of fire debris', 'Correction to: flame spread on timber', 'Erratum: wildfire smoke model']) assert.ok(exclude.test(t), t);
+  for (const s of P.sources.filter(x => x.match)) assert.ok(!new RegExp(s.match, 'i').test('Occupational burnout'), `${s.id}: burnout`);
+  assert.equal(P.sources.find(s => s.id === 'fsri').access, 'curated', 'UL FSRI is curated: its terms forbid automated access');
+});

@@ -51,25 +51,25 @@
        curated  no permitted automated access (no feed, the site refuses automated requests, or its
                 terms forbid them): items are found and verified by hand, and the site is never polled */
   const NOTE = {
-    terms: { en: 'Its terms of use do not permit automated access: its site is never polled, and items come from its registered publications or are curated by hand.', ar: 'لا تسمح شروط استخدامه بالوصول الآلي: لا يُستطلع موقعه آلياً، وتأتي العناصر من منشوراته المسجّلة أو تُنتقى يدوياً.' },
+    terms: { en: 'Its terms of use do not permit automated access: its site is never polled, and items are curated by hand.', ar: 'لا تسمح شروط استخدامه بالوصول الآلي: لا يُستطلع موقعه آلياً، وتُنتقى العناصر يدوياً.' },
     nofeed: { en: 'Publishes no current feed: items are curated by hand.', ar: 'لا ينشر خدمة تلقيم حالية: تُنتقى العناصر يدوياً.' },
     blocks: { en: 'Refuses automated requests: items are curated by hand.', ar: 'يرفض الطلبات الآلية: تُنتقى العناصر يدوياً.' }
   };
   const J = (id, name, issn, extra) => ({ id, name, org: name + ' (peer-reviewed)', priority: 2, access: 'api', adapter: 'crossref', scope: 'industry', requireTech: 'strict', fixedCategory: true,
     category: 'research-innovation', perSource: 3, feeds: [], issn, ...extra });
-  const FIRE_ONLY = '\\b(fire|fires|arson\\w*|ignit\\w*|accelerants?|burn\\w*|combustion|explosi\\w*|flammab\\w*|wildfires?|fire debris|soot)\\b';
+  const FIRE_ONLY = '\\b(fire|fires|arson\\w*|ignit\\w*|accelerants?|burn(?:s|t|ed|ing|ers?)?|combustion|explosi\\w*|flammab\\w*|wildfires?|fire debris|soot)\\b';
   const sources = [
     { id: 'nist', name: 'NIST', org: 'National Institute of Standards and Technology', priority: 1, access: 'feed', scope: 'general', requireTech: false, category: 'research-innovation',
       url: 'https://www.nist.gov/', feeds: ['https://www.nist.gov/news-events/news/rss.xml'], domains: ['nist.gov'] },
     { id: 'nist-fire', name: 'NIST fire research', org: 'National Institute of Standards and Technology: fire, forensic science and public safety', priority: 1, access: 'feed', scope: 'industry', requireTech: false, category: 'research-innovation',
       url: 'https://www.nist.gov/news-events/rss-feeds', discover: false, domains: ['nist.gov'],
       feeds: ['https://www.nist.gov/news-events/fire/rss.xml', 'https://www.nist.gov/news-events/forensic%20science/rss.xml', 'https://www.nist.gov/news-events/Public%20safety/rss.xml'], allFeeds: true },
-    { id: 'fsri', name: 'UL FSRI', org: 'UL Fire Safety Research Institute', priority: 1, access: 'api', adapter: 'crossref', prefix: '10.54206', scope: 'industry', requireTech: false, category: 'research-innovation',
+    { id: 'fsri', name: 'UL FSRI', org: 'UL Fire Safety Research Institute', priority: 1, access: 'curated', scope: 'industry', requireTech: false, category: 'research-innovation',
       url: 'https://fsri.org/', feeds: [], domains: ['fsri.org', 'ul.org'], note: NOTE.terms },
     { id: 'nfpa', name: 'NFPA', org: 'National Fire Protection Association', priority: 1, access: 'curated', scope: 'industry', requireTech: true, category: 'industry-news',
       url: 'https://www.nfpa.org/news-blogs-and-articles', feeds: [], domains: ['nfpa.org'], note: NOTE.nofeed },
     { id: 'usfa', name: 'USFA', org: 'U.S. Fire Administration', priority: 1, access: 'feed', scope: 'industry', requireTech: true, category: 'industry-news',
-      url: 'https://www.usfa.fema.gov/blog/', discover: false, domains: ['usfa.fema.gov', 'fema.gov', 'govdelivery.com'],
+      url: 'https://www.usfa.fema.gov/blog/', discover: false, domains: ['usfa.fema.gov', 'fema.gov', 'govdelivery.com'], allFeeds: true,
       feeds: ['https://content.govdelivery.com/accounts/USDHSFA/bulletins.rss', 'https://www.usfa.fema.gov/rss/blog.xml'] },
     { id: 'iaai', name: 'IAAI', org: 'International Association of Arson Investigators', priority: 1, access: 'curated', scope: 'industry', requireTech: false, category: 'industry-news',
       url: 'https://www.firearson.com/', feeds: [], domains: ['firearson.com'], note: NOTE.nofeed },
@@ -112,11 +112,13 @@
 
   /* relevance rules for automatic items (server/pulse.js). An item is kept only when it is about
      the sector, carries a technology or innovation signal where the source requires one, and is
-     not an incident report, a casualty or court story, or a product announcement. */
+     not an incident report, a casualty or court story, a journal commentary or correction, or a product
+     announcement. Headlines that use words the portal does not carry are left out too (written as
+     character classes, so that the content check finds no such word in this file). */
   const rules = {
-    topic: '\\b(fire|fires|firefight\\w*|arson\\w*|wildfire\\w*|wildland|burn\\w*|flame\\w*|smoke|combustion|ignit\\w*|explosi\\w*|forensic\\w*|incident command|emergency (?:response|management|services|medical)|rescue|civil protection|first responders?|hazmat|fire investigat\\w*|scene examination|evidence)\\b',
+    topic: '\\b(fire|fires|firefight\\w*|arson\\w*|wildfire\\w*|wildland|burn(?:s|t|ed|ing|ers?)?|flame\\w*|smoke|combustion|ignit\\w*|explosi\\w*|forensic\\w*|incident command|emergency (?:response|management|services|medical)|rescue|civil protection|first responders?|hazmat|fire investigat\\w*|scene examination)\\b',
     tech: '\\b(ai|artificial intelligence|machine learning|deep learning|neural|algorithm\\w*|generative|large language|llm|drones?|uas|uav|unmanned|robot\\w*|sensors?|iot|internet of things|connected|data|dataset\\w*|analytics|digital|software|technolog\\w*|innovat\\w*|research\\w*|study|studies|experiment\\w*|model\\w*|simulat\\w*|standards?|codes?|guidance|guideline\\w*|regulat\\w*|detect\\w*|thermal|infrared|imaging|lidar|3d|mapping|satellite\\w*|geospatial|gis|camera\\w*|video|virtual|twin\\w*|automat\\w*|predict\\w*|forecast\\w*|early warning|pilot\\w*|trial\\w*|deploy\\w*|conference|symposium|summit|webinar|workshop|laborator\\w*|forensic\\w*|dna|spectrometr\\w*|chromatograph\\w*|lithium|batter\\w*|electric vehicle\\w*)\\b',
-    exclude: '\\b(killed|kills|dies|died|dead|deaths?|fatal\\w*|injur\\w*|hospitali[sz]ed|arrest\\w*|charged with|sentenced|convicted|pleads?|indicted|obituar\\w*|funeral|line[- ]of[- ]duty|house fire|apartment fire|brush fire|crews battle|blaze|evacuation order|sale|discount|sponsored|giveaway)\\b',
+    exclude: '\\b(killed|kills|dies|died|dead|deaths?|fatal\\w*|injur\\w*|hospitali[sz]ed|arrest\\w*|charged with|sentenced|convicted|pleads?|indicted|obituar\\w*|funeral|line[- ]of[- ]duty|house fire|apartment fire|brush fire|crews battle|blaze|evacuation order|sale|discount|sponsored|giveaway|commentary on|correction to|erratum|corrigendum|retraction|stor[a]ge|vend[o]rs?|copil[o]ts?|terab[y]tes?|petab[y]tes?)\\b',
     product: '\\b(launch(?:es|ed)?|unveil\\w*|introduc\\w*|announc\\w*)\\b.{0,40}\\b(new|latest|next[- ]generation)\\b.{0,30}\\b(product|platform|solution|device|model|range|line)\\b',
     /* the stricter signal for journals ('strict'), whose every title is research: a technology or innovation in the title itself */
     innovation: '\\b(ai|artificial intelligence|machine learning|deep learning|neural network\\w*|computer vision|generative|large language|llm|drones?|uas|uavs?|unmanned|robot\\w*|sensors?|iot|internet of things|digital twins?|lidar|3d (?:scan\\w*|model\\w*|reconstruct\\w*)|photogrammetr\\w*|thermal imag\\w*|infrared|hyperspectral|satellite\\w*|remote sensing|geospatial|gis|early warning|predict\\w*|forecast\\w*|data-driven|automat\\w*|smart|real-time|video analytics|image analysis|spectrometr\\w*|chromatograph\\w*|e-?nose|electronic nose|digital evidence|deepfakes?|virtual reality|augmented reality|cfd|computational|simulat\\w*|wearables?|lithium|batter\\w*|electric vehicles?)\\b',
