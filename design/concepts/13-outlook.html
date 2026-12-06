@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Concept 13 · Industry Outlook</title>
+<link rel="stylesheet" href="concept.css">
+<link rel="stylesheet" href="portal.css">
+<style>
+.oh{position:absolute;left:64px;top:132px;width:1000px}
+.oh h1{margin-top:14px}
+.oh .lead{margin-top:14px;max-width:1080px}
+.legend{position:absolute;right:64px;top:140px;width:660px;border:1px solid var(--line);border-radius:14px;background:rgba(12,17,23,.7);padding:14px 18px}
+.legend div{display:grid;grid-template-columns:186px 1fr;align-items:center;gap:12px;padding:6px 0;border-bottom:1px solid var(--line);font:400 13.5px/1.4 var(--f);color:var(--text-2)}
+.legend div:last-child{border-bottom:0}
+.cols{position:absolute;left:64px;right:64px;top:292px;height:584px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.col{border:1px solid var(--line);border-radius:16px;background:rgba(14,20,27,.6);padding:16px 16px 14px;display:flex;flex-direction:column;gap:12px}
+.col .ch{display:flex;align-items:baseline;gap:12px;padding:0 4px 10px;border-bottom:1px solid var(--line)}
+.col .ch b{font:650 26px/1 var(--f);letter-spacing:-.01em}
+.col .ch span{font:500 13.5px/1 var(--f);color:var(--text-3)}
+.col .ch .gr{margin-inline-start:auto;align-self:center}
+.col.now .ch b{color:var(--ok)}
+.col.next .ch b{color:#A9C6E0}
+.col.beyond{border-style:dashed;border-color:var(--line-2)}
+.col.beyond .ch b{color:var(--text-2)}
+.th{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(8,12,17,.6);display:flex;flex-direction:column;gap:8px;flex:1}
+.th b{font:600 16px/1.3 var(--f)}
+.th p{margin:0;font:400 14px/1.45 var(--f);color:var(--text-2)}
+.th .ft{margin-top:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.th .src{font-size:12.5px}
+.col.beyond .th{border-style:dashed}
+.amap{position:absolute;left:64px;right:64px;top:892px;bottom:36px;border:1px solid var(--line);border-radius:16px;background:rgba(12,17,23,.7);padding:12px 18px}
+.amap h5{margin:0;display:flex;align-items:center;gap:12px;font:600 11px/1 var(--f);letter-spacing:.2em;text-transform:uppercase;color:var(--text-3)}
+.amap h5 .r{margin-inline-start:auto;letter-spacing:.08em;text-transform:none;font:500 12.5px/1 var(--f);color:var(--text-4)}
+.amap svg#amap{width:100%;height:122px;margin-top:6px}
+.themes{flex:1;display:grid;grid-template-columns:repeat(8,1fr);gap:10px}
+.themes div{padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--bg1)}
+.themes small{display:block;font:600 11px/1 var(--mono);color:var(--accent-400)}
+.themes b{display:block;margin-top:6px;font:600 13px/1.3 var(--f)}
+</style></head>
+<body>
+<div class="board">
+  <header class="bd-head">
+    <div><div class="bd-kick">Portal repositioning · concept 13 · Industry Outlook</div><div class="bd-title">Industry Outlook: where the industry is heading, with every statement graded by its evidence</div></div>
+    <div class="bd-meta"><span class="pill ember"><i></i>Proposal for approval</span><span class="pill">Not implemented</span></div>
+  </header>
+  <div class="frame"><div class="screen"><div class="pg">
+    <div data-chrome="outlook"></div>
+    <div class="oh"><div class="kick">Industry Outlook · reviewed 6 December 2026</div>
+      <h1 class="h-xl">Where the industry is heading</h1>
+      <p class="lead">Three horizons, each tied to the strength of its evidence, with every statement sourced and dated.</p></div>
+    <div class="legend">
+      <div><span class="gr pv"><i></i>Proven · now</span>In routine operational use, with published evidence</div>
+      <div><span class="gr em"><i></i>Emerging · next</span>Pilots, early deployments or strong research results</div>
+      <div><span class="gr sp"><i></i>Speculative · beyond</span>Concepts and possible futures, marked as such</div>
+    </div>
+    <div class="cols">
+      <div class="col now"><div class="ch"><b>Now</b><span>In use today</span><span class="gr pv"><i></i>Proven</span></div><div id="c-pv" style="display:contents"></div></div>
+      <div class="col next"><div class="ch"><b>Next</b><span>Being piloted and researched</span><span class="gr em"><i></i>Emerging</span></div><div id="c-em" style="display:contents"></div></div>
+      <div class="col beyond"><div class="ch"><b>Beyond</b><span>Possible futures</span><span class="gr sp"><i></i>Speculative</span></div><div id="c-sp" style="display:contents"></div></div>
+    </div>
+    <div class="amap"><h5><span data-ic="data"></span>Adoption and maturity map<span class="r">Each dot is an application at that grade · illustrative until the subject matter expert review</span></h5><svg id="amap" viewBox="0 0 1760 122"></svg></div>
+  </div></div></div>
+
+  <span class="mk" style="left:70px;top:210px">1</span>
+  <span class="mk" style="left:906px;top:234px">2</span>
+  <span class="mk" style="left:70px;top:330px">3</span>
+  <span class="mk" style="left:986px;top:330px">4</span>
+  <span class="mk" style="left:70px;top:782px">5</span>
+
+  <aside class="notes">
+    <h4>What changes</h4>
+    <div class="note"><span class="n">1</span><div><b>A dated, reviewed view</b><p>The page shows when it was last reviewed. Themes are revisited in each content release as new evidence is published.</p></div></div>
+    <div class="note"><span class="n">2</span><div><b>Horizons tied to evidence</b><p>Now is proven, next is emerging, beyond is speculative. The grade, not optimism, decides where a theme sits.</p></div></div>
+    <div class="note"><span class="n">3</span><div><b>Every statement sourced</b><p>One neutral sentence per theme, with the organisation, title and date behind it, and links to the technologies and use cases involved.</p></div></div>
+    <div class="note"><span class="n">4</span><div><b>Speculation, clearly marked</b><p>The beyond column is drawn dashed and cites the research or concept it comes from. Nothing there is presented as available.</p></div></div>
+    <div class="note"><span class="n">5</span><div><b>Adoption and maturity at a glance</b><p>The twelve technologies by horizon: how many of each one's applications are proven, emerging or speculative. Each links to its page.</p></div></div>
+    <div class="keep"><b>Below the fold:</b> opportunities and operational challenges side by side, and the full list of themes with their sources.</div>
+  </aside>
+  <div class="strip"><div class="cap">The eight<br>Outlook themes</div>
+    <div class="themes" id="themes"></div></div>
+</div>
+<script src="seed.js"></script>
+<script src="concept.js"></script>
+<script>
+/* Outlook themes: verified sources only (window.TH is filled from the research) */
+const TH = window.TH || [];
+['pv', 'em', 'sp'].forEach(g => {
+  document.getElementById('c-' + g).innerHTML = TH.filter(t => t.g === g).slice(0, 3).map(t => `<div class="th"><b>${t.theme}</b><p>${t.statement}</p><div class="ft">${(t.tech || []).map(k => `<span class="tchip" style="height:26px;font-size:12.5px">${CX.icon(k[0])}${k[1]}</span>`).join('')}</div><div class="src"><b>${t.org}</b><span class="dot"></span>${t.date}</div></div>`).join('');
+});
+/* adoption map: the twelve technologies by horizon, dots = applications at that grade (same illustrative counts as concept 11) */
+const AM = [['AI and ML', 2, 3, 1], ['Generative AI', 0, 2, 2], ['Agentic AI', 0, 1, 2], ['RAG', 0, 2, 1], ['Predictive', 2, 2, 1], ['Computer vision', 1, 2, 1],
+  ['Digital twins', 0, 2, 2], ['IoT and sensors', 2, 2, 0], ['Robotics, drones', 2, 1, 1], ['Geographic', 3, 1, 0], ['Network analytics', 2, 1, 0], ['Digital forensics', 3, 1, 0]];
+(function () {
+  const x0 = 190, cw = (1760 - x0) / 12; let s = '';
+  ['Now · proven', 'Next · emerging', 'Beyond · speculative'].forEach((l, r) => { const y = 46 + r * 28;
+    s += `<rect x="0" y="${y - 12}" width="1760" height="24" rx="5" fill="${['rgba(111,211,160,.05)', 'rgba(127,166,201,.05)', 'rgba(160,190,220,.025)'][r]}"/><text x="12" y="${y + 4}" font-size="12" font-weight="600" letter-spacing="1.4" fill="${['#6FD3A0', '#A9C6E0', '#7C8997'][r]}" font-family="Inter Variable">${l.toUpperCase()}</text>`; });
+  AM.forEach((a, i) => { const cx = x0 + i * cw + cw / 2;
+    s += `<text x="${cx}" y="16" text-anchor="middle" font-size="12.5" font-weight="600" fill="#B4BFCB" font-family="Inter Variable">${a[0]}</text>`;
+    [1, 2, 3].forEach(r => { const n = a[r], y = 46 + (r - 1) * 28;
+      for (let k = 0; k < n; k++) { const x = cx + (k - (n - 1) / 2) * 15;
+        s += r === 1 ? `<circle cx="${x}" cy="${y}" r="5.5" fill="#6FD3A0"/>` : r === 2 ? `<circle cx="${x}" cy="${y}" r="4.8" fill="none" stroke="#7FA6C9" stroke-width="1.8"/>` : `<circle cx="${x}" cy="${y}" r="4.8" fill="none" stroke="#7C8997" stroke-width="1.5" stroke-dasharray="2.4 2"/>`; } }); });
+  document.getElementById('amap').innerHTML = s;
+})();
+const THEMES = ['Emerging industry trends', 'The future of firefighting', 'The evolution of fire and arson investigation', 'AI-powered investigative intelligence', 'Autonomous and connected emergency response', 'Predictive fire prevention', 'Technology adoption and maturity', 'Opportunities and operational challenges'];
+document.getElementById('themes').innerHTML = THEMES.map((t, i) => `<div><small>0${i + 1}</small><b>${t}</b></div>`).join('');
+CX.boot();
+</script>
+</body></html>

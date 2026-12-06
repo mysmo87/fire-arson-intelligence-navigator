@@ -1,0 +1,292 @@
+{
+  "generated_on": "2026-12-06",
+  "note": "Every item below was opened in this task (HTML page or PDF read directly). Items from INTERPOL Innovation Snapshots are INTERPOL newsletter summaries of third-party reporting; INTERPOL's own disclaimer says it does not authenticate the contents, so treat them as secondary sources. Product and supplier names that appear in sources have been deliberately left out. Only 26 items could be verified because most fire-sector hosts were unreachable from this session (see REPORT.md); fire-investigation-specific coverage is therefore thin.",
+  "items": [
+    {
+      "id": "cur-001",
+      "category": "standards and regulatory developments",
+      "title": "Communication from the Commission on integrated wildfire risk management, COM(2026) 330 final",
+      "organisation": "European Commission",
+      "date": "2026-03-25",
+      "url": "https://ec.europa.eu/echo/files/civil_protection/communication_on_integrated_wildfire_risk_management.pdf",
+      "summary_en": "The Commission sets out an EU approach to wildfire prevention, preparedness, response and recovery, noting that human activity may cause up to 96% of ignitions and encouraging Member States to investigate fire causes further. It commits to pan-European wildfire risk modelling in EFFIS by 2027, AI-assisted modelling and decision support tools, and a proposal for a Council Recommendation.",
+      "verified_on": "2026-12-06",
+      "evidence": "Cover reads 'Brussels, 25.3.2026 COM(2026) 330 final ... on integrated wildfire risk management'. Text: ignitions caused by human activity 'could be as high as 96%'; 'Further investigate the causes of fire to better understand the causes of ignition'; 'AI-assisted wildfire modelling and decision support tools'; 'Present a proposal for a Council Recommendation on integrated wildfire risk management.'"
+    },
+    {
+      "id": "cur-002",
+      "category": "AI and technology innovations",
+      "title": "What is the EU doing about wildfires? Factsheet",
+      "organisation": "European Commission",
+      "date": "2026-03",
+      "url": "https://ec.europa.eu/commission/presscorner/api/files/attachment/882390/Factsheet%20-%20Integrated%20wildfire%20risk%20management.pdf",
+      "summary_en": "Factsheet accompanying the EU wildfire strategy, listing an enhanced European Forest Fire Information System fed by near real-time data from several satellites and AI fire modelling for predictive analytics of fire behaviour during emergencies. It also lists 12 new medium firefighting planes and 5 helicopters for the rescEU fleet.",
+      "verified_on": "2026-12-06",
+      "evidence": "Cover: 'Factsheet March 2026'. Lines: 'Artificial Intelligence: Fire modelling for predictive analytics of fire behaviour during emergencies'; 'Enhanced European Forest Fire Information System with near real-time data from several satellites'; 'Air support: 12 new medium firefighting planes and 5 helicopters in the rescEU fleet'. Footer '© European Union, 2026'."
+    },
+    {
+      "id": "cur-003",
+      "category": "standards and regulatory developments",
+      "title": "Call for tenders EC-GROW/2026/OP/0079: Technical Secretariat for the Fire Information Exchange Platform (FIEP)",
+      "organisation": "European Commission, DG GROW",
+      "date": "2026-09-08",
+      "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/tender-details/docs/cff88f5b-ada8-4d2a-be6f-6e525c56f00f-CN/EN_TENDER_SPECIFICATIONS_EC-GROW2026OP0079_TS%20for%20FIEP_V1.pdf",
+      "summary_en": "The Commission is procuring a technical secretariat to run webinars, meetings and ad hoc technical reports for the Fire Information Exchange Platform, the EU's non-regulatory forum on building fire safety. Its priority areas include fire statistics, fire prevention, high-rise buildings, lessons from fire accidents and fire safety engineering, with wildfires possible as an emerging topic.",
+      "verified_on": "2026-12-06",
+      "evidence": "Header 'Ref. Ares(2026)8536214 - 08/09/2026'. Text: 'The objective of the FIEP is to facilitate exchange of knowledge, information and best practices'; priority areas list 'exchange of experience from fire accidents' and 'fire safety engineering approaches in building regulations'; 'The main focus on FIEP activities is domestic fire safety'."
+    },
+    {
+      "id": "cur-004",
+      "category": "standards and regulatory developments",
+      "title": "Call for tenders ENER/B3/2024-517: Guidance on fire safety linked to the electrification and renovation of buildings",
+      "organisation": "European Commission, DG ENER",
+      "date": "2025-02-21",
+      "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/tender-details/docs/f762535d-cef8-4774-b779-8b7f8f0c5b34-CN/Tender%20specifications%20Fire%20safety%20guidance%202024-517_final_V1.pdf",
+      "summary_en": "The Commission is preparing guidance on how building electrification, including solar installations, batteries and charging infrastructure, changes fire risk, to help Member States apply the recast Energy Performance of Buildings Directive. Fire safety of electric vehicle charging in car parks is handled in a separate Sustainable Transport Forum workstream.",
+      "verified_on": "2026-12-06",
+      "evidence": "Header 'Ref. Ares(2025)1412098 - 21/02/2025'. Text: electrification 'such as through the deployment of solar installations, batteries, recharging infrastructure ... changes the risks with regard to their fire safety'; 'Fire safety in car parks linked to the recharging of electric vehicles is not covered in this contract ... separate workstream under the Sustainable Transport Forum'; EPBD 'deadline for transposition is 29 May 2026'."
+    },
+    {
+      "id": "cur-005",
+      "category": "research and publications",
+      "title": "The Long Shadow of Wildfires: Smoke, Air Quality and Health",
+      "organisation": "World Meteorological Organization (WMO Bulletin Vol. 75 (1))",
+      "date": "2026-06-19",
+      "url": "https://wmo.int/resources/wmo-bulletin/wmo-bulletin-vol-7501-air-issue/long-shadow-of-wildfires-smoke-air-quality-and-health",
+      "summary_en": "WMO Bulletin article on the health impacts of wildfire smoke, describing satellite and ground observation of active fires, smoke dispersion forecasting, and WMO's Vegetation Fire and Smoke Pollution Warning Advisory and Assessment System with regional centres in Singapore and Montreal. It notes research that combines artificial intelligence, atmospheric chemistry and fire behaviour modelling to improve forecasts.",
+      "verified_on": "2026-12-06",
+      "evidence": "Page dated '19 June 2026' (last updated 30 September 2026); authors from WMO, ECMWF, Meteorological Service Singapore and the Finnish Meteorological Institute. Quote: 'research initiatives are integrating artificial intelligence, atmospheric chemistry and fire behaviour modelling to improve forecasts of fire occurrence, emissions and smoke dispersion.' North American node 'hosted by Environment and Climate Change Canada'."
+    },
+    {
+      "id": "cur-006",
+      "category": "research and publications",
+      "title": "WMO Air Quality and Climate Bulletin No. 6 - September 2026",
+      "organisation": "World Meteorological Organization",
+      "date": "2026-09-07",
+      "url": "https://wmo.int/resources/publication-series/wmo-air-quality-and-climate-bulletin/wmo-air-quality-and-climate-bulletin-no-6-september-2026",
+      "summary_en": "Sixth edition of WMO's annual bulletin on links between air quality and climate, which treats aerosols from wildfire smoke as a health concern.",
+      "verified_on": "2026-12-06",
+      "evidence": "Page title and date '7 September 2026'. Quote: 'aerosol has clear effects on health, as part of the toxic mix of chemicals emitted by wildfires.' (The landing page itself carries no wildfire statistics; the full PDF was not opened.)"
+    },
+    {
+      "id": "cur-007",
+      "category": "standards and regulatory developments",
+      "title": "Global Fire Management Hub takes place as wildfires rage",
+      "organisation": "World Meteorological Organization",
+      "date": "2025-06-11",
+      "url": "https://wmo.int/media/news/global-fire-management-hub-takes-place-wildfires-rage",
+      "summary_en": "WMO reported that its Task Team on Fire Weather Services would meet in person for the first time on 13 June 2025 to begin a global strategy for fire early warning and advisory services, alongside the Global Fire Management Hub at FAO headquarters in Rome. The strategy is intended as a coordinated framework for consistent, science-based fire weather forecasts and advisories.",
+      "verified_on": "2026-12-06",
+      "evidence": "Page dated '11 June 2025'. Text: 'The first in-person meeting of the WMO Task Team on Fire Weather Services on 13 June' will start work on a global strategy; the strategy 'will provide a coordinated framework'; the Hub 'takes place at the Food and Agriculture Organization headquarters in Rome'."
+    },
+    {
+      "id": "cur-008",
+      "category": "research and publications",
+      "title": "Extreme heat, cold, precipitation and fires mark the start of 2026",
+      "organisation": "World Meteorological Organization",
+      "date": "2026-02-10",
+      "url": "https://wmo.int/media/news/extreme-heat-cold-precipitation-and-fires-mark-start-of-2026",
+      "summary_en": "WMO review of weather extremes in early 2026, including high to extreme fire danger ratings and deadly wildfires in Chile's Biobío and Ñuble regions and in Patagonia. It reports that WMO is working with partners on a strategy to strengthen wildfire early warning and advisory services.",
+      "verified_on": "2026-12-06",
+      "evidence": "Page dated '10 February 2026'. Quotes: 'In Chile, deadly wildfires burned across Biobío and Ñuble regions'; 'combined to fuel devastating fires in Patagonia'; 'to strengthen wildfire early warning and advisory services'."
+    },
+    {
+      "id": "cur-009",
+      "category": "research and publications",
+      "title": "Global Status of Multi-Hazard Early Warning Systems 2026",
+      "organisation": "World Meteorological Organization",
+      "date": "2026-11-11",
+      "url": "https://wmo.int/resources/publication-series/global-status-of-multi-hazard-early-warning-systems/gsmhews-2026",
+      "summary_en": "WMO's annual stocktake of multi-hazard early warning systems reports 136 countries with such systems as of August 2026, but fewer than half of reporting countries show capability across all four pillars of early warning. It does not address wildfire specifically.",
+      "verified_on": "2026-12-06",
+      "evidence": "Page dated '11 November 2026'. Quotes: '136 countries reporting MHEWS as of August 2026'; 'a 143% increase since 2015'; 'fewer than half of reporting countries demonstrate capabilities across all four pillars'."
+    },
+    {
+      "id": "cur-010",
+      "category": "AI and technology innovations",
+      "title": "AI bias in law enforcement: A practical guide",
+      "organisation": "Europol Innovation Lab",
+      "date": "2025",
+      "url": "https://www.europol.europa.eu/cms/sites/default/files/documents/AI_bias_in_law_enforcement_-_practical_guide.pdf",
+      "summary_en": "Europol guide on how bias enters AI systems used in policing across design, development and deployment, including automation bias and challenges specific to large language models. It recommends full lifecycle documentation, socio-technical evaluation, staff training, pre-deployment bias testing and consistent use of EU AI Act safeguards such as human oversight.",
+      "verified_on": "2026-12-06",
+      "evidence": "Imprint: 'Luxembourg: Publications Office of the European Union, 2025'; 'Cite this publication: Europol (2025), AI bias in law enforcement - A practical guide'. Contents include 'LLM bias challenges'. Executive summary calls for legal safeguards 'such as those outlined in the AI Act ... human oversight protocols'. Exact day of publication not stated in the PDF."
+    },
+    {
+      "id": "cur-011",
+      "category": "research and publications",
+      "title": "The Unmanned Future(s): The impact of robotics and unmanned systems on law enforcement",
+      "organisation": "Europol Innovation Lab",
+      "date": "2025",
+      "url": "https://www.europol.europa.eu/cms/sites/default/files/documents/The-Unmanned-Future-Report.pdf",
+      "summary_en": "Europol foresight report on drones and robots in policing, covering current uses such as surveillance, search and rescue, and 3D crime scene mapping with LiDAR, and expecting AI to drive the next wave of robotics. It finds uptake across law enforcement still somewhat limited but growing, and calls for joint testing, regulation and training.",
+      "verified_on": "2026-12-06",
+      "evidence": "Imprint: 'Publications Office of the European Union, 2025'; 'Cite this publication: Europol (2025), The Unmanned Future(s)'. Page 11: 'With additional sensors such as LiDAR, a crime scene can be mapped in 3D.' Page 10: 'actual uptake of unmanned systems in law enforcement as a whole is to date still somewhat limited'."
+    },
+    {
+      "id": "cur-012",
+      "category": "standards and regulatory developments",
+      "title": "Assessing Technologies in Law Enforcement: A method for ethical decision-making",
+      "organisation": "Europol Innovation Lab and European Clearing Board Strategic Group on Technology and Ethics",
+      "date": "2025-01",
+      "url": "https://www.europol.europa.eu/cms/sites/default/files/documents/Assessing-Technologies-in-Law-enforcement.pdf",
+      "summary_en": "A structured method for deciding whether and how to adopt new policing technologies, built around transparency, fairness, privacy and accountability, with worked examples including video analytics and automated analysis of large datasets.",
+      "verified_on": "2026-12-06",
+      "evidence": "Page 2: 'Presented to the EuCB on 22 March 2024 by its Strategic Group on Technology and Ethics. Revised in January 2025.' Imprint '© European Union Agency for Law Enforcement Cooperation, 2025'. Contents list values 'Transparency', 'Fairness', 'Privacy', 'Accountability' and 'Case 1: Video analytics technology'."
+    },
+    {
+      "id": "cur-013",
+      "category": "real-world technology implementations",
+      "title": "New York Police pioneer 'Drone as First Responder' programme",
+      "organisation": "New York City Police Department (reported in INTERPOL Innovation Snapshots Vol. 5 Issue 1)",
+      "date": "2025-02",
+      "url": "https://www.interpol.int/content/download/22643/file/Innovation%20Snapshots%20Volume%205%20Issue%201%20FEB%202025.pdf",
+      "summary_en": "The NYPD piloted a city-wide programme in which drones fly autonomously to coordinates flagged by public safety alerts, starting in five police commands with two drones each. The report adds that the NYPD has used drones since 2018 for 3D scanning and mapping, recreating floor plans and documenting collision and crime scenes.",
+      "verified_on": "2026-12-06",
+      "evidence": "Masthead 'Volume 5 Issue 1 FEB 2025'. Text: 'pioneered in five police commands ... with two drones deployed per command'; 'Since 2018, the NYPD has used drones to carry out a wide range of operations, such as 3D scanning and mapping to recreate floor plans ... documenting traffic collision and other crime scenes'."
+    },
+    {
+      "id": "cur-014",
+      "category": "real-world technology implementations",
+      "title": "Korean Police: real-time reporting technology to aid victims",
+      "organisation": "Korean National Police Agency (reported in INTERPOL Innovation Snapshots Vol. 5 Issue 1)",
+      "date": "2025-02",
+      "url": "https://www.interpol.int/content/download/22643/file/Innovation%20Snapshots%20Volume%205%20Issue%201%20FEB%202025.pdf",
+      "summary_en": "South Korea's police emergency reporting system lets callers share live video, chat and phone GPS location through a consented link, and has been in nationwide use since 2022. It processed 21,517 cases in its first year and is designed for situations such as large fires where real-time scene information matters.",
+      "verified_on": "2026-12-06",
+      "evidence": "Text: 'introduced to police departments across the country since 2022. A total of 21,517 cases were processed in the first year'; 'disaster situations that require real-time sharing of information, for instance, large fires and toxic substance leakage'."
+    },
+    {
+      "id": "cur-015",
+      "category": "AI and technology innovations",
+      "title": "Digital forensics experts explore AI, deepfakes, and evolving digital threats (10th INTERPOL Digital Forensics Expert Group meeting)",
+      "organisation": "INTERPOL, with the University of Hong Kong and Hong Kong Police Force",
+      "date": "2025-08",
+      "url": "https://www.interpol.int/content/download/23281/file/Innovation%20Snapshots%20Volume%205%20Issue%204%20AUG%202025.pdf",
+      "summary_en": "INTERPOL's 10th Digital Forensics Expert Group meeting in Hong Kong on 14 to 16 July 2025 focused on AI and large language models in forensic tools and investigations, deepfake detection under evidentiary standards, and forensic examination of smart glasses and wearables.",
+      "verified_on": "2026-12-06",
+      "evidence": "Masthead 'Volume 5 Issue 4 AUG 2025'. Text: 'held in Hong Kong, China from 14 to 16 July 2025'; 'a key area of interest ... was the application of AI and large language models (LLMs) in digital forensics tools and investigations'; 'forensic examination of increasingly popular devices such as smart glasses and wearables'."
+    },
+    {
+      "id": "cur-016",
+      "category": "real-world technology implementations",
+      "title": "Hong Kong Police Force's smart rescue ecosystem",
+      "organisation": "Hong Kong Police Force (reported in INTERPOL Innovation Snapshots Vol. 5 Issue 4)",
+      "date": "2025-08",
+      "url": "https://www.interpol.int/content/download/23281/file/Innovation%20Snapshots%20Volume%205%20Issue%204%20AUG%202025.pdf",
+      "summary_en": "Hong Kong Police's smart rescue system uses an AI-supported mobile app to detect danger and alert the 999 emergency centre, and links to drones that can relay alerts in low visibility and detect signals from people in distress. More than 140,000 downloads were reported.",
+      "verified_on": "2026-12-06",
+      "evidence": "Text: 'The app uses AI to constantly calculate weather conditions, changes in speed, elevation'; 'With over 140,000 downloads so far'; 'The technology is integrated with drone systems'."
+    },
+    {
+      "id": "cur-017",
+      "category": "standards and regulatory developments",
+      "title": "California requires transparency in AI-drafted police reports",
+      "organisation": "State of California (reported in INTERPOL Innovation Snapshots Vol. 5 Issue 6)",
+      "date": "2025-12",
+      "url": "https://www.interpol.int/content/download/23829/file/Innovation%20Snapshots%20Volume%205%20Issue%206%20DEC%202025.pdf",
+      "summary_en": "California became the second US state after Utah to legislate on AI-written police reports. Senate Bill 524 requires AI-assisted reports to be labelled, an audit trail of who used the tool and which recordings it drew on, and retention of the original AI draft alongside the final report.",
+      "verified_on": "2026-12-06",
+      "evidence": "Masthead 'Volume 5 Issue 6 DEC 2025'. Text: 'California became the second US state, after Utah, to pass a law on AI-written reports. Senate Bill 524 mandates that any police report written with AI assistance must be clearly labelled'; agencies 'must preserve the original AI-generated draft alongside the final report'."
+    },
+    {
+      "id": "cur-018",
+      "category": "AI and technology innovations",
+      "title": "SynthWave Conference: staying ahead of synthetic media threats (INTERPOL Conference on AI in Digital Forensics)",
+      "organisation": "INTERPOL Innovation Centre, with the National Police Agency of Japan and the Japan Cybercrime Control Center",
+      "date": "2025-12",
+      "url": "https://www.interpol.int/content/download/23829/file/Innovation%20Snapshots%20Volume%205%20Issue%206%20DEC%202025.pdf",
+      "summary_en": "INTERPOL convened more than 60 participants from 30 member countries in Tokyo on 28 to 30 October 2025 to examine synthetic media threats, AI-based detection and digital forensics tools, under its Japan-funded Project SynthWave.",
+      "verified_on": "2026-12-06",
+      "evidence": "Text: 'With more than 60 attendees representing government and law enforcement agencies from 30 member countries'; 'the Conference was held from 28 to 30 October 2025'; topics 'Digital forensics tools and solutions used for investigations and threat analysis'."
+    },
+    {
+      "id": "cur-019",
+      "category": "real-world technology implementations",
+      "title": "Local police in Australia trial remote-operated drones",
+      "organisation": "NSW Police Force (reported in INTERPOL Innovation Snapshots Vol. 6 Issue 1)",
+      "date": "2026-02",
+      "url": "https://www.interpol.int/content/download/24365/file/Innovation%20Snapshots%20February%202026.pdf",
+      "summary_en": "NSW Police began a six-month trial in Moree with two drones housed in weatherproof, self-charging docks on the police station roof and flown remotely from Bankstown Airport by the Police Aviation Command, for tasks including serious collisions and search and rescue.",
+      "verified_on": "2026-12-06",
+      "evidence": "Masthead 'Volume 6 Issue 1 FEB 2026'. Text: 'commenced a six-month trial of a new drone system'; 'places two drones on the roof of Moree Police Station in weatherproof, self-charging dock/ports, while operations are conducted remotely from Bankstown Airport by NSW Police Aviation Command'."
+    },
+    {
+      "id": "cur-020",
+      "category": "AI and technology innovations",
+      "title": "Mongolian police integrate AI into investigative procedures",
+      "organisation": "National Police Agency of Mongolia (reported in INTERPOL Innovation Snapshots Vol. 6 Issue 1)",
+      "date": "2026-02",
+      "url": "https://www.interpol.int/content/download/24365/file/Innovation%20Snapshots%20February%202026.pdf",
+      "summary_en": "Mongolia's National Police Agency launched an AI system that transcribes interviews and statements from suspects, witnesses and victims and produces finished documents for signature, intended to free investigators from manual note-taking.",
+      "verified_on": "2026-12-06",
+      "evidence": "Text: 'The National Police Agency of Mongolia has launched ... an artificial intelligence system designed to support police interviews and statement handling'; 'the system begins transcribing the conversation'; 'download the final document in PDF or Word format, obtain the participant's signature'."
+    },
+    {
+      "id": "cur-021",
+      "category": "real-world technology implementations",
+      "title": "Dutch police train officers in virtual escape room",
+      "organisation": "Netherlands Police Academy and Netherlands Police (reported in INTERPOL Innovation Snapshots Vol. 6 Issue 2)",
+      "date": "2026-04",
+      "url": "https://www.interpol.int/content/download/24374/file/Innovation%20Snapshots%20April%202026.pdf",
+      "summary_en": "The Netherlands Police Academy introduced a virtual reality module in which officers practise identifying, examining and securing digital evidence at reconstructed crime scenes, with digital coaches debriefing on legal and procedural rules; it is to be added to specialist police training.",
+      "verified_on": "2026-12-06",
+      "evidence": "Masthead 'Volume 6 Issue 2 APR 2026'. Text: 'a virtual reality training module designed to support officers in identifying, examining, and securing digital evidence at crime scenes'; the Academy 'aims to add' the module 'to its Specialist Police Training courses'. (Module name omitted for vendor neutrality.)"
+    },
+    {
+      "id": "cur-022",
+      "category": "standards and regulatory developments",
+      "title": "UK develops deepfake detection evaluation framework",
+      "organisation": "UK Government (reported in INTERPOL Innovation Snapshots Vol. 6 Issue 2)",
+      "date": "2026-04",
+      "url": "https://www.interpol.int/content/download/24374/file/Innovation%20Snapshots%20April%202026.pdf",
+      "summary_en": "The UK Government, with the Alan Turing Institute and academic researchers, developed a framework that tests deepfake detection tools against scenarios drawn from reported crime such as fraud and impersonation, giving law enforcement comparable evidence on tool performance.",
+      "verified_on": "2026-12-06",
+      "evidence": "Text: 'The UK Government has developed an evaluation framework to assess the performance of deepfake detection technologies ... in collaboration with technology companies, the Alan Turing Institute, and academic researchers'; 'applies standardized testing procedures ... using scenarios derived from reported criminal activity'."
+    },
+    {
+      "id": "cur-023",
+      "category": "AI and technology innovations",
+      "title": "Project SynthWave PLUS expands global response to synthetic media",
+      "organisation": "INTERPOL Innovation Centre",
+      "date": "2026-04",
+      "url": "https://www.interpol.int/content/download/24374/file/Innovation%20Snapshots%20April%202026.pdf",
+      "summary_en": "INTERPOL launched Project SynthWave PLUS, running from March 2026 to February 2027 with Japanese government support, to provide research, awareness-raising and investigator training on AI-generated synthetic media.",
+      "verified_on": "2026-12-06",
+      "evidence": "Text: 'Building on Project SynthWave (March 2025–February 2026), the INTERPOL Innovation Centre has launched Project SynthWave PLUS (March 2026–February 2027)'; 'Supported by the Government of Japan'."
+    },
+    {
+      "id": "cur-024",
+      "category": "AI and technology innovations",
+      "title": "AI app for real-time legal guidance in India",
+      "organisation": "Birbhum District Police, West Bengal (reported in INTERPOL Innovation Snapshots Vol. 6 Issue 2)",
+      "date": "2026-04",
+      "url": "https://www.interpol.int/content/download/24374/file/Innovation%20Snapshots%20April%202026.pdf",
+      "summary_en": "Birbhum district police introduced an AI chat assistant, built on an in-house model, that returns applicable legal sections and required procedures from brief case descriptions; it is reported to be deployed across eight police units and used by about 400 investigators.",
+      "verified_on": "2026-12-06",
+      "evidence": "Text: 'an AI-powered mobile application providing investigating officers with instant legal and procedural guidance'; 'powered by an in-house AI model'; 'deployed across eight police units and is currently used by approximately 400 investigators'."
+    },
+    {
+      "id": "cur-025",
+      "category": "real-world technology implementations",
+      "title": "Copernicus EMS rapid mapping activations for wildfires in Greece, Croatia and Spain (September 2026)",
+      "organisation": "Copernicus Emergency Management Service (European Commission)",
+      "date": "2026-09-15",
+      "url": "https://emergency.copernicus.eu/news",
+      "summary_en": "The Copernicus Emergency Management Service listed satellite rapid mapping activations for wildfires at Trapezitsa Mountain in Greece (6 September 2026), the island of Brač in Croatia (12 September 2026) and Huelva Province in Spain (15 September 2026), showing routine use of on-demand satellite mapping in wildfire response.",
+      "verified_on": "2026-12-06",
+      "evidence": "News listing shows '06 Sep 2026 Wildfire in Trapezitsa Mountain, Greece', '12 Sep 2026 Wildfire in Island of Brac, Croatia', '15 Sep 2026 Wildfire in Huelva Province, Spain'. Linked activation pages on rapidmapping.emergency.copernicus.eu could not be opened from this session."
+    },
+    {
+      "id": "cur-026",
+      "category": "international industry events and conferences in 2027",
+      "title": "WWRP Conference 2027: Advancing Weather Science for Resilient Societies",
+      "organisation": "World Meteorological Organization, World Weather Research Programme (hosted with Nanjing University)",
+      "date": "2027-08-23/2027-08-25",
+      "url": "https://wmo.int/events/public-event/wwrp-conference-2027-advancing-weather-science-resilient-societies",
+      "summary_en": "WMO research conference in Nanjing, China, on observations, weather prediction and societal preparedness, including impact-based early warning. Relevance is indirect: useful for fire weather and early warning specialists rather than fire investigators.",
+      "verified_on": "2026-12-06",
+      "evidence": "Event page: '23-25 August 2027', 'Nanjing, China'; themes 'Observations: Physical and Societal Systems', 'Weather Prediction and Predictability', 'Societal Preparedness'; contact WWRPConf2027@nju.edu.cn. No fire or wildfire theme is named."
+    }
+  ]
+}

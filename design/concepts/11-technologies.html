@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Concept 11 · Discover Technologies</title>
+<link rel="stylesheet" href="concept.css">
+<link rel="stylesheet" href="portal.css">
+<style>
+.idx{position:absolute;left:64px;top:194px;width:456px;bottom:40px;border:1px solid var(--line);border-radius:14px;background:rgba(12,17,23,.7);padding:14px 10px 12px}
+.idx h5{margin:2px 10px 10px;font:600 11px/1 var(--f);letter-spacing:.2em;text-transform:uppercase;color:var(--text-3);display:flex;justify-content:space-between}
+.idx .row{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:12px;height:59px;padding:0 10px;border-radius:10px}
+.idx .row .ic{width:22px;height:22px;color:var(--steel)}
+.idx .row b{display:block;font:600 15.5px/1.2 var(--f)}
+.idx .row small{display:block;margin-top:4px;font:500 12.5px/1 var(--f);color:var(--text-3)}
+.idx .row.on{background:rgba(127,166,201,.10);box-shadow:inset 3px 0 0 var(--accent)}
+.idx .row.on b{color:#fff}
+.fn{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 10px 0;padding-top:12px;border-top:1px solid var(--line);font:500 12.5px/1 var(--f);color:var(--text-3)}
+.fn .bars{margin-inline-start:8px}
+.fn .bars:first-child{margin-inline-start:0}
+.fn em{flex-basis:100%;margin-top:4px;font-style:normal;color:var(--text-4)}
+.bars{display:flex;gap:3px;align-items:center}
+.bars i{display:block;width:9px;height:9px;border-radius:2px}
+.bars i.p{background:var(--ok)}
+.bars i.e{background:transparent;border:1.6px solid var(--steel)}
+.bars i.s{background:transparent;border:1.4px dashed var(--text-3)}
+.main{position:absolute;left:560px;right:64px;top:194px;bottom:40px}
+.th1{display:flex;align-items:center;gap:22px}
+.th1 .big{width:84px;height:84px;border-radius:18px;display:grid;place-items:center;border:1px solid rgba(127,166,201,.35);background:rgba(127,166,201,.08);color:var(--steel)}
+.th1 .big .ic{width:44px;height:44px}
+.th1 h1{margin-top:12px}
+.what{margin-top:16px;max-width:1180px}
+.rowA{display:grid;grid-template-columns:1fr 420px;gap:16px;margin-top:20px;height:204px}
+.card2{border:1px solid var(--line);border-radius:14px;background:rgba(17,24,32,.58);padding:16px 20px;position:relative;overflow:hidden}
+.card2 h5{margin:0;font:600 11px/1 var(--f);letter-spacing:.2em;text-transform:uppercase;color:var(--text-3);display:flex;align-items:center;gap:10px}
+.card2 h5 .r{margin-inline-start:auto;letter-spacing:.1em;text-transform:none;font:500 12.5px/1 var(--f);color:var(--text-3)}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:18px;position:relative}
+.flow div{position:relative;padding:0 10px;text-align:center}
+.flow div .ico{width:58px;height:58px;margin:0 auto;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line-3);background:#0A0F15;color:var(--text-2);position:relative;z-index:1}
+.flow div .ico .ic{width:26px;height:26px}
+.flow div b{display:block;margin-top:12px;font:600 14.5px/1.25 var(--f)}
+.flow div span{display:block;margin-top:5px;font:400 12.5px/1.4 var(--f);color:var(--text-3)}
+.flow::before{content:"";position:absolute;left:10%;right:10%;top:29px;height:1.5px;background:var(--line-3)}
+.flow div.ai .ico{border-color:rgba(180,156,255,.6);color:var(--ai);background:#110E1A}
+.flow div.hu .ico{border-color:rgba(242,210,138,.65);color:var(--human);background:#16130B;border-radius:12px;transform:rotate(45deg)}
+.flow div.hu .ico .ic{transform:rotate(-45deg)}
+.rel3{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.rel3 li{display:grid;grid-template-columns:22px 1fr;gap:10px;font:400 14.5px/1.45 var(--f);color:var(--text-2)}
+.rel3 li .ic{color:var(--accent-400);margin-top:2px}
+.rel3 li b{color:var(--text);font-weight:600}
+.mat{margin-top:16px;height:244px}
+.mt{width:100%;border-collapse:collapse;margin-top:12px}
+.mt th{text-align:start;font:600 10.5px/1 var(--f);letter-spacing:.16em;text-transform:uppercase;color:var(--text-4);padding:0 12px 9px 0;border-bottom:1px solid var(--line)}
+.mt td{padding:9px 12px 9px 0;border-bottom:1px solid var(--line);vertical-align:top;font:400 14px/1.4 var(--f);color:var(--text-2)}
+.mt tr:last-child td{border-bottom:0}
+.mt td b{display:block;color:var(--text);font:600 14.5px/1.3 var(--f)}
+.mt td .src{margin-top:0}
+.mt th:nth-child(1){width:380px}
+.mt th:nth-child(2){width:150px}
+.mt td .src{flex-wrap:nowrap;white-space:nowrap}
+.rowC{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:16px;margin-top:16px;height:186px}
+.uc{display:flex;align-items:center;gap:12px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:rgba(8,12,17,.55);margin-top:10px}
+.uc small{font:600 11px/1 var(--mono);color:var(--accent-400)}
+.uc b{display:inline-block;margin-top:6px;font:600 15px/1.2 var(--f)}
+.uc span.d{display:block;margin-top:3px;font:400 12.5px/1.3 var(--f);color:var(--text-3)}
+.uc .go{margin-inline-start:auto;display:inline-flex;align-items:center;gap:6px;font:600 13px/1 var(--f);color:var(--accent-400);white-space:nowrap}
+.cons{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.cons span{display:inline-flex;align-items:center;height:29px;padding:0 10px;border:1px solid var(--line-2);border-radius:7px;font:500 13px/1 var(--f);color:var(--text-2)}
+.po{display:flex;flex-direction:column;gap:9px;margin-top:12px}
+.po div{display:flex;align-items:center;gap:10px;font:500 14px/1.3 var(--f);color:var(--text)}
+.po div .ic{color:var(--text-3)}
+.anat{flex:1;display:grid;grid-template-columns:repeat(9,1fr);gap:10px}
+.anat div{padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--bg1)}
+.anat small{display:block;font:600 11px/1 var(--mono);color:var(--accent-400)}
+.anat b{display:block;margin-top:6px;font:600 13px/1.25 var(--f)}
+.anat span{display:block;margin-top:4px;font:400 11.5px/1.35 var(--f);color:var(--text-3)}
+</style></head>
+<body>
+<div class="board">
+  <header class="bd-head">
+    <div><div class="bd-kick">Portal repositioning · concept 11 · Discover Technologies</div><div class="bd-title">Discover Technologies: what each is, how it works, how mature it is, and where to see it</div></div>
+    <div class="bd-meta"><span class="pill ember"><i></i>Proposal for approval</span><span class="pill">Not implemented</span></div>
+  </header>
+  <div class="frame"><div class="screen"><div class="pg">
+    <div data-chrome="tech"></div>
+    <div class="crumb"><span data-ic="cpu"></span>Discover Technologies<span data-ic="next"></span><b>Computer vision</b>
+      <div class="r"><span class="seg-l">Browse</span><div class="seg"><span class="on">All twelve</span><span>By maturity</span><span>By domain</span></div></div></div>
+    <div class="idx"><h5><span>Twelve technologies</span><span style="letter-spacing:.1em">Grades</span></h5><div id="idx"></div><div class="fn"><span class="bars"><i class="p"></i></span>Proven<span class="bars"><i class="e"></i></span>Emerging<span class="bars"><i class="s"></i></span>Speculative<em>Grades shown are illustrative until the subject matter expert review</em></div></div>
+    <div class="main">
+      <div class="th1"><div class="big" data-ic="eye"></div><div><div class="kick">Technology 06 of 12</div><h1 class="h-xl">Computer vision</h1></div></div>
+      <p class="lead what">Software that finds and follows objects, people, smoke or flame in images and video, for a person to review.</p>
+      <div class="rowA">
+        <div class="card2"><h5>How it works<span class="r">Every flow ends with a person</span></h5>
+          <div class="flow">
+            <div><div class="ico" data-ic="cctv"></div><b>Images and video</b><span>Cameras, body-worn, drones, scene photos</span></div>
+            <div class="ai"><div class="ico" data-ic="aispark"></div><b>Detect and classify</b><span>Smoke, flame, vehicles, people, objects</span></div>
+            <div class="ai"><div class="ico" data-ic="route"></div><b>Track and match</b><span>Across frames and cameras, with confidence</span></div>
+            <div><div class="ico" data-ic="list"></div><b>Indication</b><span>Ranked for review, never a finding</span></div>
+            <div class="hu"><div class="ico" data-ic="check"></div><b>A person decides</b><span>Confirms, rejects, records why</span></div>
+          </div></div>
+        <div class="card2"><h5>Why it matters</h5>
+          <ul class="rel3"><li><span data-ic="flame"></span><span><b>Earlier detection.</b> Cameras watched by software can flag smoke before a call is made.</span></li>
+            <li><span data-ic="clock"></span><span><b>Hours of footage.</b> Review starts from ranked moments instead of the first frame.</span></li>
+            <li><span data-ic="camera"></span><span><b>Consistent records.</b> Scene imagery checked for coverage while the scene is still held.</span></li></ul></div>
+      </div>
+      <div class="card2 mat"><h5>Maturity by application<span class="r">Graded per application, each with its source</span></h5>
+        <table class="mt"><thead><tr><th>Application</th><th>Grade</th><th>Evidence</th></tr></thead><tbody id="mat"></tbody></table></div>
+      <div class="rowC">
+        <div class="card2"><h5>See it in a showcase</h5>
+          <div class="uc"><div><small>04 · DIGITAL &amp; FORENSIC</small><br><b>CCTV and multimedia</b></div><span class="go">Try it<span data-ic="arrow"></span></span></div>
+          <div class="uc"><div><small>02 · ORIGIN &amp; CAUSE</small><br><b>Scene documentation</b></div><span class="go">Try it<span data-ic="arrow"></span></span></div></div>
+        <div class="card2"><h5>Considerations</h5>
+          <div class="cons"><span>Lawful basis and privacy</span><span>Bias in re-identification</span><span>Image quality and night</span><span>Evidential integrity</span><span>Examiner skills</span><span>Human review</span></div></div>
+        <div class="card2"><h5>Elsewhere in the portal</h5>
+          <div class="po"><div><span data-ic="horizon"></span>Outlook: AI-based fire detection</div><div><span data-ic="horizon"></span>Outlook: AI in scene and evidence analysis</div><div><span data-ic="news"></span>Pulse: items tagged computer vision</div><div><span data-ic="shield"></span>Responsible AI: appearance-based matching</div></div></div>
+      </div>
+    </div>
+  </div></div></div>
+
+  <span class="mk" style="left:70px;top:252px">1</span>
+  <span class="mk" style="left:1222px;top:336px">2</span>
+  <span class="mk" style="left:446px;top:372px">3</span>
+  <span class="mk" style="left:446px;top:540px">4</span>
+  <span class="mk" style="left:446px;top:736px">5</span>
+  <span class="mk" style="left:822px;top:736px">6</span>
+
+  <aside class="notes">
+    <h4>What changes</h4>
+    <div class="note"><span class="n">1</span><div><b>Twelve technologies, one index</b><p>Each shows its spread of proven, emerging and speculative applications and how many showcases use it. Browse A to Z, by maturity or by domain.</p></div></div>
+    <div class="note"><span class="n">2</span><div><b>What it is, in one sentence</b><p>Plain language for every audience, from the fire ground to the boardroom.</p></div></div>
+    <div class="note"><span class="n">3</span><div><b>How it works, ending with a person</b><p>One diagram per technology, in the portal's colours: purple marks what AI proposes, gold what a person decides.</p></div></div>
+    <div class="note"><span class="n">4</span><div><b>Maturity per application</b><p>A technology can be proven in one use and speculative in another. Each grade carries its source and date, and SMEs review the grades.</p></div></div>
+    <div class="note"><span class="n">5</span><div><b>See it working</b><p>Links open the showcases where the technology is demonstrated. Where none exists yet, the page says so.</p></div></div>
+    <div class="note"><span class="n">6</span><div><b>Considerations before promise</b><p>Privacy, bias, evidential integrity and skills sit next to the opportunity, not in small print.</p></div></div>
+    <div class="keep"><b>Vendor-neutral:</b> organisations, standards and research are named; products and suppliers are not, and nothing is ranked.</div>
+  </aside>
+  <div class="strip"><div class="cap">Every technology page,<br>top to bottom</div>
+    <div class="anat" id="anat"></div></div>
+</div>
+<script src="seed.js"></script>
+<script src="concept.js"></script>
+<script>
+/* the twelve technologies: [icon, name, proven, emerging, speculative, showcases]. Showcase counts come from the
+   use case map below; grade counts are illustrative until the subject matter expert review */
+const UC_TECH = { 'er-command': ['geo', 'iot'], 'er-resources': ['geo', 'pred'], 'er-response': ['geo', 'aiml'], 'er-monitoring': ['iot'],
+  'oc-documentation': ['vision'], 'oc-correlation': ['forensic'], 'oc-hypotheses': ['aiml'], 'oc-reconstruction': ['twin'],
+  'ai-linkage': ['aiml', 'network'], 'ai-network': ['network'], 'ai-patterns': ['geo'], 'ai-integration': ['network'],
+  'df-device': ['forensic', 'aiml'], 'df-cctv': ['vision', 'aiml'], 'df-lab': ['forensic'], 'df-timeline': ['forensic'],
+  'if-claims': ['aiml', 'pred'], 'if-motive': ['aiml'], 'if-indicators': ['aiml', 'pred'], 'if-entities': ['network'],
+  'pr-predictive': ['pred', 'geo', 'aiml'], 'pr-profile': ['pred'], 'pr-prioritise': ['pred'], 'pr-history': ['pred', 'geo'],
+  'ag-assistant': ['agentic'], 'ag-review': ['agentic', 'aiml'], 'ag-custody': ['forensic'], 'ag-knowledge': ['rag'], 'ag-reporting': ['agentic'] };
+const count = k => Object.values(UC_TECH).filter(v => v.includes(k)).length;
+const T = [['cpu', 'AI and machine learning', 2, 3, 1, 'aiml'], ['genai', 'Generative AI', 0, 2, 2, 'genai'], ['agent', 'Agentic AI', 0, 1, 2, 'agentic'], ['rag', 'Retrieval-augmented generation', 0, 2, 1, 'rag'],
+  ['trend', 'Predictive analytics', 2, 2, 1, 'pred'], ['eye', 'Computer vision', 1, 2, 1, 'vision'], ['twin', 'Digital twins', 0, 2, 2, 'twin'], ['sensor', 'IoT and smart sensors', 2, 2, 0, 'iot'],
+  ['drone', 'Robotics and drones', 2, 1, 1, 'drone'], ['pin', 'Geographic intelligence', 3, 1, 0, 'geo'], ['network', 'Network and relationship analytics', 2, 1, 0, 'network'], ['forensic', 'Digital forensics', 3, 1, 0, 'forensic']].map(t => (t[5] = count(t[5]), t));
+document.getElementById('idx').innerHTML = T.map((t, i) => `<div class="row${i === 5 ? ' on' : ''}">${CX.icon(t[0])}<div><b>${t[1]}</b><small>${t[5] ? t[5] + (t[5] === 1 ? ' showcase' : ' showcases') : 'No showcase yet'}</small></div><div class="bars">${'<i class="p"></i>'.repeat(t[2])}${'<i class="e"></i>'.repeat(t[3])}${'<i class="s"></i>'.repeat(t[4])}</div></div>`).join('');
+/* maturity by application: filled only from verified sources */
+const MAT = window.MAT || [];
+document.getElementById('mat').innerHTML = MAT.map(m => `<tr><td><b>${m.app}</b>${m.note || ''}</td><td><span class="gr ${m.g}"><i></i>${{ pv: 'Proven', em: 'Emerging', sp: 'Speculative' }[m.g]}</span></td><td class="ev"><div class="src"><b>${m.org}</b><span class="dot"></span>${m.title}${m.date ? `<span class="dot"></span>${m.date}` : ''}</div></td></tr>`).join('');
+const AN = [['01', 'What it is', 'one sentence'], ['02', 'How it works', 'one diagram'], ['03', 'Why it matters', 'to this industry'], ['04', 'Maturity', 'per application, sourced'], ['05', 'Applications', 'operational uses'],
+  ['06', 'Considerations', 'data, legal, skills, governance'], ['07', 'Showcases', 'links into use cases'], ['08', 'Pulse and Outlook', 'tagged items, themes'], ['09', 'Sources', 'with dates']];
+document.getElementById('anat').innerHTML = AN.map(a => `<div><small>${a[0]}</small><b>${a[1]}</b><span>${a[2]}</span></div>`).join('');
+CX.boot();
+</script>
+</body></html>

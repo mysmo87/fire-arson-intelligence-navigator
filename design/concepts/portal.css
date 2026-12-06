@@ -1,0 +1,57 @@
+/* Portal repositioning concepts (09 to 13): components shared by the new journeys.
+   Builds on concept.css; not part of the application. */
+.pg{position:absolute;inset:0;background:linear-gradient(180deg,#070A0E,#0A0F15)}
+.crumb{position:absolute;left:64px;right:64px;top:128px;height:40px;display:flex;align-items:center;gap:10px;font:500 15px/1 var(--f);color:var(--text-3)}
+.crumb b{color:var(--text);font-weight:600}
+.crumb .ic{color:var(--text-4)}
+.crumb .r{margin-inline-start:auto;display:flex;align-items:center;gap:10px}
+
+/* segmented control: browse by */
+.seg{display:inline-flex;border:1px solid var(--line-2);border-radius:10px;overflow:hidden}
+.seg span{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 15px;font:500 14px/1 var(--f);color:var(--text-3);border-inline-start:1px solid var(--line)}
+.seg span:first-child{border-inline-start:0}
+.seg span.on{color:var(--text);background:rgba(255,138,61,.10);box-shadow:inset 0 -2px 0 var(--accent)}
+.seg-l{font:600 11px/1 var(--f);letter-spacing:.18em;text-transform:uppercase;color:var(--text-4);margin-inline-end:4px}
+
+/* technology chip: links to Discover Technologies */
+.tchip{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;border:1px solid rgba(127,166,201,.32);border-radius:999px;font:500 13.5px/1 var(--f);color:#C9DCEC;background:rgba(127,166,201,.07);white-space:nowrap}
+.tchip .ic{color:var(--steel);width:16px;height:16px}
+
+/* evidence grades: proven, emerging, speculative */
+.gr{display:inline-flex;align-items:center;gap:7px;padding:5px 9px;border-radius:6px;font:600 10.5px/1 var(--f);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.gr i{width:7px;height:7px;border-radius:50%}
+.gr.pv{color:var(--ok);border:1px solid rgba(111,211,160,.4);background:var(--ok-soft)}
+.gr.pv i{background:var(--ok)}
+.gr.em{color:var(--steel);border:1px solid rgba(127,166,201,.42);background:var(--steel-soft)}
+.gr.em i{background:transparent;border:1.6px solid var(--steel)}
+.gr.sp{color:var(--text-2);border:1px dashed var(--line-3)}
+.gr.sp i{background:transparent;border:1.6px dashed var(--text-3)}
+
+/* provenance: how an item reached the portal */
+.pvn{display:inline-flex;align-items:center;gap:7px;font:600 10.5px/1 var(--f);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.pvn .ic{width:14px;height:14px}
+.pvn.auto{color:var(--steel)}
+.pvn.cur{color:var(--text-2)}
+.pvn.cur .ic{color:var(--ok)}
+
+/* source line under an item */
+.src{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font:500 13px/1.3 var(--f);color:var(--text-3)}
+.src b{color:var(--text-2);font-weight:600}
+.src .dot{width:3px;height:3px;border-radius:50%;background:var(--text-4)}
+.src .ic{width:14px;height:14px;color:var(--text-4)}
+
+/* section tile on the use case page */
+.tile{position:relative;border:1px solid var(--line);border-radius:14px;background:rgba(17,24,32,.58);padding:18px 20px 16px;overflow:hidden;display:flex;flex-direction:column}
+.tile .th{display:flex;align-items:center;gap:10px}
+.tile .th small{font:600 12px/1 var(--mono);color:var(--accent-400)}
+.tile .th b{font:600 17px/1.2 var(--f)}
+.tile .th .ic{color:var(--text-3)}
+.tile .th .new{margin-inline-start:auto;font:700 10px/1 var(--f);letter-spacing:.16em;color:var(--human);border:1px solid rgba(242,210,138,.38);border-radius:5px;padding:4px 7px}
+.tile p{margin:12px 0 0;font:400 14.5px/1.5 var(--f);color:var(--text-2)}
+.tile .more{margin-top:auto;padding-top:12px;display:flex;align-items:center;gap:8px;font:500 13px/1 var(--f);color:var(--text-3)}
+.tile .more .ic{width:15px;height:15px}
+.tile.feature{border-color:rgba(255,138,61,.42)}
+
+.kick2{font:600 12px/1 var(--f);letter-spacing:.22em;text-transform:uppercase;color:var(--text-3)}
+.h-xl{margin:0;font:650 58px/1.02 var(--f);letter-spacing:-.035em}
+.lead{margin:0;font:400 20px/1.5 var(--f);color:var(--text-2)}

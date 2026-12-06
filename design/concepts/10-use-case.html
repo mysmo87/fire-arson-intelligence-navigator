@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Concept 10 · Use case page</title>
+<link rel="stylesheet" href="concept.css">
+<link rel="stylesheet" href="portal.css">
+<style>
+.sw{display:flex;gap:6px}
+.sw span{width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--line);border-radius:9px;font:600 13px/1 var(--mono);color:var(--text-4)}
+.sw span.on{border-color:rgba(255,138,61,.55);color:var(--accent-400);background:rgba(255,138,61,.08)}
+.hero{position:absolute;left:64px;top:194px;width:1110px}
+.hero h1{margin-top:16px}
+.hero .lead{margin-top:14px;max-width:1000px}
+.hero .meta{display:flex;align-items:center;gap:10px;margin-top:20px;flex-wrap:wrap}
+.hero .meta .lbl{font:600 11px/1 var(--f);letter-spacing:.18em;text-transform:uppercase;color:var(--text-4);margin-inline-end:2px}
+.hero .meta .gap{width:18px}
+.rel{position:absolute;left:1236px;right:64px;top:194px;height:178px;border:1px solid var(--line);border-radius:14px;background:rgba(12,17,23,.7);padding:14px 18px}
+.rel h5{margin:0 0 6px;font:600 11px/1 var(--f);letter-spacing:.2em;text-transform:uppercase;color:var(--text-3)}
+.rel div{display:flex;align-items:center;gap:12px;height:36px;border-bottom:1px solid var(--line);font:500 14.5px/1.2 var(--f);color:var(--text)}
+.rel div:last-child{border-bottom:0}
+.rel div small{width:150px;flex:none;font:600 10.5px/1 var(--f);letter-spacing:.14em;text-transform:uppercase;color:var(--text-4)}
+.rel div .ic{color:var(--text-3)}
+.rel div .go{margin-inline-start:auto;color:var(--text-4)}
+.grid{position:absolute;left:64px;right:64px;top:440px;bottom:40px;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr;gap:16px}
+.span2{grid-column:span 2}
+.stack{display:grid;grid-template-rows:1fr 1fr;gap:16px}
+.ch{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.ch li{display:flex;gap:10px;align-items:flex-start;font:500 14.5px/1.35 var(--f);color:var(--text)}
+.ch li .ic{color:var(--accent-400);margin-top:1px}
+.freq{margin-top:12px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.freq div{padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:rgba(8,12,17,.6)}
+.freq small{display:block;font:600 10.5px/1 var(--f);letter-spacing:.14em;text-transform:uppercase;color:var(--text-3)}
+.freq b{display:block;margin-top:7px;font:600 16px/1.1 var(--f)}
+.tchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.lim{margin-top:12px;padding:9px 12px;border-inline-start:2px solid var(--human);background:var(--human-soft);font:400 13px/1.45 var(--f);color:var(--text-2);border-radius:0 8px 8px 0}
+.lim b{color:var(--human);font-weight:600}
+.srcs{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:1fr;gap:7px}
+.srcs li{display:flex;align-items:center;gap:10px;font:450 14px/1.25 var(--f);color:var(--text-2)}
+.srcs li .ic{color:var(--steel);width:16px;height:16px}
+.show{display:grid;grid-template-columns:420px 1fr;gap:22px;margin-top:12px;flex:1}
+.show .pv{border:1px solid var(--line);border-radius:10px;background:#080C11;overflow:hidden;position:relative}
+.show .pv svg{width:100%;height:100%}
+.show .pv .tag{position:absolute;left:10px;top:10px}
+.show .bd b{display:block;font:600 22px/1.2 var(--f)}
+.show .bd p{margin:10px 0 0}
+.show .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.show .cta{display:flex;align-items:center;gap:14px;margin-top:18px}
+.show .cta .btn{height:46px;font-size:16px;padding:0 20px}
+.others{font:500 13px/1.5 var(--f);color:var(--text-3)}
+.others b{display:inline;font:600 13px/1 var(--f);color:var(--text-2)}
+.rw{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+.rw .it{padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:rgba(8,12,17,.55)}
+.rw .it b{display:block;font:600 14.5px/1.3 var(--f)}
+.rw .it p{margin:5px 0 8px;font-size:13.5px;line-height:1.4}
+.empty{margin-top:12px;padding:12px;border:1px dashed var(--line-2);border-radius:10px;font:400 13.5px/1.5 var(--f);color:var(--text-3)}
+.cons{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.cons span{display:inline-flex;align-items:center;height:28px;padding:0 10px;border:1px solid var(--line-2);border-radius:7px;font:500 13px/1 var(--f);color:var(--text-2)}
+.map6{flex:1;display:grid;grid-template-columns:repeat(8,1fr);gap:10px}
+.map6 div{padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--bg1)}
+.map6 small{display:block;font:600 11px/1 var(--mono);color:var(--accent-400)}
+.map6 b{display:block;margin-top:6px;font:600 13px/1.25 var(--f)}
+.map6 span{display:block;margin-top:4px;font:400 11.5px/1.35 var(--f);color:var(--text-3)}
+.map6 div.nw{border-color:rgba(242,210,138,.35)}
+.map6 div.nw span{color:var(--human)}
+</style></head>
+<body>
+<div class="board">
+  <header class="bd-head">
+    <div><div class="bd-kick">Portal repositioning · concept 10 · Explore Use Cases</div><div class="bd-title">Use case page: eight sections, scannable first, with the interactive showcase at its centre</div></div>
+    <div class="bd-meta"><span class="pill ember"><i></i>Proposal for approval</span><span class="pill">Not implemented</span></div>
+  </header>
+  <div class="frame"><div class="screen"><div class="pg">
+    <div data-chrome="usecases"></div>
+    <div class="crumb"><span data-ic="compass"></span>Explore Use Cases<span data-ic="next"></span>06 · Fire prevention &amp; risk assessment<span data-ic="next"></span><b>Predictive fire risk analytics</b>
+      <div class="r"><span class="seg-l">Browse by</span><div class="seg"><span class="on">Domain</span><span>Investigation stage</span><span>Technology</span></div><span style="width:12px"></span><div class="sw"><span class="on">1</span><span>2</span><span>3</span><span>4</span></div></div></div>
+    <div class="hero">
+      <div class="kick">Use case 1 of 4 · domain 06</div>
+      <h1 class="h-xl">Predictive fire risk analytics</h1>
+      <p class="lead">Where should scarce inspection time go? Risk scores with their drivers, calibration and limits.</p>
+      <div class="meta"><span class="lbl">Technologies</span><span class="tchip"><span data-ic="trend"></span>Predictive analytics</span><span class="tchip"><span data-ic="pin"></span>Geographic intelligence</span><span class="tchip"><span data-ic="cpu"></span>AI and machine learning</span><span class="gap"></span><span class="lbl">Stage</span><span class="tag">07 · Report and lessons learned</span></div>
+      <div class="meta" style="margin-top:12px"><span class="lbl">Who decides</span><span class="tag hu"><i></i>Prevention planner</span><span class="gap"></span><span class="lbl">Showcases</span><span class="muted" style="font:500 14px/1 var(--f)">4 in this domain · 29 across seven domains</span></div>
+    </div>
+    <div class="rel"><h5>Related across the portal</h5>
+      <div><small>Technology</small><span data-ic="trend"></span>Predictive analytics<span class="go" data-ic="arrow"></span></div>
+      <div><small>Industry Outlook</small><span data-ic="horizon"></span>Predictive fire prevention<span class="gr em" style="margin-inline-start:8px"><i></i>Emerging</span><span class="go" data-ic="arrow"></span></div>
+      <div><small>Industry Pulse</small><span data-ic="news"></span>Items tagged predictive analytics<span class="go" data-ic="arrow"></span></div>
+      <div><small>Responsible AI</small><span data-ic="shield"></span>When silence looks like safety<span class="go" data-ic="arrow"></span></div>
+    </div>
+
+    <div class="grid">
+      <div class="tile"><div class="th"><small>01</small><span data-ic="target"></span><b>Operational challenges</b></div>
+        <ul class="ch"><li><span data-ic="diamond"></span>Inspection capacity is finite</li><li><span data-ic="diamond"></span>Building data is incomplete and stale</li><li><span data-ic="diamond"></span>Risk concentrates where it is least visible</li><li><span data-ic="diamond"></span>Prevention benefits are hard to show</li></ul>
+        <div class="more">Read the four challenges<span data-ic="arrow"></span></div></div>
+
+      <div class="tile"><div class="th"><small>02</small><span data-ic="openbook"></span><b>Current industry practice</b><span class="new">NEW</span></div>
+        <p>A community risk assessment sets a minimum inspection frequency for each occupancy risk class. Complaints, licensing and follow-up after fires add visits.</p>
+        <div class="freq"><div><small>High risk</small><b>Every year</b></div><div><small>Moderate</small><b>Every 2 years</b></div><div><small>Low risk</small><b>Every 3 years</b></div></div>
+        <div class="more"><span class="pvn cur"><span data-ic="check"></span>Curated</span><span class="dot" style="width:3px;height:3px;border-radius:50%;background:var(--text-4)"></span>NFPA 1730, minimum inspection frequency</div></div>
+
+      <div class="tile"><div class="th"><small>03</small><span data-ic="aispark"></span><b>How AI and technology can help</b></div>
+        <p>Scores each building from 0 to 100 as a baseline plus driver contributions that add up exactly, shows calibration and flags low data confidence.</p>
+        <div class="lim"><b>Limit.</b> A score ranks premises by recorded risk factors. It does not predict a fire in a given building.</div>
+        <div class="more">How it works, step by step<span data-ic="arrow"></span></div></div>
+
+      <div class="tile"><div class="th"><small>04</small><span data-ic="folder"></span><b>Data and evidence sources</b></div>
+        <ul class="srcs"><li><span data-ic="building"></span>Building register</li><li><span data-ic="badge"></span>Inspection findings, defects, complaints</li><li><span data-ic="siren"></span>Alarm monitoring and certificates</li><li><span data-ic="ledger"></span>Incident records, three years</li><li><span data-ic="map"></span>Land use and occupancy</li><li><span data-ic="doc"></span>Inspection frequencies and procedures</li></ul>
+        <div class="more">8 sources and how each is handled<span data-ic="arrow"></span></div></div>
+
+      <div class="tile feature span2"><div class="th"><small>05</small><span data-ic="play"></span><b>Interactive technology showcase</b><span class="others" style="margin-inline-start:auto">Also here: <b>Building profile</b> · <b>Inspection week</b> · <b>Incident patterns</b></span></div>
+        <div class="show"><div class="pv"><svg id="risk" viewBox="0 0 1000 620" preserveAspectRatio="xMidYMid slice"></svg><span class="tag syn"><i></i>Synthetic district</span></div>
+          <div class="bd"><b>Risk map</b><p>Explore 44 premises scored for the 2027 programme, open the drivers behind any score, then set the programme focus.</p>
+            <div class="tags"><span class="tag sim">AI simulated</span><span class="tag hu"><i></i>The planner decides</span></div>
+            <div class="cta"><span class="btn primary">Try the showcase <span data-ic="arrow"></span></span><span class="muted" style="font:500 14px/1 var(--f)">Case RP-2027</span></div></div></div></div>
+
+      <div class="tile"><div class="th"><small>06</small><span data-ic="building"></span><b>Real-world applications</b><span class="new">NEW</span></div>
+        <div id="rw"></div>
+        <div class="more">Verified implementations only<span data-ic="info"></span></div></div>
+
+      <div class="stack">
+        <div class="tile"><div class="th"><small>07</small><span data-ic="award"></span><b>Potential outcomes</b></div>
+          <p style="margin-top:9px">A programme focus that is explicit, explainable and recorded, where data quality allows.</p></div>
+        <div class="tile"><div class="th"><small>08</small><span data-ic="shield"></span><b>Implementation considerations</b></div>
+          <div class="cons"><span>Data currency</span><span>Under-recording bias</span><span>Skills</span><span>Governance</span><span>Integration</span></div></div>
+      </div>
+    </div>
+  </div></div></div>
+
+  <span class="mk" style="left:520px;top:126px">1</span>
+  <span class="mk" style="left:886px;top:214px">2</span>
+  <span class="mk" style="left:936px;top:262px">3</span>
+  <span class="mk" style="left:62px;top:434px">4</span>
+  <span class="mk" style="left:418px;top:434px">5</span>
+  <span class="mk" style="left:62px;top:666px">6</span>
+  <span class="mk" style="left:757px;top:666px">7</span>
+
+  <aside class="notes">
+    <h4>What changes</h4>
+    <div class="note"><span class="n">1</span><div><b>A portal, not a training environment</b><p>One quiet disclosure line replaces the training banner. Five journeys in the navigation; Responsible AI is a reference on every page.</p></div></div>
+    <div class="note"><span class="n">2</span><div><b>Browse three ways</b><p>By domain, by investigation stage (the former lifecycle) or by technology. The switcher moves between a domain's use cases.</p></div></div>
+    <div class="note"><span class="n">3</span><div><b>Linked across the portal</b><p>Each use case names its technologies and links to them, to its Outlook theme and to tagged Pulse items.</p></div></div>
+    <div class="note"><span class="n">4</span><div><b>Eight sections, scannable first</b><p>Each tile summarises its section; select it to read in full. Arrow keys step through on stage; on a phone the tiles stack in order.</p></div></div>
+    <div class="note"><span class="n">5</span><div><b>Current practice, sourced</b><p>How the work is done today, from published standards and guidance, with the source named.</p></div></div>
+    <div class="note"><span class="n">6</span><div><b>The showcase, reframed</b><p>The same interactive demonstration: "try it", on synthetic data with simulated AI. The decision stays with the named role.</p></div></div>
+    <div class="note"><span class="n">7</span><div><b>Verified applications only</b><p>Organisation, source, date and verification date. Where none is verified, the section says so.</p></div></div>
+    <div class="keep"><b>Kept:</b> the synthetic case, all 29 showcases and their decision locks, every safeguard (now under Implementation considerations), both languages, presentation mode.</div>
+  </aside>
+  <div class="strip"><div class="cap">From six tabs<br>to eight sections</div>
+    <div class="map6" id="map6"></div></div>
+</div>
+<script src="../../public/cases/district.js"></script>
+<script src="../../public/cases/rp-2027.js"></script>
+<script src="seed.js"></script>
+<script src="concept.js"></script>
+<script>
+/* the showcase preview: the synthetic district with the 44 premises coloured by risk band */
+(function () {
+  const K = window.FAIN_CASES && window.FAIN_CASES['rp-2027'];
+  const band = s => s >= 70 ? '#FF6B5A' : s >= 50 ? '#FF8A3D' : s >= 30 ? '#FFC266' : 'rgba(127,166,201,.75)';
+  let s = CX.district({ dim: true, stations: false });
+  if (K) K.buildings.slice().sort((a, b) => a.score - b.score).forEach(b => {
+    const r = 7 + b.score / 9;
+    s += `<circle cx="${b.x}" cy="${b.y}" r="${r.toFixed(1)}" fill="${band(b.score)}" fill-opacity=".85" stroke="#080B10" stroke-width="2"/>`;
+  });
+  if (K) { const top = K.buildings.slice().sort((a, b) => b.score - a.score)[0];
+    s += `<circle cx="${top.x}" cy="${top.y}" r="26" fill="none" stroke="#ECF0F4" stroke-width="2" stroke-dasharray="4 4"/>` + CX.halo(top.x + 32, top.y + 6, `${top.id} · score ${top.score}`, { size: 22, w: 650 }); }
+  document.getElementById('risk').innerHTML = s;
+})();
+/* real-world applications: verified items only, otherwise the honest empty state */
+const REAL = window.REAL || [];
+document.getElementById('rw').innerHTML = REAL.length
+  ? `<div class="rw">${REAL.map(r => `<div class="it"><b>${r.org}</b><p>${r.what}</p><div class="src"><span class="pvn cur">${CX.icon('check')}Verified ${r.verified}</span><span class="dot"></span>${r.source}, ${r.date}</div></div>`).join('')}</div>`
+  : `<div class="empty">No published implementation has been verified for this use case yet. An item appears here only with its organisation, source, date and verification date.</div>`;
+const MAP = [['01', 'Operational challenges', 'from Operational Challenges'], ['02', 'Current industry practice', 'new · sourced', 1], ['03', 'How AI and technology can help', 'from AI & Analytics Capabilities'], ['04', 'Data and evidence sources', 'from Data & Evidence Sources'],
+  ['05', 'Interactive showcase', 'from the demonstrations and scenario'], ['06', 'Real-world applications', 'new · verified only', 1], ['07', 'Potential outcomes', 'from Operational Outcomes'], ['08', 'Implementation considerations', 'from Responsible AI & Oversight and limits']];
+document.getElementById('map6').innerHTML = MAP.map(m => `<div class="${m[3] ? 'nw' : ''}"><small>${m[0]}</small><b>${m[1]}</b><span>${m[2]}</span></div>`).join('');
+CX.boot();
+</script>
+</body></html>

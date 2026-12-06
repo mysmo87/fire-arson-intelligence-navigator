@@ -1,0 +1,476 @@
+{
+  "generated_on": "2026-12-06",
+  "method": "Each feed_url below was fetched with WebFetch in this task. verified=true only where the response was an RSS/Atom document whose items carried dates. Hosts outside this session's network allowlist could not be fetched at all (DNS refused); those entries are verified=false with feed_url=null. candidate_feed_url_unverified values come from web search results only and have NOT been opened.",
+  "feeds": [
+    {
+      "id": "ec-presscorner",
+      "name": "European Commission Press Corner: press releases",
+      "org_type": "government agency",
+      "site": "https://ec.europa.eu/commission/presscorner/home/en",
+      "hosts": [
+        "ec.europa.eu"
+      ],
+      "feed_url": "https://ec.europa.eu/commission/presscorner/api/rss",
+      "verified": true,
+      "latest_item_date": "2026-12-04",
+      "item_count_seen": 10,
+      "relevance": "emergency management",
+      "notes": "RSS 2.0, titled 'Press releases - RSS'. Only the 10 most recent Commission-wide items; none of the 10 seen were fire related. Usable only with a keyword filter (wildfire, fire, rescEU, civil protection). Item pages are JavaScript-rendered, so article text cannot be scraped from the link."
+    },
+    {
+      "id": "ec-grow-construction",
+      "name": "European Commission Newsroom, DG GROW: Construction topic",
+      "org_type": "government agency",
+      "site": "https://ec.europa.eu/newsroom/growth/items/topic/5050",
+      "hosts": [
+        "ec.europa.eu"
+      ],
+      "feed_url": "https://ec.europa.eu/newsroom/growth/feed?topic_id=5050&lang=en&orderby=item_date",
+      "verified": true,
+      "latest_item_date": "2021-03-16",
+      "item_count_seen": 100,
+      "relevance": "fire research",
+      "notes": "Valid dated feed but stale: newest item 16 Mar 2021. Contains historic fire safety items (e.g. 'Finalisation of the European approach to assess the fire performance of facades', 24 Sep 2019). Not recommended for automatic refresh."
+    },
+    {
+      "id": "ec-ucpkn-civil-protection",
+      "name": "European Commission Newsroom, UCP Knowledge Network: Civil Protection topic",
+      "org_type": "government agency",
+      "site": "https://ec.europa.eu/newsroom/ucpkn/items/topic/27511",
+      "hosts": [
+        "ec.europa.eu"
+      ],
+      "feed_url": "https://ec.europa.eu/newsroom/ucpkn/feed?topic_id=27511&lang=en&orderby=item_date",
+      "verified": true,
+      "latest_item_date": "2024-02-26",
+      "item_count_seen": 2,
+      "relevance": "emergency management",
+      "notes": "Valid dated feed but stale and near empty (2 duplicate items about the 8th European Civil Protection Forum, June 2024). The Knowledge Network itself now lives on civil-protection-knowledge-network.europa.eu, which was not reachable from this session. Not recommended."
+    },
+    {
+      "id": "ec-echo-campaigns",
+      "name": "European Commission Newsroom, DG ECHO: Campaigns",
+      "org_type": "government agency",
+      "site": "https://ec.europa.eu/newsroom/echo/items/itemType/1942",
+      "hosts": [
+        "ec.europa.eu"
+      ],
+      "feed_url": "https://ec.europa.eu/newsroom/echo/feed?item_type_id=1942&lang=en&orderby=item_date",
+      "verified": true,
+      "latest_item_date": "2024-12-16",
+      "item_count_seen": 15,
+      "relevance": "emergency management",
+      "notes": "Valid dated feed but stale (newest 16 Dec 2024) and campaign material only. Not recommended."
+    },
+    {
+      "id": "europol-news",
+      "name": "Europol Newsroom",
+      "org_type": "government agency",
+      "site": "https://www.europol.europa.eu/media-press/newsroom",
+      "hosts": [
+        "www.europol.europa.eu"
+      ],
+      "feed_url": "https://www.europol.europa.eu/cms/api/rss/news",
+      "verified": false,
+      "latest_item_date": null,
+      "item_count_seen": 10,
+      "relevance": "technology",
+      "notes": "Feed URL found via a third-party aggregator, then fetched: it is a valid RSS 2.0 document with 10 items, but no item carries a pubDate, so it fails the dated-items test. Content is organised crime news, low relevance to fire. Europol HTML pages are JavaScript-rendered; Europol PDF reports are fetchable."
+    },
+    {
+      "id": "copernicus-ems",
+      "name": "Copernicus Emergency Management Service (portal news)",
+      "org_type": "government agency",
+      "site": "https://emergency.copernicus.eu/",
+      "hosts": [
+        "emergency.copernicus.eu",
+        "rapidmapping.emergency.copernicus.eu",
+        "mapping.emergency.copernicus.eu"
+      ],
+      "feed_url": null,
+      "verified": false,
+      "latest_item_date": null,
+      "item_count_seen": 0,
+      "relevance": "emergency management",
+      "notes": "Homepage and /news were fetched (dated listing, newest 26 Nov 2026, includes wildfire rapid mapping activations) but no RSS/Atom link was shown. Item links point to rapidmapping.emergency.copernicus.eu, which is outside this session's allowlist. A scraper of /news would work; no official feed confirmed."
+    },
+    {
+      "id": "wmo",
+      "name": "World Meteorological Organization news",
+      "org_type": "government agency",
+      "site": "https://wmo.int/",
+      "hosts": [
+        "wmo.int"
+      ],
+      "feed_url": null,
+      "verified": false,
+      "latest_item_date": null,
+      "item_count_seen": 0,
+      "relevance": "emergency management",
+      "notes": "Pages fetch well (dated articles), but no RSS link was shown on the pages opened. Search found only an obsolete legacy feed on old.wmo.int and an unofficial third-party mirror; neither was used."
+    },
+    {
+      "id": "interpol",
+      "name": "INTERPOL news and Innovation Centre",
+      "org_type": "government agency",
+      "site": "https://www.interpol.int/",
+      "hosts": [
+        "www.interpol.int"
+      ],
+      "feed_url": null,
+      "verified": false,
+      "latest_item_date": null,
+      "item_count_seen": 0,
+      "relevance": "technology",
+      "notes": "HTML pages returned HTTP 403 to this fetcher; PDFs under /content/download/ (without the /en/ prefix) were fetchable. No feed checked."
+    },
+    {
+      "id": "undrr",
+      "name": "UN Office for Disaster Risk Reduction news",
+      "org_type": "government agency",
+      "site": "https://www.undrr.org/",
+      "hosts": [
+        "www.undrr.org"
+      ],
+      "feed_url": null,
+      "verified": false,
+      "latest_item_date": null,
+      "item_count_seen": 0,
+      "relevance": "emergency management",
+      "notes": "Host is allowlisted but returned HTTP 403 to this fetcher. Not checked."
+    },
+    {
+      "id": "iaai",
+      "name": "International Association of Arson Investigators (IAAI)",
+      "org_type": "professional association",
+      "site": "https://www.firearson.com/",
+      "hosts": [
+        "www.firearson.com",
+        "firearson.com"
+      ],
+      "feed_url": null,
+      "verified": false,
+      "latest_item_date": null,
+      "item_count_seen": 0,
+      "relevance": "fire investigation",
+      "notes": "Not checked: host not in this session's network allowlist (DNS refused). Search found a news page (https://www.firearson.com/about/news/) but no feed URL."
+    },
+    {
+      "id": "atf-press",
+      "name": "ATF press releases",
+      "org_type": "government agency",
+      "site": "https://www.atf.gov/news/press-releases",
+      "hosts": [
+        "www.atf.gov",
+        "atf.gov"
+      ],
+      "feed_url": null,
+      "verified": false,
+      "latest_item_date": null,
+      "item_count_seen": 0,
+      "relevance": "fire investigation",
+      "notes": "Not checked: host not in allowlist. Search showed a paginated, dated press release listing but no feed URL. Most ATF releases are firearms related; fire and arson items would need filtering."
+    },
+    {
+      "id": "nfpa-news",
+      "name": "NFPA news and blogs",
+      "org_type": "standards body",
+      "site": "https://www.nfpa.org/",
+      "hosts": [
+        "www.nfpa.org",
+        "nfpa.org"
+      ],
+      "feed_url": null,
+      "verified": false,
+      "latest_item_date": null,
+      "item_count_seen": 0,
+      "relevance": "fire research",
+      "notes": "Not checked: host not in allowlist. Search surfaced a Feedburner feed (https://feeds.feedburner.com/BuildingAndLifeSafety) described in the snippet as last built in Nov 2023, i.e. probably stale; not opened."
+    },
+    {
+      "id": "nfpa-journal",
+      "name": "NFPA Journal",
+      "org_type": "standards body",
+      "site": "https://www.nfpa.org/",
+      "hosts": [
+        "www.nfpa.org"
+      ],
+      "feed_url": null,
+      "verified": false,
+      "latest_item_date": null,
+      "item_count_seen": 0,
+      "relevance": "fire research",
+      "notes": "Not checked: host not in allowlist. No feed URL found by search."
+    },
+    {
+      "id": "nist-fire",
+      "name": "NIST Fire Research (Engineering Laboratory) news",
+      "org_type": "government research",
+      "site": "https://www.nist.gov/fire",
+      "hosts": [
+        "www.nist.gov",
+        "nist.gov",
+        "nvlpubs.nist.gov"
+      ],
+      "feed_url": null,
+      "candidate_feed_url_unverified": "https://www.nist.gov/news-events/fire/rss.xml",
+      "verified": false,
+      "latest_item_date": null,
+      "item_count_seen": 0,
+      "relevance": "fire research",
+      "notes": "Not checked: host not in allowlist. Candidate URL comes from a third-party feed aggregator listing, not from nist.gov; must be fetched before use."
+    },
+    {
+      "id": "nist-news",
+      "name": "NIST news (all topics)",
+      "org_type": "government research",
+      "site": "https://www.nist.gov/news-events/news",
+      "hosts": [
+        "www.nist.gov"
+      ],
+      "feed_url": null,
+      "verified": false,
+      "latest_item_date": null,
+      "item_count_seen": 0,
+      "relevance": "technology",
+      "notes": "Not checked: host not in allowlist. No feed URL confirmed."
+    },
+    {
+      "id": "usfa",
+      "name": "U.S. Fire Administration",
+      "org_type": "government agency",
+      "site": "https://www.usfa.fema.gov/",
+      "hosts": [
+        "www.usfa.fema.gov"
+      ],
+      "feed_url": null,
+      "verified": false,
+      "latest_item_date": null,
+      "item_count_seen": 0,
+      "relevance": "firefighting",
+      "notes": "Not checked: host not in allowlist. Search found only 2008/2009 archived copies of feeds on the retired usfa.dhs.gov domain; current feeds unknown."
+    },
+    {
+      "id": "fsri",
+      "name": "UL Research Institutes, Fire Safety Research Institute (FSRI)",
+      "org_type": "research institute",
+      "site": "https://fsri.org/",
+      "hosts": [
+        "fsri.org",
+        "www.fsri.org"
+      ],
+      "feed_url": null,
+      "verified": false,
+      "latest_item_date": null,
+      "item_count_seen": 0,
+      "relevance": "fire research",
+      "notes": "Not checked: host not in allowlist. Search found no feed; a sitemap (https://fsri.org/sitemap.xml) was indexed and could serve as a fallback source once reachable."
+    },
+    {
+      "id": "fprf",
+      "name": "Fire Protection Research Foundation (NFPA)",
+      "org_type": "research institute",
+      "site": null,
+      "hosts": [],
+      "feed_url": null,
+      "verified": false,
+      "latest_item_date": null,
+      "item_count_seen": 0,
+      "relevance": "fire research",
+      "notes": "Not checked: no Foundation page surfaced in search and NFPA hosts are outside this session's allowlist. Site left blank rather than guessed."
+    },
+    {
+      "id": "ctif",
+      "name": "CTIF International Association of Fire and Rescue Services",
+      "org_type": "professional association",
+      "site": "https://www.ctif.org/",
+      "hosts": [
+        "www.ctif.org",
+        "ctif.org"
+      ],
+      "feed_url": null,
+      "verified": false,
+      "latest_item_date": null,
+      "item_count_seen": 0,
+      "relevance": "fire investigation",
+      "notes": "Not checked: host not in allowlist. No feed found by search. CTIF runs a Fire Investigation Working Group (see candidates_unverified.json)."
+    },
+    {
+      "id": "ife",
+      "name": "Institution of Fire Engineers (IFE)",
+      "org_type": "professional association",
+      "site": "https://www.ife.org.uk/",
+      "hosts": [
+        "www.ife.org.uk",
+        "ife.org.uk"
+      ],
+      "feed_url": null,
+      "verified": false,
+      "latest_item_date": null,
+      "item_count_seen": 0,
+      "relevance": "firefighting",
+      "notes": "Not checked: host not in allowlist. Search found a news page (https://ife.org.uk/Home/News) but no feed."
+    },
+    {
+      "id": "iafc",
+      "name": "International Association of Fire Chiefs (IAFC)",
+      "org_type": "professional association",
+      "site": "https://www.iafc.org/",
+      "hosts": [
+        "www.iafc.org",
+        "iafc.org"
+      ],
+      "feed_url": null,
+      "verified": false,
+      "latest_item_date": null,
+      "item_count_seen": 0,
+      "relevance": "firefighting",
+      "notes": "Not checked: host not in allowlist."
+    },
+    {
+      "id": "nfcc",
+      "name": "National Fire Chiefs Council (UK)",
+      "org_type": "professional association",
+      "site": null,
+      "hosts": [],
+      "feed_url": null,
+      "verified": false,
+      "latest_item_date": null,
+      "item_count_seen": 0,
+      "relevance": "firefighting",
+      "notes": "Not checked: the organisation's domain did not appear in any search result, so no site or host is recorded (not guessed). No feed found."
+    },
+    {
+      "id": "enfsi",
+      "name": "European Network of Forensic Science Institutes (ENFSI)",
+      "org_type": "professional association",
+      "site": null,
+      "hosts": [],
+      "feed_url": null,
+      "verified": false,
+      "latest_item_date": null,
+      "item_count_seen": 0,
+      "relevance": "fire investigation",
+      "notes": "Not checked: domain not confirmed by any search result or fetch, so none recorded. No ENFSI fire and explosion working group news found by search."
+    },
+    {
+      "id": "ec-civil-protection",
+      "name": "European Civil Protection and Humanitarian Aid Operations (DG ECHO) news",
+      "org_type": "government agency",
+      "site": "https://civil-protection-humanitarian-aid.ec.europa.eu/",
+      "hosts": [
+        "civil-protection-humanitarian-aid.ec.europa.eu"
+      ],
+      "feed_url": null,
+      "verified": false,
+      "latest_item_date": null,
+      "item_count_seen": 0,
+      "relevance": "emergency management",
+      "notes": "Not checked: host not in allowlist (only ec.europa.eu is). Search shows frequent 2026 wildfire and rescEU news here; high priority to check once reachable."
+    },
+    {
+      "id": "jrc-effis",
+      "name": "EU Joint Research Centre news / EFFIS",
+      "org_type": "government research",
+      "site": "https://joint-research-centre.ec.europa.eu/",
+      "hosts": [
+        "joint-research-centre.ec.europa.eu",
+        "forest-fire.emergency.copernicus.eu"
+      ],
+      "feed_url": null,
+      "verified": false,
+      "latest_item_date": null,
+      "item_count_seen": 0,
+      "relevance": "fire research",
+      "notes": "Not checked: hosts not in allowlist."
+    },
+    {
+      "id": "cordis",
+      "name": "CORDIS (EU research results)",
+      "org_type": "government research",
+      "site": null,
+      "hosts": [],
+      "feed_url": null,
+      "verified": false,
+      "latest_item_date": null,
+      "item_count_seen": 0,
+      "relevance": "fire research",
+      "notes": "Not checked: not reachable in this session and no CORDIS page surfaced in search; nothing recorded."
+    },
+    {
+      "id": "fire-engineering",
+      "name": "Fire Engineering",
+      "org_type": "trade press",
+      "site": "https://www.fireengineering.com/",
+      "hosts": [
+        "www.fireengineering.com"
+      ],
+      "feed_url": null,
+      "candidate_feed_url_unverified": "https://www.fireengineering.com/rss.html",
+      "verified": false,
+      "latest_item_date": null,
+      "item_count_seen": 0,
+      "relevance": "firefighting",
+      "notes": "Not checked: host not in allowlist. Candidate is an RSS index page cited by an aggregator; search also indexed news pages with a '?service=rss' parameter. Owned by a commercial publisher: check vendor neutrality of content."
+    },
+    {
+      "id": "firerescue1",
+      "name": "FireRescue1",
+      "org_type": "trade press",
+      "site": "https://www.firerescue1.com/",
+      "hosts": [
+        "www.firerescue1.com"
+      ],
+      "feed_url": null,
+      "candidate_feed_url_unverified": "https://www.firerescue1.com/news.rss",
+      "verified": false,
+      "latest_item_date": null,
+      "item_count_seen": 0,
+      "relevance": "firefighting",
+      "notes": "Not checked: host not in allowlist. Candidate URL appeared in search results as an XML document; not opened. Commercial publisher: check vendor neutrality."
+    },
+    {
+      "id": "firehouse",
+      "name": "Firehouse",
+      "org_type": "trade press",
+      "site": "https://www.firehouse.com/",
+      "hosts": [
+        "www.firehouse.com"
+      ],
+      "feed_url": null,
+      "verified": false,
+      "latest_item_date": null,
+      "item_count_seen": 0,
+      "relevance": "firefighting",
+      "notes": "Not checked: host not in allowlist. A search snippet mentioned category feeds (e.g. a Wildland feed under /feeds/single/), but the full URL was not confirmed."
+    },
+    {
+      "id": "fire-technology",
+      "name": "Fire Technology (Springer, with NFPA and SFPE)",
+      "org_type": "academic",
+      "site": "https://link.springer.com/journal/10694",
+      "hosts": [
+        "link.springer.com"
+      ],
+      "feed_url": null,
+      "verified": false,
+      "latest_item_date": null,
+      "item_count_seen": 0,
+      "relevance": "fire research",
+      "notes": "Not checked: host not in allowlist. No feed URL found by search."
+    },
+    {
+      "id": "fire-safety-journal",
+      "name": "Fire Safety Journal (Elsevier, IAFSS)",
+      "org_type": "academic",
+      "site": "https://shop.elsevier.com/journals/fire-safety-journal/0379-7112",
+      "hosts": [],
+      "feed_url": null,
+      "verified": false,
+      "latest_item_date": null,
+      "item_count_seen": 0,
+      "relevance": "fire research",
+      "notes": "Not checked: publisher hosts not in allowlist. Site is the Elsevier journal page returned by search (not opened). No feed URL found."
+    }
+  ]
+}

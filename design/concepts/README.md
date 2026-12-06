@@ -16,7 +16,25 @@ These boards set the visual direction for the next phase. The programme team app
 | [07 Presentation](07-presentation.html) | A presentation mode for 1920 × 1080 screens: one thing at a time |
 | [08 Phone and Arabic](08-mobile-rtl.html) | A phone layout of its own and a right-to-left layout that mirrors the page, not the data |
 
-`renders/` holds a PNG of each board at 1920 × 1080 for review without a server. `current/` holds screenshots of the application as it is today, after the six programme decisions were applied, numbered to match the boards they compare with (for example `04-d04-digital-evidence.jpg` against board 04, and the three `08` phone screens against board 08).
+`renders/` holds a PNG of each board (00 to 13) at 1920 × 1080 for review without a server. `current/` holds screenshots of the application as it is today, after the six programme decisions were applied, numbered to match the boards they compare with (for example `04-d04-digital-evidence.jpg` against board 04, and the three `08` phone screens against board 08).
+
+## Portal repositioning: concepts 09 to 13 (proposal for approval)
+
+These boards follow the repositioning plan in [`docs/REPOSITIONING.md`](../../docs/REPOSITIONING.md): the platform becomes a vendor-neutral industry intelligence and technology exploration portal. They keep the approved visual language of boards 00 to 08 and change the navigation, the copy and the journeys.
+
+| Board | Proposal |
+|---|---|
+| [09 Home](09-home.html) | The tagline leads, four journeys follow, and the latest intelligence gives a reason to return |
+| [10 Use case page](10-use-case.html) | Eight sections, scannable first, with the interactive showcase at the centre (domain 06, predictive fire risk analytics) |
+| [11 Discover Technologies](11-technologies.html) | Twelve technologies: what each is, how it works, maturity per application with sources, and where to see it (computer vision) |
+| [12 Industry Pulse](12-pulse.html) | Real items from official sources, each dated, attributed and labelled by how it arrived |
+| [13 Industry Outlook](13-outlook.html) | Three horizons tied to evidence grades, every statement sourced and dated |
+
+**Content on these boards is real.** Every Pulse item, Outlook statement, maturity source and standard shown comes from `seed.js`, and each was opened and checked on 6 December 2026. Two things are illustrative and say so on the board: the grade counts per technology (pending subject matter expert review) and the interface clock. Where nothing could be verified, the boards say so (for example, real-world applications of predictive inspection targeting on board 10).
+
+**Limits of the verification.** The research environment could not reach several key publishers (IAAI, ATF, NFPA, NIST, USFA, UL FSRI), so the verified items lean towards European Commission, WMO, Copernicus, Europol and INTERPOL sources, and no fire-sector event for 2027 could yet be confirmed. Twelve items come from INTERPOL Innovation Snapshots, a newsletter that does not authenticate its contents; they are labelled "reported by INTERPOL" and will be replaced by the operating agency's own page where possible.
+
+The shared chrome for the new navigation (`CX.chrome`) and the extra icons live in `concept.js`; components shared by the new boards live in `portal.css`.
 
 ## Opening the boards
 

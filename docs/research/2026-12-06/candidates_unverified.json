@@ -1,0 +1,187 @@
+{
+  "generated_on": "2026-12-06",
+  "status": "UNVERIFIED. Do not publish from this file.",
+  "note": "These leads come only from web search result listings and the search tool's snippet summaries. None of these pages was opened, because their hosts are outside this session's network allowlist (or a page could not be opened). Claims below are what the search snippets said and may be wrong. Each must be fetched and confirmed before it moves into curated.json. URLs are exactly as returned by search; none were constructed.",
+  "candidates": [
+    {
+      "id": "cand-ev-01",
+      "intended_category": "international industry events and conferences in 2027",
+      "title": "FDIC International 2027",
+      "organisation": "FDIC International (Fire Department Instructors Conference)",
+      "url": "https://www.fdic.com/event-information/about",
+      "claim_from_search": "12 to 17 April 2027, Indiana Convention Center and Lucas Oil Stadium, Indianapolis; snippet attributed the dates to the official site.",
+      "confidence": "medium (official domain in results, page not opened)"
+    },
+    {
+      "id": "cand-ev-02",
+      "intended_category": "international industry events and conferences in 2027",
+      "title": "Fire-Rescue International 2027",
+      "organisation": "International Association of Fire Chiefs (IAFC)",
+      "url": "https://www.iafc.org/events/event/2027/08/18/default-calendar/fire-rescue-international-2027",
+      "claim_from_search": "18 to 20 August 2027, Anaheim Convention Center, Anaheim, California. One third-party listing gave Kansas City instead.",
+      "confidence": "medium"
+    },
+    {
+      "id": "cand-ev-03",
+      "intended_category": "international industry events and conferences in 2027",
+      "title": "79th AAFS Annual Scientific Conference",
+      "organisation": "American Academy of Forensic Sciences",
+      "url": "https://aafs.org/annual-conference",
+      "claim_from_search": "15 to 20 February 2027, Rosen Shingle Creek, Orlando, Florida; theme 'Around the World and Beyond'. AAFS has an Engineering and Applied Sciences section relevant to fire.",
+      "confidence": "medium"
+    },
+    {
+      "id": "cand-ev-04",
+      "intended_category": "international industry events and conferences in 2027",
+      "title": "NFPA Conference & Expo 2027",
+      "organisation": "National Fire Protection Association",
+      "url": "https://www.phcppros.com/events/7241-2027-nfpa-conference-expo",
+      "claim_from_search": "14 to 16 June 2027, Henry B. Gonzalez Convention Center, San Antonio, Texas. Only third-party sources found; official NFPA page not surfaced.",
+      "confidence": "low"
+    },
+    {
+      "id": "cand-ev-05",
+      "intended_category": "international industry events and conferences in 2027",
+      "title": "IAAI International Training Conference 2027",
+      "organisation": "International Association of Arson Investigators",
+      "url": "https://www.cantonfair.net/event/20578-international-training-conference-expo",
+      "claim_from_search": "25 to 29 April 2027, Reno, Nevada, described as the 78th annual conference. Third-party aggregator only; no official IAAI page found.",
+      "confidence": "low"
+    },
+    {
+      "id": "cand-ev-06",
+      "intended_category": "international industry events and conferences in 2027",
+      "title": "Intersec Global 2027 (formerly Intersec Dubai)",
+      "organisation": "Messe Frankfurt Middle East",
+      "url": "https://intersecglobal.ae.messefrankfurt.com/",
+      "claim_from_search": "Conflicting dates: 11 to 13 January 2027 on older pages versus 12 to 14 January 2027 on Intersec Global pages; Dubai World Trade Centre. Organised by a commercial events company; check neutrality policy.",
+      "confidence": "low (dates conflict)"
+    },
+    {
+      "id": "cand-ev-07",
+      "intended_category": "international industry events and conferences in 2027",
+      "title": "The Emergency Services Show 2027",
+      "organisation": "Nineteen Group",
+      "url": "https://www.showsbee.com/fairs/76615-The-Emergency-Services-Show-2027.html",
+      "claim_from_search": "6 to 7 October 2027, NEC Birmingham. Third-party listings only; official site not opened.",
+      "confidence": "low"
+    },
+    {
+      "id": "cand-ev-08",
+      "intended_category": "international industry events and conferences in 2027",
+      "title": "IFireSS 2027: 6th International Fire Safety Symposium",
+      "organisation": "University of Insubria / CIB W014",
+      "url": "https://www.easychair.org/cfp/IFireSS2027",
+      "claim_from_search": "23 to 25 June 2027, University of Insubria, Como, Italy; abstract registration deadline 11 January 2027.",
+      "confidence": "medium"
+    },
+    {
+      "id": "cand-res-01",
+      "intended_category": "research and publications",
+      "title": "Full-scale electric vehicle fire experiments and recommendations for fire incident response",
+      "organisation": "UL Research Institutes, Fire Safety Research Institute",
+      "url": "https://fsri.org/resource/full-scale-electric-vehicle-fire-experiments-and-recommendations-fire-incident-response",
+      "claim_from_search": "Technical report dated August 2026.",
+      "confidence": "medium"
+    },
+    {
+      "id": "cand-res-02",
+      "intended_category": "research and publications",
+      "title": "New report investigates warehouse fire near miss incident",
+      "organisation": "UL Research Institutes, Fire Safety Research Institute",
+      "url": "https://fsri.org/research-update/new-report-investigates-warehouse-fire-near-miss-incident",
+      "claim_from_search": "16 March 2026; near miss at a warehouse fire in Chula Vista, California.",
+      "confidence": "medium"
+    },
+    {
+      "id": "cand-res-03",
+      "intended_category": "research and publications",
+      "title": "New report: search and rescue tactics in single-story homes",
+      "organisation": "UL Research Institutes, Fire Safety Research Institute",
+      "url": "https://fsri.org/research-update/new-report-search-rescue-tactics-single-story-homes",
+      "claim_from_search": "12 March 2026 technical report with three new search and rescue tactical considerations.",
+      "confidence": "medium"
+    },
+    {
+      "id": "cand-imp-01",
+      "intended_category": "real-world technology implementations",
+      "title": "NERIS surpasses 15 million in all-hazards reporting",
+      "organisation": "U.S. Fire Administration",
+      "url": "https://www.usfa.fema.gov/about/media-releases/neris-surpasses-15-million-in-all-hazards-reporting/",
+      "claim_from_search": "NERIS replaced NFIRS as the national fire incident data system; submissions exclusively in NERIS from 1 January 2026 (see also https://www.usfa.fema.gov/nfirs/sunset/). Release date not shown in snippet.",
+      "confidence": "medium"
+    },
+    {
+      "id": "cand-ai-01",
+      "intended_category": "AI and technology innovations",
+      "title": "AI can 'hear' when a lithium battery is about to catch fire",
+      "organisation": "NIST",
+      "url": "https://nist.gov/news-events/news/2024/11/ai-can-hear-when-lithium-battery-about-catch-fire",
+      "claim_from_search": "November 2024 (per URL path); machine learning detects the safety-valve sound before thermal runaway, about 94% detection in tests. Older than the 2025 to 2026 preference.",
+      "confidence": "medium"
+    },
+    {
+      "id": "cand-std-01",
+      "intended_category": "standards and regulatory developments",
+      "title": "OSAC Fire and Explosion Investigation Subcommittee",
+      "organisation": "NIST Organization of Scientific Area Committees",
+      "url": "https://www.nist.gov/topics/forensic-science/fire-and-explosion-investigation-subcommittee",
+      "claim_from_search": "Snippet said the subcommittee has sunset, effective 1 October 2025. Significant for fire investigation standards if confirmed.",
+      "confidence": "medium"
+    },
+    {
+      "id": "cand-std-02",
+      "intended_category": "standards and regulatory developments",
+      "title": "NFPA 921 (Guide for Fire and Explosion Investigations), 2024 edition errata",
+      "organisation": "NFPA Technical Committee on Fire Investigations",
+      "url": "https://docinfofiles.nfpa.org/files/AboutTheCodes/921/Errata_921_24_1.pdf",
+      "claim_from_search": "Errata to the 2024 edition. No information found on the next-edition cycle; check the NFPA 921 document page for the revision schedule.",
+      "confidence": "low"
+    },
+    {
+      "id": "cand-std-03",
+      "intended_category": "standards and regulatory developments",
+      "title": "CTIF Fire Investigation Working Group",
+      "organisation": "CTIF",
+      "url": "https://www.ctif.org/news/ctif-fire-investigation-working-group-wants-develop-common-standards-and-methods-fire",
+      "claim_from_search": "Group aims to develop common standards and methods for fire investigation; met in Prague 22 to 24 October 2025 (11 countries) and invited members to Tampere, Finland, 2 to 4 September 2026.",
+      "confidence": "medium"
+    },
+    {
+      "id": "cand-res-04",
+      "intended_category": "research and publications",
+      "title": "2025 fire season: official data from 35 countries show how record season unfolded",
+      "organisation": "European Commission Joint Research Centre",
+      "url": "https://joint-research-centre.ec.europa.eu/jrc-news-and-updates/2025-fire-season-official-data-35-countries-show-how-record-season-unfolded-2026-11-17_en",
+      "claim_from_search": "Dated 17 November 2026 (per URL).",
+      "confidence": "medium"
+    },
+    {
+      "id": "cand-res-05",
+      "intended_category": "research and publications",
+      "title": "Detailed analysis of fires and response times to fires attended by fire and rescue services, England, year ending March 2026",
+      "organisation": "UK Home Office",
+      "url": "https://www.gov.uk/government/statistics/detailed-analysis-of-fires-england-year-ending-march-2026/detailed-analysis-of-fires-and-response-times-to-fires-attended-by-fire-and-rescue-services-england-year-ending-march-2026",
+      "claim_from_search": "Official statistics release; publication date not shown in snippet.",
+      "confidence": "medium"
+    },
+    {
+      "id": "cand-res-06",
+      "intended_category": "research and publications",
+      "title": "Real fires investigation project",
+      "organisation": "UK Government",
+      "url": "https://www.gov.uk/government/collections/real-fires-investigation-project",
+      "claim_from_search": "Collection of annual summaries, including October 2023 to September 2024.",
+      "confidence": "medium"
+    },
+    {
+      "id": "cand-pol-01",
+      "intended_category": "standards and regulatory developments",
+      "title": "Commission launches new strategy to tackle rising wildfire threat",
+      "organisation": "European Commission, DG ECHO",
+      "url": "https://civil-protection-humanitarian-aid.ec.europa.eu/news-stories/news/commission-launches-new-strategy-tackle-rising-wildfire-threat-2026-03-25_en",
+      "claim_from_search": "News release for the 25 March 2026 strategy. The underlying Communication is already verified (cur-001), so this is optional.",
+      "confidence": "high (underlying document verified)"
+    }
+  ]
+}

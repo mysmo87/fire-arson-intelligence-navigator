@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Concept 12 · Industry Pulse</title>
+<link rel="stylesheet" href="concept.css">
+<link rel="stylesheet" href="portal.css">
+<style>
+.ph{position:absolute;left:64px;right:64px;top:128px;height:64px;display:flex;align-items:center;gap:22px}
+.ph h1{margin:0;font:650 40px/1 var(--f);letter-spacing:-.025em}
+.ph .st{display:flex;align-items:center;gap:10px;font:500 14px/1 var(--f);color:var(--text-3)}
+.ph .st .live{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(111,211,160,.15)}
+.ph .seg{margin-inline-start:auto}
+.flt{position:absolute;left:64px;width:1186px;top:206px;height:38px;display:flex;align-items:center;gap:10px}
+.flt .dd{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 12px;border:1px solid var(--line-2);border-radius:9px;font:500 13.5px/1 var(--f);color:var(--text-2)}
+.flt .dd small{color:var(--text-4);font:600 10.5px/1 var(--f);letter-spacing:.14em;text-transform:uppercase}
+.flt .r{margin-inline-start:auto;display:flex;gap:16px}
+.list{position:absolute;left:64px;width:1186px;top:258px;bottom:36px;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:74px 1fr 30px;gap:18px;padding:14px 4px;border-bottom:1px solid var(--line)}
+.row .dt{text-align:center;padding-top:2px}
+.row .dt b{display:block;font:650 26px/1 var(--f);letter-spacing:-.02em}
+.row .dt span{display:block;margin-top:4px;font:600 11px/1 var(--f);letter-spacing:.16em;text-transform:uppercase;color:var(--text-3)}
+.row .hd{display:flex;align-items:center;gap:10px}
+.row .t{display:block;margin-top:8px;font:600 18px/1.35 var(--f);color:var(--text)}
+.row .src{margin-top:8px}
+.row .tags{display:flex;gap:6px;margin-inline-start:auto}
+.row .tags span{font:500 12px/1 var(--f);color:var(--text-3);padding:5px 8px;border:1px solid var(--line);border-radius:6px}
+.row .x{color:var(--text-4);padding-top:4px}
+.side{position:absolute;left:1290px;right:64px;top:206px;bottom:36px;display:flex;flex-direction:column;gap:16px}
+.box{border:1px solid var(--line);border-radius:14px;background:rgba(12,17,23,.72);padding:14px 16px}
+.box h5{margin:0 0 10px;display:flex;align-items:center;gap:10px;font:600 11px/1 var(--f);letter-spacing:.2em;text-transform:uppercase;color:var(--text-3)}
+.box h5 .r{margin-inline-start:auto;letter-spacing:.06em;text-transform:none;font:500 12.5px/1 var(--f);color:var(--text-4)}
+.ev{display:grid;grid-template-columns:62px 1fr;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.ev:last-child{border-bottom:0}
+.ev .d{border:1px solid var(--line-2);border-radius:9px;text-align:center;padding:7px 0;height:max-content}
+.ev .d b{display:block;font:650 19px/1 var(--f)}
+.ev .d span{display:block;margin-top:3px;font:600 10px/1 var(--f);letter-spacing:.14em;text-transform:uppercase;color:var(--text-3)}
+.ev .en b{display:block;font:600 14.5px/1.3 var(--f)}
+.ev .en span{display:block;margin-top:4px;font:400 12.5px/1.35 var(--f);color:var(--text-3)}
+.sd{display:grid;grid-template-columns:12px 1fr auto;align-items:center;gap:10px;height:30px;font:500 13.5px/1 var(--f);color:var(--text-2)}
+.sd i{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.sd i.c{background:var(--warn)}
+.sd i.off{background:transparent;border:1.5px solid var(--text-4)}
+.sd small{font:500 12px/1 var(--mono);color:var(--text-4)}
+.evn{display:flex;align-items:flex-start;gap:8px;margin-top:8px;font:400 12.5px/1.45 var(--f);color:var(--text-3)}
+.evn .ic{width:15px;height:15px;margin-top:1px;flex:none}
+.row .dt b.mo{font-size:21px}
+.pipe{flex:1;display:grid;grid-template-columns:1.2fr 1fr 1.6fr 1fr 1.4fr;gap:10px}
+.pipe div{padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg1)}
+.pipe small{display:block;font:600 11px/1 var(--mono);color:var(--accent-400)}
+.pipe b{display:block;margin-top:6px;font:600 13px/1.25 var(--f)}
+.pipe span{display:block;margin-top:4px;font:400 11.5px/1.35 var(--f);color:var(--text-3)}
+</style></head>
+<body>
+<div class="board">
+  <header class="bd-head">
+    <div><div class="bd-kick">Portal repositioning · concept 12 · Industry Pulse</div><div class="bd-title">Industry Pulse: real items from official sources, each dated, attributed and labelled by how it arrived</div></div>
+    <div class="bd-meta"><span class="pill ember"><i></i>Proposal for approval</span><span class="pill">Not implemented</span></div>
+  </header>
+  <div class="frame"><div class="screen"><div class="pg">
+    <div data-chrome="pulse"></div>
+    <div class="ph"><h1>Industry Pulse</h1><span class="st"><i class="live"></i><span id="status"></span></span>
+      <div class="seg"><span class="on">All</span><span>News</span><span>Research</span><span>Implementations</span><span>Events</span><span>Standards</span><span>Innovation</span></div></div>
+    <div class="flt"><span class="dd"><small>Technology</small>All<span data-ic="next" style="transform:rotate(90deg)"></span></span><span class="dd"><small>Domain</small>All<span data-ic="next" style="transform:rotate(90deg)"></span></span><span class="dd"><small>Source</small>All<span data-ic="next" style="transform:rotate(90deg)"></span></span>
+      <div class="r"><span class="pvn auto"><span data-ic="rss"></span>Automatic · from the publisher's feed</span><span class="pvn cur"><span data-ic="check"></span>Curated · verified by hand</span></div></div>
+    <div class="list" id="list"></div>
+    <div class="side">
+      <div class="box"><h5><span data-ic="calendar"></span>Upcoming events<span class="r">Dates from the organiser</span></h5><div id="ev"></div></div>
+      <div class="box"><h5><span data-ic="scales"></span>Standards and regulation</h5><div id="std"></div></div>
+      <div class="box" style="flex:1"><h5><span data-ic="rss"></span>Sources<span class="r">Status on 6 Dec 2026</span></h5><div id="srcs"></div></div>
+    </div>
+  </div></div></div>
+
+  <span class="mk" style="left:690px;top:222px">1</span>
+  <span class="mk" style="left:60px;top:322px">2</span>
+  <span class="mk" style="left:556px;top:272px">3</span>
+  <span class="mk" style="left:1000px;top:272px">4</span>
+  <span class="mk" style="left:1000px;top:598px">5</span>
+
+  <aside class="notes">
+    <h4>What changes</h4>
+    <div class="note"><span class="n">1</span><div><b>Live, and says so</b><p>When the headlines were last refreshed and when the next refresh runs: every 6 hours on the public site, every 30 minutes self-hosted.</p></div></div>
+    <div class="note"><span class="n">2</span><div><b>Every item attributed</b><p>Publisher, date, category and a link to the original. Feed headlines keep the publisher's own wording; no article text is copied.</p></div></div>
+    <div class="note"><span class="n">3</span><div><b>Two labels, never mixed up</b><p>Automatic items come from the publisher's feed. Curated items were found and checked by hand, and show the date they were verified.</p></div></div>
+    <div class="note"><span class="n">4</span><div><b>Events and standards, curated</b><p>Upcoming events with the organiser's own dates; past events move to an archive. Standards link to the body that publishes them.</p></div></div>
+    <div class="note"><span class="n">5</span><div><b>Sources in the open</b><p>Each feed's status. When one fails, its last verified items stay, marked as cached; nothing is filled in.</p></div></div>
+    <div class="keep"><b>Real items only:</b> every item on this board was opened and checked on 6 December 2026. All are curated for now; automatic feeds from IAAI, ATF, NFPA, NIST, USFA and UL FSRI are verified from the live site in Phase D. <b>Neutral by rule:</b> no products, nothing ranked or sponsored.</div>
+  </aside>
+  <div class="strip"><div class="cap">How an item<br>reaches the portal</div>
+    <div class="pipe" id="pipe"></div></div>
+</div>
+<script src="seed.js"></script>
+<script src="concept.js"></script>
+<script>
+const CATN = { news: 'News', research: 'Research', implementation: 'Implementation', event: 'Event', standard: 'Standards', innovation: 'Innovation' };
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const dm = d => { const [y, m, dd] = d.split('-'); return dd ? { d: +dd, m: MON[+m - 1], y } : { d: MON[+m - 1], m: '', y }; };
+const P = window.PULSE || { items: [], events: [], standards: [], sources: [], status: '' };
+document.getElementById('status').textContent = P.status;
+document.getElementById('list').innerHTML = P.items.map(i => { const t = dm(i.date); return `<div class="row"><div class="dt"><b class="${t.m ? '' : 'mo'}">${t.d}</b><span>${t.m} ${t.y}</span></div><div><div class="hd"><span class="tag">${CATN[i.cat]}</span>${i.auto ? `<span class="pvn auto">${CX.icon('rss')}Automatic</span>` : `<span class="pvn cur">${CX.icon('check')}Curated · verified ${i.verified}</span>`}<div class="tags">${(i.tags || []).map(x => `<span>${x}</span>`).join('')}</div></div><span class="t">${i.title}</span><div class="src"><b>${i.org}</b>${i.host ? `<span class="dot"></span>${i.host}` : ''}</div></div><span class="x">${CX.icon('ext')}</span></div>`; }).join('');
+document.getElementById('ev').innerHTML = P.events.map(e => { const t = dm(e.start); return `<div class="ev"><div class="d"><b>${t.d}</b><span>${t.m} ${t.y.slice(2)}</span></div><div class="en"><b>${e.title}</b><span>${e.org}${e.where ? ' · ' + e.where : ''}${e.range ? ' · ' + e.range : ''}</span></div></div>`; }).join('') + (P.eventsNote ? `<div class="evn">${CX.icon('info')}${P.eventsNote}</div>` : '');
+document.getElementById('std').innerHTML = P.standards.map(e => `<div class="ev" style="grid-template-columns:1fr"><div class="en"><b>${e.title}</b><span>${e.org} · ${e.date}</span></div></div>`).join('');
+document.getElementById('srcs').innerHTML = P.sources.map(s => `<div class="sd"><i class="${s.st || ''}"></i>${s.name}<small>${s.note}</small></div>`).join('');
+const PIPE = [['01', 'Publisher feed', 'Official and reputable sources, approved list'], ['02', 'Fetched on the server', '6-hourly public site, 30-minute self-hosted'],
+  ['03', 'Checked', 'Dated, link on the publisher\'s domain, on topic, not a product announcement, not a duplicate'], ['04', 'Shown, newest first', 'Labelled automatic, with the refresh time'],
+  ['05', 'Curated in parallel', 'Found and verified by hand, recorded with its verification date, reviewed each release']];
+document.getElementById('pipe').innerHTML = PIPE.map(p => `<div><small>${p[0]}</small><b>${p[1]}</b><span>${p[2]}</span></div>`).join('');
+CX.boot();
+</script>
+</body></html>

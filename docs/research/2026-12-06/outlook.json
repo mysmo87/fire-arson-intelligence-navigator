@@ -1,0 +1,288 @@
+{
+  "generated_on": "2026-12-06",
+  "grading": {
+    "proven": "in routine operational use, with published evidence",
+    "emerging": "pilots, early deployments or strong research results",
+    "speculative": "concepts and future possibilities, or not enough verified evidence to grade higher"
+  },
+  "note": "Grades reflect only sources opened in this task. Fire-sector sources (NIST, FSRI, NFPA, USFA, IAAI, ATF, journals) could not be reached from this session, so several themes are graded on law-enforcement or EU-policy evidence and may move up once those sources are checked. INTERPOL Innovation Snapshots are secondary summaries that INTERPOL states it has not authenticated.",
+  "themes": [
+    {
+      "id": "out-01",
+      "theme": "Drones and robotics in firefighting and scene documentation",
+      "grade": "proven",
+      "statement": "Drones are in operational use by some police services for aerial scene documentation and 3D mapping, and ground robots are fielded by at least one German state police force, while remote-docked and autonomous dispatch models are still at pilot stage; firefighting-specific evidence was not verifiable in this session.",
+      "sources": [
+        {
+          "title": "New York Police pioneer 'Drone as First Responder' programme (INTERPOL Innovation Snapshots Vol. 5 Issue 1)",
+          "organisation": "INTERPOL Innovation Centre, reporting on the NYPD",
+          "url": "https://www.interpol.int/content/download/22643/file/Innovation%20Snapshots%20Volume%205%20Issue%201%20FEB%202025.pdf",
+          "date": "2025-02",
+          "evidence": "'Since 2018, the NYPD has used drones to carry out a wide range of operations, such as 3D scanning and mapping to recreate floor plans ... documenting traffic collision and other crime scenes'; DFR pilot in five commands with two drones each."
+        },
+        {
+          "title": "The Unmanned Future(s): The impact of robotics and unmanned systems on law enforcement",
+          "organisation": "Europol Innovation Lab",
+          "url": "https://www.europol.europa.eu/cms/sites/default/files/documents/The-Unmanned-Future-Report.pdf",
+          "date": "2025",
+          "evidence": "'With additional sensors such as LiDAR, a crime scene can be mapped in 3D.' Figure captions show ground-based robots 'employed by the Police North-Rhine Westphalia'. Also: 'actual uptake ... in law enforcement as a whole is to date still somewhat limited'."
+        },
+        {
+          "title": "Local police in Australia trial remote-operated drones (INTERPOL Innovation Snapshots Vol. 6 Issue 1)",
+          "organisation": "INTERPOL Innovation Centre, reporting on NSW Police",
+          "url": "https://www.interpol.int/content/download/24365/file/Innovation%20Snapshots%20February%202026.pdf",
+          "date": "2026-02",
+          "evidence": "Six-month trial; two drones in 'weatherproof, self-charging dock/ports' on Moree Police Station, flown remotely from Bankstown Airport."
+        }
+      ]
+    },
+    {
+      "id": "out-02",
+      "theme": "AI-based fire detection and early warning (including wildfire camera networks)",
+      "grade": "emerging",
+      "statement": "Satellite fire monitoring and smoke forecasting services are operational, but AI-specific fire detection and modelling appear in the verified sources as research and planned capability; no verified source on wildfire camera networks could be opened.",
+      "sources": [
+        {
+          "title": "The Long Shadow of Wildfires: Smoke, Air Quality and Health",
+          "organisation": "World Meteorological Organization",
+          "url": "https://wmo.int/resources/wmo-bulletin/wmo-bulletin-vol-7501-air-issue/long-shadow-of-wildfires-smoke-air-quality-and-health",
+          "date": "2026-06-19",
+          "evidence": "'research initiatives are integrating artificial intelligence, atmospheric chemistry and fire behaviour modelling to improve forecasts'; VFSP-WAS regional centres in Singapore and Montreal recognised as Regional Specialized Meteorological Centres."
+        },
+        {
+          "title": "What is the EU doing about wildfires? Factsheet",
+          "organisation": "European Commission",
+          "url": "https://ec.europa.eu/commission/presscorner/api/files/attachment/882390/Factsheet%20-%20Integrated%20wildfire%20risk%20management.pdf",
+          "date": "2026-03",
+          "evidence": "'Artificial Intelligence: Fire modelling for predictive analytics of fire behaviour during emergencies'; 'Enhanced European Forest Fire Information System with near real-time data from several satellites'."
+        },
+        {
+          "title": "Global Fire Management Hub takes place as wildfires rage",
+          "organisation": "World Meteorological Organization",
+          "url": "https://wmo.int/media/news/global-fire-management-hub-takes-place-wildfires-rage",
+          "date": "2025-06-11",
+          "evidence": "WMO Task Team on Fire Weather Services began work on 'a global strategy for fire early warning and advisory services'."
+        }
+      ]
+    },
+    {
+      "id": "out-03",
+      "theme": "Satellite earth observation for wildfire monitoring and damage mapping (added theme)",
+      "grade": "proven",
+      "statement": "EU satellite services provide routine, free wildfire detection, mapping and on-demand rapid damage assessment to emergency managers.",
+      "sources": [
+        {
+          "title": "Communication on integrated wildfire risk management, COM(2026) 330 final",
+          "organisation": "European Commission",
+          "url": "https://ec.europa.eu/echo/files/civil_protection/communication_on_integrated_wildfire_risk_management.pdf",
+          "date": "2026-03-25",
+          "evidence": "EFFIS 'provides a free mapping service to emergency managers for detecting, mapping, and assessing wildfires and their impacts. The CEMS on-demand service also provides very high-resolution rapid assessments during response and recovery phases.'"
+        },
+        {
+          "title": "Copernicus EMS news listing (wildfire rapid mapping activations)",
+          "organisation": "Copernicus Emergency Management Service",
+          "url": "https://emergency.copernicus.eu/news",
+          "date": "2026-09-15",
+          "evidence": "Activations listed for wildfires in Trapezitsa Mountain, Greece (06 Sep 2026), Island of Brac, Croatia (12 Sep 2026) and Huelva Province, Spain (15 Sep 2026)."
+        }
+      ]
+    },
+    {
+      "id": "out-04",
+      "theme": "Predictive fire risk and inspection targeting",
+      "grade": "emerging",
+      "statement": "Standardised, model-based wildfire risk assessment is a stated EU deliverable for 2027, while verified evidence on predictive targeting of building fire inspections was not available, and policing experience shows predictive models carry documented bias risks.",
+      "sources": [
+        {
+          "title": "Communication on integrated wildfire risk management, COM(2026) 330 final",
+          "organisation": "European Commission",
+          "url": "https://ec.europa.eu/echo/files/civil_protection/communication_on_integrated_wildfire_risk_management.pdf",
+          "date": "2026-03-25",
+          "evidence": "'develop by 2027 capabilities to produce standardised wildfire risk modelling at pan-European scale'; Technical Support Instrument already supports Member States 'in developing wildfire risk assessment methodologies'."
+        },
+        {
+          "title": "AI bias in law enforcement: A practical guide",
+          "organisation": "Europol Innovation Lab",
+          "url": "https://www.europol.europa.eu/cms/sites/default/files/documents/AI_bias_in_law_enforcement_-_practical_guide.pdf",
+          "date": "2025",
+          "evidence": "Executive summary: issues 'are especially prominent in predictive policing, where biased data and feedback loops can reinforce stereotypes'."
+        }
+      ]
+    },
+    {
+      "id": "out-05",
+      "theme": "Digital twins and building information for incident response",
+      "grade": "speculative",
+      "statement": "The only verified evidence is EU policy promoting digital twins to simulate wildfire risk; no verified source showed digital twins or building information models in operational incident response.",
+      "sources": [
+        {
+          "title": "Communication on integrated wildfire risk management, COM(2026) 330 final",
+          "organisation": "European Commission",
+          "url": "https://ec.europa.eu/echo/files/civil_protection/communication_on_integrated_wildfire_risk_management.pdf",
+          "date": "2026-03-25",
+          "evidence": "'the Commission promotes the use of Destination Earth, digital twins, and other platforms to simulate wildfire risks with integrated data and high-resolution models powered by supercomputers.'"
+        }
+      ]
+    },
+    {
+      "id": "out-06",
+      "theme": "IoT and smart sensors",
+      "grade": "speculative",
+      "statement": "Verified sources discuss connected sensors and edge processing only as a forward-looking trend for policing; no verified fire-specific IoT deployment evidence could be opened in this session.",
+      "sources": [
+        {
+          "title": "The Unmanned Future(s): The impact of robotics and unmanned systems on law enforcement",
+          "organisation": "Europol Innovation Lab",
+          "url": "https://www.europol.europa.eu/cms/sites/default/files/documents/The-Unmanned-Future-Report.pdf",
+          "date": "2025",
+          "evidence": "Contents list 'The future operating environment' with a section 'Internet of everything'; glossary defines IoT as 'A network of physical objects embedded with sensors, software, and connectivity'."
+        },
+        {
+          "title": "Did you know? AI-enabled policing and modern surveillance systems (INTERPOL Innovation Snapshots Vol. 6 Issue 2)",
+          "organisation": "INTERPOL Innovation Centre (citing an industry association)",
+          "url": "https://www.interpol.int/content/download/24374/file/Innovation%20Snapshots%20April%202026.pdf",
+          "date": "2026-04",
+          "evidence": "'devices are now being expected to filter data, detect anomalies, and generate alerts before transmission'. Source is a trade association, so treat as indicative only."
+        }
+      ]
+    },
+    {
+      "id": "out-07",
+      "theme": "Computer vision for scene and evidence analysis",
+      "grade": "emerging",
+      "statement": "Automatic object detection on unmanned systems and AI video analytics are entering policing and are under evaluation for transit security, while authentication of AI-manipulated imagery is becoming a forensic requirement; no fire-scene-specific computer vision source was verifiable.",
+      "sources": [
+        {
+          "title": "The Unmanned Future(s): The impact of robotics and unmanned systems on law enforcement",
+          "organisation": "Europol Innovation Lab",
+          "url": "https://www.europol.europa.eu/cms/sites/default/files/documents/The-Unmanned-Future-Report.pdf",
+          "date": "2025",
+          "evidence": "'Increasingly, advanced unmanned systems have begun to integrate automatic object detection and tracking capabilities'."
+        },
+        {
+          "title": "Monitoring threat in New York's urban transit using AI (INTERPOL Innovation Snapshots Vol. 6 Issue 1)",
+          "organisation": "INTERPOL Innovation Centre, reporting on the New York Metropolitan Transportation Authority",
+          "url": "https://www.interpol.int/content/download/24365/file/Innovation%20Snapshots%20February%202026.pdf",
+          "date": "2026-02",
+          "evidence": "The MTA 'is examining how artificial intelligence could be used to interpret live video feeds across its vast camera network, which spans more than 15,000 cameras'."
+        },
+        {
+          "title": "Beyond Illusions: Unmasking the threat of synthetic media for law enforcement",
+          "organisation": "INTERPOL",
+          "url": "https://www.interpol.int/content/download/21179/file/BEYOND%20ILLUSIONS_Report_2024.pdf",
+          "date": "2024-06",
+          "evidence": "Cover dated 'JUNE 2024'; contents include '4.1 Evidence Authentication', '4.5 Forensics in the Synthetic Media Era' and 'Statistical Analysis at a Pixel Level'."
+        }
+      ]
+    },
+    {
+      "id": "out-08",
+      "theme": "Digital forensics growth in fire investigation",
+      "grade": "emerging",
+      "statement": "Digital evidence handling is expanding in policing, with new training for securing devices at scenes and growing forensic attention to wearables and AI tools, but no verified source specific to fire investigation could be opened.",
+      "sources": [
+        {
+          "title": "Digital forensics experts explore AI, deepfakes, and evolving digital threats (INTERPOL Innovation Snapshots Vol. 5 Issue 4)",
+          "organisation": "INTERPOL Digital Forensics Expert Group",
+          "url": "https://www.interpol.int/content/download/23281/file/Innovation%20Snapshots%20Volume%205%20Issue%204%20AUG%202025.pdf",
+          "date": "2025-08",
+          "evidence": "Meeting in Hong Kong, 14 to 16 July 2025, covered 'forensic examination of increasingly popular devices such as smart glasses and wearables' and 'the recovery of evidence from volatile memory and physically compromised devices'."
+        },
+        {
+          "title": "Dutch police train officers in virtual escape room (INTERPOL Innovation Snapshots Vol. 6 Issue 2)",
+          "organisation": "Netherlands Police Academy",
+          "url": "https://www.interpol.int/content/download/24374/file/Innovation%20Snapshots%20April%202026.pdf",
+          "date": "2026-04",
+          "evidence": "VR module 'designed to support officers in identifying, examining, and securing digital evidence at crime scenes'; developed 'in response to operational feedback from frontline units'."
+        }
+      ]
+    },
+    {
+      "id": "out-09",
+      "theme": "Lithium-ion battery and electric vehicle fire investigation challenges",
+      "grade": "emerging",
+      "statement": "Regulators recognise that building electrification, batteries and charging infrastructure change fire risk and are preparing guidance, but verified evidence on investigation methods for battery and EV fires could not be opened in this session.",
+      "sources": [
+        {
+          "title": "Call for tenders ENER/B3/2024-517: Guidance on fire safety linked to the electrification and renovation of buildings",
+          "organisation": "European Commission, DG ENER",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/tender-details/docs/f762535d-cef8-4774-b779-8b7f8f0c5b34-CN/Tender%20specifications%20Fire%20safety%20guidance%202024-517_final_V1.pdf",
+          "date": "2025-02-21",
+          "evidence": "Electrification 'such as through the deployment of solar installations, batteries, recharging infrastructure ... changes the risks with regard to their fire safety'; a Sustainable Transport Forum task force is 'developing guidelines to ensure fire safety for recharging infrastructure and electric vehicles in underground and above ground covered parking areas'."
+        }
+      ]
+    },
+    {
+      "id": "out-10",
+      "theme": "Generative and agentic AI in investigations (with governance concerns)",
+      "grade": "emerging",
+      "statement": "Police services have begun deploying generative AI for interview transcription, report drafting and legal guidance, and governments are responding with disclosure laws, bias guidance and detection standards.",
+      "sources": [
+        {
+          "title": "Mongolian police integrate AI into investigative procedures (INTERPOL Innovation Snapshots Vol. 6 Issue 1)",
+          "organisation": "National Police Agency of Mongolia",
+          "url": "https://www.interpol.int/content/download/24365/file/Innovation%20Snapshots%20February%202026.pdf",
+          "date": "2026-02",
+          "evidence": "AI system 'designed to support police interviews and statement handling' that transcribes and produces documents for signature."
+        },
+        {
+          "title": "AI app for real-time legal guidance in India (INTERPOL Innovation Snapshots Vol. 6 Issue 2)",
+          "organisation": "Birbhum District Police, West Bengal",
+          "url": "https://www.interpol.int/content/download/24374/file/Innovation%20Snapshots%20April%202026.pdf",
+          "date": "2026-04",
+          "evidence": "'deployed across eight police units and is currently used by approximately 400 investigators'."
+        },
+        {
+          "title": "California requires transparency in AI-drafted police reports (INTERPOL Innovation Snapshots Vol. 5 Issue 6)",
+          "organisation": "State of California",
+          "url": "https://www.interpol.int/content/download/23829/file/Innovation%20Snapshots%20Volume%205%20Issue%206%20DEC%202025.pdf",
+          "date": "2025-12",
+          "evidence": "'Senate Bill 524 mandates that any police report written with AI assistance must be clearly labelled'; original AI draft must be preserved."
+        },
+        {
+          "title": "AI bias in law enforcement: A practical guide",
+          "organisation": "Europol Innovation Lab",
+          "url": "https://www.europol.europa.eu/cms/sites/default/files/documents/AI_bias_in_law_enforcement_-_practical_guide.pdf",
+          "date": "2025",
+          "evidence": "Contents include 'LLM bias challenges'; recommends documentation, pre-deployment bias testing and human oversight under the AI Act."
+        },
+        {
+          "title": "Project SynthWave PLUS expands global response to synthetic media (INTERPOL Innovation Snapshots Vol. 6 Issue 2)",
+          "organisation": "INTERPOL Innovation Centre",
+          "url": "https://www.interpol.int/content/download/24374/file/Innovation%20Snapshots%20April%202026.pdf",
+          "date": "2026-04",
+          "evidence": "Project runs 'March 2026–February 2027' to support law enforcement against AI-generated synthetic media."
+        }
+      ]
+    },
+    {
+      "id": "out-11",
+      "theme": "Autonomous and connected emergency response",
+      "grade": "emerging",
+      "statement": "Connected emergency reporting with live caller video and GPS is in national use in South Korea, while autonomous drone dispatch and remotely operated drone docks remain at pilot stage.",
+      "sources": [
+        {
+          "title": "Korean Police: real-time reporting technology to aid victims (INTERPOL Innovation Snapshots Vol. 5 Issue 1)",
+          "organisation": "Korean National Police Agency",
+          "url": "https://www.interpol.int/content/download/22643/file/Innovation%20Snapshots%20Volume%205%20Issue%201%20FEB%202025.pdf",
+          "date": "2025-02",
+          "evidence": "'introduced to police departments across the country since 2022. A total of 21,517 cases were processed in the first year'; designed for situations including 'large fires and toxic substance leakage'."
+        },
+        {
+          "title": "New York Police pioneer 'Drone as First Responder' programme (INTERPOL Innovation Snapshots Vol. 5 Issue 1)",
+          "organisation": "New York City Police Department",
+          "url": "https://www.interpol.int/content/download/22643/file/Innovation%20Snapshots%20Volume%205%20Issue%201%20FEB%202025.pdf",
+          "date": "2025-02",
+          "evidence": "'drones are deployed remotely and fly autonomously to the exact geographical coordinates on the GPS system that have been flagged out by public safety alerts'."
+        },
+        {
+          "title": "Hong Kong Police Force's smart rescue ecosystem (INTERPOL Innovation Snapshots Vol. 5 Issue 4)",
+          "organisation": "Hong Kong Police Force",
+          "url": "https://www.interpol.int/content/download/23281/file/Innovation%20Snapshots%20Volume%205%20Issue%204%20AUG%202025.pdf",
+          "date": "2025-08",
+          "evidence": "App 'directly connects to the 999-emergency response centre'; 'integrated with drone systems'."
+        }
+      ]
+    }
+  ]
+}
