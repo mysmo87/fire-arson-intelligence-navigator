@@ -98,7 +98,7 @@
       human: { en: 'Every conclusion in the report, and the signature.', ar: 'كل استنتاج يرد في التقرير، والتوقيع عليه.' },
       gate: { en: 'The investigator reviews, edits and approves the report, signs it and remains accountable for it.', ar: 'يراجع المحقق التقرير ويعدّله ويعتمده ويوقّعه، ويبقى مسؤولاً عنه.' },
       decider: { en: 'Investigator', ar: 'المحقق' },
-      // Rationale: the report is drafted only from recorded decisions and signed by the investigator; the recorded hypothesis rationale is its basis, the signed interview summaries are quoted with their transcripts, and its findings feed the incident record that prevention analytics draw on.
+      // Rationale: the report is generated only from recorded decisions and signed by the investigator; the recorded hypothesis rationale is its basis, the signed interview summaries are quoted with their transcripts, and its findings feed the incident record that prevention analytics draw on.
       useCases: [uc('ai-agentic', 'reporting', P), uc('ai-agentic', 'statements', S), uc('origin-cause', 'hypotheses', S),
         uc('prevention-risk', 'history', S), uc('prevention-risk', 'predictive', S), uc('prevention-risk', 'prioritise', S)],
       domains: { primary: ['ai-agentic'], supporting: ['origin-cause', 'prevention-risk'] } }

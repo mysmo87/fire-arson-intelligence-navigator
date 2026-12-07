@@ -186,3 +186,39 @@ test('relevance rules found wanting on the runner: burnout, bare evidence, journ
   for (const s of P.sources.filter(x => x.match)) assert.ok(!new RegExp(s.match, 'i').test('Occupational burnout'), `${s.id}: burnout`);
   assert.equal(P.sources.find(s => s.id === 'fsri').access, 'curated', 'UL FSRI is curated: its terms forbid automated access');
 });
+
+/* filtering by context: a generic technical word never drops a headline on its own; unrelated
+   commercial branding and product marketing are still kept out (server/wording.js) */
+test('relevance by context: storage and capacity are legitimate subjects, product marketing is not', () => {
+  const R = engine.compile(P.rules);
+  const journal = { scope: 'industry', requireTech: 'strict' }, general = { scope: 'general', requireTech: false }, trade = { scope: 'industry', requireTech: true };
+  for (const t of ['Thermal runaway propagation in battery energy storage systems: a fire test study',
+    'Lithium-ion battery storage fires: suppression and ventilation simulations']) assert.equal(engine.relevance({ title: t }, journal, R), null, t);
+  assert.equal(engine.relevance({ title: 'Secure digital evidence storage for fire investigation video' }, trade, R), null);
+  assert.equal(engine.relevance({ title: 'Fire behaviour in evergreen forest fuels under drought' }, general, R), null, 'an ordinary word that is also a product name');
+  assert.equal(engine.relevance({ title: 'Purity of reference standards in fire debris analysis' }, general, R), null);
+  assert.equal(engine.relevance({ title: 'Fire safety for all-flash storage arrays in data centres' }, general, R), 'commercial-branding');
+  assert.equal(engine.relevance({ title: 'Request a demo: fire analytics for emergency services' }, trade, R), 'commercial-branding');
+  assert.doesNotMatch(P.rules.exclude, /stor|vend|copil|bytes/, 'no generic technical word in the exclusion list');
+});
+
+test('the wording rules: names from the original product setting stay out, ordinary words only out of context', () => {
+  const W = require('../server/wording.js');
+  assert.equal(W.commercial('Battery energy storage and the fire service'), null);
+  assert.equal(W.commercial('Evergreen and deciduous fuels in wildland fire'), null);
+  assert.ok(W.commercial('An evergreen subscription for enterprise storage customers'));
+  assert.equal(W.capacityOutOfContext('Exhibits are kept in sealed storage under custody'), null);
+  assert.equal(W.capacityOutOfContext('Battery energy storage systems in garages'), null);
+  assert.ok(W.capacityOutOfContext('Unified storage for every workload'));
+  assert.doesNotMatch(require('node:fs').readFileSync(require.resolve('../server/wording.js'), 'utf8'), /pure\s*stor|flash\s*(?:array|blade)|everpure|gitex|portworx/i, 'the names are held as hashes only');
+});
+
+/* found in the live feed at the Version 1.0 review: NIST's public safety feed carried measurement science
+   from outside the sector; that source now keeps only fire, forensic, rescue and public safety headlines */
+test('NIST public safety items outside the sector are left out', () => {
+  const R = engine.compile(P.rules), s = P.sources.find(x => x.id === 'nist-fire');
+  for (const t of ['Quantum Physics Can Verify a Person’s Location, NIST Researchers Show', 'NIST Study Shows How the Toxic Substances Mixed Into Fentanyl Vary Across the U.S. and Change Over Time',
+    'Spotlight: Laser Light Sheet Imaging Shows the Dangers of Airborne Exposure to Allergens']) assert.equal(engine.relevance({ title: t }, s, R), 'off-sector', t);
+  for (const t of ['Enhancing Public Safety Communication Reliability Through 5G Sidelink', 'Building Intelligence for First Responders: From Foundation Models to Interoperable Indoor Data',
+    'New AI Model Shows How to Evacuate for Fires One Safe Step at a Time', 'Wear and Tear Changes Measurable PFAS Levels in Firefighter Hoods, Gloves and Wildland Gear']) assert.equal(engine.relevance({ title: t }, s, R), null, t);
+});

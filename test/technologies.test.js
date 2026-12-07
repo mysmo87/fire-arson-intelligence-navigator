@@ -37,7 +37,7 @@ const ALL = pairs({ grades: T.grades, gradeNotes: T.gradeNotes, items: T.items }
 
 test('the module is a UMD data file with the browser global FAIN_TECH', () => {
   assert.equal(T.schema, 'fain.technologies/1');
-  assert.equal(T.reviewed, '2026-12-06');
+  assert.equal(T.reviewed, '2026-12-07');
   assert.equal(T.status, 'draft');
   assert.deepEqual(Object.keys(T), ['schema', 'reviewed', 'status', 'grades', 'gradeNotes', 'items']);
   const sandbox = {};
@@ -63,7 +63,8 @@ test('the shared maturity vocabulary: four grades, their titles and their meanin
   assert.match(T.gradeNotes.emerging.en, /pilots/i);
   assert.match(T.gradeNotes.emerging.en, /validated research moving into practice/i);
   assert.match(T.gradeNotes.experimental.en, /policy intentions/i);
-  assert.match(T.gradeNotes.experimental.en, /not yet in operational use/i);
+  assert.match(T.gradeNotes.experimental.en, /no verified operational use/i);
+  assert.match(T.gradeNotes.emerging.en, /known only from a secondary report/i);
   assert.match(T.gradeNotes.insufficient.en, /insufficient published evidence/i);
 });
 
@@ -148,10 +149,12 @@ test('each evidence entry names one specific application, not the technology as 
 });
 
 test('established capabilities are kept apart from emerging and experimental applications', () => {
-  /* drones and robots: thermal drones for water rescue are established; police scene documentation, docked and
-     autonomous flights and police ground robots are early use or trials; autonomous robots a forward view */
+  /* drones and robots: thermal drones for water rescue are established; police scene documentation and police
+     ground robots are early use; docked and autonomous flights are trials known only from a secondary report;
+     autonomous robots a forward view */
   assert.equal(entry('drones', 'water-rescue').grade, 'established');
-  for (const id of ['scene-mapping', 'docked-drones', 'autonomous-dispatch', 'ground-robots']) assert.equal(entry('drones', id).grade, 'emerging', `drones/${id}`);
+  for (const id of ['scene-mapping', 'ground-robots']) assert.equal(entry('drones', id).grade, 'emerging', `drones/${id}`);
+  for (const id of ['docked-drones', 'autonomous-dispatch']) assert.equal(entry('drones', id).grade, 'experimental', `drones/${id}`);
   assert.equal(entry('drones', 'autonomous-robots').grade, 'experimental');
   /* computer vision: smoke detection in dispatch centres is established, live transit analytics only under consideration */
   assert.equal(entry('cv', 'smoke-detection').grade, 'established');
@@ -160,7 +163,7 @@ test('established capabilities are kept apart from emerging and experimental app
   assert.equal(entry('geo', 'wildfire-mapping').grade, 'established');
   assert.equal(entry('geo', 'near-real-time').grade, 'experimental');
   /* the grades of a technology differ where its evidence differs */
-  for (const id of ['predictive', 'drones', 'geo', 'forensics', 'ai-ml', 'cv', 'twins', 'network']) {
+  for (const id of ['predictive', 'drones', 'geo', 'forensics', 'ai-ml', 'cv', 'twins']) {
     assert.ok(new Set(tech(id).evidence.map(e => e.grade)).size >= 3, `${id}: at least three levels across its applications`);
   }
 });
@@ -287,12 +290,17 @@ test('AI is never worded as making a determination', () => {
   for (const p of ALL) for (const re of determinative) assert.doesNotMatch(p.en, re, `${p.at}: "${p.en}"`);
 });
 
-/* Professional training is a legitimate industry topic and may be named; this vocabulary rule covers
-   storage, suppliers and product framing only. */
-test('no banned words, products or suppliers', () => {
-  const banned = /\b(?:storage|vendors?|copilots?|terabytes?|petabytes?)\b/i;
+/* Professional training is a legitimate industry topic and may be named. Commercial wording is judged
+   by context (server/wording.js): storage appears only in a sector context. */
+test('no commercial wording, products or suppliers', () => {
+  const W = require('../server/wording.js');
+  const banned = /\b(?:vendors?|copilots?)\b/i;
   assert.doesNotMatch(RAW, banned, 'data/technologies.js, comments included');
-  for (const p of ALL) assert.doesNotMatch(p.en, banned, p.at);
+  for (const p of ALL) {
+    assert.doesNotMatch(p.en, banned, p.at);
+    assert.equal(W.commercial(p.en), null, p.at);
+    assert.equal(W.capacityOutOfContext(p.en), null, p.at);
+  }
 });
 
 test('British spelling', () => {

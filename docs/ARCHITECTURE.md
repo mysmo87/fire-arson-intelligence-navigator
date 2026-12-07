@@ -15,7 +15,7 @@ evidence and the Outlook are the opposite: published sources only, each linked, 
 
 | Real (runs in the application) | Simulated (scripted showcases) |
 |---|---|
-| Navigation, language switch, presentation mode, the step-by-step scenarios | Every AI or analytics output in a showcase: indications, scores, suggested links, flags, model runs, agent plans, drafts |
+| Navigation, language switch, presentation mode, the step-by-step scenarios | Every AI or analytics output in a showcase: indications, scores, suggested links, flags, model runs, agent plans, generated reports |
 | The visitor's own decisions, recorded on screen for the session | The data behind them: every case, record, reading and person is synthetic |
 | Simple arithmetic shown on screen (coverage percentages, totals, completeness counts), computed in the browser from the synthetic data | Anything presented as learned, predicted, retrieved or generated |
 | Industry Pulse items, technology evidence and Outlook sources: published, linked and dated | |
@@ -93,7 +93,8 @@ address, vehicle and record is invented; people and organisations carry pseudony
 
 ```
 { id: 'ev-nypd-dfr', kind, date, org, title, url, via, verified,
-  impl: 'operational' | 'pilot' | 'research', country, uses: ['domain/use-case'], summary: { en, ar } }
+  impl: 'operational' | 'pilot' | 'research', implFor: { 'domain/use-case': impl }, country,
+  uses: ['domain/use-case'], summary: { en, ar } }
 ```
 
 Every published source the portal cites: the organisation, the publication date, the original link,
@@ -105,7 +106,8 @@ An entry that shows a real-world application also carries `impl`, the kind of im
 (operational deployment, pilot project, or research and experimental application), the country, the
 use cases it informs and a bilingual summary. The use case page groups its verified implementations by
 kind, and the portal's own showcases are always labelled as the fourth kind, illustrative. The labels
-and their meanings are `impl` in `domains.js`.
+and their meanings are `impl` in `domains.js`. `implFor` records a different kind for one use case
+where the same source shows it (a police drone pilot that also reports routine scene documentation).
 
 ### Use case maturity (`fain.maturity/1`)
 
@@ -117,6 +119,11 @@ and their meanings are `impl` in `domains.js`.
 One assessment per use case, of its real-world application, made only on the evidence register items
 that show that application. `insufficient` cites nothing and says that a gap in the verified sources is
 not a finding about practice.
+
+The same rule holds for every grade (use cases, technologies, Outlook): established needs evidence from
+the organisation that runs the application or a public authority, and a source with `via` counts one
+level lower until the operator confirms it (operational use reported that way supports emerging at
+most, a pilot reported that way experimental at most). `maturity.test.js` checks every grade against it.
 
 ### Technologies (`fain.technologies/1`)
 
@@ -164,7 +171,9 @@ adapter's items then pass the same rules. `pulse-feed.json` is the automatic sna
 ```
 
 The engine (`server/pulse.js`) reads each source through its adapter, applies the relevance rules (industry topic; a technology signal for sources outside the fire sector;
-exclusions for incidents, recruitment and product announcements), categorises each item, removes
+exclusions for incidents, recruitment and product announcements; unrelated commercial branding and
+product marketing dropped by context in `server/wording.js`, never for a generic technical word such as
+storage), categorises each item, removes
 duplicates (same canonical link, or near-identical titles), keeps the last 120 days (widened to a year
 when there are too few items), and caps each source. A source that fails keeps its last verified
 items, marked as cached; `lastSuccessfulRefresh` carries forward. Source health carries from one
@@ -255,9 +264,11 @@ bars, stacked columns, heat tables and sparklines. Conventions:
 
 `npm test` runs the suites in `test/`. Shared suites check every developed domain against the data
 model (`content.test.js`), the context layer's ids, links and coverage (`context.test.js`), and the
-content rules across all files (`experience.test.js`: bilingual strings, no em dashes, no product
-references, AI never worded as determining, no draft or review labels on screen, not positioned as a
-training application). The portal suites check the evidence register and Pulse engine
+content rules across all files (`experience.test.js`: bilingual strings, no em dashes, no commercial
+branding or product marketing judged by context in `server/wording.js`, storage words only in a sector
+context, AI never worded as determining, no draft wording or review labels on screen with published
+source titles kept as written, the disclosure line visible at every width, not positioned as a training
+application). The portal suites check the evidence register and Pulse engine
 (`pulse.test.js`: parsing, relevance, categories, duplicates, cached retention, the 6-hour schedule),
 the adapters and source health (`pulse-adapters.test.js`), the events (`events.test.js`), use case
 maturity and implementations (`maturity.test.js`), the technologies (`technologies.test.js`) and the

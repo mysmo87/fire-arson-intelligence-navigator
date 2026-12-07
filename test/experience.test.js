@@ -85,45 +85,34 @@ test('every interface string has an Arabic entry', () => {
   assert.deepEqual(missing, []);
 });
 
-/* Product and event names from the framework's original setting are held as SHA-256 hashes, so
-   this test does not repeat them; every word and every two-word phrase is checked against them. */
-const HIDDEN = new Set([
-  'df420c8a5ac849943c774ed3fa37d3d39bf4d4a1b207f3b1e5872168cd8414df',
-  'b66e6d4870faf59277dc92e3fc6d5eee336e07e911718602f543f658d0745f2c',
-  '9a280bb7b8bd88df575a10639257899b7316060b8070b41f005652d06cdaefc8',
-  '9ea3231b362043831f4b87081b3bea6a3861ac56a92ef97f3b72e622989520f5',
-  '35647fea57137aa5aef8ddc9537c882dacc3bf21ec949a1d593999e2f26ab62b',
-  '1fd3030ceee7daafd3148e5002226493a4a1957dd85703d549ce82b41b8e866e',
-  '8177ce452fe4d68b5b44b177c3a6a8e9061e3f5b7e1ed4d1ac98af70c1703e4e',
-  '678bbdac177e2961cc7f656f2803f09dbbd4fcf779b884f31afa88cd98ae6382',
-  '1ccc5212a30a1256c10c9d20c658c1099cd1a3d437b8a00add1e968bdcf7bd1c',
-  '6007b44327a48d4678d7161535ebf32a69d054c9a5d0b321eb1190f89a317d8a',
-  '127511d6dc2719ce104fd4105e376c4041e4daeabc4be5b991bc096670d5a17c'
-]);
-const sha = s => require('node:crypto').createHash('sha256').update(s).digest('hex');
-function hidden(text) {
-  const w = String(text).toLowerCase().match(/[a-z]+/g) || [];
-  for (let i = 0; i < w.length; i++) {
-    if (HIDDEN.has(sha(w[i]))) return w[i];
-    if (i + 1 < w.length && HIDDEN.has(sha(w[i] + ' ' + w[i + 1]))) return w[i] + ' ' + w[i + 1];
-  }
-  return null;
-}
-
-test('no product setting, storage or commercial references remain', () => {
-  const generic = /\bstorage\b|\bterabytes?\b|\bpetabytes?\b|\bcopilot\b|\bvendors?\b/i; // the portal names organisations; it does not advertise its independence either
+/* Commercial wording is judged by context (server/wording.js): names from the framework's original
+   product setting are held there as SHA-256 hashes and never appear, an ordinary word that is also a
+   product name is allowed outside a product context, and storage or capacity words appear only in a
+   sector context (battery energy storage, evidence storage, digital storage and the like). The
+   portal's own voice names organisations, not suppliers, and does not brand its AI as a copilot. */
+const W = require('../server/wording.js');
+test('no product setting, commercial branding or product marketing; storage only in a sector context', () => {
+  const voice = /\bcopilots?\b|\bvendors?\b/i;
   for (const f of SOURCES) {
-    const text = uncommented(fs.readFileSync(f, 'utf8')), m = text.match(generic), h = hidden(text);
-    assert.equal(m, null, `${path.relative(ROOT, f)}: "${m && m[0]}"`);
-    assert.equal(h, null, `${path.relative(ROOT, f)}: a name from the original product setting`);
+    const at = path.relative(ROOT, f), text = uncommented(fs.readFileSync(f, 'utf8')), m = text.match(voice);
+    assert.equal(m, null, `${at}: "${m && m[0]}"`);
+    for (const line of text.split('\n')) {
+      assert.equal(W.commercial(line), null, `${at}: commercial wording`);
+      assert.equal(W.capacityOutOfContext(line), null, `${at}: storage outside a sector context`);
+    }
   }
-  for (const p of ALL) { assert.doesNotMatch(p.en, generic, p.at); assert.equal(hidden(p.en), null, p.at); }
+  for (const p of ALL) {
+    assert.doesNotMatch(p.en, voice, p.at);
+    assert.equal(W.commercial(p.en), null, p.at);
+    assert.equal(W.capacityOutOfContext(p.en), null, p.at);
+  }
 });
 
-test('the hashed name check finds single words and two-word phrases', () => {
-  assert.equal(hidden('Plain fire investigation text'), null);
-  for (const h of HIDDEN) assert.match(h, /^[0-9a-f]{64}$/);
-  assert.equal(HIDDEN.size, 11);
+test('the name check finds single words and two-word phrases, and ordinary words only in context', () => {
+  assert.equal(W.commercial('Plain fire investigation text'), null);
+  assert.equal(W.commercial('Fire behaviour in evergreen forest fuels'), null);
+  assert.ok(W.commercial('Evergreen subscription for enterprise customers'));
+  assert.equal(W.capacityOutOfContext('Battery energy storage systems and evidence storage'), null);
 });
 
 test('no em dashes in any text', () => {
@@ -170,6 +159,24 @@ test('the portal never presents itself as a training product', () => {
   for (const m of read('public/index.html').matchAll(/>([^<>]+)</g)) assert.doesNotMatch(m[1], word, `index.html: "${m[1].trim()}"`);
 });
 
+/* What the portal itself writes never calls its output a draft: a report or summary is generated,
+   proposed or prepared for human review. Published source titles are cited exactly as written, so
+   the evidence register's titles are outside this rule. The internal review status may stay in the data. */
+test('no draft wording in what visitors see, and source titles kept as published', () => {
+  const EV = require('../public/data/evidence.js'), MAT = require('../public/data/maturity.js');
+  const extra = [...pairs(EV.items.map(({ title, ...rest }) => rest), 'evidence'), ...pairs(MAT, 'maturity')];
+  for (const p of [...ALL, ...extra]) {
+    assert.doesNotMatch(p.en, /\bdraft/i, `${p.at}: "${p.en}"`);
+    assert.doesNotMatch(p.ar || '', /مسود|مسوّد/, `${p.at}: Arabic`);
+  }
+  for (const [k, v] of Object.entries(I18N.AR)) { assert.doesNotMatch(k, /\bdraft/i, k); assert.doesNotMatch(v, /مسود|مسوّد/, k); }
+  for (const f of SOURCES) {
+    for (const m of uncommented(fs.readFileSync(f, 'utf8')).matchAll(/\b(?:tr|_t)\(\s*'((?:\\.|[^'])+)'/g)) assert.doesNotMatch(m[1], /\bdraft/i, `${path.relative(ROOT, f)}: "${m[1]}"`);
+  }
+  for (const m of read('public/index.html').matchAll(/>([^<>]+)</g)) assert.doesNotMatch(m[1], /\bdraft/i, `index.html: "${m[1].trim()}"`);
+  assert.equal(EV.byId('ev-ca-sb524').title, 'California requires transparency in AI-drafted police reports (Senate Bill 524)', 'a published title is not reworded');
+});
+
 test('kiosk reset is off unless configured', () => {
   assert.match(read('public/app.js'), /kioskMode:\s*false/);
   assert.match(read('.env.example'), /^KIOSK_MODE=false$/m);
@@ -199,4 +206,19 @@ test('every script is loaded, in layers: content, cases, domain content, engines
   for (const css of ['styles.css', 'domain.css', 'lifecycle.css', 'content.css', 'portal.css', ...domainOrder.filter(d => d !== 'origin-cause').map(d => `demos/${d}.css`)]) assert.match(html, new RegExp(`href="${css}"`));
   assert.doesNotMatch(html, /<script(?![^>]*\bsrc=)[^>]*>/, 'no inline scripts (CSP)');
   assert.doesNotMatch(html, /https?:\/\/(?!www\.w3\.org)/, 'no remote resources');
+});
+
+/* found at the Version 1.0 review: rules left from an earlier, longer disclosure line hid its first item
+   below 1400 px, and with it the synthetic data disclosure on laptops and phones */
+test('the synthetic data disclosure is never hidden by a width rule', () => {
+  const css = ['public/styles.css', 'public/portal.css'].map(read).join('\n');
+  assert.doesNotMatch(css, /\.nt-items span:(?:nth-child\(1\)|first-child)[^{]*\{[^}]*display:\s*none/, 'the first disclosure item stays visible');
+  assert.equal(XP.notice.length, 2, 'two disclosure items: synthetic data, simulated AI');
+  assert.match(XP.notice[0].en, /synthetic data/i, 'synthetic data comes first, so it is the item phones show');
+});
+
+test('content labels wrap on phones rather than widening the page', () => {
+  const css = read('public/styles.css');
+  const phone = css.slice(css.indexOf('@media (max-width:760px){'));
+  assert.match(phone.slice(0, phone.indexOf('\n}')), /\.kind\{[^}]*max-width:100%[^}]*flex-shrink:1[^}]*white-space:normal/, 'labels such as the showcase disclosure can wrap within a 360 px screen');
 });

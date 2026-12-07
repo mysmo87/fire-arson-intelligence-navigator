@@ -43,7 +43,7 @@ const TEXTS = [
 
 test('the module is a UMD data file with the browser global FAIN_MATURITY', () => {
   assert.equal(M.schema, 'fain.maturity/1');
-  assert.equal(M.reviewed, '2026-12-06');
+  assert.equal(M.reviewed, '2026-12-07');
   assert.deepEqual(Object.keys(M), ['schema', 'reviewed', 'levels', 'items']);
   const sandbox = {};
   sandbox.self = sandbox;
@@ -110,8 +110,14 @@ test('sources resolve in the evidence register, and are empty exactly when the e
   }
 });
 
-test('the level fits the implementations it cites', () => {
-  const kinds = x => x.sources.map(EV.byId).filter(ev => (ev.uses || []).includes(x.uc)).map(ev => ev.impl);
+/* a secondary report counts one level lower until the operating organisation confirms it: routine use
+   reported only by a secondary source supports emerging at most, a pilot reported that way experimental */
+test('the level fits the implementations it cites, with secondary reports counted one level lower', () => {
+  const implOf = (ev, uc) => (ev.implFor && ev.implFor[uc]) || ev.impl;
+  const kinds = x => x.sources.map(EV.byId).filter(ev => (ev.uses || []).includes(x.uc)).map(ev => (ev.via ? 'reported ' : '') + implOf(ev, x.uc));
+  for (const ev of EV.items.filter(e => e.implFor)) for (const [uc, k] of Object.entries(ev.implFor)) {
+    assert.ok(ev.uses.includes(uc) && ['operational', 'pilot', 'research'].includes(k), `${ev.id}: implFor ${uc}`);
+  }
   for (const x of M.items) {
     /* a cited source either names this use case or is context without one (a policy or a law) */
     for (const s of x.sources) {
@@ -119,9 +125,10 @@ test('the level fits the implementations it cites', () => {
       if (ev.uses) assert.ok(ev.uses.includes(x.uc), `${x.uc}: ${s} names the use cases it illustrates, and this is not one of them`);
     }
     const k = kinds(x);
-    if (x.level === 'established') assert.ok(k.includes('operational'), `${x.uc}: established needs an operational implementation`);
-    if (x.level === 'emerging') assert.ok(k.includes('operational') || k.includes('pilot'), `${x.uc}: emerging needs a pilot or an operational implementation`);
-    if (x.level === 'experimental') assert.ok(!k.includes('operational') && !k.includes('pilot'), `${x.uc}: experimental cites no operational or pilot implementation`);
+    const early = k.includes('operational') || k.includes('pilot') || k.includes('reported operational');
+    if (x.level === 'established') assert.ok(k.includes('operational'), `${x.uc}: established needs an operational implementation shown by the organisation that runs it`);
+    if (x.level === 'emerging') assert.ok(early, `${x.uc}: emerging needs a pilot, or operational use reported at least by a secondary source`);
+    if (x.level === 'experimental') assert.ok(!early, `${x.uc}: experimental cites no pilot and no operational use, except a pilot known only from a secondary report`);
   }
   /* every verified application is weighed in the assessment of each use case it illustrates */
   for (const ev of APPS) for (const uc of ev.uses) {
@@ -227,12 +234,17 @@ test('AI is never worded as making a determination', () => {
   }
 });
 
-/* Professional training is a legitimate industry topic and may be named; this vocabulary rule covers
-   storage, suppliers and product framing only. */
-test('no banned words, and no draft wording', () => {
-  const banned = /\b(?:storage|vendors?|copilots?|co-pilots?|terabytes?|petabytes?)\b/i;
+/* Professional training is a legitimate industry topic and may be named. Commercial wording is judged
+   by context (server/wording.js): storage appears only in a sector context, and no supplier, product
+   or copilot framing appears in the portal's own words. */
+test('no commercial wording, and no draft wording', () => {
+  const W = require('../server/wording.js');
+  const banned = /\b(?:vendors?|copilots?|co-pilots?)\b/i;
   assert.doesNotMatch(RAW, banned, 'data/maturity.js, comments included');
-  assert.doesNotMatch(src('data/evidence.js'), /\b(?:storage|vendors?|copilots?|co-pilots?|terabytes?|petabytes?)\b/i, 'data/evidence.js, comments included');
+  for (const f of ['data/maturity.js', 'data/evidence.js']) for (const line of src(f).split('\n')) {
+    assert.equal(W.commercial(line), null, `${f}: commercial wording`);
+    assert.equal(W.capacityOutOfContext(line), null, `${f}: storage outside a sector context`);
+  }
   for (const p of TEXTS) {
     assert.doesNotMatch(p.en, banned, p.at);
     assert.doesNotMatch(p.en, /\bdraft/i, `${p.at}: no draft wording`);
@@ -251,4 +263,22 @@ test('every implementation country is shown in Arabic too', () => {
     assert.ok(Object.prototype.hasOwnProperty.call(I18N.AR, e.country), `${e.id}: add "${e.country}" to public/i18n.js`);
     assert.match(I18N.AR[e.country], /[؀-ۿ]/, `${e.id}: Arabic script`);
   }
+});
+
+/* the same rule wherever an application is graded: use case maturity, Discover Technologies and the
+   Industry Outlook. Sources reported only through a secondary publication cap the grade: operational use
+   reported that way supports emerging at most, anything else reported that way experimental at most. */
+test('no grade rests on secondary reports beyond what they support', () => {
+  const T = require('../public/data/technologies.js'), O = require('../public/data/outlook.js');
+  const RANK = { insufficient: 0, experimental: 1, emerging: 2, established: 3 };
+  const cap = ids => Math.max(0, ...ids.map(EV.byId).map(ev => (!ev.via ? 3 : ev.impl === 'operational' || Object.values(ev.implFor || {}).includes('operational') ? 2 : 1)));
+  const graded = [
+    ...M.items.map(x => ({ at: x.uc, grade: x.level, sources: x.sources })),
+    ...T.items.flatMap(t => t.evidence.map(e => ({ at: `technologies/${t.id}/${e.id}`, grade: e.grade, sources: e.sources }))),
+    ...O.themes.flatMap(th => th.applications.map(a => ({ at: `outlook/${th.id}/${a.id}`, grade: a.grade, sources: a.sources })))
+  ];
+  for (const g of graded) if (g.sources.length) assert.ok(RANK[g.grade] <= cap(g.sources), `${g.at}: ${g.grade} rests on secondary reports only`);
+  /* the applications this rule moved down stay down until the operating organisation confirms them */
+  const level = uc => M.items.find(x => x.uc === uc).level;
+  for (const uc of ['arson-intelligence/network', 'arson-intelligence/integration', 'ai-agentic/assistant', 'ai-agentic/knowledge', 'ai-agentic/reporting', 'ai-agentic/statements']) assert.equal(level(uc), 'experimental', uc);
 });

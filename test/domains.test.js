@@ -19,7 +19,7 @@ const BRIEF = [
   ['Digital & Forensic Intelligence', ['Digital evidence analysis', 'CCTV and multimedia intelligence', 'Forensic laboratory findings', 'Evidence timeline reconstruction']],
   ['Insurance & Financial Fraud Investigation', ['Suspicious insurance claims', 'Financial motive analysis', 'Fraud risk indicators', 'Connections between entities and historical incidents']],
   ['Fire Prevention & Risk Assessment', ['Predictive fire risk analytics', 'Building and facility risk profiling', 'Inspection prioritization', 'Historical incident pattern analysis']],
-  ['AI & Agentic Investigation', ['AI-powered investigation assistants', 'Intelligent case file review', 'Chain-of-custody verification support', 'Investigative knowledge assistants', 'Automated report drafting with human approval', 'Generative AI for interview and statement summaries']]
+  ['AI & Agentic Investigation', ['AI-powered investigation assistants', 'Intelligent case file review', 'Chain-of-custody verification support', 'Investigative knowledge assistants', 'Automated report generation with human approval', 'Generative AI for interview and statement summaries']]
 ];
 const british = s => s.replace(/(optimi|prioriti)z/g, '$1s');
 const LIFECYCLE = ['Incident Response', 'Scene Documentation', 'Evidence Collection', 'Forensic Analysis', 'Intelligence Correlation', 'Case Review', 'Final Investigation Report'];

@@ -14,7 +14,8 @@
   else root.FAIN_EXPERIENCE = factory();
 })(typeof self !== 'undefined' ? self : this, function () {
   const EXPERIENCE = {
-    meta: { phase: 3, status: 'portal review', statusText: { en: 'Portal release · content in review', ar: 'إصدار البوابة · المحتوى قيد المراجعة' } },
+    /* the release, for the context corpus and the documentation; not shown on screen */
+    meta: { release: '1.0', released: '2026-12-07' },
 
     identity: {
       name: { en: 'Fire & Arson Intelligence Navigator', ar: 'مستكشف ذكاء الحرائق وجرائم الحرق العمد' },

@@ -46,7 +46,7 @@ The application is ready for the two review tracks. The open items in section 9 
 | 04 Digital & Forensic Intelligence | DF-0412, car park vehicle fire | Phone extraction, CCTV, laboratory findings, evidence timeline | 7 steps |
 | 05 Insurance & Financial Fraud | CL-7730, textile unit G-14 | Claims triage, financial motive, risk indicators, entity connections | 7 steps |
 | 06 Fire Prevention & Risk Assessment | RP-2027, 44 premises | Risk map, building profiles, inspection week, historical patterns | 7 steps |
-| 07 AI & Agentic Investigation | CF-0147, the case file of FC-0147 | Task plan, case file review, chain of custody, knowledge register, report drafting | 7 steps |
+| 07 AI & Agentic Investigation | CF-0147, the case file of FC-0147 | Task plan, case file review, chain of custody, knowledge register, report generation | 7 steps |
 
 **What every demonstration does the same way**
 

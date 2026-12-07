@@ -58,12 +58,15 @@
   const J = (id, name, issn, extra) => ({ id, name, org: name + ' (peer-reviewed)', priority: 2, access: 'api', adapter: 'crossref', scope: 'industry', requireTech: 'strict', fixedCategory: true,
     category: 'research-innovation', perSource: 3, feeds: [], issn, ...extra });
   const FIRE_ONLY = '\\b(fire|fires|arson\\w*|ignit\\w*|accelerants?|burn(?:s|t|ed|ing|ers?)?|combustion|explosi\\w*|flammab\\w*|wildfires?|fire debris|soot)\\b';
+  /* NIST's public safety feed also carries measurement science well outside the sector (quantum location,
+     drug chemistry, allergens): only headlines on fire, forensic science, rescue or public safety are kept */
+  const NIST_SECTOR = '\\b(fire|fires|firefight\\w*|arson\\w*|wildfire\\w*|wildland|burn(?:s|t|ed|ing|ers?)?|flame\\w*|smoke|combustion|ignit\\w*|explosi\\w*|forensic\\w*|crime lab\\w*|first responders?|public safety|emergency|rescue|evacuat\\w*)\\b';
   const sources = [
     { id: 'nist', name: 'NIST', org: 'National Institute of Standards and Technology', priority: 1, access: 'feed', scope: 'general', requireTech: false, category: 'research-innovation',
       url: 'https://www.nist.gov/', feeds: ['https://www.nist.gov/news-events/news/rss.xml'], domains: ['nist.gov'] },
     { id: 'nist-fire', name: 'NIST fire research', org: 'National Institute of Standards and Technology: fire, forensic science and public safety', priority: 1, access: 'feed', scope: 'industry', requireTech: false, category: 'research-innovation',
-      url: 'https://www.nist.gov/news-events/rss-feeds', discover: false, domains: ['nist.gov'],
-      feeds: ['https://www.nist.gov/news-events/fire/rss.xml', 'https://www.nist.gov/news-events/forensic%20science/rss.xml', 'https://www.nist.gov/news-events/Public%20safety/rss.xml'], allFeeds: true },
+      url: 'https://www.nist.gov/coo/nist-rss-feeds', discover: false, domains: ['nist.gov'],
+      feeds: ['https://www.nist.gov/news-events/fire/rss.xml', 'https://www.nist.gov/news-events/forensic%20science/rss.xml', 'https://www.nist.gov/news-events/Public%20safety/rss.xml'], allFeeds: true, match: NIST_SECTOR },
     { id: 'fsri', name: 'UL FSRI', org: 'UL Fire Safety Research Institute', priority: 1, access: 'curated', scope: 'industry', requireTech: false, category: 'research-innovation',
       url: 'https://fsri.org/', feeds: [], domains: ['fsri.org', 'ul.org'], note: NOTE.terms },
     { id: 'nfpa', name: 'NFPA', org: 'National Fire Protection Association', priority: 1, access: 'curated', scope: 'industry', requireTech: true, category: 'industry-news',
@@ -113,12 +116,13 @@
   /* relevance rules for automatic items (server/pulse.js). An item is kept only when it is about
      the sector, carries a technology or innovation signal where the source requires one, and is
      not an incident report, a casualty or court story, a journal commentary or correction, or a product
-     announcement. Headlines that use words the portal does not carry are left out too (written as
-     character classes, so that the content check finds no such word in this file). */
+     announcement. Filtering is by context, never by a generic technical word: a headline on battery
+     energy storage, evidence storage or digital storage is judged on its subject like any other.
+     Unrelated commercial branding and product marketing are kept out by server/wording.js. */
   const rules = {
     topic: '\\b(fire|fires|firefight\\w*|arson\\w*|wildfire\\w*|wildland|burn(?:s|t|ed|ing|ers?)?|flame\\w*|smoke|combustion|ignit\\w*|explosi\\w*|forensic\\w*|incident command|emergency (?:response|management|services|medical)|rescue|civil protection|first responders?|hazmat|fire investigat\\w*|scene examination)\\b',
     tech: '\\b(ai|artificial intelligence|machine learning|deep learning|neural|algorithm\\w*|generative|large language|llm|drones?|uas|uav|unmanned|robot\\w*|sensors?|iot|internet of things|connected|data|dataset\\w*|analytics|digital|software|technolog\\w*|innovat\\w*|research\\w*|study|studies|experiment\\w*|model\\w*|simulat\\w*|standards?|codes?|guidance|guideline\\w*|regulat\\w*|detect\\w*|thermal|infrared|imaging|lidar|3d|mapping|satellite\\w*|geospatial|gis|camera\\w*|video|virtual|twin\\w*|automat\\w*|predict\\w*|forecast\\w*|early warning|pilot\\w*|trial\\w*|deploy\\w*|conference|symposium|summit|webinar|workshop|laborator\\w*|forensic\\w*|dna|spectrometr\\w*|chromatograph\\w*|lithium|batter\\w*|electric vehicle\\w*)\\b',
-    exclude: '\\b(killed|kills|dies|died|dead|deaths?|fatal\\w*|injur\\w*|hospitali[sz]ed|arrest\\w*|charged with|sentenced|convicted|pleads?|indicted|obituar\\w*|funeral|line[- ]of[- ]duty|house fire|apartment fire|brush fire|crews battle|blaze|evacuation order|sale|discount|sponsored|giveaway|commentary on|correction to|erratum|corrigendum|retraction|stor[a]ge|vend[o]rs?|copil[o]ts?|terab[y]tes?|petab[y]tes?)\\b',
+    exclude: '\\b(killed|kills|dies|died|dead|deaths?|fatal\\w*|injur\\w*|hospitali[sz]ed|arrest\\w*|charged with|sentenced|convicted|pleads?|indicted|obituar\\w*|funeral|line[- ]of[- ]duty|house fire|apartment fire|brush fire|crews battle|blaze|evacuation order|sale|discount|sponsored|giveaway|commentary on|correction to|erratum|corrigendum|retraction)\\b',
     product: '\\b(launch(?:es|ed)?|unveil\\w*|introduc\\w*|announc\\w*)\\b.{0,40}\\b(new|latest|next[- ]generation)\\b.{0,30}\\b(product|platform|solution|device|model|range|line)\\b',
     /* the stricter signal for journals ('strict'), whose every title is research: a technology or innovation in the title itself */
     innovation: '\\b(ai|artificial intelligence|machine learning|deep learning|neural network\\w*|computer vision|generative|large language|llm|drones?|uas|uavs?|unmanned|robot\\w*|sensors?|iot|internet of things|digital twins?|lidar|3d (?:scan\\w*|model\\w*|reconstruct\\w*)|photogrammetr\\w*|thermal imag\\w*|infrared|hyperspectral|satellite\\w*|remote sensing|geospatial|gis|early warning|predict\\w*|forecast\\w*|data-driven|automat\\w*|smart|real-time|video analytics|image analysis|spectrometr\\w*|chromatograph\\w*|e-?nose|electronic nose|digital evidence|deepfakes?|virtual reality|augmented reality|cfd|computational|simulat\\w*|wearables?|lithium|batter\\w*|electric vehicles?)\\b',
@@ -177,8 +181,8 @@
       'Digital forensics experts met in Hong Kong in July 2025 to examine AI, deepfakes, wearable devices and evidence recovery from physically damaged devices.',
       'اجتمع خبراء الأدلة الرقمية في هونغ كونغ في يوليو 2025 لبحث الذكاء الاصطناعي والتزييف العميق والأجهزة القابلة للارتداء واسترجاع الأدلة من الأجهزة المتضررة مادياً.'),
     C('ev-ca-sb524', 'interpol', 'events-standards', ['genai'], ['ai-agentic'],
-      'California requires police reports written with AI assistance to be clearly labelled and the original AI draft to be preserved.',
-      'تشترط كاليفورنيا وسم تقارير الشرطة المكتوبة بمساعدة الذكاء الاصطناعي بوضوح، والاحتفاظ بالنسخة الأولية التي أعدّها.'),
+      'California requires police reports written with AI assistance to be clearly labelled and the original AI-generated version to be preserved.',
+      'تشترط كاليفورنيا وسم تقارير الشرطة المكتوبة بمساعدة الذكاء الاصطناعي بوضوح، والاحتفاظ بالنسخة الأصلية التي ولّدها الذكاء الاصطناعي.'),
     C('ev-uk-deepfake', 'interpol', 'events-standards', ['forensics', 'cv', 'genai'], ['digital-forensics'],
       'The UK is developing a framework for evaluating how well deepfake detection performs.',
       'تعمل المملكة المتحدة على إطار لتقييم مدى كفاءة أدوات كشف التزييف العميق.'),
@@ -223,5 +227,5 @@
   ];
   const eventsNote = { en: 'Events are listed once the organiser has published the dates on its own site and they have been verified there.', ar: 'تُدرج الفعاليات بعد أن تنشر الجهة المنظمة مواعيدها على موقعها الرسمي ويُتحقق منها هناك.' };
 
-  return { schema: 'fain.pulse/1', reviewed: '2026-12-06', categories, sources, rules, curated, events, eventsNote, refresh: { publicHours: 6, serverMinutes: 30 } };
+  return { schema: 'fain.pulse/1', reviewed: '2026-12-07', categories, sources, rules, curated, events, eventsNote, refresh: { publicHours: 6, serverMinutes: 30 } };
 });

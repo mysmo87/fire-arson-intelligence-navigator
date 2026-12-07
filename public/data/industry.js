@@ -376,17 +376,17 @@
         ]
       },
       considerations: {
-        lead: { en: 'What a service needs in place before assistants and agents check, cite, summarise or draft within a case file. AI informs. People decide.',
-          ar: 'ما ينبغي أن تهيّئه الجهة قبل أن يتولى المساعدون والوكلاء الأذكياء التدقيق أو الاستشهاد أو التلخيص أو الصياغة داخل ملف القضية. الذكاء الاصطناعي يُبيّن، والقرار للإنسان.' },
+        lead: { en: 'What a service needs in place before assistants and agents check, cite, summarise or prepare reports within a case file. AI informs. People decide.',
+          ar: 'ما ينبغي أن تهيّئه الجهة قبل أن يتولى المساعدون والوكلاء الأذكياء التدقيق أو الاستشهاد أو التلخيص أو إعداد التقارير داخل ملف القضية. الذكاء الاصطناعي يُبيّن، والقرار للإنسان.' },
         items: [
           C('structured-records', 'data', ['review', 'custody', 'reporting', 'statements'],
             { en: 'Structured, sourced records', ar: 'سجلات منظّمة معلومة المصدر' },
-            { en: 'Assistants can only check, cite and draft from what is recorded in structure: exhibits, custody events, decisions and results, each with an identifier. Recordings and transcripts used for statement summaries need verified speaker attribution and a link from every summary point back to its passage.',
-              ar: 'لا يستطيع المساعدون التدقيق أو الاستشهاد أو الصياغة إلا انطلاقاً مما هو مسجّل بصورة منظّمة: الأحراز وأحداث الحيازة والقرارات والنتائج، ولكلٍّ منها معرّف. كما تحتاج التسجيلات ومحاضر المقابلات المستخدمة في تلخيص الإفادات إلى التحقق من نسبة الكلام إلى كل متحدث، وإلى ربط كل نقطة في الملخص بالمقطع الذي أُخذت منه.' }),
+            { en: 'Assistants can only check, cite and generate text from what is recorded in structure: exhibits, custody events, decisions and results, each with an identifier. Recordings and transcripts used for statement summaries need verified speaker attribution and a link from every summary point back to its passage.',
+              ar: 'لا يستطيع المساعدون التدقيق أو الاستشهاد أو توليد النصوص إلا انطلاقاً مما هو مسجّل بصورة منظّمة: الأحراز وأحداث الحيازة والقرارات والنتائج، ولكلٍّ منها معرّف. كما تحتاج التسجيلات ومحاضر المقابلات المستخدمة في تلخيص الإفادات إلى التحقق من نسبة الكلام إلى كل متحدث، وإلى ربط كل نقطة في الملخص بالمقطع الذي أُخذت منه.' }),
           C('supervising-tools', 'skills', ['assistant', 'statements', 'review'],
             { en: 'Supervising assistive tools', ar: 'الإشراف على الأدوات المساعِدة' },
-            { en: 'Investigators and supervisors need the competence to check a flag, a summary or a drafted section against its source, to recognise automation bias, and to reject output that reads well but is not supported. A summary never replaces listening to the interview itself.',
-              ar: 'يحتاج المحققون والمشرفون إلى الكفاءة في مطابقة التنبيه أو الملخص أو القسم المصاغ مع مصدره، وفي إدراك التحيز للأتمتة، وفي رفض المخرجات التي تبدو متماسكة لكنها غير مدعومة. ولا يغني الملخص أبداً عن الاستماع إلى المقابلة ذاتها.' }),
+            { en: 'Investigators and supervisors need the competence to check a flag, a summary or a generated section against its source, to recognise automation bias, and to reject output that reads well but is not supported. A summary never replaces listening to the interview itself.',
+              ar: 'يحتاج المحققون والمشرفون إلى الكفاءة في مطابقة التنبيه أو الملخص أو القسم المُولَّد مع مصدره، وفي إدراك التحيز للأتمتة، وفي رفض المخرجات التي تبدو متماسكة لكنها غير مدعومة. ولا يغني الملخص أبداً عن الاستماع إلى المقابلة ذاتها.' }),
           C('approval-audit', 'governance', ['assistant', 'knowledge', 'statements'],
             { en: 'Approval, scope and audit', ar: 'الاعتماد والنطاق والتدقيق' },
             { en: 'Each assistive tool needs an approved purpose, a named owner, a declared data scope and an audit log of every proposal, approval, run and sign-off. Only approved, in-date sources are eligible, summaries are evaluated for omission and distortion before use, and the investigator approves each step.',
@@ -404,5 +404,5 @@
     }
   };
 
-  return { schema: 'fain.industry/1', reviewed: '2026-12-06', status: 'draft', areas, domains };
+  return { schema: 'fain.industry/1', reviewed: '2026-12-07', status: 'draft', areas, domains };
 });

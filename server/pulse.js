@@ -19,7 +19,9 @@
        (doi.org for Crossref)
      - relevance filters: on topic for the sector; a technology, innovation, research or standards
        signal where the source requires one; incident reports, casualty and court stories and
-       product announcements are dropped (rules in public/data/pulse.js)
+       product announcements are dropped (rules in public/data/pulse.js); unrelated commercial
+       branding and product marketing are dropped by context, never for a generic technical word
+       (server/wording.js)
      - duplicates are removed (the same link, or near-identical headlines across sources)
      - recent items first; the window widens when too few remain
      - source health: every source's last attempt, last success, consecutive failures and health
@@ -34,6 +36,7 @@
    ===================================================================== */
 const crypto = require('crypto');
 const PULSE = require('../public/data/pulse.js');
+const WORDING = require('./wording');
 
 const UA = 'FAIN-Pulse/2.0 (industry intelligence portal; reads public feeds and official APIs)';
 const MAX_BYTES = 3 * 1024 * 1024;
@@ -122,6 +125,7 @@ const matchOf = s => { if (!s.match) return null; if (!MATCH.has(s.match)) MATCH
 function relevance(item, source, R) {
   const t = item.title;
   if (R.exclude.test(t)) return 'incident-or-off-topic';
+  if (WORDING.commercial(t)) return 'commercial-branding';
   if (R.product.test(t)) return 'product-announcement';
   if (source.scope === 'general' && !R.topic.test(t)) return 'off-sector';
   if (matchOf(source) && !matchOf(source).test(t)) return 'off-sector';

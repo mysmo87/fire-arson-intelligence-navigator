@@ -2,6 +2,8 @@
 
 **Explore the Industry. Discover the Technology. Envision the Future.**
 
+**Version 1.0** (7 December 2026). Changes are listed in [CHANGELOG.md](CHANGELOG.md).
+
 **Live site:** [mysmo87.github.io/fire-arson-intelligence-navigator](https://mysmo87.github.io/fire-arson-intelligence-navigator/). It is a static build of `public/` on GitHub Pages. Industry Pulse refreshes every 6 hours. The showcases run on synthetic data, and no AI runs.
 
 The navigator is a portal on how AI, advanced analytics and emerging technologies support:
@@ -14,7 +16,7 @@ The navigator is a portal on how AI, advanced analytics and emerging technologie
 
 It adds dated industry intelligence and an evidence-graded view of where the field is heading. It is introduced during an international fire investigation programme and remains a long-term reference for professionals afterwards. It is an industry portal rather than a training application, simulator or assessment, and it recommends no product or supplier. Professional, firefighter and investigator training is covered where it is part of the subject, for example as an implementation consideration.
 
-All four journeys are live. The seven domains hold 31 use cases, each with an interactive showcase. Visitors see no review or approval labels: the content's internal validation status stays in the data (each domain's `status` and the context layer) for reviewers, and is never shown on screen. The plan, decisions and open items are in [docs/REPOSITIONING.md](docs/REPOSITIONING.md).
+All four journeys are live. The seven domains hold 31 use cases, each with an interactive showcase. Visitors see no review or approval labels: the content's internal validation status stays in the data (each domain's `status` and the context layer) for reviewers, and is never shown on screen. The plan, decisions and open items are in [docs/REPOSITIONING.md](docs/REPOSITIONING.md), and the content held back for later releases (events awaiting verification, primary sources to seek) is in [docs/MAINTENANCE.md](docs/MAINTENANCE.md).
 
 These rules apply everywhere:
 
@@ -47,12 +49,14 @@ Maturity is assessed for each application or use case, never for a technology as
 
 | Grade | Horizon | Meaning |
 |---|---|---|
-| Established | Now | In routine operational use for this application, shown by published evidence |
-| Emerging | Next | Pilots, trials or early deployments of this application |
-| Experimental | Beyond | Research, concepts, policy intentions or foresight, marked as such |
+| Established | Now | In routine operational use for this application, shown by published evidence from the organisation that runs it or a public authority |
+| Emerging | Next | Pilots, trials or early deployments of this application, or routine use known only from a secondary report |
+| Experimental | Beyond | Research, concepts, policy intentions or foresight, or a pilot known only from a secondary report |
 | Insufficient evidence | | No verified published source yet; a gap in the verified sources is not a finding about practice |
 
-The grades are words, not scores. Every grade cites entries in the evidence register, `public/data/evidence.js`. Each entry gives the organisation, the publication date, a link and the date it was verified. Sources reported through a secondary newsletter are named as such, and uncertain grades say why.
+The grades are words, not scores. Every grade cites entries in the evidence register, `public/data/evidence.js`. Each entry gives the organisation, the publication date, a link and the date it was verified. Sources reported through a secondary newsletter are named as such, and uncertain grades say why. A secondary report counts one level lower until the operating organisation confirms it; the tests apply this rule to every grade.
+
+Version 1.0 grades the 31 use cases as follows: 8 established, 6 emerging, 13 experimental and 4 with insufficient evidence. All 31 are kept, including those without verified real-world evidence.
 
 ### Kinds of real-world example
 
@@ -63,7 +67,7 @@ The grades are words, not scores. Every grade cites entries in the evidence regi
 | Research and experimental application | A study, prototype or funded research project |
 | Illustrative showcase | The portal's own demonstration on synthetic data |
 
-The kind of each verified implementation is recorded as `impl` in the evidence register, with the use cases it informs (`uses`). The maturity of each use case is in `public/data/maturity.js`.
+The kind of each verified implementation is recorded as `impl` in the evidence register, with the use cases it informs (`uses`) and, where one source shows a different kind for one use case, `implFor`. The maturity of each use case is in `public/data/maturity.js`.
 
 ### Generative AI and drones showcases
 
@@ -84,7 +88,7 @@ Both run on synthetic cases with simulated AI, and each is labelled as an illust
 | Sources | Fire investigation, firefighting, forensic science and emergency response bodies come first, then peer-reviewed fire and forensic journals. Law enforcement and climate sources appear only for directly relevant items. |
 | Ingestion | Each source is read by a permitted route through its adapter: `feed` (the publisher's own RSS, Atom, RDF or JSON Feed), `crossref` (the Crossref REST API, by ISSN or DOI prefix, linked through doi.org), `json` (an official JSON endpoint on the publisher's own domain) or `curated` (no permitted automated access: no feed, the site refuses automated requests, or its terms forbid them; items are verified by hand and the site is never polled). Nothing is scraped and no access restriction is bypassed. |
 | Source health | Each source is healthy, degraded after a failure, or down after three consecutive failures, and healthy again on its next success. The scheduled run logs every source, what it kept and why items were filtered. |
-| Relevance | Each item must match the industry topic. Sources outside the fire sector must also mention a technology, and journal articles need a technology or innovation signal in the title. Incident reports, recruitment, product announcements and similar items are filtered out. |
+| Relevance | Each item must match the industry topic. Sources outside the fire sector must also mention a technology, and journal articles need a technology or innovation signal in the title. Incident reports, recruitment, product announcements and similar items are filtered out. Filtering is by context, never by a generic technical word: a headline on battery energy storage, evidence storage or digital storage is judged on its subject. Unrelated commercial branding and product marketing are kept out (`server/wording.js`). |
 | Duplicates | Items with the same canonical link, or with nearly identical titles, count as one. |
 | Failure | If a source fails, its last verified items are kept and marked. The page shows each source's health and the time of the last successful refresh. |
 | Events | Upcoming conferences and symposia are added by hand only once the organiser has published the dates on its own site, with the date that was verified. |
@@ -95,7 +99,7 @@ The engine is `server/pulse.js`, which has no dependencies. `scripts/pulse-refre
 
 | Real | Simulated |
 |---|---|
-| Navigation, language switch, presentation mode, the step-by-step scenarios | Every AI or analytics output in a showcase: indications, scores, suggested links, flags, model runs, agent plans and drafts |
+| Navigation, language switch, presentation mode, the step-by-step scenarios | Every AI or analytics output in a showcase: indications, scores, suggested links, flags, model runs, agent plans and generated reports |
 | The visitor's decisions, recorded on screen for the session | The data behind them: every case, record, reading, person and organisation is synthetic |
 | Industry Pulse, the technology evidence and the Outlook: published sources, linked and dated | Anything in a showcase presented as learned, predicted, retrieved or generated |
 
@@ -145,7 +149,7 @@ All settings are optional. See `.env.example`.
 The layers and data models are described in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ```
-server/              HTTP server (no dependencies): config, app, logging, the Pulse engine and its adapters (pulse.js)
+server/              HTTP server (no dependencies): config, app, logging, the Pulse engine and its adapters (pulse.js), context-based wording rules (wording.js)
 public/
   index.html         shell, home, views, overlays; loads the layers in order
   data/              portal content
@@ -180,6 +184,7 @@ scripts/
   pulse-refresh.js   refreshes Industry Pulse from the command line
 docs/
   REPOSITIONING.md   positioning, information architecture, phases and open items
+  MAINTENANCE.md     content held back for later releases: events and primary sources to verify
   ARCHITECTURE.md    layers, data models and the seam for a later AI layer
   REVIEW.md          the application-level review of the domains
 test/                node:test suites

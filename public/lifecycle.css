@@ -240,6 +240,7 @@ html[dir="rtl"] .gv-card.lead{background:radial-gradient(120% 120% at 100% 0%,rg
   opacity:0;transition:opacity .5s var(--ease);transition-delay:calc(var(--i) * 50ms)}
 .gv-labels.in .gv-label{opacity:1}
 .gv-label p{font-size:.9rem;line-height:1.5;color:var(--text-2)}
+.gv-label .kind{max-width:100%;white-space:normal}
 
 /* ---------------------------------------------------------- smaller screens */
 @media (max-width:1400px){
@@ -261,8 +262,8 @@ html[dir="rtl"] .gv-card.lead{background:radial-gradient(120% 120% at 100% 0%,rg
   .lc-d-head h3{font-size:1.45rem}
   .lc-follow{width:100%;justify-content:space-between}
   .dx-top:has(.lc-back) .dx-switch{flex:1 1 100%}
-  .gv-pr,.gv-labels{grid-template-columns:1fr}
-  .gv-split{grid-template-columns:1fr;grid-template-rows:auto 2.6rem auto}
+  .gv-pr,.gv-labels{grid-template-columns:minmax(0,1fr)}
+  .gv-split{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 2.6rem auto}
   .gv-mid{flex-direction:row}.gv-mid span{height:2px;width:auto;background:linear-gradient(90deg,transparent,rgba(242,210,138,.4),transparent)}
   .gv-banner{flex-wrap:wrap}
 }

@@ -113,12 +113,18 @@ test('AI is never worded as making a determination', () => {
 });
 
 /* professional and staff training are legitimate topics; the portal never presents itself as a training product */
-test('no banned or commercial wording, and no training-product positioning', () => {
-  const banned = new RegExp('\\b(?:' + ['stor' + 'age', 'ven' + 'dor', 'co' + 'pilot', 'terabytes?', 'petabytes?',
+/* commercial wording is judged by context (server/wording.js): storage only in a sector context */
+test('no commercial wording, and no training-product positioning', () => {
+  const W = require('../server/wording.js');
+  const banned = new RegExp('\\b(?:' + ['ven' + 'dors?', 'co' + 'pilots?',
     'trainees?', 'learners?', 'courses?', 'training (?:platform|application|tool|session|programme)s?'].join('|') + ')\\b', 'i');
   const code = src('data/industry.js').replace(/\/\*[\s\S]*?\*\//g, '');
   assert.doesNotMatch(code, banned, 'industry.js');
-  for (const p of ALL) assert.doesNotMatch(p.en, banned, `${p.at}: "${p.en}"`);
+  for (const p of ALL) {
+    assert.doesNotMatch(p.en, banned, `${p.at}: "${p.en}"`);
+    assert.equal(W.commercial(p.en), null, p.at);
+    assert.equal(W.capacityOutOfContext(p.en), null, p.at);
+  }
   for (const p of ALL) assert.doesNotMatch(p.ar, /متدرب|منصة تدريب/, `${p.at}: Arabic training-product wording`);
 });
 

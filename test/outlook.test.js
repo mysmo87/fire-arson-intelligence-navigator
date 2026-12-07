@@ -46,7 +46,7 @@ const sentences = s => s.split(/(?<=[.!?])\s+/).filter(Boolean).length;
 
 test('schema, review date and draft status', () => {
   assert.equal(O.schema, 'fain.outlook/1');
-  assert.equal(O.reviewed, '2026-12-06');
+  assert.equal(O.reviewed, '2026-12-07');
   assert.equal(O.status, 'draft', 'grades await subject matter expert review');
   assert.deepEqual(Object.keys(O), ['schema', 'reviewed', 'status', 'grades', 'lenses', 'themes']);
 });
@@ -66,7 +66,8 @@ test('four evidence grades: three set a horizon, insufficient evidence sets none
   assert.match(O.grades.emerging.text.en, /pilots/i);
   assert.match(O.grades.emerging.text.en, /validated research moving into practice/i);
   assert.match(O.grades.experimental.text.en, /policy intentions/i);
-  assert.match(O.grades.experimental.text.en, /not yet in operational use/i);
+  assert.match(O.grades.experimental.text.en, /no verified operational use/i);
+  assert.match(O.grades.emerging.text.en, /known only from a secondary report/i);
   assert.match(O.grades.insufficient.text.en, /insufficient published evidence/i);
 });
 
@@ -116,12 +117,12 @@ test('every theme assesses two to five applications, each with its own grade and
 test('levels are mixed inside a theme where the evidence differs', () => {
   const mixed = O.themes.filter(t => new Set(t.applications.map(a => a.grade)).size >= 2);
   assert.ok(mixed.length >= O.themes.length - 2, `themes mixing levels: ${mixed.map(t => t.id).join(', ')}`);
-  /* drones and robots: thermal drones for water rescue established, police scene documentation and docked drones
-     emerging, autonomous robots experimental or insufficient */
+  /* drones and robots: thermal drones for water rescue established, police scene documentation emerging, docked
+     drones (a trial known only from a secondary report) and autonomous robots experimental or insufficient */
   const d = theme('drones-robotics').applications;
   assert.equal(d.find(a => a.id === 'water-rescue').grade, 'established');
   assert.equal(d.find(a => a.id === 'scene-documentation').grade, 'emerging', 'as data/maturity.js grades scene documentation');
-  assert.equal(d.find(a => a.id === 'docked-drones').grade, 'emerging');
+  assert.equal(d.find(a => a.id === 'docked-drones').grade, 'experimental', 'a pilot known only from a secondary report');
   assert.ok(['experimental', 'insufficient'].includes(d.find(a => a.id === 'autonomous-robots').grade));
 });
 
@@ -266,12 +267,17 @@ test('AI is never worded as making a determination', () => {
   for (const p of ALL) for (const re of determinative) assert.doesNotMatch(p.en, re, `${p.at}: "${p.en}"`);
 });
 
-/* Professional training is a legitimate industry topic and may be named; this vocabulary rule covers
-   storage, suppliers and product framing only. */
+/* Professional training is a legitimate industry topic and may be named. Commercial wording is judged
+   by context (server/wording.js): storage appears only in a sector context. */
 test('no product or supplier wording', () => {
-  const banned = /\bstorage\b|\bvendors?\b|\bcopilots?\b|\bterabytes?\b|\bpetabytes?\b/i;
+  const W = require('../server/wording.js');
+  const banned = /\bvendors?\b|\bcopilots?\b/i;
   assert.doesNotMatch(RAW, banned, 'outlook.js, comments included');
-  for (const p of ALL) assert.doesNotMatch(p.en, banned, `${p.at}: "${p.en}"`);
+  for (const p of ALL) {
+    assert.doesNotMatch(p.en, banned, `${p.at}: "${p.en}"`);
+    assert.equal(W.commercial(p.en), null, p.at);
+    assert.equal(W.capacityOutOfContext(p.en), null, p.at);
+  }
 });
 
 test('British spelling', () => {

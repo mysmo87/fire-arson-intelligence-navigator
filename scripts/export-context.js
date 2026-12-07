@@ -34,7 +34,7 @@ if (require.main === module) {
   const args = process.argv.slice(2), docs = corpus().documents();
   const outAt = args.indexOf('--out');
   const text = args.includes('--jsonl') ? docs.map(d => JSON.stringify(d)).join('\n') + '\n'
-    : JSON.stringify({ schema: 'fain.corpus/1', generated: new Date().toISOString(), count: docs.length, documents: docs }, null, 2) + '\n';
+    : JSON.stringify({ schema: 'fain.corpus/1', release: load('data/experience.js').meta.release, generated: new Date().toISOString(), count: docs.length, documents: docs }, null, 2) + '\n';
   if (outAt >= 0 && args[outAt + 1]) { fs.writeFileSync(args[outAt + 1], text); console.error(`${docs.length} documents written to ${args[outAt + 1]}`); }
   else process.stdout.write(text);
 }

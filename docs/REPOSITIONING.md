@@ -1,8 +1,8 @@
 # Repositioning: from training environment to industry intelligence portal
 
-**Fire & Arson Intelligence Navigator · approved in principle and implemented · 6 December 2026**
+**Fire & Arson Intelligence Navigator · Version 1.0 · 7 December 2026**
 
-> **Status:** the direction and concepts 09 to 13 were approved in principle, and phases B to H are implemented and deployed to the public site. The technology and Outlook grades and the new use case content still go through subject matter expert validation (section 9); that validation is internal and is not shown to visitors.
+> **Status:** the direction and concepts 09 to 13 were approved in principle, and phases B to I are implemented and deployed to the public site as Version 1.0. The technology and Outlook grades and the new use case content still go through subject matter expert validation (section 9); that validation is internal and is not shown to visitors.
 
 The platform is introduced and demonstrated during an international fire investigation programme, but it is not positioned as a training application, a learning management system or a training simulator. It becomes a living industry intelligence and technology exploration portal and a long-term reference that professionals return to after the event. This document sets out the positioning, the information architecture, the content model, how Industry Pulse stays current without invented content, what changes in the existing application, and the phases with their approval gates.
 
@@ -139,6 +139,7 @@ Preserved without change in function: the seven domains, the synthetic cases, al
 | F. New use case content | Current practice, verified real-world applications and implementation considerations; the drones (domain 01) and generative AI (domain 07) showcases, bringing the use cases to 31 | Subject matter expert review | Done; content under validation |
 | G. Visual refinement | The approved concepts applied across all journeys, presentation mode, phone and Arabic | Your approval in the browser | Done |
 | H. Polish and evidence depth | Draft and review labels removed from the visitor-facing experience; hybrid Pulse ingestion (feeds, the Crossref API, official JSON endpoints, curated) with source health; maturity per application and per use case; verified implementations as operational, pilot or research; verified upcoming events | Review in the browser | Done |
+| I. Version 1.0 | No draft wording in generated content; context-based filtering in place of banned words; grades resting on secondary reports moved down; final review of every journey, layout and link | Approval of the release | Released 7 December 2026 |
 
 Each phase ends with the full test suite, a browser sweep in English and Arabic across phone, laptop and stage sizes, and a push to the private branch and the public repository.
 
@@ -156,6 +157,9 @@ Each phase ends with the full test suite, a browser sweep in English and Arabic 
 10. Industry Pulse ingestion is hybrid and modular: each source is read through an adapter by a permitted route (the publisher's feed, an official API, an official JSON endpoint), or curated by hand where no permitted automated access exists. Nothing is scraped and no access restriction is bypassed.
 11. Maturity is assessed per application and per use case, not per technology; verified implementations are labelled as operational deployments, pilot projects or research and experimental applications, and kept apart from the illustrative showcases.
 12. Training is a legitimate topic (for example staff, firefighter and investigator training as an implementation consideration); the portal itself is not positioned as a training application.
+13. Application-generated content never calls its output a draft: reports and summaries are generated, proposed or prepared for human review. Published source titles are cited exactly as written.
+14. Content is filtered by context, not by banned words. Battery energy storage, evidence storage and digital storage are legitimate subjects; unrelated commercial branding and product marketing are kept out (`server/wording.js`).
+15. A source reported only through a secondary publication counts one level lower until the operating organisation confirms it: routine use reported that way supports Emerging at most, and a pilot reported that way Experimental at most.
 
 ## 9. Open items
 
@@ -166,7 +170,8 @@ Each phase ends with the full test suite, a browser sweep in English and Arabic 
 | 3 | Maturity grades for the technologies and the Outlook need subject matter expert review | SMEs |
 | 4 | Automatic headlines are mostly in English; Arabic covers the interface, categories and curated summaries | Programme team |
 | 5 | Domain content still needs the formal forensic and operational validation already pending | SMEs |
-| 6 | Fire-sector feeds and the Crossref API are read by the scheduled GitHub Action; any source that cannot be reached there shows as degraded or down in the Pulse source list and keeps its last verified items. Five 2027 events are verified on the organisers' own sites; further events are added only once verified there | Programme team |
+| 6 | Fire-sector feeds and the Crossref API are read by the scheduled GitHub Action; any source that cannot be reached there shows as degraded or down in the Pulse source list and keeps its last verified items. Five 2027 events are verified on the organisers' own sites. Sixteen further leads stay unpublished until verified there, listed in `docs/MAINTENANCE.md` | Programme team |
 | 7 | Current grades reflect only the evidence that could be opened and verified; many applications are graded insufficient evidence, and several (camera networks, battery and EV fires, digital forensics in fire investigation, IoT, building risk models) are likely to move once fire-sector implementations are verified | SMEs |
 | 8 | UL FSRI's terms of use do not permit automated access to its site: it is never polled and its items are curated by hand. Reading its registered publications through the Crossref API by DOI prefix was tried on the runner and returned no dated works | Programme team |
 | 9 | USFA's bulletin service answers automated requests with HTTP 406, so it is not polled; its blog feed is read but is rarely updated. USFA items are therefore mostly curated by hand | Programme team |
+| 10 | Nineteen grades (6 use case, 7 technology and 6 Outlook grades, covering 9 applications) were moved down in Version 1.0 because they rested only on secondary reports; each can return to its earlier level once the operating organisation's own publication confirms it. The primary sources to seek are listed in `docs/MAINTENANCE.md` | Programme team |

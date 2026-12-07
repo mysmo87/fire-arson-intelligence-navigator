@@ -19,6 +19,9 @@
              it stops, sources: evidence register ids (none when the evidence is insufficient) }
 
    A source reported in INTERPOL Innovation Snapshots (`via`) is secondary, and the assessment says so.
+   Secondary evidence counts one level lower until the operating organisation confirms it: routine use
+   known only from a secondary report is at most emerging, and a pilot known only that way is at most
+   experimental. Established needs evidence from the organisation that runs it or a public authority.
    Predictive wildfire risk and predictive structural fire risk are different applications and are
    never graded together. Checked by test/maturity.test.js; loaded by domain.js and context.js as
    the browser global FAIN_MATURITY.
@@ -32,18 +35,18 @@
   const levels = {
     established: {
       title: { en: 'Established', ar: 'راسخ' },
-      text: { en: 'Routine operational use of this application is shown by published, verified evidence.',
-        ar: 'تُظهر أدلة منشورة وموثّقة أن هذا التطبيق مستخدم بصورة اعتيادية في العمل التشغيلي.' }
+      text: { en: 'Routine operational use of this application is shown by published, verified evidence from the organisation that runs it or a public authority.',
+        ar: 'تُظهر أدلة منشورة وموثّقة، صادرة عن الجهة المشغّلة أو عن جهة رسمية، أن هذا التطبيق مستخدم بصورة اعتيادية في العمل التشغيلي.' }
     },
     emerging: {
       title: { en: 'Emerging', ar: 'ناشئ' },
-      text: { en: 'The published evidence verified so far shows pilots, trials or early deployments, or validated research moving into practice. Routine operational use has not yet been shown.',
-        ar: 'تُظهر الأدلة المنشورة الموثّقة حتى الآن مشاريع تجريبية أو تجارب ميدانية أو مراحل نشر أولى، أو أبحاثاً جرى التحقق منها وبدأت تنتقل إلى الممارسة. ولم يتبيّن بعد استخدام هذا التطبيق بصورة اعتيادية في العمل التشغيلي.' }
+      text: { en: 'The published evidence verified so far shows pilots, trials or early deployments, or validated research moving into practice. Routine operational use has not yet been shown, or is known only from a secondary report that the operating organisation has not yet confirmed.',
+        ar: 'تُظهر الأدلة المنشورة الموثّقة حتى الآن مشاريع تجريبية أو تجارب ميدانية أو مراحل نشر أولى، أو أبحاثاً جرى التحقق منها وبدأت تنتقل إلى الممارسة. ولم يتبيّن بعد استخدام هذا التطبيق بصورة اعتيادية في العمل التشغيلي، أو أنه لا يُعرف إلا من مصدر ثانوي لم تؤكده الجهة المشغّلة بعد.' }
     },
     experimental: {
       title: { en: 'Experimental', ar: 'قيد البحث والتجريب' },
-      text: { en: 'The published evidence verified so far shows research, prototypes, concepts or policy intentions. No operational use has been verified.',
-        ar: 'تقتصر الأدلة المنشورة الموثّقة حتى الآن على أبحاث أو نماذج أولية أو تصورات أو توجهات في السياسات العامة، ولم يُتحقق من أي استخدام تشغيلي.' }
+      text: { en: 'The published evidence verified so far shows research, prototypes, concepts or policy intentions, or a pilot known only from a secondary report. No operational use has been verified.',
+        ar: 'تقتصر الأدلة المنشورة الموثّقة حتى الآن على أبحاث أو نماذج أولية أو تصورات أو توجهات في السياسات العامة، أو على مشروع تجريبي لا يُعرف إلا من مصدر ثانوي، ولم يُتحقق من أي استخدام تشغيلي.' }
     },
     insufficient: {
       title: { en: 'Insufficient evidence', ar: 'الأدلة غير كافية' },
@@ -89,9 +92,9 @@
     { uc: 'origin-cause/documentation', level: 'emerging',
       application: { en: 'Drone imagery and three-dimensional scanning to document scenes',
         ar: 'التصوير بالطائرات المسيّرة والمسح ثلاثي الأبعاد لتوثيق مسارح الحوادث' },
-      assessment: { en: 'A secondary newsletter reports that the New York City Police Department has used drones since 2018 for three-dimensional scanning and mapping and to document collision and crime scenes, and NIJ-supported research compared the accuracy of aerial and ground scanning on staged scenes. Neither concerns fire scenes specifically, and live checking of what has been captured against the scene plan, as in the showcase, has not been verified.',
-        ar: 'تفيد نشرة إخبارية ثانوية بأن شرطة مدينة نيويورك تستخدم الطائرات المسيّرة منذ عام 2018 في المسح والنمذجة ثلاثية الأبعاد وفي توثيق مواقع الحوادث المرورية ومسارح الجرائم، وقارن بحث بدعم من المعهد الوطني للعدالة دقة المسح الجوي والأرضي في مسارح أُعدّت لهذا الغرض. ولا يتعلق أي منهما بمسارح الحرائق تحديداً، ولم يُتحقق من التدقيق الحي لما جرى التقاطه مقارنةً بمخطط المسرح، كما يعرضه النموذج التوضيحي.' },
-      sources: ['ev-nypd-dfr', 'ev-nij-aerial'] },
+      assessment: { en: 'A secondary newsletter reports that the New York City Police Department has used drones since 2018 for three-dimensional scanning and mapping and to document collision and crime scenes, Europol lists three-dimensional crime scene mapping among current uses of unmanned systems in law enforcement, and NIJ-supported research compared the accuracy of aerial and ground scanning on staged scenes. None of these concerns fire scenes specifically, and live checking of what has been captured against the scene plan, as in the showcase, has not been verified.',
+        ar: 'تفيد نشرة إخبارية ثانوية بأن شرطة مدينة نيويورك تستخدم الطائرات المسيّرة منذ عام 2018 في المسح والنمذجة ثلاثية الأبعاد وفي توثيق مواقع الحوادث المرورية ومسارح الجرائم، ويُدرج يوروبول رسم الخرائط ثلاثية الأبعاد لمسارح الجرائم ضمن الاستخدامات الحالية للأنظمة غير المأهولة في أجهزة إنفاذ القانون، وقارن بحث بدعم من المعهد الوطني للعدالة دقة المسح الجوي والأرضي في مسارح أُعدّت لهذا الغرض. ولا يتعلق أي من ذلك بمسارح الحرائق تحديداً، ولم يُتحقق من التدقيق الحي لما جرى التقاطه مقارنةً بمخطط المسرح، كما يعرضه النموذج التوضيحي.' },
+      sources: ['ev-nypd-dfr', 'ev-europol-unmanned', 'ev-nij-aerial'] },
     { uc: 'origin-cause/correlation', level: 'insufficient',
       application: { en: 'Bringing scene records onto one timeline and plan, with conflicts flagged',
         ar: 'جمع سجلات مسرح الحريق على خط زمني ومخطط واحد، مع إبراز التعارضات' },
@@ -118,7 +121,7 @@
       assessment: { en: 'No published evidence of software-supported linkage of arson incidents, whether in operational use, in a pilot or in research, could be verified. The evidence is insufficient to assess its maturity.',
         ar: 'لم يُتحقق من أي أدلة منشورة على الربط بين حوادث الحرق العمد بدعم من البرمجيات، سواء في الاستخدام التشغيلي أو في المشاريع التجريبية أو في البحث. والأدلة غير كافية لتقييم مدى نضج هذا التطبيق.' },
       sources: [] },
-    { uc: 'arson-intelligence/network', level: 'emerging',
+    { uc: 'arson-intelligence/network', level: 'experimental',
       application: { en: 'Linking people, groups and aliases across cases in criminal intelligence',
         ar: 'ربط الأشخاص والجماعات والأسماء المستعارة عبر القضايا في الاستخبارات الجنائية' },
       assessment: { en: 'India’s National Investigation Agency launched a national platform in December 2025, reported in a secondary newsletter, that uses voice and fingerprint records to help investigators check whether separate cases or aliases relate to the same person or group. It concerns organised crime generally; network analysis applied to arson has not been verified in published evidence.',
@@ -130,7 +133,7 @@
       assessment: { en: 'NFPA’s statistical analysis sets out the patterns of intentional structure fires in the United States by time of day, day of the week, month, property use and area of origin, from national incident data. Forecasting arson by place and day remains research: a study in Detroit found that citywide forecasts benefited from modelling how intentional fires cluster in time, while fine-scale hotspot forecasts did not.',
         ar: 'يعرض التحليل الإحصائي للجمعية الوطنية للحماية من الحرائق أنماط حرائق المباني المتعمدة في الولايات المتحدة حسب ساعة اليوم ويوم الأسبوع والشهر واستخدام العقار ومكان البدء، استناداً إلى بيانات الحوادث الوطنية. أما التنبؤ بالحرق العمد حسب المكان واليوم فلا يزال في طور البحث، إذ وجدت دراسة في ديترويت أن التنبؤات على مستوى المدينة استفادت من نمذجة تجمّع الحرائق المتعمدة زمنياً، بخلاف التنبؤات الدقيقة على مستوى البؤر.' },
       sources: ['ev-nfpa-intentional', 'ev-usfs-arson-forecast'] },
-    { uc: 'arson-intelligence/integration', level: 'emerging',
+    { uc: 'arson-intelligence/integration', level: 'experimental',
       application: { en: 'Bringing intelligence reports, dossiers and case records together in one platform',
         ar: 'جمع تقارير الاستخبارات والملفات وسجلات القضايا في منصة واحدة' },
       assessment: { en: 'India’s national organised crime platform, launched in December 2025 and reported in a secondary newsletter, brings together reports, dossiers and related inputs on organised crime groups with AI support. Integration of intelligence about arson specifically, and the grading of intelligence reports, have not been verified in published evidence.',
@@ -216,7 +219,7 @@
       sources: ['ev-uk-response-times', 'ev-nfpa-intentional', 'ev-usfa-neris', 'ev-jrc-effis'] },
 
     /* ---- AI and agentic investigation ---- */
-    { uc: 'ai-agentic/assistant', level: 'emerging',
+    { uc: 'ai-agentic/assistant', level: 'experimental',
       application: { en: 'AI assistants that support investigators with guidance and case tasks',
         ar: 'مساعدات بالذكاء الاصطناعي تدعم المحققين بالإرشاد وبمهام القضايا' },
       assessment: { en: 'Birbhum District Police in India introduced an AI chat assistant that suggests applicable legal sections and procedures to investigating officers, as a secondary newsletter reports, and a UK Police STAR Fund project built a working prototype that summarises case information within police systems. Case file assistants are among the first priorities of the UK’s National Centre for Police AI. Assistants that propose the next investigative steps for approval, as in the showcase, have not been verified in published evidence.',
@@ -234,19 +237,19 @@
       assessment: { en: 'No published evidence of software-supported chain of custody checks, whether in operational use, in a pilot or in research, could be verified. The evidence is insufficient to assess its maturity.',
         ar: 'لم يُتحقق من أي أدلة منشورة على فحص سلسلة حيازة الأدلة بدعم من البرمجيات، سواء في الاستخدام التشغيلي أو في المشاريع التجريبية أو في البحث. والأدلة غير كافية لتقييم مدى نضج هذا التطبيق.' },
       sources: [] },
-    { uc: 'ai-agentic/knowledge', level: 'emerging',
+    { uc: 'ai-agentic/knowledge', level: 'experimental',
       application: { en: 'AI assistants that answer from legal codes, procedures and guidance',
         ar: 'مساعدات بالذكاء الاصطناعي تجيب استناداً إلى القوانين والإجراءات والتعليمات' },
       assessment: { en: 'Birbhum District Police’s AI chat assistant draws on the criminal codes, investigation procedures, court judgments and police orders to suggest applicable legal sections and procedures, and a secondary newsletter reports it as deployed across several police units. A governed register of the sources an assistant may draw on, as in the showcase, has not been verified in published evidence.',
         ar: 'يستند المساعد المحادثي بالذكاء الاصطناعي لدى شرطة مقاطعة بيربهوم إلى القوانين الجنائية وإجراءات التحقيق والأحكام القضائية والتعليمات الشرطية لاقتراح المواد القانونية والإجراءات الواجبة، وتفيد نشرة إخبارية ثانوية بنشره في عدد من الوحدات الشرطية. ولم يُتحقق في أدلة منشورة من سجل محوكم للمصادر التي يجوز للمساعد الاستناد إليها، كما يعرضه النموذج التوضيحي.' },
       sources: ['ev-india-legal'] },
-    { uc: 'ai-agentic/reporting', level: 'emerging',
+    { uc: 'ai-agentic/reporting', level: 'experimental',
       application: { en: 'AI-assisted preparation of reports, reviewed and approved by a person',
         ar: 'إعداد التقارير بمساعدة الذكاء الاصطناعي مع مراجعتها واعتمادها من شخص مسؤول' },
       assessment: { en: 'The Singapore Police Force offers members of the public an AI-assisted service that prepares an initial version of their police report for them to review, and California’s Senate Bill 524 requires police reports written with AI assistance to be labelled and the original AI-generated version to be kept. Both are reported in a secondary newsletter. Report sections filled from a fixed template and approved one by one, as in the showcase, have not been verified in published evidence.',
         ar: 'توفّر قوة شرطة سنغافورة لأفراد الجمهور خدمة مدعومة بالذكاء الاصطناعي تُعدّ نصاً أولياً لبلاغهم الشرطي ليراجعوه، ويُلزم قانون مجلس الشيوخ رقم 524 في كاليفورنيا بوسم التقارير الشرطية المكتوبة بمساعدة الذكاء الاصطناعي وحفظ النسخة الأولية التي أنتجها. وكلاهما وارد في نشرة إخبارية ثانوية. ولم يُتحقق في أدلة منشورة من أقسام تقارير تُملأ وفق قالب ثابت وتُعتمد قسماً قسماً، كما يعرضها النموذج التوضيحي.' },
       sources: ['ev-sg-report-lodging', 'ev-ca-sb524'] },
-    { uc: 'ai-agentic/statements', level: 'emerging',
+    { uc: 'ai-agentic/statements', level: 'experimental',
       application: { en: 'Transcribing and summarising interviews and witness statements with AI',
         ar: 'تفريغ المقابلات وإفادات الشهود نصياً وتلخيصها بالذكاء الاصطناعي' },
       assessment: { en: 'The National Police Agency of Mongolia launched an AI system that transcribes interviews and statements as they are taken, with the investigator then obtaining the participant’s signature, as a secondary newsletter reports. A UK Police STAR Fund prototype summarises officers’ witness statements, and transcription pilots are a national priority in the UK. Summaries in which every sentence cites the transcript, as in the showcase, have not been verified in published evidence.',
@@ -254,5 +257,5 @@
       sources: ['ev-mongolia-ai', 'ev-star-case-files', 'ev-uk-police-ai-factsheet'] }
   ];
 
-  return { schema: 'fain.maturity/1', reviewed: '2026-12-06', levels, items };
+  return { schema: 'fain.maturity/1', reviewed: '2026-12-07', levels, items };
 });

@@ -144,7 +144,7 @@
       }
       if (E) for (const e of E.items) add({ ...real, status: 'verified', id: evUri(e.id), type: 'evidence', title: { en: e.title, ar: e.title },
         text: { en: `${e.org}, published ${e.date}${e.via ? `, reported by ${e.via}` : ''}. Verified for the portal on ${e.verified}.`, ar: `${e.org}، نُشر بتاريخ ${e.date}${e.via ? `، بحسب ${e.via}` : ''}. جرى التحقق منه لأغراض البوابة بتاريخ ${e.verified}.` },
-        links: (e.uses || []).map(ucUri), meta: { kind: e.kind, impl: e.impl || null, org: e.org, country: e.country || null, date: e.date, url: e.url, via: e.via || null, verified: e.verified, uses: e.uses || [], titleLang: 'en' } });
+        links: (e.uses || []).map(ucUri), meta: { kind: e.kind, impl: e.impl || null, implFor: e.implFor || null, org: e.org, country: e.country || null, date: e.date, url: e.url, via: e.via || null, verified: e.verified, uses: e.uses || [], titleLang: 'en' } });
       if (T) for (const t of T.items) {
         const sources = [...new Set(t.evidence.flatMap(e => e.sources))];
         add({ ...real, status: T.status || 'draft', id: techUri(t.id), type: 'technology', title: t.title, text: join(t.short, t.what, t.how, t.relevance, t.applications, t.considerations.map(c => c.text)),

@@ -17,6 +17,8 @@
      impl     operational (routine use) · pilot (pilot, trial or early deployment) · research
               (research, prototype or experimental application), for the application it shows
      country  where it was implemented or carried out
+     implFor  where the same source shows a different kind for one of its use cases, that kind by use
+              case (a police drone pilot that also reports routine scene documentation since 2018)
      uses     the use cases it illustrates, as 'domain/use-case' (ids from content/<domain>.js)
      summary  who did what, and its status, in English and Arabic (capabilities described
               generically: no product or supplier names)
@@ -77,7 +79,7 @@
       url: 'https://www.interpol.int/content/download/21179/file/BEYOND%20ILLUSIONS_Report_2024.pdf' },
     { id: 'ev-nypd-dfr', kind: 'implementation', date: '2025-02', org: 'New York City Police Department', ...IS51,
       title: "New York Police pioneer 'Drone as First Responder' programme",
-      impl: 'pilot', country: 'United States', uses: ['emergency-response/recon', 'origin-cause/documentation'],
+      impl: 'pilot', implFor: { 'origin-cause/documentation': 'operational' }, country: 'United States', uses: ['emergency-response/recon', 'origin-cause/documentation'],
       summary: { en: 'The New York City Police Department piloted drones that fly autonomously to the location of public safety alerts in several police commands and stream live video to officers. The newsletter also reports police drone use since 2018 for three-dimensional scanning and mapping and for documenting collision and crime scenes.',
         ar: 'جرّبت شرطة مدينة نيويورك في عدد من قياداتها طائرات مسيّرة تنطلق ذاتياً إلى مواقع بلاغات السلامة العامة وتبث مقاطع حية إلى الضباط. وتشير النشرة كذلك إلى استخدام الشرطة للطائرات المسيّرة منذ عام 2018 في المسح والنمذجة ثلاثية الأبعاد وفي توثيق مواقع الحوادث المرورية ومسارح الجرائم.' } },
     { id: 'ev-korea-reporting', kind: 'implementation', date: '2025-02', org: 'Korean National Police Agency', ...IS51,

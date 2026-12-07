@@ -43,17 +43,17 @@
     established: {
       title: L('Established', 'راسخ'),
       horizon: L('Now', 'الآن'),
-      text: L('In routine operational use, shown by published evidence.', 'مستخدم تشغيلياً بصورة منتظمة، وتشهد بذلك أدلة منشورة.')
+      text: L('In routine operational use, shown by published evidence from the organisation that runs it or a public authority.', 'مستخدم تشغيلياً بصورة منتظمة، وتشهد بذلك أدلة منشورة صادرة عن الجهة المشغّلة أو عن جهة رسمية.')
     },
     emerging: {
       title: L('Emerging', 'ناشئ'),
       horizon: L('Next', 'المرحلة المقبلة'),
-      text: L('Pilots, trials, early deployments or strong validated research moving into practice.', 'تجارب ميدانية أو مشاريع تجريبية أو تطبيقات مبكرة أو أبحاث متينة جرى التحقق من نتائجها وبدأت تنتقل إلى التطبيق.')
+      text: L('Pilots, trials, early deployments or strong validated research moving into practice, or routine use known only from a secondary report.', 'تجارب ميدانية أو مشاريع تجريبية أو تطبيقات مبكرة أو أبحاث متينة جرى التحقق من نتائجها وبدأت تنتقل إلى التطبيق، أو استخدام اعتيادي لا يُعرف إلا من مصدر ثانوي.')
     },
     experimental: {
       title: L('Experimental', 'قيد البحث والتجريب'),
       horizon: L('Beyond', 'الأفق الأبعد'),
-      text: L('Research, prototypes, concepts or policy intentions, not yet in operational use.', 'أبحاث أو نماذج أولية أو مفاهيم أو توجهات سياساتية، لم تدخل حيّز الاستخدام التشغيلي بعد.')
+      text: L('Research, prototypes, concepts or policy intentions, or a pilot known only from a secondary report: no verified operational use yet.', 'أبحاث أو نماذج أولية أو مفاهيم أو توجهات سياساتية، أو مشروع تجريبي لا يُعرف إلا من مصدر ثانوي، دون استخدام تشغيلي موثّق حتى الآن.')
     },
     insufficient: {
       title: L('Insufficient evidence', 'الأدلة غير كافية'),
@@ -106,7 +106,7 @@
           L('Drone imagery and three-dimensional scanning to document collision and crime scenes', 'التصوير بالطائرات المسيّرة والمسح ثلاثي الأبعاد لتوثيق مسارح حوادث السير والجرائم'),
           L('Used by one police department since 2018 according to a secondary newsletter and compared with ground scanning in research, while use at fire scenes has not been verified.', 'تستخدمه إدارة شرطة واحدة منذ عام 2018 بحسب نشرة ثانوية، وقارنته الأبحاث بالمسح الأرضي، فيما لم يُتحقق بعد من استخدامه في مسارح الحرائق.'),
           ['ev-nypd-dfr', 'ev-nij-aerial', 'ev-europol-unmanned']),
-        A('docked-drones', 'emerging',
+        A('docked-drones', 'experimental',
           L('Drones flown remotely from docking stations', 'طائرات مسيّرة تُشغَّل عن بُعد من محطات إرساء'),
           L('One police trial, reported in a secondary newsletter, with no results published yet.', 'تجربة شرطية واحدة وردت في نشرة ثانوية، ولم تُنشر نتائجها بعد.'),
           ['ev-nsw-drones']),
@@ -238,11 +238,11 @@
       domains: ['emergency-response'],
       sources: ['ev-korea-reporting', 'ev-nypd-dfr', 'ev-hk-rescue'],
       applications: [
-        A('caller-video', 'established',
+        A('caller-video', 'emerging',
           L('Callers sharing live video and location with emergency centres', 'مشاركة المتصلين الفيديو المباشر وموقعهم مع مراكز الطوارئ'),
           L('In nationwide police use in South Korea since 2022 according to a secondary newsletter, with fire service use not described.', 'مستخدم لدى الشرطة على المستوى الوطني في كوريا الجنوبية منذ عام 2022 بحسب نشرة ثانوية، ولا يُوصف استخدامه لدى أجهزة الإطفاء.'),
           ['ev-korea-reporting']),
-        A('autonomous-dispatch', 'emerging',
+        A('autonomous-dispatch', 'experimental',
           L('Drones dispatched autonomously by public safety alerts', 'طائرات مسيّرة تُرسَل ذاتياً بناءً على تنبيهات السلامة العامة'),
           L('A police pilot reported in a secondary newsletter, without published results.', 'تجربة شرطية وردت في نشرة ثانوية دون نتائج منشورة.'),
           ['ev-nypd-dfr']),
@@ -426,15 +426,15 @@
       domains: ['ai-agentic', 'arson-intelligence', 'origin-cause'],
       sources: ['ev-mongolia-ai', 'ev-india-legal', 'ev-sg-report-lodging', 'ev-ca-sb524', 'ev-star-case-files', 'ev-uk-disclosure-ai', 'ev-europol-bias'],
       applications: [
-        A('interview-transcription', 'emerging',
+        A('interview-transcription', 'experimental',
           L('Transcribing interviews and preparing statements for signature', 'تفريغ المقابلات نصياً وإعداد الإفادات للتوقيع'),
           L('One national police deployment, reported in a secondary newsletter, with no published accuracy results.', 'تطبيق لدى جهاز شرطة وطني واحد، ورد في نشرة ثانوية، دون نتائج منشورة عن دقته.'),
           ['ev-mongolia-ai']),
-        A('legal-guidance', 'emerging',
+        A('legal-guidance', 'experimental',
           L('Legal and procedural guidance for investigators from a case description', 'إرشاد قانوني وإجرائي للمحققين انطلاقاً من وصف القضية'),
           L('A district police deployment reported in a secondary newsletter, with no evaluation of the accuracy of its answers.', 'تطبيق لدى شرطة إحدى المقاطعات ورد في نشرة ثانوية، دون تقييم لدقة إجاباته.'),
           ['ev-india-legal']),
-        A('report-preparation', 'emerging',
+        A('report-preparation', 'experimental',
           L('AI-assisted preparation of police reports, labelled and reviewed by a person', 'إعداد تقارير الشرطة بمساعدة الذكاء الاصطناعي مع وسمها ومراجعتها من قبل شخص مسؤول'),
           L('A Singapore service that prepares an initial version of a member of the public’s police report for review, and a state law requiring the original AI-generated version to be kept, both reported in a secondary newsletter without results on how accurate the reports are.', 'خدمة في سنغافورة تُعدّ نسخة أولية من بلاغ الشخص لدى الشرطة ليراجعه، وقانون ولاية يشترط الاحتفاظ بالنسخة الأولية التي أنتجها الذكاء الاصطناعي، وكلاهما ورد في نشرة ثانوية دون نتائج عن دقة التقارير.'),
           ['ev-sg-report-lodging', 'ev-ca-sb524']),
@@ -626,5 +626,5 @@
     }
   ];
 
-  return { schema: 'fain.outlook/1', reviewed: '2026-12-06', status: 'draft', grades, lenses, themes };
+  return { schema: 'fain.outlook/1', reviewed: '2026-12-07', status: 'draft', grades, lenses, themes };
 });

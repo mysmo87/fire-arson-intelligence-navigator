@@ -1,0 +1,45 @@
+# Changelog
+
+## 1.0.0 (7 December 2026)
+
+The first full release of the Fire & Arson Intelligence Navigator: an industry intelligence and technology exploration portal for fire investigation, firefighting, forensic science, law enforcement and emergency response, in English and Arabic.
+
+### In this release
+
+- **Four journeys:**
+  - **Explore Use Cases:** seven domains and 31 use cases, each with an interactive showcase on synthetic data.
+  - **Discover Technologies:** twelve technologies, graded by application with cited evidence.
+  - **Industry Pulse:** refreshed every 6 hours from publishers' feeds and the Crossref API, with curated, verified items and events.
+  - **Industry Outlook:** themes on three horizons.
+- **Evidence:** a register of 48 verified sources. Every real-world statement, grade and curated item cites it.
+- **Maturity by application:**
+  - The 31 use cases are graded 8 established, 6 emerging, 13 experimental and 4 with insufficient evidence.
+  - Real examples are labelled operational, pilot or research, and kept apart from the illustrative showcases.
+- **Safeguards:**
+  - AI informs, people decide: every AI output is an indication for a named person to verify.
+  - A short disclosure line appears on every screen.
+  - The Responsible AI reference page explains the safeguards.
+- **Architecture:**
+  - A context layer and exported corpus ready for a later retrieval layer, with release 1.0 recorded in the corpus.
+  - Live retrieval, language model, assistant and agent integrations stay disabled.
+
+### Final refinements
+
+- **Draft wording:**
+  - Generated reports and summaries are described as generated, proposed or prepared for human review, in English and Arabic.
+  - The use case formerly titled "Automated report drafting with human approval" is now "Automated report generation with human approval".
+  - Published source titles are kept as written, and internal validation states stay invisible to visitors.
+- **Context-based filtering:**
+  - The Pulse engine and the content checks no longer drop text for a generic technical word. Battery energy storage, evidence storage and digital storage are legitimate subjects.
+  - Unrelated commercial branding and product marketing are still kept out (`server/wording.js`).
+  - NIST's public safety feed now passes only items on fire, forensic science, rescue or public safety. Off-topic measurement science is left out.
+- **Maturity:**
+  - A source reported only through a secondary publication now counts one level lower until the operating organisation confirms it.
+  - Nineteen grades covering nine applications moved down: 6 use case, 7 technology and 6 Outlook grades.
+  - The tests apply the rule to every grade.
+- **Events:** five 2027 events verified on the organisers' own sites are published. Sixteen further leads stay unpublished until verified (`docs/MAINTENANCE.md`).
+- **Layout:**
+  - The synthetic data disclosure now shows on laptops and phones; an older rule had hidden it below 1400 px.
+  - The Responsible AI page no longer overflows on phones, and the landing page has no empty band at the bottom on phones.
+  - Content labels, such as the showcase disclosure on each use case page, wrap on phones instead of widening the page.
+- **Links:** the NIST feeds page link was updated after the old address returned 404.

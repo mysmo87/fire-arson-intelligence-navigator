@@ -105,14 +105,14 @@
     { id: 'ai-agentic', num: '07', icon: 'agent', motif: 'agent', accent: '#B49CFF', status: 'draft',
       title: { en: 'AI & Agentic Investigation', ar: 'الذكاء الاصطناعي والتحقيق بالوكلاء الأذكياء' },
       tagline: { en: 'AI that assists. Investigators who decide.', ar: 'ذكاء اصطناعي يساعد، ومحققون يقررون.' },
-      intro: { en: 'How AI assistants and agents can take on review, cross-checking and drafting work across the case file, with every output reviewed and approved by the investigator before it is used.',
-        ar: 'كيف يمكن للمساعدين والوكلاء الأذكياء تولّي أعمال المراجعة والتدقيق والصياغة في ملف القضية، مع مراجعة كل مخرَج واعتماده من المحقق قبل استخدامه.' },
+      intro: { en: 'How AI assistants and agents can take on review, cross-checking and report preparation across the case file, with every output reviewed and approved by the investigator before it is used.',
+        ar: 'كيف يمكن للمساعدين والوكلاء الأذكياء تولّي أعمال المراجعة والتدقيق وإعداد التقارير في ملف القضية، مع مراجعة كل مخرَج واعتماده من المحقق قبل استخدامه.' },
       focus: [
         { en: 'AI-powered investigation assistants', ar: 'مساعدو التحقيق المدعومون بالذكاء الاصطناعي' },
         { en: 'Intelligent case file review', ar: 'المراجعة الذكية لملفات القضايا' },
         { en: 'Chain-of-custody verification support', ar: 'دعم التحقق من سلسلة حيازة الأدلة' },
         { en: 'Investigative knowledge assistants', ar: 'مساعدو المعرفة التحقيقية' },
-        { en: 'Automated report drafting with human approval', ar: 'الصياغة الآلية للتقارير مع الاعتماد البشري' },
+        { en: 'Automated report generation with human approval', ar: 'الإعداد الآلي للتقارير مع الاعتماد البشري' },
         { en: 'Generative AI for interview and statement summaries', ar: 'الذكاء الاصطناعي التوليدي لتلخيص المقابلات والإفادات' }
       ] }
   ];
@@ -300,5 +300,5 @@
     kitPause: { en: 'Pause', ar: 'إيقاف مؤقت' }
   };
 
-  return { version: 'FAIN_DOMAINS_V1', reviewed: '2026-12-06', ui: UI, tabs: TABS, blueprints: BLUEPRINTS, useCaseParts: USE_CASE_PARTS, kinds: KINDS, status: STATUS, impl: IMPL, domains: DOMAINS };
+  return { version: 'FAIN_DOMAINS_V1', reviewed: '2026-12-07', ui: UI, tabs: TABS, blueprints: BLUEPRINTS, useCaseParts: USE_CASE_PARTS, kinds: KINDS, status: STATUS, impl: IMPL, domains: DOMAINS };
 });

@@ -50,13 +50,14 @@
   const IMPL = ['operational', 'pilot', 'research'];
   const appsOf = (dom, uc) => {
     const hit = list => (list || []).some(u => (uc ? u === dom + '/' + uc : u.split('/')[0] === dom));
+    const implOf = ev => (uc && ev.implFor && ev.implFor[dom + '/' + uc]) || ev.impl || null; // a source can show a different kind for one use case
     const out = new Map();
-    for (const ev of ((window.FAIN_EVIDENCE || {}).items || [])) if (ev.impl && hit(ev.uses)) out.set(ev.id, { ev, impl: ev.impl, summary: ev.summary, uses: ev.uses });
+    for (const ev of ((window.FAIN_EVIDENCE || {}).items || [])) if (ev.impl && hit(ev.uses)) out.set(ev.id, { ev, impl: implOf(ev), summary: ev.summary, uses: ev.uses });
     for (const c of ((window.FAIN_PULSE || {}).curated || [])) {
       const ev = EVI(c.evidence); if (!ev || !hit(c.uses)) continue;
       const x = out.get(ev.id);
       if (x) x.uses = [...new Set([...(x.uses || []), ...c.uses])];
-      else out.set(ev.id, { ev, impl: ev.impl || null, summary: ev.summary || c.summary, uses: c.uses });
+      else out.set(ev.id, { ev, impl: implOf(ev), summary: ev.summary || c.summary, uses: c.uses });
     }
     return [...out.values()].sort((a, b) => (IMPL.indexOf(a.impl) + 9) % 9 - (IMPL.indexOf(b.impl) + 9) % 9 || String(b.ev.date).localeCompare(String(a.ev.date)));
   };

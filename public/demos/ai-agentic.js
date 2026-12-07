@@ -20,7 +20,7 @@
                 and the citation rule. No question box, no answers, no retrieval. Published
                 standards appear by name and title only; every internal document, and every place
                 one is cited, carries the label "Illustrative reference · pending validation"
-     report     report drafting with human approval: sections filled by a fixed template from
+     report     automated report generation with human approval: sections filled by a fixed template from
                 recorded decisions, every sentence with provenance chips; the determination
                 stays blank until the investigator records it; sign-off needs every section approved
      statements generative AI for interview and statement summaries: a scripted AI-prepared summary of the
@@ -538,7 +538,7 @@
     render();
   });
 
-  /* ================================================================== 05 REPORT DRAFTING WITH HUMAN APPROVAL */
+  /* ================================================================== 05 AUTOMATED REPORT GENERATION WITH HUMAN APPROVAL */
   const report = K.demo((el, ctx) => {
     const k = C(), RP = k.report, SECS = RP.sections, TPL = ks(RP.template);
     const S = { dec: {}, slots: 'on', sel: null, pick: '', why: '' };

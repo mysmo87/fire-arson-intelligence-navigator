@@ -50,9 +50,9 @@
 
   /* what each grade means, for the legend shown with the evidence */
   const gradeNotes = {
-    established: { en: 'In routine operational use, shown by published evidence.', ar: 'مستخدم تشغيلياً بصورة اعتيادية، وتشهد بذلك أدلة منشورة.' },
-    emerging: { en: 'Pilots, trials, early deployments or strong validated research moving into practice.', ar: 'تجارب ميدانية أو مشاريع تجريبية أو تطبيقات مبكرة أو أبحاث متينة جرى التحقق من نتائجها وبدأت تنتقل إلى التطبيق.' },
-    experimental: { en: 'Research, prototypes, concepts or policy intentions, not yet in operational use.', ar: 'أبحاث أو نماذج أولية أو مفاهيم أو توجهات سياساتية، لم تدخل حيّز الاستخدام التشغيلي بعد.' },
+    established: { en: 'In routine operational use, shown by published evidence from the organisation that runs it or a public authority.', ar: 'مستخدم تشغيلياً بصورة اعتيادية، وتشهد بذلك أدلة منشورة صادرة عن الجهة المشغّلة أو عن جهة رسمية.' },
+    emerging: { en: 'Pilots, trials, early deployments or strong validated research moving into practice, or routine use known only from a secondary report.', ar: 'تجارب ميدانية أو مشاريع تجريبية أو تطبيقات مبكرة أو أبحاث متينة جرى التحقق من نتائجها وبدأت تنتقل إلى التطبيق، أو استخدام اعتيادي لا يُعرف إلا من مصدر ثانوي.' },
+    experimental: { en: 'Research, prototypes, concepts or policy intentions, or a pilot known only from a secondary report: no verified operational use yet.', ar: 'أبحاث أو نماذج أولية أو مفاهيم أو توجهات سياساتية، أو مشروع تجريبي لا يُعرف إلا من مصدر ثانوي، دون استخدام تشغيلي موثّق حتى الآن.' },
     insufficient: { en: 'Insufficient published evidence to assess.', ar: 'لا تتوافر أدلة منشورة كافية لإجراء التقييم.' }
   };
 
@@ -86,7 +86,7 @@
           application: { en: 'Detecting danger from phone sensor data and alerting the emergency centre', ar: 'رصد الخطر من بيانات مستشعرات الهاتف وتنبيه مركز الطوارئ' },
           assessment: { en: 'The Hong Kong Police Force rescue app is reported to use AI on weather, speed and elevation data to detect danger and alert the emergency centre. It is one service’s deployment, known only from a secondary newsletter that does not authenticate its contents; it concerns rescue rather than fire, and no accuracy results are reported.',
             ar: 'تفيد التقارير بأن تطبيق الإنقاذ لدى شرطة هونغ كونغ يوظّف الذكاء الاصطناعي في تحليل بيانات الطقس والسرعة والارتفاع لرصد الخطر وتنبيه مركز الطوارئ. وهو تطبيق لدى جهة واحدة لا يُعرف إلا من نشرة ثانوية لا تتحقق من صحة محتواها، ويتعلق بالإنقاذ لا بالحرائق، ولا تُعرض أي نتائج عن دقته.' } },
-        { id: 'legal-guidance', grade: 'emerging', sources: ['ev-india-legal'], useCases: [{ domain: 'ai-agentic', uc: 'knowledge' }],
+        { id: 'legal-guidance', grade: 'experimental', sources: ['ev-india-legal'], useCases: [{ domain: 'ai-agentic', uc: 'knowledge' }],
           application: { en: 'Giving investigators legal and procedural guidance from a brief case description', ar: 'تزويد المحققين بالإرشاد القانوني والإجرائي انطلاقاً من وصف موجز للقضية' },
           assessment: { en: 'Birbhum District Police in India are reported to use an app built on an in-house AI model that returns applicable legal sections and procedures, deployed across several police units. It is a district-level police deployment described in a secondary newsletter, with no evaluation of the accuracy of its answers, and it concerns police procedure rather than fire investigation.',
             ar: 'تفيد التقارير بأن شرطة مقاطعة بيربهوم في الهند تستخدم تطبيقاً مبنياً على نموذج ذكاء اصطناعي داخلي يعرض المواد القانونية والإجراءات الواجبة التطبيق، ويعمل في عدد من الوحدات الشرطية. وهو تطبيق على مستوى مقاطعة ورد وصفه في نشرة ثانوية، دون أي تقييم لدقة إجاباته، ويتعلق بالإجراءات الشرطية لا بالتحقيق في الحرائق.' } },
@@ -141,11 +141,11 @@
         { en: 'Preparing plain-language briefings from technical reports for decision-makers', ar: 'صياغة إحاطات مبسّطة لمتخذي القرار انطلاقاً من التقارير الفنية' }
       ],
       evidence: [
-        { id: 'statements', grade: 'emerging', sources: ['ev-mongolia-ai'], useCases: [{ domain: 'ai-agentic', uc: 'statements' }],
+        { id: 'statements', grade: 'experimental', sources: ['ev-mongolia-ai'], useCases: [{ domain: 'ai-agentic', uc: 'statements' }],
           application: { en: 'Transcribing interviews and preparing statements for signature', ar: 'تفريغ المقابلات نصياً وإعداد الإفادات للتوقيع' },
           assessment: { en: 'The National Police Agency of Mongolia is reported to have launched an AI system that transcribes interviews and produces documents for signature. It is a single police deployment reported in a secondary newsletter, with no published results on accuracy, and the report describes transcription and document preparation rather than generated summaries.',
             ar: 'تفيد التقارير بأن وكالة الشرطة الوطنية في منغوليا أطلقت نظام ذكاء اصطناعي يفرّغ المقابلات نصياً ويُعدّ المستندات للتوقيع. وهو تطبيق لدى جهة شرطية واحدة ورد في نشرة ثانوية، دون نتائج منشورة عن دقته، ويصف التفريغ النصي وإعداد المستندات لا إعداد الملخصات التوليدية.' } },
-        { id: 'reports', grade: 'emerging', sources: ['ev-sg-report-lodging', 'ev-ca-sb524'], useCases: [{ domain: 'ai-agentic', uc: 'reporting' }],
+        { id: 'reports', grade: 'experimental', sources: ['ev-sg-report-lodging', 'ev-ca-sb524'], useCases: [{ domain: 'ai-agentic', uc: 'reporting' }],
           application: { en: 'Preparing police reports with AI assistance, for a person to review', ar: 'إعداد تقارير الشرطة بمساعدة الذكاء الاصطناعي ليراجعها شخص مسؤول' },
           assessment: { en: 'The Singapore Police Force offers members of the public an AI-assisted service that prepares an initial version of their police report for them to review before submission, and a California law requires police reports written with AI assistance to be labelled and the original AI-generated version to be kept, which indicates that such use exists in US policing. Both are reported in a secondary newsletter: they do not show how widely these tools are used or how accurate their output is, and they concern police reports rather than fire investigation reports.',
             ar: 'تقدّم قوة شرطة سنغافورة لأفراد الجمهور خدمة معززة بالذكاء الاصطناعي تُعدّ نسخة أولية من بلاغهم لدى الشرطة ليراجعوها قبل تقديمه، ويشترط قانون في ولاية كاليفورنيا وسم تقارير الشرطة المكتوبة بمساعدة الذكاء الاصطناعي والاحتفاظ بالنسخة الأولية التي أنتجها، ما يشير إلى وجود هذا الاستخدام في العمل الشرطي الأمريكي. وكلا المصدرين ورد في نشرة ثانوية، فلا يبيّنان مدى انتشار هذه الأدوات ولا دقة ما تنتجه، ويتعلقان بتقارير الشرطة لا بتقارير التحقيق في الحرائق.' } },
@@ -514,11 +514,11 @@
           application: { en: 'Drone imagery and three-dimensional scanning to document collision and crime scenes', ar: 'التصوير بالطائرات المسيّرة والمسح ثلاثي الأبعاد لتوثيق مسارح حوادث السير والجرائم' },
           assessment: { en: 'A secondary newsletter reports that the New York City Police Department has used drones since 2018 for three-dimensional scanning and to document collision and crime scenes, and Europol lists three-dimensional crime scene mapping among current uses of unmanned systems. NIJ-supported research on staged outdoor crime scenes found ground laser scanning the most accurate, and combining ground and aerial capture faster while keeping accuracy high. This is early police use and validation research: routine use is shown for one department only, through a secondary report, and use at fire scenes, where heat, smoke and debris add difficulties, has not been verified.',
             ar: 'تفيد نشرة ثانوية بأن إدارة شرطة مدينة نيويورك تستخدم الطائرات المسيّرة منذ عام 2018 في المسح ثلاثي الأبعاد وتوثيق مسارح حوادث السير والجرائم، ويُدرج يوروبول رسم خرائط ثلاثية الأبعاد لمسارح الجرائم ضمن الاستخدامات الحالية للأنظمة غير المأهولة. ووجد بحث يدعمه المعهد الوطني للعدالة في الولايات المتحدة، أُجري على مسارح جرائم خارجية مُعدّة للاختبار، أن المسح الليزري الأرضي هو الأدق، وأن الجمع بين الالتقاط الأرضي والجوي أسرع مع الحفاظ على دقة عالية. وهذا استخدام شرطي مبكر وأبحاث للتحقق من الصحة، فالاستخدام المنتظم لا يظهر إلا لدى إدارة واحدة ومن تقرير ثانوي، ولم يُتحقق من الاستخدام في مسارح الحرائق، حيث تضيف الحرارة والدخان والحطام صعوبات أخرى.' } },
-        { id: 'docked-drones', grade: 'emerging', sources: ['ev-nsw-drones'], useCases: [{ domain: 'emergency-response', uc: 'recon' }],
+        { id: 'docked-drones', grade: 'experimental', sources: ['ev-nsw-drones'], useCases: [{ domain: 'emergency-response', uc: 'recon' }],
           application: { en: 'Drones flown remotely from self-charging docking stations', ar: 'طائرات مسيّرة تُشغَّل عن بُعد من محطات إرساء ذاتية الشحن' },
           assessment: { en: 'NSW Police began a six-month trial of drones housed in self-charging docks on a police station roof and flown from a distant operations centre. It is a police trial, reported in a secondary newsletter, and the source publishes no results.',
             ar: 'بدأت شرطة نيو ساوث ويلز تجربة مدتها ستة أشهر لطائرات مسيّرة تستقر في محطات إرساء ذاتية الشحن على سطح مركز للشرطة، وتُشغَّل من مركز عمليات بعيد. وهي تجربة شرطية وردت في نشرة ثانوية، ولا يعرض المصدر أي نتائج لها.' } },
-        { id: 'autonomous-dispatch', grade: 'emerging', sources: ['ev-nypd-dfr'], useCases: [{ domain: 'emergency-response', uc: 'recon' }],
+        { id: 'autonomous-dispatch', grade: 'experimental', sources: ['ev-nypd-dfr'], useCases: [{ domain: 'emergency-response', uc: 'recon' }],
           application: { en: 'Drones flying autonomously to locations flagged by public safety alerts', ar: 'طائرات مسيّرة تنطلق ذاتياً إلى المواقع التي تحددها تنبيهات السلامة العامة' },
           assessment: { en: 'New York police piloted drones that fly autonomously to coordinates flagged by public safety alerts, starting in selected police commands. It is a police pilot reported in a secondary newsletter, without published results, and it is not a fire service programme.',
             ar: 'جرّبت شرطة نيويورك طائرات مسيّرة تنطلق ذاتياً إلى الإحداثيات التي تحددها تنبيهات السلامة العامة، بدءاً بمراكز شرطية مختارة. وهي تجربة شرطية وردت في نشرة ثانوية دون نتائج منشورة، وليست برنامجاً لدى أجهزة الدفاع المدني.' } },
@@ -580,7 +580,7 @@
           application: { en: 'Rapid satellite damage mapping during response and recovery', ar: 'الرسم السريع لخرائط الأضرار بالأقمار الصناعية خلال الاستجابة والتعافي' },
           assessment: { en: 'The Copernicus Emergency Management Service listed rapid mapping activations for wildfires in Greece, Croatia and Spain in September 2026, and the Commission describes this on-demand service as supporting response and recovery. The listing was checked but the individual activation pages were not, and use beyond wildfires is not shown.',
             ar: 'أدرجت خدمة كوبرنيكوس لإدارة الطوارئ تفعيلات للخرائط السريعة لحرائق غابات في اليونان وكرواتيا وإسبانيا في سبتمبر 2026، وتصف المفوضية هذه الخدمة المتاحة عند الطلب بأنها تدعم الاستجابة والتعافي. وقد جرى التحقق من القائمة لا من صفحات التفعيل منفردة، ولا تُظهر المصادر استخدامها في غير حرائق الغابات.' } },
-        { id: 'caller-location', grade: 'established', sources: ['ev-korea-reporting'], useCases: [{ domain: 'emergency-response', uc: 'command' }],
+        { id: 'caller-location', grade: 'emerging', sources: ['ev-korea-reporting'], useCases: [{ domain: 'emergency-response', uc: 'command' }],
           application: { en: 'Sharing caller location and live video with emergency centres', ar: 'مشاركة موقع المتصل والبث المرئي المباشر مع مراكز الطوارئ' },
           assessment: { en: 'South Korea’s police reporting system, reported to have been in nationwide use since 2022, lets callers share their phone’s location and live video, and is designed for situations that include large fires. It is a police system known from a secondary newsletter; fire service use is not described.',
             ar: 'يتيح نظام البلاغات لدى الشرطة في كوريا الجنوبية، المستخدم بحسب التقارير على المستوى الوطني منذ عام 2022، للمتصلين مشاركة موقع هواتفهم وبث مرئي مباشر، وقد صُمّم لحالات منها الحرائق الكبرى. وهو نظام شرطي لا يُعرف إلا من نشرة ثانوية، ولا يصف المصدر استخدامه لدى أجهزة الدفاع المدني.' } },
@@ -630,7 +630,7 @@
           application: { en: 'Link analysis of people, vehicles and places in arson investigation', ar: 'تحليل الروابط بين الأشخاص والمركبات والأماكن في التحقيق في الحرق العمد' },
           assessment: { en: 'A national organised crime platform in India helps investigators check whether separate cases relate to the same person or group, but no published source verified for the portal describes network analysis applied to arson. The evidence is insufficient to assess this application.',
             ar: 'تساعد منصة وطنية لمكافحة الجريمة المنظمة في الهند المحققين على التحقق مما إذا كانت قضايا منفصلة تتصل بالشخص نفسه أو المجموعة نفسها، غير أنه لا يوجد مصدر منشور جرى التحقق منه لأغراض البوابة يصف تطبيق تحليل الشبكات على الحرق العمد. والأدلة غير كافية لتقييم هذا التطبيق.' } },
-        { id: 'intelligence-matching', grade: 'emerging', sources: ['ev-india-ocnd'], useCases: [{ domain: 'arson-intelligence', uc: 'integration' }, { domain: 'arson-intelligence', uc: 'network' }],
+        { id: 'intelligence-matching', grade: 'experimental', sources: ['ev-india-ocnd'], useCases: [{ domain: 'arson-intelligence', uc: 'integration' }, { domain: 'arson-intelligence', uc: 'network' }],
           application: { en: 'Bringing intelligence reports and case records together to check whether cases relate to the same person or group', ar: 'جمع التقارير الاستخبارية وسجلات القضايا للتحقق مما إذا كانت قضايا منفصلة تتصل بالشخص نفسه أو المجموعة نفسها' },
           assessment: { en: 'India’s National Investigation Agency launched an AI-supported national platform in December 2025 that brings together reports, dossiers and related inputs on organised crime groups and uses voice and fingerprint records to help investigators check whether separate cases or aliases relate to the same person or group. It is known from a secondary newsletter, with no published results, and it concerns organised crime generally, not arson.',
             ar: 'أطلقت وكالة التحقيقات الوطنية في الهند في ديسمبر 2025 منصة وطنية مدعومة بالذكاء الاصطناعي تجمع التقارير والملفات والمدخلات ذات الصلة بجماعات الجريمة المنظمة، وتستخدم سجلات الصوت والبصمات لمساعدة المحققين على التحقق مما إذا كانت قضايا أو أسماء مستعارة منفصلة تعود إلى الشخص نفسه أو المجموعة نفسها. ولا تُعرف إلا من نشرة ثانوية، دون نتائج منشورة، وتتعلق بالجريمة المنظمة عموماً لا بالحرق العمد.' } },
@@ -712,5 +712,5 @@
       ] }
   ];
 
-  return { schema: 'fain.technologies/1', reviewed: '2026-12-06', status: 'draft', grades, gradeNotes, items };
+  return { schema: 'fain.technologies/1', reviewed: '2026-12-07', status: 'draft', grades, gradeNotes, items };
 });

@@ -185,8 +185,8 @@
           tool: T('Request letter template ILL-TPL-02; sending is manual', 'قالب خطاب الطلب ILL-TPL-02، والإرسال يدوي'),
           scopes: [{ id: 'a', label: T('Unit 3B electrical records, last 24 months', 'السجلات الكهربائية للوحدة 3B، آخر 24 شهراً') }, { id: 'b', label: T('All maintenance records for the tower', 'جميع سجلات الصيانة للبرج') }],
           result: {
-            a: T('Request letter RL-0147-01 to Company K-2 drafted, limited to Unit 3B electrical records for 24 months. Not sent: the investigator checks, signs and sends it.', 'صِيغ خطاب الطلب RL-0147-01 إلى الشركة K-2، مقصوراً على السجلات الكهربائية للوحدة 3B لمدة 24 شهراً. لم يُرسَل: يراجعه المحقق ويوقّعه ويرسله.'),
-            b: T('Request letter RL-0147-01 drafted for all tower maintenance records, wider than the hypotheses need. Not sent: the investigator checks, signs and sends it.', 'صِيغ خطاب الطلب RL-0147-01 لجميع سجلات صيانة البرج، وهو نطاق أوسع مما تحتاجه الفرضيات. لم يُرسَل: يراجعه المحقق ويوقّعه ويرسله.')
+            a: T('Request letter RL-0147-01 to Company K-2 prepared, limited to Unit 3B electrical records for 24 months. Not sent: the investigator checks, signs and sends it.', 'أُعدّ خطاب الطلب RL-0147-01 إلى الشركة K-2، مقصوراً على السجلات الكهربائية للوحدة 3B لمدة 24 شهراً. لم يُرسَل: يراجعه المحقق ويوقّعه ويرسله.'),
+            b: T('Request letter RL-0147-01 prepared for all tower maintenance records, wider than the hypotheses need. Not sent: the investigator checks, signs and sends it.', 'أُعدّ خطاب الطلب RL-0147-01 لجميع سجلات صيانة البرج، وهو نطاق أوسع مما تحتاجه الفرضيات. لم يُرسَل: يراجعه المحقق ويوقّعه ويرسله.')
           } },
         { id: 'P5', risk: 'low', proposed: 'b', cites: 'KS-14',
           title: T('Prepare the laboratory submission form for EX-04', 'إعداد نموذج إرسال الحرز EX-04 إلى المختبر'),

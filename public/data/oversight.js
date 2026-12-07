@@ -73,7 +73,7 @@
       { id: 's3', kind: 'source', icon: 'folder', x: 140, y: 430, name: { en: 'Records and intelligence', ar: 'السجلات والمعلومات' }, sub: { en: 'Lawful access only', ar: 'وصول مشروع فقط' },
         role: { en: 'Previous incidents, inspections, claims and intelligence records, accessed under legal authority.', ar: 'الحوادث السابقة وسجلات التفتيش والمطالبات والمعلومات، بموجب سند قانوني.' } },
       { id: 'an', kind: 'analytics', icon: 'cpu', x: 440, y: 140, name: { en: 'Analytics and AI models', ar: 'التحليلات ونماذج الذكاء الاصطناعي' }, sub: { en: 'Work on copies', ar: 'تعمل على نسخ' },
-        role: { en: 'Search, correlate, rank, detect patterns or draft. Originals are never altered.', ar: 'البحث والربط والترتيب واكتشاف الأنماط أو الصياغة، دون أي تعديل على الأصول.' } },
+        role: { en: 'Search, correlate, rank, detect patterns or prepare text for review. Originals are never altered.', ar: 'البحث والربط والترتيب واكتشاف الأنماط أو إعداد النصوص للمراجعة، دون أي تعديل على الأصول.' } },
       { id: 'ind', kind: 'ai', icon: 'aispark', x: 440, y: 300, name: { en: 'AI indication', ar: 'مؤشر الذكاء الاصطناعي' }, sub: { en: 'Confidence · sources · limits', ar: 'الثقة · المصادر · القيود' },
         role: { en: 'A pattern, a link, a ranking or proposed text, labelled as AI-generated and as requiring verification.', ar: 'نمط أو رابط أو ترتيب أو نص مقترح، موسوم بأنه مولَّد بالذكاء الاصطناعي ويتطلب التحقق.' } },
       { id: 'rev', kind: 'human', icon: 'search', x: 800, y: 140, name: { en: 'Human review', ar: 'المراجعة البشرية' }, sub: { en: 'Tests against the evidence', ar: 'يختبره في ضوء الأدلة' },

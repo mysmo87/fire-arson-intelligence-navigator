@@ -324,12 +324,12 @@ html[dir="rtl"] .top-nav{left:auto;right:calc(50% + var(--rail) / 2);transform:t
    RESPONSIVE + MOTION PREFERENCES
    ========================================================= */
 @media (max-width:1100px) and (min-width:761px){ .top-nav{gap:1.8rem} .tn-item{font-size:.95rem} .clock-date{display:none} .brand-name span{display:none} }
-@media (max-width:1400px){ .nt-items span:nth-child(1),.nt-items i:nth-child(2){display:none} }
-@media (max-width:1240px){ .nt-items span:nth-child(5),.nt-items i:nth-child(4){display:none} }
 @media (max-width:760px){
   html{font-size:15px}
   :root{--hdr:4.2rem;--tick:2.2rem}
   .app{grid-template-columns:minmax(0,1fr);padding-bottom:4.6rem}
+  body[data-view="home"] .app{padding-bottom:0} /* the bottom rail is hidden on the landing page */
+  .kind{max-width:100%;flex-shrink:1;white-space:normal} /* content labels wrap rather than widen the page */
   .content{grid-column:1;padding:.8rem 1rem 1.5rem}
   .top{padding:0 1rem}
   .top-nav,.clock,.top .top-fs,.brand-name span{display:none}
