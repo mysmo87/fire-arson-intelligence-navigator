@@ -1,0 +1,1163 @@
+{
+ "schema": "fain.glossary/1",
+ "note": "Bilingual domain terms for cross-language keyword retrieval (English and meaning-based Arabic). Used for query expansion only; embeddings carry cross-language meaning on their own.",
+ "entries": [
+  {
+   "en": [
+    "fire investigation",
+    "fire investigator",
+    "fire investigators"
+   ],
+   "ar": [
+    "التحقيق في الحرائق",
+    "محقق الحرائق",
+    "محققو الحرائق"
+   ]
+  },
+  {
+   "en": [
+    "arson",
+    "arsonist",
+    "incendiary fire",
+    "deliberate fire",
+    "set fire"
+   ],
+   "ar": [
+    "الحريق المتعمد",
+    "الحرق العمد",
+    "مفتعل الحريق",
+    "حريق متعمد"
+   ]
+  },
+  {
+   "en": [
+    "origin and cause",
+    "fire origin",
+    "area of origin",
+    "point of origin"
+   ],
+   "ar": [
+    "منشأ الحريق وسببه",
+    "منشأ الحريق",
+    "منطقة المنشأ",
+    "نقطة المنشأ"
+   ]
+  },
+  {
+   "en": [
+    "fire cause",
+    "ignition source",
+    "cause determination"
+   ],
+   "ar": [
+    "سبب الحريق",
+    "مصدر الاشتعال",
+    "تحديد السبب"
+   ]
+  },
+  {
+   "en": [
+    "fire patterns",
+    "burn patterns",
+    "v-pattern"
+   ],
+   "ar": [
+    "أنماط الحريق",
+    "آثار الاحتراق",
+    "النمط على شكل حرف V"
+   ]
+  },
+  {
+   "en": [
+    "arc mapping",
+    "electrical arcing"
+   ],
+   "ar": [
+    "رسم خرائط القوس الكهربائي",
+    "القوس الكهربائي"
+   ]
+  },
+  {
+   "en": [
+    "ignitable liquid",
+    "accelerant",
+    "fire debris"
+   ],
+   "ar": [
+    "السوائل القابلة للاشتعال",
+    "مادة معجلة للاشتعال",
+    "مخلفات الحريق"
+   ]
+  },
+  {
+   "en": [
+    "fire dynamics",
+    "fire modelling",
+    "fire modeling",
+    "fire simulation",
+    "fire dynamics simulator"
+   ],
+   "ar": [
+    "ديناميكيات الحريق",
+    "نمذجة الحريق",
+    "محاكاة الحريق"
+   ]
+  },
+  {
+   "en": [
+    "flashover",
+    "backdraft"
+   ],
+   "ar": [
+    "الوميض الشامل",
+    "الانفجار الارتدادي"
+   ]
+  },
+  {
+   "en": [
+    "smoke",
+    "smoke detection",
+    "smoke alarm",
+    "smoke detector"
+   ],
+   "ar": [
+    "الدخان",
+    "كشف الدخان",
+    "إنذار الدخان",
+    "كاشف الدخان"
+   ]
+  },
+  {
+   "en": [
+    "fire detection",
+    "fire alarm"
+   ],
+   "ar": [
+    "كشف الحريق",
+    "إنذار الحريق"
+   ]
+  },
+  {
+   "en": [
+    "lithium-ion battery",
+    "lithium-ion",
+    "battery fire",
+    "thermal runaway"
+   ],
+   "ar": [
+    "بطارية الليثيوم أيون",
+    "الليثيوم أيون",
+    "حريق البطارية",
+    "الانفلات الحراري"
+   ]
+  },
+  {
+   "en": [
+    "energy storage system",
+    "battery energy storage",
+    "bess"
+   ],
+   "ar": [
+    "نظام تخزين الطاقة",
+    "تخزين الطاقة بالبطاريات"
+   ]
+  },
+  {
+   "en": [
+    "electric vehicle",
+    "ev fire"
+   ],
+   "ar": [
+    "المركبة الكهربائية",
+    "حريق المركبة الكهربائية"
+   ]
+  },
+  {
+   "en": [
+    "electrical fire",
+    "wiring"
+   ],
+   "ar": [
+    "الحريق الكهربائي",
+    "التمديدات الكهربائية"
+   ]
+  },
+  {
+   "en": [
+    "high-rise",
+    "tall building",
+    "high-rise fire"
+   ],
+   "ar": [
+    "المباني الشاهقة",
+    "الأبراج",
+    "حريق المباني الشاهقة"
+   ]
+  },
+  {
+   "en": [
+    "cladding",
+    "facade fire",
+    "façade"
+   ],
+   "ar": [
+    "الكسوة الخارجية",
+    "حريق الواجهة",
+    "الواجهات"
+   ]
+  },
+  {
+   "en": [
+    "industrial fire",
+    "warehouse fire"
+   ],
+   "ar": [
+    "الحريق الصناعي",
+    "حريق المستودع"
+   ]
+  },
+  {
+   "en": [
+    "wildfire",
+    "bushfire",
+    "forest fire",
+    "wildland fire"
+   ],
+   "ar": [
+    "حرائق الغابات",
+    "الحرائق البرية",
+    "حريق الغابات"
+   ]
+  },
+  {
+   "en": [
+    "thermal imaging",
+    "thermal camera",
+    "infrared"
+   ],
+   "ar": [
+    "التصوير الحراري",
+    "الكاميرا الحرارية",
+    "الأشعة تحت الحمراء"
+   ]
+  },
+  {
+   "en": [
+    "sensor",
+    "sensors",
+    "smart sensors"
+   ],
+   "ar": [
+    "المستشعر",
+    "المستشعرات",
+    "المستشعرات الذكية"
+   ]
+  },
+  {
+   "en": [
+    "iot",
+    "internet of things",
+    "connected devices"
+   ],
+   "ar": [
+    "إنترنت الأشياء",
+    "الأجهزة المتصلة"
+   ]
+  },
+  {
+   "en": [
+    "drone",
+    "drones",
+    "uav",
+    "unmanned aircraft",
+    "unmanned aerial vehicle"
+   ],
+   "ar": [
+    "الطائرة المسيرة",
+    "الطائرات المسيرة",
+    "طائرة بدون طيار"
+   ]
+  },
+  {
+   "en": [
+    "robot",
+    "robotics",
+    "firefighting robot"
+   ],
+   "ar": [
+    "الروبوت",
+    "الروبوتات",
+    "روبوت الإطفاء"
+   ]
+  },
+  {
+   "en": [
+    "digital twin",
+    "digital twins"
+   ],
+   "ar": [
+    "التوأم الرقمي",
+    "التوائم الرقمية"
+   ]
+  },
+  {
+   "en": [
+    "computer vision",
+    "video analytics",
+    "image recognition"
+   ],
+   "ar": [
+    "الرؤية الحاسوبية",
+    "تحليلات الفيديو",
+    "التعرف على الصور"
+   ]
+  },
+  {
+   "en": [
+    "artificial intelligence",
+    "ai",
+    "machine learning",
+    "deep learning"
+   ],
+   "ar": [
+    "الذكاء الاصطناعي",
+    "تعلم الآلة",
+    "التعلم العميق"
+   ]
+  },
+  {
+   "en": [
+    "generative ai",
+    "large language model",
+    "llm",
+    "genai"
+   ],
+   "ar": [
+    "الذكاء الاصطناعي التوليدي",
+    "النموذج اللغوي الكبير",
+    "النماذج اللغوية الكبيرة"
+   ]
+  },
+  {
+   "en": [
+    "retrieval-augmented generation",
+    "rag",
+    "retrieval augmented generation"
+   ],
+   "ar": [
+    "التوليد المعزز بالاسترجاع"
+   ]
+  },
+  {
+   "en": [
+    "agentic ai",
+    "ai agent",
+    "ai agents",
+    "autonomous agent"
+   ],
+   "ar": [
+    "الذكاء الاصطناعي الوكيل",
+    "الوكيل الذكي",
+    "الوكلاء الأذكياء"
+   ]
+  },
+  {
+   "en": [
+    "predictive analytics",
+    "prediction",
+    "forecasting",
+    "risk model"
+   ],
+   "ar": [
+    "التحليلات التنبؤية",
+    "التنبؤ",
+    "الاستشراف",
+    "نموذج المخاطر"
+   ]
+  },
+  {
+   "en": [
+    "geographic information system",
+    "gis",
+    "geographic intelligence",
+    "hot spot",
+    "hotspot",
+    "mapping"
+   ],
+   "ar": [
+    "نظم المعلومات الجغرافية",
+    "الاستخبارات الجغرافية",
+    "البؤر الساخنة",
+    "رسم الخرائط"
+   ]
+  },
+  {
+   "en": [
+    "geographic profiling",
+    "spatial analysis"
+   ],
+   "ar": [
+    "التنميط الجغرافي",
+    "التحليل المكاني"
+   ]
+  },
+  {
+   "en": [
+    "network analysis",
+    "link analysis",
+    "relationship analytics",
+    "social network"
+   ],
+   "ar": [
+    "تحليل الشبكات",
+    "تحليل الروابط",
+    "تحليلات العلاقات"
+   ]
+  },
+  {
+   "en": [
+    "serial arson",
+    "crime linkage",
+    "linked incidents",
+    "series"
+   ],
+   "ar": [
+    "الحرائق المتعمدة المتسلسلة",
+    "ربط الجرائم",
+    "الحوادث المترابطة",
+    "سلسلة الحوادث"
+   ]
+  },
+  {
+   "en": [
+    "intelligence",
+    "criminal intelligence",
+    "intelligence analysis"
+   ],
+   "ar": [
+    "الاستخبارات",
+    "الاستخبارات الجنائية",
+    "التحليل الاستخباري"
+   ]
+  },
+  {
+   "en": [
+    "insurance fraud",
+    "fraudulent claim",
+    "claims fraud"
+   ],
+   "ar": [
+    "الاحتيال في التأمين",
+    "المطالبة الاحتيالية",
+    "احتيال المطالبات"
+   ]
+  },
+  {
+   "en": [
+    "insurance claim",
+    "claim",
+    "claims"
+   ],
+   "ar": [
+    "مطالبة التأمين",
+    "المطالبة",
+    "المطالبات"
+   ]
+  },
+  {
+   "en": [
+    "fraud indicators",
+    "red flags",
+    "anomaly detection"
+   ],
+   "ar": [
+    "مؤشرات الاحتيال",
+    "العلامات التحذيرية",
+    "كشف الحالات الشاذة"
+   ]
+  },
+  {
+   "en": [
+    "financial intelligence",
+    "financial motive",
+    "motive"
+   ],
+   "ar": [
+    "الاستخبارات المالية",
+    "الدافع المالي",
+    "الدافع"
+   ]
+  },
+  {
+   "en": [
+    "digital forensics",
+    "digital evidence",
+    "forensic examination"
+   ],
+   "ar": [
+    "الأدلة الجنائية الرقمية",
+    "الدليل الرقمي",
+    "الفحص الجنائي"
+   ]
+  },
+  {
+   "en": [
+    "mobile device",
+    "smartphone",
+    "phone extraction"
+   ],
+   "ar": [
+    "الجهاز المحمول",
+    "الهاتف الذكي",
+    "استخراج بيانات الهاتف"
+   ]
+  },
+  {
+   "en": [
+    "cctv",
+    "video surveillance",
+    "surveillance camera"
+   ],
+   "ar": [
+    "كاميرات المراقبة",
+    "المراقبة بالفيديو",
+    "كاميرا المراقبة"
+   ]
+  },
+  {
+   "en": [
+    "multimedia authentication",
+    "image authentication",
+    "deepfake",
+    "synthetic media",
+    "tampering"
+   ],
+   "ar": [
+    "التحقق من الوسائط المتعددة",
+    "التحقق من الصور",
+    "التزييف العميق",
+    "الوسائط المصطنعة",
+    "التلاعب"
+   ]
+  },
+  {
+   "en": [
+    "chain of custody",
+    "evidence integrity",
+    "evidence handling"
+   ],
+   "ar": [
+    "سلسلة الحيازة",
+    "سلامة الدليل",
+    "التعامل مع الأدلة"
+   ]
+  },
+  {
+   "en": [
+    "evidence management",
+    "evidence collection",
+    "scene evidence"
+   ],
+   "ar": [
+    "إدارة الأدلة",
+    "جمع الأدلة",
+    "أدلة مسرح الحادث"
+   ]
+  },
+  {
+   "en": [
+    "timeline",
+    "event reconstruction",
+    "sequence of events"
+   ],
+   "ar": [
+    "الخط الزمني",
+    "إعادة بناء الأحداث",
+    "تسلسل الأحداث"
+   ]
+  },
+  {
+   "en": [
+    "scene documentation",
+    "scene examination",
+    "photogrammetry",
+    "3d scanning",
+    "laser scanning"
+   ],
+   "ar": [
+    "توثيق مسرح الحادث",
+    "فحص المسرح",
+    "المسح التصويري",
+    "المسح ثلاثي الأبعاد",
+    "المسح بالليزر"
+   ]
+  },
+  {
+   "en": [
+    "hypothesis",
+    "hypotheses",
+    "scientific method"
+   ],
+   "ar": [
+    "الفرضية",
+    "الفرضيات",
+    "المنهج العلمي"
+   ]
+  },
+  {
+   "en": [
+    "incident command",
+    "incident commander",
+    "command and control",
+    "ics"
+   ],
+   "ar": [
+    "قيادة الحادث",
+    "قائد الحادث",
+    "القيادة والسيطرة",
+    "نظام قيادة الحوادث"
+   ]
+  },
+  {
+   "en": [
+    "situational awareness",
+    "common operating picture"
+   ],
+   "ar": [
+    "الوعي بالموقف",
+    "الصورة التشغيلية الموحدة"
+   ]
+  },
+  {
+   "en": [
+    "emergency response",
+    "emergency services",
+    "first responders",
+    "responders"
+   ],
+   "ar": [
+    "الاستجابة للطوارئ",
+    "خدمات الطوارئ",
+    "المستجيبون الأوائل",
+    "المستجيبون"
+   ]
+  },
+  {
+   "en": [
+    "firefighting",
+    "firefighter",
+    "firefighters",
+    "fire service",
+    "fire brigade",
+    "fire department"
+   ],
+   "ar": [
+    "مكافحة الحرائق",
+    "رجل الإطفاء",
+    "رجال الإطفاء",
+    "جهاز الإطفاء",
+    "الدفاع المدني"
+   ]
+  },
+  {
+   "en": [
+    "firefighter safety",
+    "firefighter fatality",
+    "line of duty death"
+   ],
+   "ar": [
+    "سلامة رجال الإطفاء",
+    "وفاة رجل الإطفاء",
+    "الوفاة أثناء الواجب"
+   ]
+  },
+  {
+   "en": [
+    "dispatch",
+    "computer-aided dispatch",
+    "call handling",
+    "emergency call"
+   ],
+   "ar": [
+    "الإرسال",
+    "الإرسال بمساعدة الحاسوب",
+    "تلقي البلاغات",
+    "بلاغ الطوارئ"
+   ]
+  },
+  {
+   "en": [
+    "resource planning",
+    "resource allocation",
+    "station location",
+    "response time"
+   ],
+   "ar": [
+    "تخطيط الموارد",
+    "توزيع الموارد",
+    "مواقع المراكز",
+    "زمن الاستجابة"
+   ]
+  },
+  {
+   "en": [
+    "fire prevention",
+    "community risk reduction",
+    "risk assessment"
+   ],
+   "ar": [
+    "الوقاية من الحرائق",
+    "الحد من مخاطر المجتمع",
+    "تقييم المخاطر"
+   ]
+  },
+  {
+   "en": [
+    "fire inspection",
+    "building inspection",
+    "code enforcement"
+   ],
+   "ar": [
+    "التفتيش على الحرائق",
+    "تفتيش المباني",
+    "إنفاذ الاشتراطات"
+   ]
+  },
+  {
+   "en": [
+    "fire code",
+    "fire safety code",
+    "building code",
+    "life safety code"
+   ],
+   "ar": [
+    "كود الحريق",
+    "كود السلامة من الحرائق",
+    "كود البناء",
+    "كود الحماية من الحريق والسلامة"
+   ]
+  },
+  {
+   "en": [
+    "fire and life safety",
+    "life safety"
+   ],
+   "ar": [
+    "الحماية من الحريق وسلامة الأرواح",
+    "سلامة الأرواح"
+   ]
+  },
+  {
+   "en": [
+    "civil defence",
+    "civil defense"
+   ],
+   "ar": [
+    "الدفاع المدني"
+   ]
+  },
+  {
+   "en": [
+    "standard",
+    "standards",
+    "guideline",
+    "guidelines",
+    "best practice"
+   ],
+   "ar": [
+    "المعيار",
+    "المعايير",
+    "الدليل الإرشادي",
+    "الإرشادات",
+    "أفضل الممارسات"
+   ]
+  },
+  {
+   "en": [
+    "regulation",
+    "law",
+    "legislation",
+    "federal law",
+    "cabinet resolution"
+   ],
+   "ar": [
+    "اللائحة",
+    "القانون",
+    "التشريع",
+    "القانون الاتحادي",
+    "قرار مجلس الوزراء"
+   ]
+  },
+  {
+   "en": [
+    "professional qualifications",
+    "competence",
+    "certification",
+    "accreditation"
+   ],
+   "ar": [
+    "المؤهلات المهنية",
+    "الكفاءة",
+    "الشهادة المهنية",
+    "الاعتماد"
+   ]
+  },
+  {
+   "en": [
+    "uae",
+    "united arab emirates",
+    "emirates"
+   ],
+   "ar": [
+    "الإمارات",
+    "دولة الإمارات العربية المتحدة",
+    "الإمارات العربية المتحدة"
+   ]
+  },
+  {
+   "en": [
+    "dubai"
+   ],
+   "ar": [
+    "دبي"
+   ]
+  },
+  {
+   "en": [
+    "abu dhabi"
+   ],
+   "ar": [
+    "أبوظبي"
+   ]
+  },
+  {
+   "en": [
+    "gcc",
+    "gulf"
+   ],
+   "ar": [
+    "مجلس التعاون الخليجي",
+    "الخليج"
+   ]
+  },
+  {
+   "en": [
+    "police",
+    "law enforcement"
+   ],
+   "ar": [
+    "الشرطة",
+    "جهات إنفاذ القانون"
+   ]
+  },
+  {
+   "en": [
+    "forensic science",
+    "forensic laboratory",
+    "crime laboratory"
+   ],
+   "ar": [
+    "علم الأدلة الجنائية",
+    "المختبر الجنائي",
+    "مختبر الأدلة الجنائية"
+   ]
+  },
+  {
+   "en": [
+    "validation",
+    "reliability",
+    "error rate",
+    "foundation review"
+   ],
+   "ar": [
+    "التحقق من الصحة",
+    "الموثوقية",
+    "معدل الخطأ",
+    "المراجعة التأسيسية"
+   ]
+  },
+  {
+   "en": [
+    "bias",
+    "fairness",
+    "explainability",
+    "explainable ai",
+    "transparency"
+   ],
+   "ar": [
+    "التحيز",
+    "الإنصاف",
+    "قابلية التفسير",
+    "الذكاء الاصطناعي القابل للتفسير",
+    "الشفافية"
+   ]
+  },
+  {
+   "en": [
+    "risk management",
+    "ai risk management",
+    "governance",
+    "oversight",
+    "responsible ai"
+   ],
+   "ar": [
+    "إدارة المخاطر",
+    "إدارة مخاطر الذكاء الاصطناعي",
+    "الحوكمة",
+    "الرقابة",
+    "الذكاء الاصطناعي المسؤول"
+   ]
+  },
+  {
+   "en": [
+    "human oversight",
+    "human in the loop",
+    "human decision"
+   ],
+   "ar": [
+    "الرقابة البشرية",
+    "الإنسان ضمن الحلقة",
+    "القرار البشري"
+   ]
+  },
+  {
+   "en": [
+    "privacy",
+    "personal data",
+    "data protection"
+   ],
+   "ar": [
+    "الخصوصية",
+    "البيانات الشخصية",
+    "حماية البيانات"
+   ]
+  },
+  {
+   "en": [
+    "report",
+    "report writing",
+    "investigation report"
+   ],
+   "ar": [
+    "التقرير",
+    "كتابة التقارير",
+    "تقرير التحقيق"
+   ]
+  },
+  {
+   "en": [
+    "interview",
+    "witness statement",
+    "statements"
+   ],
+   "ar": [
+    "المقابلة",
+    "إفادة الشاهد",
+    "الإفادات"
+   ]
+  },
+  {
+   "en": [
+    "case management",
+    "knowledge management"
+   ],
+   "ar": [
+    "إدارة القضايا",
+    "إدارة المعرفة"
+   ]
+  },
+  {
+   "en": [
+    "statistics",
+    "fire statistics",
+    "incident data",
+    "nfirs",
+    "neris"
+   ],
+   "ar": [
+    "الإحصاءات",
+    "إحصاءات الحرائق",
+    "بيانات الحوادث"
+   ]
+  },
+  {
+   "en": [
+    "research",
+    "study",
+    "scientific research",
+    "peer-reviewed"
+   ],
+   "ar": [
+    "البحث",
+    "الدراسة",
+    "البحث العلمي",
+    "محكّم"
+   ]
+  },
+  {
+   "en": [
+    "implementation",
+    "deployment",
+    "pilot",
+    "case study"
+   ],
+   "ar": [
+    "التطبيق",
+    "النشر",
+    "المشروع التجريبي",
+    "دراسة حالة"
+   ]
+  },
+  {
+   "en": [
+    "emerging technology",
+    "emerging technologies",
+    "innovation",
+    "trend",
+    "trends"
+   ],
+   "ar": [
+    "التقنيات الناشئة",
+    "الابتكار",
+    "الاتجاه",
+    "الاتجاهات"
+   ]
+  },
+  {
+   "en": [
+    "explosion",
+    "explosive",
+    "bomb"
+   ],
+   "ar": [
+    "الانفجار",
+    "المتفجرات",
+    "القنبلة"
+   ]
+  },
+  {
+   "en": [
+    "building information",
+    "bim",
+    "floor plan"
+   ],
+   "ar": [
+    "معلومات المبنى",
+    "نمذجة معلومات البناء",
+    "المخطط الطابقي"
+   ]
+  },
+  {
+   "en": [
+    "hazardous materials",
+    "hazmat",
+    "chemical"
+   ],
+   "ar": [
+    "المواد الخطرة",
+    "المواد الكيميائية"
+   ]
+  },
+  {
+   "en": [
+    "evacuation",
+    "egress"
+   ],
+   "ar": [
+    "الإخلاء",
+    "مخارج الطوارئ"
+   ]
+  },
+  {
+   "en": [
+    "sprinkler",
+    "suppression system"
+   ],
+   "ar": [
+    "المرشات",
+    "نظام الإطفاء التلقائي"
+   ]
+  },
+  {
+   "en": [
+    "weather",
+    "wind"
+   ],
+   "ar": [
+    "الطقس",
+    "الرياح"
+   ]
+  },
+  {
+   "en": [
+    "vehicle fire",
+    "car fire"
+   ],
+   "ar": [
+    "حريق المركبة",
+    "حريق السيارة"
+   ]
+  },
+  {
+   "en": [
+    "residential fire",
+    "home fire",
+    "dwelling fire"
+   ],
+   "ar": [
+    "الحريق السكني",
+    "حريق المنزل",
+    "حريق المسكن"
+   ]
+  },
+  {
+   "en": [
+    "casualties",
+    "fatalities",
+    "injuries",
+    "deaths"
+   ],
+   "ar": [
+    "الإصابات",
+    "الوفيات",
+    "الضحايا"
+   ]
+  },
+  {
+   "en": [
+    "data quality",
+    "data sources",
+    "open data"
+   ],
+   "ar": [
+    "جودة البيانات",
+    "مصادر البيانات",
+    "البيانات المفتوحة"
+   ]
+  },
+  {
+   "en": [
+    "semantic search",
+    "knowledge base",
+    "search"
+   ],
+   "ar": [
+    "البحث الدلالي",
+    "قاعدة المعرفة",
+    "البحث"
+   ]
+  },
+  {
+   "en": [
+    "hassantuk",
+    "smart fire alarm",
+    "connected fire alarm"
+   ],
+   "ar": [
+    "حصنتك",
+    "إنذار الحريق الذكي",
+    "إنذار الحريق المتصل"
+   ]
+  }
+ ]
+}

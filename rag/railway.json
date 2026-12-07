@@ -1,0 +1,15 @@
+{
+  "$schema": "https://railway.com/railway.schema.json",
+  "build": {
+    "builder": "RAILPACK",
+    "buildCommand": "npm ci --prefix rag --omit=dev && node rag/scripts/fetch-model.js",
+    "watchPatterns": ["rag/**", "public/context.js", "public/data/**", "scripts/export-context.js"]
+  },
+  "deploy": {
+    "startCommand": "node rag/src/server.js",
+    "healthcheckPath": "/health",
+    "healthcheckTimeout": 300,
+    "restartPolicyType": "ON_FAILURE",
+    "restartPolicyMaxRetries": 5
+  }
+}

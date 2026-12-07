@@ -1,0 +1,25 @@
+{
+  "name": "fain-rag",
+  "version": "2.0.0-dev",
+  "private": true,
+  "description": "Fire & Arson Intelligence Navigator, Version 2.0: the knowledge base and retrieval service (a separate backend from the public site)",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22"
+  },
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/*.test.js",
+    "index": "node scripts/build-index.js",
+    "acquire": "node scripts/acquire.js",
+    "report": "node scripts/acquisition-report.js",
+    "eval": "node scripts/eval-retrieval.js"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^4.3.2",
+    "node-html-parser": "^9.0.15",
+    "pdfjs-dist": "^4.10.38",
+    "pg": "^8.23.1"
+  }
+}
