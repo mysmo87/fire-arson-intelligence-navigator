@@ -1,0 +1,2810 @@
+[
+  {
+    "id": "nist-ai-100-1",
+    "title": "Artificial Intelligence Risk Management Framework (AI RMF 1.0)",
+    "publisher": "National Institute of Standards and Technology (NIST)",
+    "authors": [],
+    "published": "2023-01",
+    "edition": "1.0",
+    "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+    "download_url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+    "doi": "10.6028/NIST.AI.100-1",
+    "collection": "06",
+    "domains": [
+      "ai-agentic"
+    ],
+    "technologies": [
+      "ai-ml"
+    ],
+    "use_cases": [
+      "ai-agentic/review"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "US Government work (17 U.S.C. 105)",
+    "licence_evidence": "NIST Technical Series policy (nist.gov/nist-research-library/nist-publications, fetched 200): 'Works authored by NIST employees are not subject to Copyright protection within the United States; foreign rights are reserved. To the extent NIST may assert rights outside of the United States, the public is granted the non-exclusive, perpetual, paid-up, royalty-free, worldwide right to reprint works...'",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "DOI resolves to nvlpubs PDF, GET 200 application/pdf (1.9 MB); title page read (NIST AI 100-1, January 2023); OpenAlex W4317748910 and Crossref record (issued 2023-01-26); NIST AI RMF page fetched 200",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "NIST's voluntary framework for managing AI risk through four functions: Govern, Map, Measure and Manage. The baseline governance reference for any AI assistant or analytics deployed in investigations; the NIST page notes that AI RMF 1.0 is being revised under the White House AI Action Plan."
+  },
+  {
+    "id": "nist-ai-100-1-ara",
+    "title": "إطار عمل إدارة مخاطر الذكاء الاصطناعي (AI RMF 1.0)",
+    "publisher": "National Institute of Standards and Technology (NIST)",
+    "authors": [],
+    "published": null,
+    "edition": "Arabic translation of AI RMF 1.0 (official government translation)",
+    "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+    "download_url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.ara.pdf",
+    "doi": null,
+    "collection": "06",
+    "domains": [
+      "ai-agentic"
+    ],
+    "technologies": [
+      "ai-ml"
+    ],
+    "use_cases": [
+      "ai-agentic/review"
+    ],
+    "jurisdiction": "US",
+    "language": "ar",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "Translation of a US Government work; translated by a contractor",
+    "licence_evidence": "Title page: 'Official Government Translation. Document translated by TaikaTranslation LLC. The official English language version of this publication is available free of charge from NIST.' NIST policy covers works authored by NIST employees and warns that works written by third parties may be subject to copyright.",
+    "ingestion": "review",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "Linked from the NIST AI RMF page (fetched 200); GET 200 application/pdf (1.3 MB); PDF metadata title 'Artificial Intelligence Risk Management Framework (AI RMF 1.0) - Arabic translation'; Arabic title page read. Translation date not stated (title page repeats the January 2023 original date)",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Official Arabic translation of the NIST AI Risk Management Framework. Useful for Arabic-speaking UAE and GCC users of the portal; ingestion held for review because the translation was produced by a contractor."
+  },
+  {
+    "id": "nist-ai-600-1",
+    "title": "Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile",
+    "publisher": "National Institute of Standards and Technology (NIST)",
+    "authors": [],
+    "published": "2024-07",
+    "edition": null,
+    "url": "https://doi.org/10.6028/NIST.AI.600-1",
+    "download_url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf",
+    "doi": "10.6028/NIST.AI.600-1",
+    "collection": "06",
+    "domains": [
+      "ai-agentic"
+    ],
+    "technologies": [
+      "genai",
+      "ai-ml"
+    ],
+    "use_cases": [
+      "ai-agentic/review",
+      "ai-agentic/assistant"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "US Government work (17 U.S.C. 105)",
+    "licence_evidence": "NIST Technical Series policy (nist.gov/nist-research-library/nist-publications, fetched 200): 'Works authored by NIST employees are not subject to Copyright protection within the United States; foreign rights are reserved. To the extent NIST may assert rights outside of the United States, the public is granted the non-exclusive, perpetual, paid-up, royalty-free, worldwide right to reprint works...' OpenAlex licence field: public-domain.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "DOI resolves to nvlpubs PDF, GET 200 application/pdf (1.2 MB); title page read (NIST AI 600-1, July 2024); OpenAlex W4394803801",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Companion profile to the AI RMF that sets out twelve risks unique to or exacerbated by generative AI (for example confabulation, data privacy, information integrity, information security and intellectual property) with suggested actions. Directly relevant to governing LLM assistants and RAG systems used for investigation support."
+  },
+  {
+    "id": "nist-ai-rmf-playbook",
+    "title": "NIST AI RMF Playbook",
+    "publisher": "National Institute of Standards and Technology (NIST)",
+    "authors": [],
+    "published": "2023-03-30",
+    "edition": null,
+    "url": "https://www.nist.gov/itl/ai-risk-management-framework/nist-ai-rmf-playbook",
+    "download_url": null,
+    "doi": null,
+    "collection": "06",
+    "domains": [
+      "ai-agentic"
+    ],
+    "technologies": [
+      "ai-ml"
+    ],
+    "use_cases": [
+      "ai-agentic/review"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "US Government work (17 U.S.C. 105)",
+    "licence_evidence": "NIST-authored web resource; nist.gov Playbook page fetched 200. The Playbook content itself is served from airc.nist.gov, which was not reachable from this session, so no page-level notice was read.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "nist.gov Playbook page fetched 200 (states the first complete version was announced on 30 March 2023 and that the Playbook will be updated after AI RMF 1.0 is revised); airc.nist.gov not reachable from this session",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Companion to the AI RMF with suggested actions, references and documentation guidance for each Govern, Map, Measure and Manage outcome. Practical checklist material for reviewing AI tools before operational use."
+  },
+  {
+    "id": "nist-ai-100-2e2025",
+    "title": "Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations",
+    "publisher": "National Institute of Standards and Technology (NIST)",
+    "authors": [
+      "Vassilev, A.",
+      "Oprea, A.",
+      "Fordyce, A.",
+      "Anderson, H.",
+      "Davies, X.",
+      "Hamin, M."
+    ],
+    "published": "2025-03",
+    "edition": "2025 edition (E2025)",
+    "url": "https://doi.org/10.6028/NIST.AI.100-2e2025",
+    "download_url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2025.pdf",
+    "doi": "10.6028/NIST.AI.100-2e2025",
+    "collection": "06",
+    "domains": [
+      "ai-agentic",
+      "digital-forensics"
+    ],
+    "technologies": [
+      "ai-ml",
+      "genai",
+      "agentic"
+    ],
+    "use_cases": [
+      "ai-agentic/review"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "US Government work (17 U.S.C. 105) for NIST-authored content; includes non-NIST co-authors",
+    "licence_evidence": "NIST Technical Series policy (nist.gov/nist-research-library/nist-publications, fetched 200): 'Works authored by NIST employees are not subject to Copyright protection within the United States; foreign rights are reserved. To the extent NIST may assert rights outside of the United States, the public is granted the non-exclusive, perpetual, paid-up, royalty-free, worldwide right to reprint works...' Co-authors are affiliated with Northeastern University, Cisco and the UK AI Security Institute; NIST policy states works written by third parties may be subject to copyright.",
+    "ingestion": "review",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "DOI resolves to nvlpubs PDF, GET 200 application/pdf (2.0 MB); title page read (NIST AI 100-2e2025, March 2025); OpenAlex W4408670415; Crossref record",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "NIST taxonomy and terminology of attacks on predictive and generative AI (including evasion, poisoning, privacy attacks, prompt injection and misuse) and corresponding mitigations; replaces the 2023 edition. Key reference for securing agentic and RAG pipelines that handle evidence."
+  },
+  {
+    "id": "nist-ir-8312",
+    "title": "Four Principles of Explainable Artificial Intelligence",
+    "publisher": "National Institute of Standards and Technology (NIST)",
+    "authors": [
+      "Phillips, P.J.",
+      "Hahn, C.A.",
+      "Fontana, P.C.",
+      "Yates, A.N.",
+      "Greene, K.",
+      "Broniatowski, D.A.",
+      "Przybocki, M.A."
+    ],
+    "published": "2021-09",
+    "edition": null,
+    "url": "https://doi.org/10.6028/NIST.IR.8312",
+    "download_url": "https://nvlpubs.nist.gov/nistpubs/ir/2021/NIST.IR.8312.pdf",
+    "doi": "10.6028/NIST.IR.8312",
+    "collection": "06",
+    "domains": [
+      "ai-agentic"
+    ],
+    "technologies": [
+      "ai-ml"
+    ],
+    "use_cases": [
+      "ai-agentic/review",
+      "ai-agentic/reporting"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "US Government work (17 U.S.C. 105)",
+    "licence_evidence": "NIST Technical Series policy (nist.gov/nist-research-library/nist-publications, fetched 200): 'Works authored by NIST employees are not subject to Copyright protection within the United States; foreign rights are reserved. To the extent NIST may assert rights outside of the United States, the public is granted the non-exclusive, perpetual, paid-up, royalty-free, worldwide right to reprint works...'",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "DOI resolves to nvlpubs PDF, GET 200 application/pdf (1.6 MB); title page read (NISTIR 8312, September 2021, all authors listed under NIST Information Technology Laboratory); OpenAlex W3204153914; Crossref record",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Defines four principles for explainable AI: Explanation, Meaningful, Explanation Accuracy and Knowledge Limits. Supports requirements that AI-assisted findings in investigations be explainable to reviewers and courts."
+  },
+  {
+    "id": "nist-sp-1270",
+    "title": "Towards a Standard for Identifying and Managing Bias in Artificial Intelligence",
+    "publisher": "National Institute of Standards and Technology (NIST)",
+    "authors": [
+      "Schwartz, R.",
+      "Vassilev, A.",
+      "Greene, K.",
+      "Perine, L.",
+      "Burt, A.",
+      "Hall, P."
+    ],
+    "published": "2022-03",
+    "edition": null,
+    "url": "https://doi.org/10.6028/NIST.SP.1270",
+    "download_url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.1270.pdf",
+    "doi": "10.6028/NIST.SP.1270",
+    "collection": "06",
+    "domains": [
+      "ai-agentic"
+    ],
+    "technologies": [
+      "ai-ml"
+    ],
+    "use_cases": [
+      "ai-agentic/review"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "US Government work (17 U.S.C. 105) for NIST-authored content; includes non-NIST co-authors",
+    "licence_evidence": "NIST Technical Series policy (nist.gov/nist-research-library/nist-publications, fetched 200): 'Works authored by NIST employees are not subject to Copyright protection within the United States; foreign rights are reserved. To the extent NIST may assert rights outside of the United States, the public is granted the non-exclusive, perpetual, paid-up, royalty-free, worldwide right to reprint works...' Two co-authors are affiliated with BNH.AI (title page); NIST policy states works written by third parties may be subject to copyright. OpenAlex reports cc-by but no licence is deposited in Crossref.",
+    "ingestion": "review",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "DOI resolves to nvlpubs PDF, GET 200 application/pdf (1.7 MB); title page read (NIST SP 1270, March 2022); OpenAlex W4221045317; Crossref record (issued 2022-03-15)",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Describes systemic, computational and statistical, and human biases in AI and a socio-technical approach to managing them. Relevant to bias risks in predictive fire risk, crime linkage and suspect-related analytics."
+  },
+  {
+    "id": "nist-ir-8280",
+    "title": "Face Recognition Vendor Test (FRVT) Part 3: Demographic Effects",
+    "publisher": "National Institute of Standards and Technology (NIST)",
+    "authors": [
+      "Grother, P.",
+      "Ngan, M.",
+      "Hanaoka, K."
+    ],
+    "published": "2019-12",
+    "edition": null,
+    "url": "https://doi.org/10.6028/NIST.IR.8280",
+    "download_url": "https://nvlpubs.nist.gov/nistpubs/ir/2019/NIST.IR.8280.pdf",
+    "doi": "10.6028/NIST.IR.8280",
+    "collection": "06",
+    "domains": [
+      "digital-forensics"
+    ],
+    "technologies": [
+      "cv",
+      "ai-ml"
+    ],
+    "use_cases": [
+      "digital-forensics/cctv"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "US Government work (17 U.S.C. 105)",
+    "licence_evidence": "NIST Technical Series policy (nist.gov/nist-research-library/nist-publications, fetched 200): 'Works authored by NIST employees are not subject to Copyright protection within the United States; foreign rights are reserved. To the extent NIST may assert rights outside of the United States, the public is granted the non-exclusive, perpetual, paid-up, royalty-free, worldwide right to reprint works...'",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "DOI resolves to nvlpubs PDF, GET 200 application/pdf (2.6 MB); title page read (NISTIR 8280, December 2019); OpenAlex W2994828068",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "NIST evaluation of demographic differentials in false positive and false negative rates across face recognition algorithms. Essential context before face recognition on CCTV is used in arson or fraud investigations; NIST continues to publish updated results through its ongoing face recognition evaluations."
+  },
+  {
+    "id": "nist-ai-100-4",
+    "title": "Reducing Risks Posed by Synthetic Content: An Overview of Technical Approaches to Digital Content Transparency",
+    "publisher": "National Institute of Standards and Technology (NIST)",
+    "authors": [],
+    "published": "2024-11",
+    "edition": null,
+    "url": "https://doi.org/10.6028/NIST.AI.100-4",
+    "download_url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-4.pdf",
+    "doi": "10.6028/NIST.AI.100-4",
+    "collection": "06",
+    "domains": [
+      "digital-forensics",
+      "ai-agentic"
+    ],
+    "technologies": [
+      "genai",
+      "forensics"
+    ],
+    "use_cases": [
+      "digital-forensics/cctv",
+      "digital-forensics/lab"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "US Government work (17 U.S.C. 105)",
+    "licence_evidence": "NIST Technical Series policy (nist.gov/nist-research-library/nist-publications, fetched 200): 'Works authored by NIST employees are not subject to Copyright protection within the United States; foreign rights are reserved. To the extent NIST may assert rights outside of the United States, the public is granted the non-exclusive, perpetual, paid-up, royalty-free, worldwide right to reprint works...' OpenAlex licence field: public-domain.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "DOI resolves to nvlpubs PDF, GET 200 application/pdf (4.3 MB); title page read (NIST AI 100-4, November 2024); OpenAlex W4394803802",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Reviews provenance data tracking (including watermarking and metadata recording) and synthetic content detection for images, video, audio and text. Supports authentication of digital evidence (photos, CCTV, statements) that may be AI-generated or manipulated."
+  },
+  {
+    "id": "unicri-ai-toolkit-roadmap",
+    "title": "Organizational Roadmap",
+    "publisher": "United Nations Interregional Crime and Justice Research Institute (UNICRI) and INTERPOL",
+    "authors": [],
+    "published": "2024-02",
+    "edition": "Revised February 2024",
+    "url": "https://unicri.org/node/3952",
+    "download_url": "https://unicri.org/sites/default/files/2025-03/Organizational_Roadmap_Mar25.pdf",
+    "doi": null,
+    "collection": "06",
+    "domains": [
+      "ai-agentic"
+    ],
+    "technologies": [
+      "ai-ml"
+    ],
+    "use_cases": [
+      "ai-agentic/review"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "government",
+    "authority": "intergovernmental",
+    "access": "open",
+    "licence": "Reproduction permitted with acknowledgement of the source (UNICRI and INTERPOL)",
+    "licence_evidence": "Disclaimer page of each PDF: 'The contents of this document may be quoted or reproduced, provided that the source of information is acknowledged. INTERPOL and UNICRI would like to receive a copy of the document in which this publication is used or quoted.'",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "UNICRI toolkit page (unicri.org/node/3952) fetched 200 and lists this file; PDF GET 200 application/pdf (1.3 MB); cover read ('REVISED FEBRUARY 2024'); fetched from unicri.org only (interpol.int not accessed)",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Part of the UNICRI and INTERPOL Toolkit for Responsible AI Innovation in Law Enforcement. Guidance on the organisational culture, competencies and processes a law enforcement agency needs for responsible AI. Useful for planning agency capability alongside portal deployment."
+  },
+  {
+    "id": "unicri-ai-toolkit-readiness",
+    "title": "Organizational Readiness Assessment Questionnaire",
+    "publisher": "United Nations Interregional Crime and Justice Research Institute (UNICRI) and INTERPOL",
+    "authors": [],
+    "published": "2024-02",
+    "edition": "Revised February 2024",
+    "url": "https://unicri.org/node/3952",
+    "download_url": "https://unicri.org/sites/default/files/2025-03/Org_Readiness_Assessment_Mar25.pdf",
+    "doi": null,
+    "collection": "06",
+    "domains": [
+      "ai-agentic"
+    ],
+    "technologies": [
+      "ai-ml"
+    ],
+    "use_cases": [
+      "ai-agentic/review"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "government",
+    "authority": "intergovernmental",
+    "access": "open",
+    "licence": "Reproduction permitted with acknowledgement of the source (UNICRI and INTERPOL)",
+    "licence_evidence": "Disclaimer page of each PDF: 'The contents of this document may be quoted or reproduced, provided that the source of information is acknowledged. INTERPOL and UNICRI would like to receive a copy of the document in which this publication is used or quoted.'",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "UNICRI toolkit page (unicri.org/node/3952) fetched 200 and lists this file; PDF GET 200 application/pdf (1.0 MB); cover read ('REVISED FEBRUARY 2024'); fetched from unicri.org only (interpol.int not accessed)",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Part of the UNICRI and INTERPOL Toolkit for Responsible AI Innovation in Law Enforcement. Self-assessment questionnaire and scorecard covering culture, people and expertise, and processes. Lets agencies gauge readiness before introducing AI assistants."
+  },
+  {
+    "id": "unicri-ai-toolkit-risk-assessment",
+    "title": "Risk Assessment Questionnaire",
+    "publisher": "United Nations Interregional Crime and Justice Research Institute (UNICRI) and INTERPOL",
+    "authors": [],
+    "published": "2024-02",
+    "edition": "Revised February 2024",
+    "url": "https://unicri.org/node/3952",
+    "download_url": "https://unicri.org/sites/default/files/2025-03/Risk_Assesment_Questionnaire_Mar25.pdf",
+    "doi": null,
+    "collection": "06",
+    "domains": [
+      "ai-agentic"
+    ],
+    "technologies": [
+      "ai-ml"
+    ],
+    "use_cases": [
+      "ai-agentic/review"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "government",
+    "authority": "intergovernmental",
+    "access": "open",
+    "licence": "Reproduction permitted with acknowledgement of the source (UNICRI and INTERPOL)",
+    "licence_evidence": "Disclaimer page of each PDF: 'The contents of this document may be quoted or reproduced, provided that the source of information is acknowledged. INTERPOL and UNICRI would like to receive a copy of the document in which this publication is used or quoted.'",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "UNICRI toolkit page (unicri.org/node/3952) fetched 200 and lists this file; PDF GET 200 application/pdf (1.1 MB); cover read ('REVISED FEBRUARY 2024'); fetched from unicri.org only (interpol.int not accessed)",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Part of the UNICRI and INTERPOL Toolkit for Responsible AI Innovation in Law Enforcement. Step-by-step questionnaire for evaluating the risks an AI system poses to individuals and communities across its life cycle. Directly applicable to risk-assessing investigative AI features."
+  },
+  {
+    "id": "unicri-ai-toolkit-workbook",
+    "title": "Responsible AI Innovation in Action Workbook",
+    "publisher": "United Nations Interregional Crime and Justice Research Institute (UNICRI) and INTERPOL",
+    "authors": [],
+    "published": "2024-02",
+    "edition": "Revised February 2024",
+    "url": "https://unicri.org/node/3952",
+    "download_url": "https://unicri.org/sites/default/files/2025-03/Workbook_Mar25.pdf",
+    "doi": null,
+    "collection": "06",
+    "domains": [
+      "ai-agentic"
+    ],
+    "technologies": [
+      "ai-ml"
+    ],
+    "use_cases": [
+      "ai-agentic/review"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "government",
+    "authority": "intergovernmental",
+    "access": "open",
+    "licence": "Reproduction permitted with acknowledgement of the source (UNICRI and INTERPOL)",
+    "licence_evidence": "Disclaimer page of each PDF: 'The contents of this document may be quoted or reproduced, provided that the source of information is acknowledged. INTERPOL and UNICRI would like to receive a copy of the document in which this publication is used or quoted.'",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "UNICRI toolkit page (unicri.org/node/3952) fetched 200 and lists this file; PDF GET 200 application/pdf (1.6 MB); cover read ('REVISED FEBRUARY 2024'); fetched from unicri.org only (interpol.int not accessed)",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Part of the UNICRI and INTERPOL Toolkit for Responsible AI Innovation in Law Enforcement. Exercises for applying the principles at each AI life-cycle stage (planning, development or procurement, deployment, monitoring), including stakeholder engagement and gap analysis."
+  },
+  {
+    "id": "unicri-ai-toolkit-technical-reference",
+    "title": "Technical Reference Book",
+    "publisher": "United Nations Interregional Crime and Justice Research Institute (UNICRI) and INTERPOL",
+    "authors": [],
+    "published": "2024-02",
+    "edition": "Revised February 2024",
+    "url": "https://unicri.org/node/3952",
+    "download_url": "https://unicri.org/sites/default/files/2025-03/Tech%20Ref_Book_Mar25.pdf",
+    "doi": null,
+    "collection": "06",
+    "domains": [
+      "ai-agentic"
+    ],
+    "technologies": [
+      "ai-ml"
+    ],
+    "use_cases": [
+      "ai-agentic/knowledge"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "government",
+    "authority": "intergovernmental",
+    "access": "open",
+    "licence": "Reproduction permitted with acknowledgement of the source (UNICRI and INTERPOL)",
+    "licence_evidence": "Disclaimer page of each PDF: 'The contents of this document may be quoted or reproduced, provided that the source of information is acknowledged. INTERPOL and UNICRI would like to receive a copy of the document in which this publication is used or quoted.'",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "UNICRI toolkit page (unicri.org/node/3952) fetched 200 and lists this file; PDF GET 200 application/pdf (3.2 MB); cover read ('REVISED FEBRUARY 2024'); fetched from unicri.org only (interpol.int not accessed)",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Part of the UNICRI and INTERPOL Toolkit for Responsible AI Innovation in Law Enforcement. Plain-language technical explanations of AI, machine learning, deep learning, data and model concepts for law enforcement readers. Good background corpus for an investigation assistant's glossary."
+  },
+  {
+    "id": "unicri-not-just-another-tool",
+    "title": "Not Just Another Tool: Public Perceptions on Police Use of Artificial Intelligence",
+    "publisher": "United Nations Interregional Crime and Justice Research Institute (UNICRI)",
+    "authors": [],
+    "published": "2024-11",
+    "edition": null,
+    "url": "https://unicri.org/node/3805",
+    "download_url": "https://unicri.org/sites/default/files/2024-11/Public-Perceptions-Police-Use-Artificial-Intelligence.pdf",
+    "doi": null,
+    "collection": "06",
+    "domains": [
+      "ai-agentic"
+    ],
+    "technologies": [
+      "ai-ml"
+    ],
+    "use_cases": [
+      "ai-agentic/review"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "government",
+    "authority": "intergovernmental",
+    "access": "open",
+    "licence": "Copyright UNICRI 2024; reproduction in part permitted with acknowledgement",
+    "licence_evidence": "Disclaimer page: 'The content of this publication may be quoted or reproduced in part, provided that the source of information is acknowledged.' Also 'Copyright (c) United Nations Interregional Crime and Justice Research Institute (UNICRI), November 2024'. Partial-reproduction grant only, so held for review.",
+    "ingestion": "review",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "UNICRI page fetched 200; PDF GET 200 application/pdf (4.0 MB, 76 pages); title and disclaimer pages read",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Survey-based study of public attitudes to police use of AI, reporting low awareness of specific applications and concern that regulation is insufficient, with trust, transparency and human oversight shaping acceptance. Informs how AI-assisted investigation outputs should be communicated."
+  },
+  {
+    "id": "unicri-decoding-transparency",
+    "title": "Decoding Transparency: How to Foster Public Trust in Responsible AI Innovation in Law Enforcement",
+    "publisher": "United Nations Interregional Crime and Justice Research Institute (UNICRI)",
+    "authors": [],
+    "published": "2026-04",
+    "edition": null,
+    "url": "https://unicri.org/node/4117",
+    "download_url": "https://unicri.org/sites/default/files/2026-04/AI4Citizens-Decoding-Transparency-How-to-Foster-Public-Trust-in-Responsible-AI-Innovation-in-Law-Enforcement_0.pdf",
+    "doi": null,
+    "collection": "06",
+    "domains": [
+      "ai-agentic"
+    ],
+    "technologies": [
+      "ai-ml"
+    ],
+    "use_cases": [
+      "ai-agentic/review",
+      "ai-agentic/reporting"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "government",
+    "authority": "intergovernmental",
+    "access": "open",
+    "licence": "(c) UNICRI 2026; reproduction in part permitted with acknowledgement",
+    "licence_evidence": "Cover: '(c) UNICRI | Published in April 2026'; back matter: 'The content of this publication may be quoted or reproduced in part, provided that the source of information is acknowledged.' Partial-reproduction grant only.",
+    "ingestion": "review",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "UNICRI page fetched 200; PDF GET 200 application/pdf (4.2 MB, 96 pages); cover and rights text read",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "UNICRI AI4Citizens report on transparency practices that build public trust in police AI across the system life cycle. Relevant to disclosure and reporting design for AI-assisted investigation."
+  },
+  {
+    "id": "europol-facing-reality-deepfakes",
+    "title": "Facing reality? Law enforcement and the challenge of deepfakes",
+    "publisher": "Europol (European Union Agency for Law Enforcement Cooperation), Innovation Lab",
+    "authors": [],
+    "published": "2022-04-28",
+    "edition": "An Observatory Report from the Europol Innovation Lab",
+    "url": "https://www.europol.europa.eu/publications-events/publications/facing-reality-law-enforcement-and-challenge-of-deepfakes",
+    "download_url": "https://www.europol.europa.eu/cms/sites/default/files/documents/Europol_Innovation_Lab_Facing_Reality_Law_Enforcement_And_The_Challenge_Of_Deepfakes.pdf",
+    "doi": "10.2813/158794",
+    "collection": "06",
+    "domains": [
+      "digital-forensics"
+    ],
+    "technologies": [
+      "genai",
+      "cv",
+      "forensics"
+    ],
+    "use_cases": [
+      "digital-forensics/cctv",
+      "digital-forensics/lab"
+    ],
+    "jurisdiction": "EU",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "(c) European Union Agency for Law Enforcement Cooperation; reproduction authorised provided the source is acknowledged",
+    "licence_evidence": "Imprint page: '(c) European Union Agency for Law Enforcement Cooperation, 2022. Reproduction is authorised provided the source is acknowledged. For any use or reproduction of photos or other material that is not under the copyright of the European Union Agency for Law Enforcement Cooperation, permission must be sought directly from the copyright holders.'",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "Landing page 200 (citation date 2022-04-28); PDF GET 200 application/pdf (2.3 MB, 23 pages); imprint read (ISBN 978-92-95236-23-3, DOI 10.2813/158794)",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Explains deepfake technology, its impact on crime (disinformation, document fraud, deepfakes as a service), on police work and the legal process, and manual and automated detection. Relevant to authenticating images and video submitted in fire, arson and insurance cases."
+  },
+  {
+    "id": "europol-unmanned-futures",
+    "title": "The Unmanned Future(s): The impact of robotics and unmanned systems on law enforcement",
+    "publisher": "Europol (European Union Agency for Law Enforcement Cooperation), Innovation Lab",
+    "authors": [],
+    "published": "2025-12",
+    "edition": "An Observatory Report of the Europol Innovation Lab",
+    "url": "https://www.europol.europa.eu/cms/sites/default/files/documents/The-Unmanned-Future-Report.pdf",
+    "download_url": "https://www.europol.europa.eu/cms/sites/default/files/documents/The-Unmanned-Future-Report.pdf",
+    "doi": "10.2813/0022284",
+    "collection": "06",
+    "domains": [
+      "emergency-response",
+      "ai-agentic"
+    ],
+    "technologies": [
+      "drones",
+      "ai-ml"
+    ],
+    "use_cases": [
+      "emergency-response/recon"
+    ],
+    "jurisdiction": "EU",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "(c) European Union Agency for Law Enforcement Cooperation; reproduction authorised provided the source is acknowledged",
+    "licence_evidence": "Imprint page: '(c) European Union Agency for Law Enforcement Cooperation, 2025. Reproduction is authorised provided the source is acknowledged. For any use or reproduction of photos or other material that is not under the copyright of the European Union Agency for Law Enforcement Cooperation, permission must be sought directly from the copyright holders.'",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "PDF GET 200 application/pdf (5.2 MB, 48 pages, created 2025-12-05); imprint read (ISBN 978-92-9414-064-7, DOI 10.2813/0022284); landing page not confirmed, so the PDF is used as the URL",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Foresight report on aerial, ground and underwater unmanned systems in crime and policing, including law enforcement use, limits on countering criminal use, and regulatory gaps. Context for drone use at fire scenes and in investigations."
+  },
+  {
+    "id": "eu-reg-2024-1689-ai-act",
+    "title": "Regulation (EU) 2024/1689 of the European Parliament and of the Council of 13 June 2024 laying down harmonised rules on artificial intelligence and amending Regulations (EC) No 300/2008, (EU) No 167/2013, (EU) No 168/2013, (EU) 2018/858, (EU) 2018/1139 and (EU) 2019/2144 and Directives 2014/90/EU, (EU) 2016/797 and (EU) 2020/1828 (Artificial Intelligence Act)",
+    "publisher": "European Parliament and Council of the European Union",
+    "authors": [],
+    "published": "2024-07-12",
+    "edition": "OJ L, 12.7.2024",
+    "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+    "download_url": null,
+    "doi": null,
+    "collection": "06",
+    "domains": [
+      "ai-agentic"
+    ],
+    "technologies": [
+      "ai-ml",
+      "genai"
+    ],
+    "use_cases": [
+      "ai-agentic/review"
+    ],
+    "jurisdiction": "EU",
+    "language": "en",
+    "source_type": "regulation",
+    "authority": "legislation",
+    "access": "open",
+    "licence": "EU legal text; re-use permitted under Commission Decision 2011/833/EU with acknowledgement (statement not read first-hand)",
+    "licence_evidence": "EUR-Lex legal notice could not be fetched (host refused by this session's egress proxy). A search-result snippet of the EUR-Lex legal notice states that, unless otherwise specified, legal documents published in EUR-Lex can be re-used for commercial or non-commercial purposes. Held for review until the notice is read directly.",
+    "ingestion": "review",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "Commission press release IP/24/4123 'European Artificial Intelligence Act comes into force' (ec.europa.eu presscorner API, 200, dated 2024-08-01) links to this ELI; eur-lex.europa.eu and digital-strategy.ec.europa.eu refused by the egress proxy; title, date of adoption and OJ publication (12.7.2024) confirmed from eur-lex.europa.eu search results, which also show a consolidated version dated 2026-07-27 (CELEX 02024R1689-20260727)",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "The EU AI Act: risk-based obligations for AI systems, including prohibitions (certain predictive policing and biometric uses), strict requirements for high-risk systems, and transparency duties for chatbots and deepfakes. Acquire the latest consolidated text (a version dated 27 July 2026 is indicated) rather than the original OJ text."
+  },
+  {
+    "id": "mdpi-app151810255",
+    "title": "Early Fire and Smoke Detection Using Deep Learning: A Comprehensive Review of Models, Datasets, and Challenges",
+    "publisher": "MDPI (Applied Sciences)",
+    "authors": [
+      "Elhanashi, A.",
+      "Essahraui, S.",
+      "Dini, P.",
+      "Saponara, S."
+    ],
+    "published": "2025-09-20",
+    "edition": null,
+    "url": "https://doi.org/10.3390/app151810255",
+    "download_url": null,
+    "doi": "10.3390/app151810255",
+    "collection": "06",
+    "domains": [
+      "emergency-response",
+      "prevention-risk",
+      "digital-forensics"
+    ],
+    "technologies": [
+      "cv",
+      "ai-ml"
+    ],
+    "use_cases": [
+      "emergency-response/monitoring",
+      "digital-forensics/cctv"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY 4.0",
+    "licence_evidence": "Crossref licence URL creativecommons.org/licenses/by/4.0 (publisher deposit); OpenAlex best_oa_location.license cc-by",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "OpenAlex W4414392371 and Crossref record retrieved; title, authors and date match",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Recent review of deep learning and computer vision models and datasets for early flame and smoke detection, addressing false alarms, response delays and adaptability to complex scenes. Core reference for video-based fire detection."
+  },
+  {
+    "id": "mdpi-rs14041007",
+    "title": "FIgLib & SmokeyNet: Dataset and Deep Learning Model for Real-Time Wildland Fire Smoke Detection",
+    "publisher": "MDPI (Remote Sensing)",
+    "authors": [
+      "Dewangan, A.",
+      "Pande, Y.",
+      "Braun, H.-W.",
+      "Vernon, F.",
+      "Perez, I.",
+      "Altintas, I.",
+      "Cottrell, G.W.",
+      "Nguyen, M.H."
+    ],
+    "published": "2022-02-18",
+    "edition": null,
+    "url": "https://doi.org/10.3390/rs14041007",
+    "download_url": null,
+    "doi": "10.3390/rs14041007",
+    "collection": "06",
+    "domains": [
+      "emergency-response"
+    ],
+    "technologies": [
+      "cv",
+      "ai-ml",
+      "iot"
+    ],
+    "use_cases": [
+      "emergency-response/monitoring"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY 4.0",
+    "licence_evidence": "Crossref licence URL creativecommons.org/licenses/by/4.0 (publisher deposit); OpenAlex best_oa_location.license cc-by",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "OpenAlex W4213140935 and Crossref record retrieved; title, authors and date match",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Introduces the publicly available Fire Ignition Library (FIgLib) and the SmokeyNet deep learning model for detecting wildland fire smoke at ignition, motivated by fire growth in the western United States. A practical camera-based implementation."
+  },
+  {
+    "id": "mdpi-fire7120482",
+    "title": "Machine Learning and Deep Learning for Wildfire Spread Prediction: A Review",
+    "publisher": "MDPI (Fire)",
+    "authors": [
+      "Andrianarivony, H.S.",
+      "Akhloufi, M.A."
+    ],
+    "published": "2024-12-18",
+    "edition": null,
+    "url": "https://doi.org/10.3390/fire7120482",
+    "download_url": null,
+    "doi": "10.3390/fire7120482",
+    "collection": "06",
+    "domains": [
+      "emergency-response",
+      "prevention-risk"
+    ],
+    "technologies": [
+      "ai-ml",
+      "predictive"
+    ],
+    "use_cases": [
+      "prevention-risk/predictive",
+      "emergency-response/command"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY 4.0",
+    "licence_evidence": "Crossref licence URL creativecommons.org/licenses/by/4.0 (publisher deposit); OpenAlex best_oa_location.license cc-by",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "OpenAlex W4405528901 and Crossref record retrieved; title, authors and date match",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Reviews ML and deep learning models for predicting fire spread, their data inputs and limitations. Supports decision-support features for incident command."
+  },
+  {
+    "id": "mdpi-fire7100336",
+    "title": "Comprehensive Building Fire Risk Prediction Using Machine Learning and Stacking Ensemble Methods",
+    "publisher": "MDPI (Fire)",
+    "authors": [
+      "Ahn, S.",
+      "Won, J.",
+      "Lee, J.",
+      "Choi, C."
+    ],
+    "published": "2024-09-25",
+    "edition": null,
+    "url": "https://doi.org/10.3390/fire7100336",
+    "download_url": null,
+    "doi": "10.3390/fire7100336",
+    "collection": "06",
+    "domains": [
+      "prevention-risk"
+    ],
+    "technologies": [
+      "ai-ml",
+      "predictive",
+      "geo"
+    ],
+    "use_cases": [
+      "prevention-risk/predictive",
+      "prevention-risk/prioritise",
+      "prevention-risk/profile"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY 4.0",
+    "licence_evidence": "Crossref licence URL creativecommons.org/licenses/by/4.0 (publisher deposit); OpenAlex best_oa_location.license cc-by",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "OpenAlex W4402824608 and Crossref record retrieved; title, authors and date match",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Stacking ensemble of 16 ML algorithms using 34 building, land and demographic variables to classify building fire risk into five levels. A worked example of data-driven inspection prioritisation."
+  },
+  {
+    "id": "mdpi-ijgi12100404",
+    "title": "A High-Resolution Spatial Distribution-Based Integration Machine Learning Algorithm for Urban Fire Risk Assessment: A Case Study in Chengdu, China",
+    "publisher": "MDPI (ISPRS International Journal of Geo-Information)",
+    "authors": [
+      "Hao, Y.",
+      "Li, M.",
+      "Wang, J.",
+      "Li, X.",
+      "Chen, J."
+    ],
+    "published": "2023-10-03",
+    "edition": null,
+    "url": "https://doi.org/10.3390/ijgi12100404",
+    "download_url": null,
+    "doi": "10.3390/ijgi12100404",
+    "collection": "06",
+    "domains": [
+      "prevention-risk"
+    ],
+    "technologies": [
+      "geo",
+      "ai-ml",
+      "predictive"
+    ],
+    "use_cases": [
+      "prevention-risk/predictive",
+      "prevention-risk/history"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY 4.0",
+    "licence_evidence": "Crossref licence URL creativecommons.org/licenses/by/4.0 (publisher deposit); OpenAlex best_oa_location.license cc-by",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "OpenAlex W4387322342 and Crossref record retrieved; title, authors and date match",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Combines high-resolution spatial indicators with integrated ML regression to map urban fire risk. Illustrates geographic intelligence for city-scale fire prevention planning."
+  },
+  {
+    "id": "springer-s11676-024-01810-x",
+    "title": "Review and perspectives of digital twin systems for wildland fire management",
+    "publisher": "Springer (Journal of Forestry Research)",
+    "authors": [
+      "Li, Y.",
+      "Zhang, T.",
+      "Ding, Y.",
+      "Wadhwani, R.",
+      "Huang, X."
+    ],
+    "published": "2024-12-14",
+    "edition": null,
+    "url": "https://doi.org/10.1007/s11676-024-01810-x",
+    "download_url": null,
+    "doi": "10.1007/s11676-024-01810-x",
+    "collection": "06",
+    "domains": [
+      "emergency-response",
+      "prevention-risk"
+    ],
+    "technologies": [
+      "twins",
+      "ai-ml",
+      "geo"
+    ],
+    "use_cases": [
+      "emergency-response/command"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY 4.0",
+    "licence_evidence": "Crossref licence URL creativecommons.org/licenses/by/4.0 (publisher deposit); OpenAlex best_oa_location.license cc-by",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "OpenAlex W4405398599 and Crossref record retrieved; title, authors and date match",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Reviews digital twin architectures that fuse sensing, modelling and AI for wildland fire monitoring, prediction and response. Useful design reference for emergency-response twins."
+  },
+  {
+    "id": "springer-s10694-026-01918-y",
+    "title": "Towards Fire Digital Twin: Deep Learning Approach to Predicting Spatiotemporal Distribution of Fire Hazard Information",
+    "publisher": "Springer (Fire Technology)",
+    "authors": [
+      "Liu, Z.",
+      "Qu, G.",
+      "Yan, M.",
+      "Wang, L.",
+      "Liu, X.",
+      "Liu, G."
+    ],
+    "published": "2026-05-25",
+    "edition": null,
+    "url": "https://doi.org/10.1007/s10694-026-01918-y",
+    "download_url": null,
+    "doi": "10.1007/s10694-026-01918-y",
+    "collection": "06",
+    "domains": [
+      "emergency-response"
+    ],
+    "technologies": [
+      "twins",
+      "ai-ml",
+      "predictive"
+    ],
+    "use_cases": [
+      "emergency-response/command",
+      "emergency-response/monitoring"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "paywalled",
+    "licence": "Publisher copyright (Springer); published version not open access",
+    "licence_evidence": "OpenAlex: published version is_oa false with no licence; only the Research Square preprint is cc-by; Crossref lists Springer text-and-data-mining licence URLs only.",
+    "ingestion": "not-permitted",
+    "status": "licence-required",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "OpenAlex W7162335863 and Crossref record retrieved; title, authors and date match",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Hybrid LSTM and CNN framework that locates the fire source and predicts the spread of hazardous conditions to support firefighter decisions, framed as a step towards a fire digital twin. The published version is not open access; a CC BY preprint exists on Research Square (DOI 10.21203/rs.3.rs-9046097/v1)."
+  },
+  {
+    "id": "mdpi-s22093310",
+    "title": "Recent Advances in Sensors for Fire Detection",
+    "publisher": "MDPI (Sensors)",
+    "authors": [
+      "Khan, F.",
+      "Xu, Z.",
+      "Sun, J.",
+      "Khan, F.M.",
+      "Ahmed, A.",
+      "Zhao, Y."
+    ],
+    "published": "2022-04-26",
+    "edition": null,
+    "url": "https://doi.org/10.3390/s22093310",
+    "download_url": null,
+    "doi": "10.3390/s22093310",
+    "collection": "06",
+    "domains": [
+      "emergency-response",
+      "prevention-risk"
+    ],
+    "technologies": [
+      "iot"
+    ],
+    "use_cases": [
+      "emergency-response/monitoring"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY 4.0",
+    "licence_evidence": "Crossref licence URL creativecommons.org/licenses/by/4.0 (publisher deposit); OpenAlex best_oa_location.license cc-by",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "OpenAlex W4224930816 and Crossref record retrieved; title, authors and date match",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Review of fire detection sensor technologies and early warning approaches, focused on reducing false alerts and improving sensitivity and responsiveness. Background for IoT fire monitoring such as connected alarm programmes."
+  },
+  {
+    "id": "springer-s10694-022-01319-x",
+    "title": "Development of an Early Fire Detection Technique Using a Passive Infrared Sensor and Deep Neural Networks",
+    "publisher": "Springer (Fire Technology)",
+    "authors": [
+      "Xavier, K.L.B.L.",
+      "Nanayakkara, V.K."
+    ],
+    "published": "2022-10-05",
+    "edition": null,
+    "url": "https://doi.org/10.1007/s10694-022-01319-x",
+    "download_url": null,
+    "doi": "10.1007/s10694-022-01319-x",
+    "collection": "06",
+    "domains": [
+      "emergency-response"
+    ],
+    "technologies": [
+      "iot",
+      "ai-ml"
+    ],
+    "use_cases": [
+      "emergency-response/monitoring"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY 4.0",
+    "licence_evidence": "Crossref licence URL creativecommons.org/licenses/by/4.0 (publisher deposit); OpenAlex best_oa_location.license cc-by",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "OpenAlex W4301599954 and Crossref record retrieved; title, authors and date match",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Uses a differential pyro-electric infrared sensor, wavelet features and deep neural networks to distinguish fire from human motion in real time. An example of AI-enhanced edge sensing for buildings."
+  },
+  {
+    "id": "frontiers-frobt-2024-1323980",
+    "title": "Meaningful human control and variable autonomy in human-robot teams for firefighting",
+    "publisher": "Frontiers Media (Frontiers in Robotics and AI)",
+    "authors": [
+      "Verhagen, R.S.",
+      "Neerincx, M.A.",
+      "Tielman, M.L."
+    ],
+    "published": "2024-02-01",
+    "edition": null,
+    "url": "https://doi.org/10.3389/frobt.2024.1323980",
+    "download_url": null,
+    "doi": "10.3389/frobt.2024.1323980",
+    "collection": "06",
+    "domains": [
+      "emergency-response",
+      "ai-agentic"
+    ],
+    "technologies": [
+      "drones",
+      "agentic",
+      "ai-ml"
+    ],
+    "use_cases": [
+      "emergency-response/command"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY 4.0",
+    "licence_evidence": "Crossref licence URL creativecommons.org/licenses/by/4.0 (publisher deposit); OpenAlex best_oa_location.license cc-by",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "OpenAlex W4391444208 and Crossref record retrieved; title, authors and date match",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Operationalises and measures meaningful human control under variable autonomy in human-robot firefighting teams. Directly relevant to human oversight of agentic systems in emergencies."
+  },
+  {
+    "id": "mdpi-chemosensors10100377",
+    "title": "Convolutional Neural Network Applications in Fire Debris Classification",
+    "publisher": "MDPI (Chemosensors)",
+    "authors": [
+      "Akmeemana, A.",
+      "Williams, M.R.",
+      "Sigman, M.E."
+    ],
+    "published": "2022-09-21",
+    "edition": null,
+    "url": "https://doi.org/10.3390/chemosensors10100377",
+    "download_url": null,
+    "doi": "10.3390/chemosensors10100377",
+    "collection": "06",
+    "domains": [
+      "origin-cause"
+    ],
+    "technologies": [
+      "ai-ml"
+    ],
+    "use_cases": [
+      "origin-cause/correlation"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY 4.0",
+    "licence_evidence": "Crossref licence URL creativecommons.org/licenses/by/4.0 (publisher deposit); OpenAlex best_oa_location.license cc-by",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "OpenAlex W4296897639 and Crossref record retrieved; title, authors and date match",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Applies CNNs to images derived from GC-MS total ion spectra to classify fire debris as positive or negative for ignitable liquid residue. Shows ML support for laboratory fire debris interpretation."
+  },
+  {
+    "id": "springer-s10055-024-00961-w",
+    "title": "Examination of fire scene reconstructions using virtual reality to enhance forensic decision-making. A case study in Scotland.",
+    "publisher": "Springer (Virtual Reality)",
+    "authors": [
+      "Rinaldi, V.",
+      "Robertson, K.A.",
+      "Strong, G.G.",
+      "Nic Daeid, N."
+    ],
+    "published": "2024-03-01",
+    "edition": null,
+    "url": "https://doi.org/10.1007/s10055-024-00961-w",
+    "download_url": null,
+    "doi": "10.1007/s10055-024-00961-w",
+    "collection": "06",
+    "domains": [
+      "origin-cause"
+    ],
+    "technologies": [
+      "twins"
+    ],
+    "use_cases": [
+      "origin-cause/reconstruction",
+      "origin-cause/documentation"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY 4.0",
+    "licence_evidence": "Crossref licence URL creativecommons.org/licenses/by/4.0 (publisher deposit); OpenAlex best_oa_location.license cc-by",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "OpenAlex W4392388021 and Crossref record retrieved; title, authors and date match",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Evaluates immersive virtual reality reconstructions of fire scenes for forensic strategy meetings in Scotland. Evidence on 3D scene capture and reconstruction for investigators."
+  },
+  {
+    "id": "elsevier-socnet-2021-01-006",
+    "title": "Using social network analysis to study crime: Navigating the challenges of criminal justice records",
+    "publisher": "Elsevier (Social Networks)",
+    "authors": [
+      "Bright, D.",
+      "Brewer, R.",
+      "Morselli, C."
+    ],
+    "published": "2021-02-18",
+    "edition": null,
+    "url": "https://doi.org/10.1016/j.socnet.2021.01.006",
+    "download_url": null,
+    "doi": "10.1016/j.socnet.2021.01.006",
+    "collection": "06",
+    "domains": [
+      "arson-intelligence",
+      "insurance-fraud"
+    ],
+    "technologies": [
+      "network"
+    ],
+    "use_cases": [
+      "arson-intelligence/network",
+      "insurance-fraud/entities"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY 4.0",
+    "licence_evidence": "Crossref licence URL creativecommons.org/licenses/by/4.0 (publisher deposit); OpenAlex best_oa_location.license cc-by",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "OpenAlex W3130849827 and Crossref record retrieved; title, authors and date match",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Reviews the challenges of building offender networks (for example drug trafficking and terrorism) from criminal justice records. Guidance for relationship analytics over case data."
+  },
+  {
+    "id": "elsevier-fsidi-2023-301675",
+    "title": "A comprehensive analysis of the role of artificial intelligence and machine learning in modern digital forensics and incident response",
+    "publisher": "Elsevier (Forensic Science International: Digital Investigation)",
+    "authors": [
+      "Dunsin, D.",
+      "Ghanem, M.C.",
+      "Ouazzane, K.",
+      "Vassilev, V."
+    ],
+    "published": "2024-01-25",
+    "edition": null,
+    "url": "https://doi.org/10.1016/j.fsidi.2023.301675",
+    "download_url": null,
+    "doi": "10.1016/j.fsidi.2023.301675",
+    "collection": "06",
+    "domains": [
+      "digital-forensics"
+    ],
+    "technologies": [
+      "ai-ml",
+      "forensics"
+    ],
+    "use_cases": [
+      "digital-forensics/device",
+      "digital-forensics/lab",
+      "digital-forensics/timeline"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY 4.0",
+    "licence_evidence": "Crossref licence URL creativecommons.org/licenses/by/4.0 (publisher deposit); OpenAlex best_oa_location.license cc-by",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "OpenAlex W4391241488 and Crossref record retrieved; title, authors and date match",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Systematic review of AI and ML techniques across digital forensic and incident response tasks, with limitations and evidential concerns. Anchors the digital forensics technology area."
+  },
+  {
+    "id": "arxiv-2402-19366",
+    "title": "Exploring the Potential of Large Language Models for Improving Digital Forensic Investigation Efficiency",
+    "publisher": "arXiv (preprint; published version in Forensic Science International: Digital Investigation)",
+    "authors": [
+      "Wickramasekara, A.",
+      "Breitinger, F.",
+      "Scanlon, M."
+    ],
+    "published": "2024-02-29",
+    "edition": "arXiv preprint v1",
+    "url": "https://arxiv.org/abs/2402.19366",
+    "download_url": "https://arxiv.org/pdf/2402.19366",
+    "doi": "10.48550/arXiv.2402.19366",
+    "collection": "06",
+    "domains": [
+      "digital-forensics",
+      "ai-agentic"
+    ],
+    "technologies": [
+      "genai",
+      "forensics"
+    ],
+    "use_cases": [
+      "digital-forensics/lab",
+      "ai-agentic/assistant"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY 4.0",
+    "licence_evidence": "arXiv abstract page (fetched 200) links the licence creativecommons.org/licenses/by/4.0. The journal version (DOI 10.1016/j.fsidi.2024.301859) carries Elsevier licence URLs in Crossref, so only the arXiv text is ingested.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "arXiv abs page fetched 200 (submitted 29 Feb 2024); OpenAlex W4407099782 links this preprint to the FSI: Digital Investigation article (Crossref record retrieved, issued 2025-03)",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Assesses where LLMs could speed up digital forensic investigation stages and the risks (hallucination, bias, explainability) that must be controlled. Directly relevant to an investigation assistant."
+  },
+  {
+    "id": "elsevier-fsidi-2025-302043",
+    "title": "Large language models in digital forensics: capabilities, challenges and future directions",
+    "publisher": "Elsevier (Forensic Science International: Digital Investigation)",
+    "authors": [
+      "Chernyshev, M.",
+      "Baig, Z.",
+      "Syed, N.",
+      "Doss, R.",
+      "Shore, M."
+    ],
+    "published": "2026-01-08",
+    "edition": null,
+    "url": "https://doi.org/10.1016/j.fsidi.2025.302043",
+    "download_url": null,
+    "doi": "10.1016/j.fsidi.2025.302043",
+    "collection": "06",
+    "domains": [
+      "digital-forensics",
+      "ai-agentic"
+    ],
+    "technologies": [
+      "genai",
+      "forensics",
+      "agentic"
+    ],
+    "use_cases": [
+      "digital-forensics/lab",
+      "ai-agentic/assistant",
+      "ai-agentic/custody"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY 4.0",
+    "licence_evidence": "Crossref licence URL creativecommons.org/licenses/by/4.0 (publisher deposit); OpenAlex best_oa_location.license cc-by",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "OpenAlex W7118376563 and Crossref record retrieved; title, authors and date match",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Survey of 33 peer-reviewed works mapping LLM capabilities onto the DFRWS digital forensic process model, with benefits in examination, analysis and presentation, and the associated challenges. Current state of the art for LLMs in evidence work."
+  },
+  {
+    "id": "tandf-gsis-2025-2514813",
+    "title": "From knowledge graph construction to retrieval-augmented generation: a framework for comprehensive earthquake emergency support",
+    "publisher": "Taylor & Francis (Geo-spatial Information Science)",
+    "authors": [
+      "Yao, L.",
+      "Ren, F.",
+      "Du, K.",
+      "Du, Q."
+    ],
+    "published": "2025-07-04",
+    "edition": null,
+    "url": "https://doi.org/10.1080/10095020.2025.2514813",
+    "download_url": null,
+    "doi": "10.1080/10095020.2025.2514813",
+    "collection": "06",
+    "domains": [
+      "emergency-response",
+      "ai-agentic"
+    ],
+    "technologies": [
+      "rag",
+      "genai",
+      "geo"
+    ],
+    "use_cases": [
+      "emergency-response/command",
+      "ai-agentic/knowledge"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY 4.0",
+    "licence_evidence": "Crossref licence URL creativecommons.org/licenses/by/4.0 (publisher deposit); OpenAlex best_oa_location.license cc-by",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "OpenAlex W4412031662 and Crossref record retrieved; title, authors and date match",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Builds an emergency knowledge graph and couples it with retrieval-augmented generation to answer earthquake response questions. A transferable pattern for RAG over emergency doctrine and case knowledge."
+  },
+  {
+    "id": "elsevier-ijdrr-2025-105642",
+    "title": "Large language model applications in disaster management: An interdisciplinary review",
+    "publisher": "Elsevier (International Journal of Disaster Risk Reduction)",
+    "authors": [
+      "Xu, F.",
+      "Ma, J.",
+      "Li, N.",
+      "Cheng, J.C.P."
+    ],
+    "published": "2025-06-26",
+    "edition": null,
+    "url": "https://doi.org/10.1016/j.ijdrr.2025.105642",
+    "download_url": null,
+    "doi": "10.1016/j.ijdrr.2025.105642",
+    "collection": "06",
+    "domains": [
+      "emergency-response",
+      "ai-agentic"
+    ],
+    "technologies": [
+      "genai",
+      "agentic",
+      "rag"
+    ],
+    "use_cases": [
+      "emergency-response/command",
+      "ai-agentic/assistant"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY 4.0",
+    "licence_evidence": "Crossref licence URL creativecommons.org/licenses/by/4.0 (publisher deposit); OpenAlex best_oa_location.license cc-by",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "OpenAlex W4411665971 and Crossref record retrieved; title, authors and date match",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Systematic review of 70 LLM studies in disaster management organised by detection, tracking, analysis and action, identifying gaps beyond the response phase. Maps where assistants add value for emergency services."
+  },
+  {
+    "id": "elsevier-nhres-2024-06-003",
+    "title": "The role of large language models (AI chatbots) in fire engineering: An examination of technical questions against domain knowledge",
+    "publisher": "Elsevier (Natural Hazards Research)",
+    "authors": [
+      "Hostetter, H.",
+      "Naser, M.Z.",
+      "Huang, X.",
+      "Gales, J."
+    ],
+    "published": "2024-06-18",
+    "edition": null,
+    "url": "https://doi.org/10.1016/j.nhres.2024.06.003",
+    "download_url": null,
+    "doi": "10.1016/j.nhres.2024.06.003",
+    "collection": "06",
+    "domains": [
+      "prevention-risk",
+      "ai-agentic"
+    ],
+    "technologies": [
+      "genai"
+    ],
+    "use_cases": [
+      "ai-agentic/assistant",
+      "ai-agentic/review"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY 4.0",
+    "licence_evidence": "Crossref licence URL creativecommons.org/licenses/by/4.0 (publisher deposit); OpenAlex best_oa_location.license cc-by",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "OpenAlex W4399770827 and Crossref record retrieved; title, authors and date match",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Compares ChatGPT and Bard answers to fire engineering questions (structural fire design, prevention, evacuation, code compliance, suppression) against domain knowledge. Evidence for validating domain answers in a fire knowledge assistant."
+  },
+  {
+    "id": "mdpi-fire8010007",
+    "title": "Leveraging Large Language Models for Enhanced Classification and Analysis: Fire Incidents Case Study",
+    "publisher": "MDPI (Fire)",
+    "authors": [
+      "Alkhammash, E.H."
+    ],
+    "published": "2024-12-26",
+    "edition": null,
+    "url": "https://doi.org/10.3390/fire8010007",
+    "download_url": null,
+    "doi": "10.3390/fire8010007",
+    "collection": "06",
+    "domains": [
+      "emergency-response"
+    ],
+    "technologies": [
+      "genai",
+      "cv"
+    ],
+    "use_cases": [
+      "emergency-response/monitoring"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY 4.0",
+    "licence_evidence": "Crossref licence URL creativecommons.org/licenses/by/4.0 (publisher deposit); OpenAlex best_oa_location.license cc-by",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "OpenAlex W4405810076 and Crossref record retrieved; title, authors and date match",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Evaluates ChatGPT-4 for classifying fire incident imagery on two benchmark datasets (Forest Fire and DFAN). Early evidence on multimodal LLMs as fire image classifiers."
+  },
+  {
+    "id": "springer-s10694-026-02000-3",
+    "title": "Using Multimodal Large Language Models for False Alarm Reduction in Image-Based Fire Detection",
+    "publisher": "Springer (Fire Technology)",
+    "authors": [
+      "Gao, Q.",
+      "Wang, H.",
+      "Qin, Z.",
+      "Fan, L.",
+      "Li, K.",
+      "Wang, C.",
+      "Zhang, Q."
+    ],
+    "published": "2026-09-19",
+    "edition": null,
+    "url": "https://doi.org/10.1007/s10694-026-02000-3",
+    "download_url": null,
+    "doi": "10.1007/s10694-026-02000-3",
+    "collection": "06",
+    "domains": [
+      "emergency-response"
+    ],
+    "technologies": [
+      "genai",
+      "cv"
+    ],
+    "use_cases": [
+      "emergency-response/monitoring"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "paywalled",
+    "licence": "Publisher copyright (Springer); published version not open access",
+    "licence_evidence": "OpenAlex: published version is_oa false with no licence; only the Research Square preprint is cc-by; Crossref lists Springer text-and-data-mining licence URLs only.",
+    "ingestion": "not-permitted",
+    "status": "licence-required",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "OpenAlex W7213638322 and Crossref record retrieved; title, authors and date match",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Proposes a sub-second multimodal LLM filter with chain-of-thought prompting to suppress false alarms from vision-based flame detectors. The published version is not open access; a CC BY preprint exists on Research Square (DOI 10.21203/rs.3.rs-8847038/v1)."
+  },
+  {
+    "id": "springer-s10940-025-09611-z",
+    "title": "Using Instruction-Tuned Large Language Models to Identify Indicators of Vulnerability in Police Incident Narratives",
+    "publisher": "Springer (Journal of Quantitative Criminology)",
+    "authors": [
+      "Relins, S.",
+      "Birks, D.",
+      "Lloyd, C."
+    ],
+    "published": "2025-06-17",
+    "edition": null,
+    "url": "https://doi.org/10.1007/s10940-025-09611-z",
+    "download_url": null,
+    "doi": "10.1007/s10940-025-09611-z",
+    "collection": "06",
+    "domains": [
+      "ai-agentic"
+    ],
+    "technologies": [
+      "genai"
+    ],
+    "use_cases": [
+      "ai-agentic/statements",
+      "ai-agentic/review"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY 4.0",
+    "licence_evidence": "Crossref licence URL creativecommons.org/licenses/by/4.0 (publisher deposit); OpenAlex best_oa_location.license cc-by",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "OpenAlex W4411370268 and Crossref record retrieved; title, authors and date match",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Compares LLM and human qualitative coding of public Boston Police Department narrative reports. Shows how LLMs can code free-text incident and witness narratives, and where they fail."
+  },
+  {
+    "id": "mdpi-ijerph18084200",
+    "title": "Exploring Spatiotemporal Accessibility of Urban Fire Services Using Real-Time Travel Time",
+    "publisher": "MDPI (International Journal of Environmental Research and Public Health)",
+    "authors": [
+      "Chen, Y.",
+      "Li, Y.",
+      "Wu, G.",
+      "Zhang, F.",
+      "Zhu, K.",
+      "Xia, Z.",
+      "Chen, Y."
+    ],
+    "published": "2021-04-15",
+    "edition": null,
+    "url": "https://doi.org/10.3390/ijerph18084200",
+    "download_url": null,
+    "doi": "10.3390/ijerph18084200",
+    "collection": "06",
+    "domains": [
+      "emergency-response"
+    ],
+    "technologies": [
+      "geo"
+    ],
+    "use_cases": [
+      "emergency-response/resources"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY 4.0",
+    "licence_evidence": "Crossref licence URL creativecommons.org/licenses/by/4.0 (publisher deposit); OpenAlex best_oa_location.license cc-by",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "OpenAlex W3152727812 and Crossref record retrieved; title, authors and date match",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Uses real-time travel times to measure how fire station accessibility varies by time of day. Geographic analysis for fire resource allocation and cover planning."
+  },
+  {
+    "id": "dcd-uae-flsc-2018",
+    "title": "UAE Fire and Life Safety Code of Practice",
+    "publisher": "UAE Civil Defence (listed and distributed by the General Command of Dubai Civil Defence)",
+    "authors": [],
+    "published": "2018-09",
+    "edition": "2018 edition (Sep-2018)",
+    "url": "https://www.dcd.gov.ae/portal/en/preventive-safety/rules-regulations/uae-fire-and-life-safety-code-of-practice.jsp",
+    "download_url": null,
+    "doi": null,
+    "collection": "07",
+    "domains": [
+      "prevention-risk",
+      "emergency-response",
+      "origin-cause"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "prevention-risk/profile",
+      "origin-cause/hypotheses"
+    ],
+    "jurisdiction": "UAE",
+    "language": "en",
+    "source_type": "standard",
+    "authority": "official-standard",
+    "access": "open",
+    "licence": "Copyright UAE Civil Defence; no reuse grant found",
+    "licence_evidence": "No reuse grant seen (dcd.gov.ae unreachable from this session). Per the brief, the UAE Fire and Life Safety Code is treated as a licensed code unless a grant is found.",
+    "ingestion": "not-permitted",
+    "status": "licence-required",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "dcd.gov.ae not reachable from this session (connection reset); title, edition label 'Sep-2018', PDF size (38 MB) and listing date (09-08-2018) taken from search results of the official DCD page; u.ae 'Buildings' safety' page (fetched 200, updated 02 Sep 2026) lists the Code among official references; no later edition found in searches",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "The national fire and life safety code for buildings in the UAE, with chapters on topics such as construction and fire compartmentation, facades and cladding, fire doors and civil defence vehicle access. The primary regulatory reference for fire prevention, inspection and origin and cause work in the UAE; ingest only under licence."
+  },
+  {
+    "id": "uae-fedlaw-23-2006-civil-defense",
+    "title": "Federal Law No. 23 of 2006 Concerning the Civil Defense",
+    "publisher": "United Arab Emirates (federal)",
+    "authors": [],
+    "published": "2006",
+    "edition": null,
+    "url": "https://uaelegislation.gov.ae/en/legislations/1998",
+    "download_url": "https://uaelegislation.gov.ae/en/legislations/1998/download",
+    "doi": null,
+    "collection": "07",
+    "domains": [
+      "emergency-response",
+      "prevention-risk"
+    ],
+    "technologies": [],
+    "use_cases": [],
+    "jurisdiction": "UAE",
+    "language": "en",
+    "source_type": "regulation",
+    "authority": "legislation",
+    "access": "open",
+    "licence": "UAE federal legislation; no reuse grant found",
+    "licence_evidence": "uaelegislation.gov.ae returned a Cloudflare challenge (403) and was not used further; no reuse statement could be read, so treated as metadata-only pending review of the portal's terms.",
+    "ingestion": "metadata-only",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "uaelegislation.gov.ae refused automated access (Cloudflare challenge, 403); title, number, dates and official URLs confirmed from search results of the official portal; an English PDF is also listed on moi.gov.ae (DataFolder/leg/legl4e.pdf), which was not reachable. Arabic text not confirmed in this session",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Founding federal civil defence law defining civil defence duties and structures in peace, war and disasters. Its institutional provisions have since been overtaken by Federal Decree by Law No. (35) of 2024 and No. (8) of 2025; formal repeal status not confirmed, so check before relying on it."
+  },
+  {
+    "id": "uae-fdl-35-2024-civil-defense-authority",
+    "title": "Federal Decree by Law No. (35) of 2024 Regarding the Reorganization of the Civil Defense Authority",
+    "publisher": "United Arab Emirates (federal)",
+    "authors": [],
+    "published": "2024",
+    "edition": null,
+    "url": "https://uaelegislation.gov.ae/en/legislations/2771",
+    "download_url": "https://uaelegislation.gov.ae/en/legislations/2771/download",
+    "doi": null,
+    "collection": "07",
+    "domains": [
+      "emergency-response"
+    ],
+    "technologies": [],
+    "use_cases": [],
+    "jurisdiction": "UAE",
+    "language": "en,ar",
+    "source_type": "regulation",
+    "authority": "legislation",
+    "access": "open",
+    "licence": "UAE federal legislation; no reuse grant found",
+    "licence_evidence": "uaelegislation.gov.ae returned a Cloudflare challenge (403) and was not used further; no reuse statement could be read, so treated as metadata-only pending review of the portal's terms.",
+    "ingestion": "metadata-only",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "uaelegislation.gov.ae refused automated access (Cloudflare challenge, 403); title, number, dates and official URLs confirmed from search results of the official portal (effective date 01 Oct 2024; English and Arabic download links seen)",
+    "currency": "superseded",
+    "superseded_by": "uae-fdl-8-2025-ambulance-civil-defence",
+    "summary": "Moved the federal Civil Defence Authority under the National Emergency Crisis and Disaster Management Authority (NCEMA). Reported in search results as repealed by Federal Decree by Law No. (8) of 2025; kept for legal history."
+  },
+  {
+    "id": "uae-fdl-8-2025-ambulance-civil-defence",
+    "title": "Federal Decree by Law No. (8) of 2025 Regarding the Establishment of the Federal Authority for Ambulance and Civil Defence",
+    "publisher": "United Arab Emirates (federal)",
+    "authors": [],
+    "published": "2025-09-08",
+    "edition": null,
+    "url": "https://uaelegislation.gov.ae/en/legislations/3231",
+    "download_url": "https://uaelegislation.gov.ae/en/legislations/3231/download",
+    "doi": null,
+    "collection": "07",
+    "domains": [
+      "emergency-response",
+      "prevention-risk"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "emergency-response/command"
+    ],
+    "jurisdiction": "UAE",
+    "language": "en",
+    "source_type": "regulation",
+    "authority": "legislation",
+    "access": "open",
+    "licence": "UAE federal legislation; no reuse grant found",
+    "licence_evidence": "uaelegislation.gov.ae returned a Cloudflare challenge (403) and was not used further; no reuse statement could be read, so treated as metadata-only pending review of the portal's terms.",
+    "ingestion": "metadata-only",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "uaelegislation.gov.ae refused automated access (Cloudflare challenge, 403); title, number, dates and official URLs confirmed from search results of the official portal (issue date 08 Sep 2025, Official Gazette No. 807 of 15 Sep 2025, effective 01 Jan 2026); exact spelling of the title's last words to be checked against the official text at acquisition",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Creates the Federal Authority for Ambulance and Civil Defence, reporting to the Cabinet and replacing the Civil Defence Authority, including fire-safety approval powers for building and facility licensing, without prejudice to emirate-level authorities. The current federal institutional basis for fire and rescue services."
+  },
+  {
+    "id": "uae-cabres-24-2012-civil-defense-services",
+    "title": "Cabinet Resolution No. (24) of 2012 Regarding the Regulation of Civil Defense Services in the State",
+    "publisher": "UAE Cabinet",
+    "authors": [],
+    "published": "2012-06-18",
+    "edition": "As amended (portal last updated 04 Jul 2019)",
+    "url": "https://uaelegislation.gov.ae/en/legislations/2959",
+    "download_url": "https://uaelegislation.gov.ae/en/legislations/2959/download",
+    "doi": null,
+    "collection": "07",
+    "domains": [
+      "prevention-risk"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "prevention-risk/profile"
+    ],
+    "jurisdiction": "UAE",
+    "language": "en,ar",
+    "source_type": "regulation",
+    "authority": "legislation",
+    "access": "open",
+    "licence": "UAE federal legislation; no reuse grant found",
+    "licence_evidence": "uaelegislation.gov.ae returned a Cloudflare challenge (403) and was not used further; no reuse statement could be read, so treated as metadata-only pending review of the portal's terms.",
+    "ingestion": "metadata-only",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "uaelegislation.gov.ae refused automated access (Cloudflare challenge, 403); title, number, dates and official URLs confirmed from search results of the official portal (issued 18 Jun 2012, Official Gazette No. 539, effective 31 Jul 2012; English and Arabic download links seen; English text states the Arabic prevails)",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Regulates civil defence services for buildings and facilities: no licence, completion or insurance without a valid fire safety certificate, with an attached fee schedule. Key to fire prevention compliance and to insurance checks."
+  },
+  {
+    "id": "uae-cabres-61-2020-fire-detectors",
+    "title": "Cabinet Resolution No. (61) of 2020 Regarding the Regulation of Installing Fire Detecting Devices in Residential Homes",
+    "publisher": "UAE Cabinet",
+    "authors": [],
+    "published": "2020-09-10",
+    "edition": null,
+    "url": "https://uaelegislation.gov.ae/en/legislations/1486",
+    "download_url": "https://uaelegislation.gov.ae/en/legislations/1486/download",
+    "doi": null,
+    "collection": "07",
+    "domains": [
+      "prevention-risk",
+      "emergency-response"
+    ],
+    "technologies": [
+      "iot"
+    ],
+    "use_cases": [
+      "prevention-risk/profile",
+      "emergency-response/monitoring"
+    ],
+    "jurisdiction": "UAE",
+    "language": "en,ar",
+    "source_type": "regulation",
+    "authority": "legislation",
+    "access": "open",
+    "licence": "UAE federal legislation; no reuse grant found",
+    "licence_evidence": "uaelegislation.gov.ae returned a Cloudflare challenge (403) and was not used further; no reuse statement could be read, so treated as metadata-only pending review of the portal's terms.",
+    "ingestion": "metadata-only",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "uaelegislation.gov.ae refused automated access (Cloudflare challenge, 403); title, number, dates and official URLs confirmed from search results of the official portal (issued 10 Sep 2020; Official Gazette date 03 Jan 2021; English and Arabic download links seen); the requirement is also described on u.ae (fetched 200)",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Obliges owners of private houses and villas to install fire detectors connected to the civil defence e-system (Hassantuk), with three years for existing homes. Companion Cabinet Resolutions No. 85 and No. 90 of 2020 set fines and technical requirements (titles not verified here)."
+  },
+  {
+    "id": "uae-fdl-31-2021-crimes-penalties",
+    "title": "Federal Law by Decree of 2021 Promulgating the Crimes and Penalties Law",
+    "publisher": "United Arab Emirates (federal)",
+    "authors": [],
+    "published": "2021",
+    "edition": "Federal Decree by Law No. (31) of 2021",
+    "url": "https://uaelegislation.gov.ae/en/legislations/1529",
+    "download_url": "https://uaelegislation.gov.ae/en/legislations/1529/download",
+    "doi": null,
+    "collection": "07",
+    "domains": [
+      "arson-intelligence",
+      "origin-cause",
+      "insurance-fraud"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "insurance-fraud/motive"
+    ],
+    "jurisdiction": "UAE",
+    "language": "en",
+    "source_type": "regulation",
+    "authority": "legislation",
+    "access": "open",
+    "licence": "UAE federal legislation; no reuse grant found",
+    "licence_evidence": "uaelegislation.gov.ae returned a Cloudflare challenge (403) and was not used further; no reuse statement could be read, so treated as metadata-only pending review of the portal's terms.",
+    "ingestion": "metadata-only",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "uaelegislation.gov.ae refused automated access (Cloudflare challenge, 403); title, number, dates and official URLs confirmed from search results of the official portal; the law number (31) is taken from search-result summaries, the listed title omits it",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "The UAE penal code, including the arson offences (deliberate fires in buildings, vehicles, crops and forests; fires set for unlawful gain; negligent fires) and failure to maintain firefighting equipment. Defines the offences that UAE arson and fire-fraud investigations must prove."
+  },
+  {
+    "id": "dubai-law-4-2025-dcd-general-command",
+    "title": "Law No. (4) of 2025 Establishing the Dubai Civil Defence General Command",
+    "publisher": "Government of Dubai",
+    "authors": [],
+    "published": "2025",
+    "edition": null,
+    "url": "https://dlp.dubai.gov.ae/Legislation%20Reference/2025/Law%20No.%20(4)%20of%202025%20Establishing%20the%20Dubai%20Civil%20Defence%20General%20Command.html",
+    "download_url": null,
+    "doi": null,
+    "collection": "07",
+    "domains": [
+      "emergency-response",
+      "prevention-risk"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "emergency-response/command"
+    ],
+    "jurisdiction": "UAE (Dubai)",
+    "language": "en",
+    "source_type": "regulation",
+    "authority": "legislation",
+    "access": "open",
+    "licence": "Dubai legislation; no reuse grant found",
+    "licence_evidence": "dlp.dubai.gov.ae refused by this session's egress proxy; no reuse statement read.",
+    "ingestion": "metadata-only",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "dlp.dubai.gov.ae not reachable from this session; title and official URL confirmed from search results of the Dubai Legislation Portal (the law is also cited as referring to Cabinet Resolution No. (24) of 2012)",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Emirate-level law constituting the Dubai Civil Defence General Command and its mandate. The legal basis for fire prevention, inspection and response in Dubai alongside the federal framework."
+  },
+  {
+    "id": "uae-portal-fire-safety-hassantuk",
+    "title": "Fire safety",
+    "publisher": "UAE Government (u.ae, The Official Platform of the UAE Government)",
+    "authors": [],
+    "published": "2026-10-01",
+    "edition": "Page updated 01 Oct 2026",
+    "url": "https://u.ae/en/information-and-services/justice-safety-and-the-law/Safety/fire-safety",
+    "download_url": null,
+    "doi": null,
+    "collection": "07",
+    "domains": [
+      "prevention-risk",
+      "emergency-response"
+    ],
+    "technologies": [
+      "iot"
+    ],
+    "use_cases": [
+      "emergency-response/monitoring",
+      "prevention-risk/profile"
+    ],
+    "jurisdiction": "UAE",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "(c) U.ae, all rights reserved",
+    "licence_evidence": "Footer of u.ae pages fetched in this session: 'U.ae All rights reserved'.",
+    "ingestion": "metadata-only",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "Page fetched 200 and read; links to the official Hassantuk system page (hassantuk.moi.gov.ae/index-en.html) and the MOI 'Hassantuk for homes' service, neither reachable from this session",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Official description of Hassantuk, the Intelligent Command and Control solution launched in 2018 by UAE Civil Defence under the Ministry of Interior to monitor fire and smoke alarms in commercial buildings and apartments, and of the September 2020 Cabinet resolution requiring detectors in private homes. The authoritative public source on the UAE's connected fire alarm programme."
+  },
+  {
+    "id": "uae-portal-buildings-safety",
+    "title": "Buildings' safety",
+    "publisher": "UAE Government (u.ae, The Official Platform of the UAE Government)",
+    "authors": [],
+    "published": "2026-09-02",
+    "edition": "Page updated 02 Sep 2026",
+    "url": "https://u.ae/en/information-and-services/justice-safety-and-the-law/Safety/building-safety",
+    "download_url": null,
+    "doi": null,
+    "collection": "07",
+    "domains": [
+      "prevention-risk"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "prevention-risk/profile"
+    ],
+    "jurisdiction": "UAE",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "(c) U.ae, all rights reserved",
+    "licence_evidence": "Footer of u.ae pages fetched in this session: 'U.ae All rights reserved'.",
+    "ingestion": "metadata-only",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "Page fetched 200 and read (links to the UAE Fire and Life Safety Code of Practice, Abu Dhabi building codes, Dubai Municipality legislation and guides; Civil Defence 997)",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Government overview of who regulates building and fire safety in each emirate, with links to the national fire code and municipal building codes. A routing reference for jurisdiction-specific requirements."
+  },
+  {
+    "id": "uae-ai-charter",
+    "title": "The UAE Charter for the Development and Use of Artificial Intelligence",
+    "publisher": "UAE Government (u.ae, The Official Platform of the UAE Government)",
+    "authors": [],
+    "published": null,
+    "edition": null,
+    "url": "https://u.ae/en/about-the-uae/strategies-initiatives-and-awards/policies/Ai/The-UAE-Charter-for-the-Development-and-Use-of-Artificial-Intelligence",
+    "download_url": null,
+    "doi": null,
+    "collection": "07",
+    "domains": [
+      "ai-agentic"
+    ],
+    "technologies": [
+      "ai-ml",
+      "genai"
+    ],
+    "use_cases": [
+      "ai-agentic/review"
+    ],
+    "jurisdiction": "UAE",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "(c) U.ae, all rights reserved",
+    "licence_evidence": "Footer of u.ae pages fetched in this session: 'U.ae All rights reserved'.",
+    "ingestion": "metadata-only",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "Page fetched 200 and read; no adoption date stated on the page",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Sets out the UAE's principles for AI: safety, algorithmic bias, data privacy, transparency, human oversight, governance and accountability, and compliance with treaties and local law. The national ethical baseline for AI assistants used by UAE agencies."
+  },
+  {
+    "id": "uae-national-ai-strategy",
+    "title": "UAE National Strategy for Artificial Intelligence",
+    "publisher": "UAE Government (listed on u.ae; issuing office not confirmed)",
+    "authors": [],
+    "published": null,
+    "edition": null,
+    "url": "https://u.ae/en/about-the-uae/digital-uae/digital-technology/artificial-intelligence/ai-resources",
+    "download_url": "https://assets.u.ae/api/public/content/deed2bf9d68244ab8119c27f2c52813f?v=87559d49",
+    "doi": null,
+    "collection": "07",
+    "domains": [
+      "ai-agentic"
+    ],
+    "technologies": [
+      "ai-ml"
+    ],
+    "use_cases": [
+      "ai-agentic/review"
+    ],
+    "jurisdiction": "UAE",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "No reuse grant seen; u.ae content (c) U.ae, all rights reserved",
+    "licence_evidence": "Footer of u.ae pages fetched in this session: 'U.ae All rights reserved'. The PDF itself could not be opened.",
+    "ingestion": "metadata-only",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "Listed with a download link on the u.ae 'AI resources' page (fetched 200, updated 25 Sep 2026); the file host assets.u.ae was not reachable from this session, so the document itself, its date and imprint were not read (listed size 12.9 MB)",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "The UAE's national strategy for artificial intelligence, which u.ae describes as aiming to make the UAE a world leader in AI by 2031 (document contents not read here). Context for aligning AI investigation tools with UAE policy."
+  },
+  {
+    "id": "uae-ai-ethics-guide",
+    "title": "AI Ethics Guide",
+    "publisher": "UAE Government (listed on u.ae; issuing office not confirmed)",
+    "authors": [],
+    "published": null,
+    "edition": null,
+    "url": "https://u.ae/en/about-the-uae/digital-uae/digital-technology/artificial-intelligence/ai-resources",
+    "download_url": "https://assets.u.ae/api/public/content/893c940c21c4403ea8df7faad66a889e?v=b2f9c1a1",
+    "doi": null,
+    "collection": "07",
+    "domains": [
+      "ai-agentic"
+    ],
+    "technologies": [
+      "ai-ml"
+    ],
+    "use_cases": [
+      "ai-agentic/review"
+    ],
+    "jurisdiction": "UAE",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "No reuse grant seen; u.ae content (c) U.ae, all rights reserved",
+    "licence_evidence": "Footer of u.ae pages fetched in this session: 'U.ae All rights reserved'. The PDF itself could not be opened.",
+    "ingestion": "metadata-only",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "Listed with a download link on the u.ae 'AI resources' page (fetched 200, updated 25 Sep 2026); the file host assets.u.ae was not reachable from this session, so the document itself, its date and imprint were not read (listed size 8.30 MB)",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "UAE government guide on AI ethics listed among official AI resources (document contents not read here). Candidate reference for reviewing AI-assisted investigation features against UAE expectations."
+  },
+  {
+    "id": "uae-deepfake-guide",
+    "title": "DeepFake Guide",
+    "publisher": "UAE Government (listed on u.ae; issuing office not confirmed)",
+    "authors": [],
+    "published": null,
+    "edition": null,
+    "url": "https://u.ae/en/about-the-uae/digital-uae/digital-technology/artificial-intelligence/ai-resources",
+    "download_url": "https://assets.u.ae/api/public/content/38a05cb9c7bb491b8411092b9426fef1?v=4e2a2c8a",
+    "doi": null,
+    "collection": "07",
+    "domains": [
+      "digital-forensics",
+      "ai-agentic"
+    ],
+    "technologies": [
+      "genai",
+      "forensics"
+    ],
+    "use_cases": [
+      "digital-forensics/cctv"
+    ],
+    "jurisdiction": "UAE",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "No reuse grant seen; u.ae content (c) U.ae, all rights reserved",
+    "licence_evidence": "Footer of u.ae pages fetched in this session: 'U.ae All rights reserved'. The PDF itself could not be opened.",
+    "ingestion": "metadata-only",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "Listed with a download link on the u.ae 'AI resources' page (fetched 200, updated 25 Sep 2026); the file host assets.u.ae was not reachable from this session, so the document itself, its date and imprint were not read (listed size 3.92 MB)",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "UAE government guide on deepfakes listed among official AI resources (document contents not read here). Relevant to authenticating images, audio and video evidence in UAE cases."
+  },
+  {
+    "id": "ieee-fr-2021008",
+    "title": "Aerial Firefighting System for Suppression of Incipient Cladding Fires",
+    "publisher": "IEEE (Field Robotics)",
+    "authors": [
+      "Chehadeh, M.S.",
+      "Wahbah, M.",
+      "Awad, M.I.",
+      "AbdulHay, O.",
+      "Al Handawi, K.",
+      "Seneviratne, L.",
+      "Greatbatch, I.",
+      "Zweiri, Y."
+    ],
+    "published": "2021-10-01",
+    "edition": null,
+    "url": "https://doi.org/10.55417/fr.2021008",
+    "download_url": null,
+    "doi": "10.55417/fr.2021008",
+    "collection": "07",
+    "domains": [
+      "emergency-response"
+    ],
+    "technologies": [
+      "drones",
+      "cv"
+    ],
+    "use_cases": [
+      "emergency-response/response"
+    ],
+    "jurisdiction": "UAE",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY 4.0",
+    "licence_evidence": "Crossref licence URL creativecommons.org/licenses/by/4.0 (publisher deposit); OpenAlex best_oa_location.license cc-by",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "OpenAlex W4285344796 and Crossref record retrieved; title, authors and date match",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "System of semi-automated UAVs, each carrying pressurised foam, a thermal imaging camera and a steerable nozzle, to suppress incipient cladding fires on high-rise facades; authors include Khalifa University (UAE) researchers. Addresses facade fires, a recognised risk for high-rise buildings in the UAE."
+  },
+  {
+    "id": "ieee-fr-2022010",
+    "title": "An Aerial/Ground Robot Team for Autonomous Firefighting in Urban GNSS-Denied Scenarios",
+    "publisher": "IEEE (Field Robotics)",
+    "authors": [
+      "Martínez-Rozas, S.",
+      "Rey, R.",
+      "Alejo, D.",
+      "Acedo, D.",
+      "Cobano, J.A.",
+      "Rodríguez-Ramos, A.",
+      "Campoy, P.",
+      "Merino, L.",
+      "Caballero, F."
+    ],
+    "published": "2022-03-01",
+    "edition": null,
+    "url": "https://doi.org/10.55417/fr.2022010",
+    "download_url": null,
+    "doi": "10.55417/fr.2022010",
+    "collection": "07",
+    "domains": [
+      "emergency-response"
+    ],
+    "technologies": [
+      "drones",
+      "cv",
+      "ai-ml"
+    ],
+    "use_cases": [
+      "emergency-response/response",
+      "emergency-response/recon"
+    ],
+    "jurisdiction": "UAE (Abu Dhabi)",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY 4.0",
+    "licence_evidence": "Crossref licence URL creativecommons.org/licenses/by/4.0/legalcode (publisher deposit); OpenAlex best_oa_location.license cc-by",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "OpenAlex W4225620930 and Crossref record retrieved; title, authors and date match; MBZIRC 2020 (Mohamed Bin Zayed International Robotics Challenge) held in Abu Dhabi, 23-25 Feb 2020, organised by Khalifa University, per search results of team and university reports",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Heterogeneous UAV and UGV team built for MBZIRC 2020 Challenge 3 to find and extinguish interior, facade and ground fires without GNSS. A verified multi-robot firefighting implementation tested in Abu Dhabi."
+  },
+  {
+    "id": "ieee-access-2021-3052967",
+    "title": "Autonomous Firefighting Inside Buildings by an Unmanned Aerial Vehicle",
+    "publisher": "IEEE (IEEE Access)",
+    "authors": [
+      "Spurny, V.",
+      "Pritzl, V.",
+      "Walter, V.",
+      "Petrlik, M.",
+      "Baca, T.",
+      "Stepan, P.",
+      "Zaitlik, D.",
+      "Saska, M."
+    ],
+    "published": "2021-01-01",
+    "edition": null,
+    "url": "https://doi.org/10.1109/access.2021.3052967",
+    "download_url": null,
+    "doi": "10.1109/access.2021.3052967",
+    "collection": "07",
+    "domains": [
+      "emergency-response"
+    ],
+    "technologies": [
+      "drones",
+      "cv"
+    ],
+    "use_cases": [
+      "emergency-response/response"
+    ],
+    "jurisdiction": "UAE (Abu Dhabi)",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY 4.0",
+    "licence_evidence": "Crossref licence URL creativecommons.org/licenses/by/4.0/legalcode (publisher deposit); OpenAlex best_oa_location.license cc-by",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "OpenAlex W3123613737 and Crossref record retrieved; title, authors and date match; MBZIRC 2020 (Mohamed Bin Zayed International Robotics Challenge) held in Abu Dhabi, 23-25 Feb 2020, organised by Khalifa University, per search results of team and university reports",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Micro-UAV that enters a building, localises itself indoors, detects a fire and extinguishes it; part of the multi-UAV solution that won MBZIRC 2020. Shows the maturity of indoor autonomous firefighting."
+  },
+  {
+    "id": "ieee-fr-2022015",
+    "title": "Extinguishing Real Fires by Fully Autonomous Multirotor UAVs in the MBZIRC 2020 Competition",
+    "publisher": "IEEE (Field Robotics)",
+    "authors": [
+      "Walter, V.",
+      "Spurný, V.",
+      "Petrlík, M.",
+      "Báča, T.",
+      "Žaitlík, D.",
+      "Demkiv, L.",
+      "Saska, M."
+    ],
+    "published": "2022-03-01",
+    "edition": null,
+    "url": "https://doi.org/10.55417/fr.2022015",
+    "download_url": null,
+    "doi": "10.55417/fr.2022015",
+    "collection": "07",
+    "domains": [
+      "emergency-response"
+    ],
+    "technologies": [
+      "drones",
+      "cv"
+    ],
+    "use_cases": [
+      "emergency-response/response"
+    ],
+    "jurisdiction": "UAE (Abu Dhabi)",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY 4.0",
+    "licence_evidence": "Crossref licence URL creativecommons.org/licenses/by/4.0/legalcode (publisher deposit); OpenAlex best_oa_location.license cc-by",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "OpenAlex W4226390180 and Crossref record retrieved; title, authors and date match; MBZIRC 2020 (Mohamed Bin Zayed International Robotics Challenge) held in Abu Dhabi, 23-25 Feb 2020, organised by Khalifa University, per search results of team and university reports",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "UAV team using thermal and RGB vision with LIDAR to locate and extinguish real fires with no human intervention during MBZIRC 2020. Field evidence for autonomous aerial suppression."
+  },
+  {
+    "id": "emiratesscholar-ejcea-qbbdc478",
+    "title": "Fire Safety Optimization in UAE High-Rise Buildings (A Mixed-Methods Evaluation of Fire Protection Systems)",
+    "publisher": "Emirates Scholar (Emirati Journal of Civil Engineering and Applications)",
+    "authors": [
+      "Lootah, M.",
+      "In Ju, K.",
+      "Zafar, S."
+    ],
+    "published": "2026-06-27",
+    "edition": null,
+    "url": "https://doi.org/10.54878/qbbdc478",
+    "download_url": null,
+    "doi": "10.54878/qbbdc478",
+    "collection": "07",
+    "domains": [
+      "prevention-risk"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "prevention-risk/profile"
+    ],
+    "jurisdiction": "UAE",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY 4.0 per OpenAlex (not confirmed by publisher deposit)",
+    "licence_evidence": "OpenAlex best_oa_location.license cc-by; no licence in Crossref; publisher site refused by egress proxy. Held for review.",
+    "ingestion": "review",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "OpenAlex W7167284301 and Crossref record retrieved; title, authors and date match",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "University of Sharjah mixed-methods evaluation of fire protection systems in UAE high-rises, considering heat, UV and dust effects on facades and coatings, with reference to the Address Downtown and Grenfell fires."
+  },
+  {
+    "id": "mdpi-buildings16122460",
+    "title": "A Delphi and Importance–Performance Analysis Framework for Fire Safety Competencies of Architects and Fire Safety Engineering Consultants in the UAE",
+    "publisher": "MDPI (Buildings)",
+    "authors": [
+      "Al Ali, S.",
+      "Al Habtoor, A.",
+      "Alnuaimi, A.",
+      "Šaljić, E.",
+      "Tomašević, V.",
+      "Raut, J."
+    ],
+    "published": "2026-06-22",
+    "edition": null,
+    "url": "https://doi.org/10.3390/buildings16122460",
+    "download_url": null,
+    "doi": "10.3390/buildings16122460",
+    "collection": "07",
+    "domains": [
+      "prevention-risk"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "prevention-risk/profile"
+    ],
+    "jurisdiction": "UAE",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY 4.0",
+    "licence_evidence": "Crossref licence URL creativecommons.org/licenses/by/4.0 (publisher deposit); OpenAlex best_oa_location.license cc-by",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "OpenAlex W7165663670 and Crossref record retrieved; title, authors and date match",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Builds and validates a competency framework for architects and fire safety engineering consultants working on UAE high-rises under the country's regulatory and climatic conditions. Useful for professional capability content."
+  },
+  {
+    "id": "ijiss-2026-16-1-34",
+    "title": "Bridging the Fire Safety Awareness Training Gaps: Survey Findings from Dubai and Sharjah Emirates",
+    "publisher": "The Research Publication (Indian Journal of Information Sources and Services)",
+    "authors": [
+      "Tsun, M.T.K.",
+      "Faiz, T.",
+      "Mahmud, A.A."
+    ],
+    "published": "2025-12-24",
+    "edition": null,
+    "url": "https://doi.org/10.51983/ijiss-2026.16.1.34",
+    "download_url": null,
+    "doi": "10.51983/ijiss-2026.16.1.34",
+    "collection": "07",
+    "domains": [
+      "prevention-risk"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "prevention-risk/history"
+    ],
+    "jurisdiction": "UAE",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY-NC-ND 4.0",
+    "licence_evidence": "Crossref licence URL creativecommons.org/licenses/by-nc-nd/4.0 (publisher deposit); OpenAlex cc-by-nc-nd",
+    "ingestion": "review",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "OpenAlex W7117246977 and Crossref record retrieved; title, authors and date match",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Resident survey on the effectiveness of fire safety training and awareness campaigns in Dubai and Sharjah. Evidence on community prevention gaps in two emirates."
+  },
+  {
+    "id": "thesai-ijacsa-2022-0130789",
+    "title": "An IoT-based Fire Safety Management System for Educational Buildings: A Case Study",
+    "publisher": "The Science and Information Organization (International Journal of Advanced Computer Science and Applications)",
+    "authors": [
+      "Kamel, S.",
+      "Jamal, A.",
+      "Omri, K.",
+      "Khayyat, M."
+    ],
+    "published": "2022",
+    "edition": null,
+    "url": "https://doi.org/10.14569/ijacsa.2022.0130789",
+    "download_url": null,
+    "doi": "10.14569/ijacsa.2022.0130789",
+    "collection": "07",
+    "domains": [
+      "prevention-risk",
+      "emergency-response"
+    ],
+    "technologies": [
+      "iot"
+    ],
+    "use_cases": [
+      "emergency-response/monitoring"
+    ],
+    "jurisdiction": "GCC",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY 4.0 per OpenAlex (not confirmed by publisher deposit)",
+    "licence_evidence": "OpenAlex best_oa_location.license cc-by; no licence in Crossref; publisher site refused by egress proxy. Held for review.",
+    "ingestion": "review",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "OpenAlex W4289865996 and Crossref record retrieved; title, authors and date match",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Low-cost IoT system collecting heat and occupancy data in real time to manage fires in educational buildings, developed by researchers at the University of Jeddah and King Abdulaziz University (Saudi Arabia)."
+  },
+  {
+    "id": "mdpi-buildings16122343",
+    "title": "Fire Safety Considerations During the Design Phase of Commercial Buildings in Saudi Arabia: A Comprehensive Framework",
+    "publisher": "MDPI (Buildings)",
+    "authors": [
+      "Al-Dossary, A.M.",
+      "Hassanain, M.A.",
+      "Al-Mudhei, A."
+    ],
+    "published": "2026-06-11",
+    "edition": null,
+    "url": "https://doi.org/10.3390/buildings16122343",
+    "download_url": null,
+    "doi": "10.3390/buildings16122343",
+    "collection": "07",
+    "domains": [
+      "prevention-risk"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "prevention-risk/profile"
+    ],
+    "jurisdiction": "GCC",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY 4.0",
+    "licence_evidence": "Crossref licence URL creativecommons.org/licenses/by/4.0 (publisher deposit); OpenAlex best_oa_location.license cc-by",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "OpenAlex W7164410889 and Crossref record retrieved; title, authors and date match",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Mixed-methods framework of fire safety design considerations for commercial buildings in Saudi Arabia, reflecting local climate and urbanisation pressures. A GCC design-stage prevention reference."
+  },
+  {
+    "id": "nauss-ajfsfm-0017709",
+    "title": "Methods of Identifying, Collecting and Analysing Accelerants in Arson Fires in the Kingdom of Saudi Arabia",
+    "publisher": "Naif Arab University for Security Sciences (Arab Journal of Forensic Sciences and Forensic Medicine)",
+    "authors": [
+      "Dhabbah, A.M."
+    ],
+    "published": "2015",
+    "edition": null,
+    "url": "https://doi.org/10.12816/0017709",
+    "download_url": null,
+    "doi": "10.12816/0017709",
+    "collection": "07",
+    "domains": [
+      "origin-cause",
+      "arson-intelligence"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "origin-cause/documentation",
+      "origin-cause/correlation"
+    ],
+    "jurisdiction": "GCC",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY-NC 4.0 per OpenAlex",
+    "licence_evidence": "OpenAlex best_oa_location.license cc-by-nc; no licence in Crossref; journal site refused by egress proxy",
+    "ingestion": "review",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "OpenAlex W2552730922 and Crossref record retrieved; title, authors and date match",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Describes accelerants commonly used in Saudi arson cases and methods for collecting and analysing fire debris; the author is at King Fahd Security College. Regional practice reference for arson evidence."
+  },
+  {
+    "id": "nauss-ajfsfm-2019-027",
+    "title": "Investigation of Kerosene used as Fire Accelerant Remaining on Different Kinds of Fabrics",
+    "publisher": "Naif Arab University for Security Sciences (Arab Journal of Forensic Sciences and Forensic Medicine)",
+    "authors": [
+      "Dhabbah, A.M."
+    ],
+    "published": "2019-12-31",
+    "edition": null,
+    "url": "https://doi.org/10.26735/16586794.2019.027",
+    "download_url": null,
+    "doi": "10.26735/16586794.2019.027",
+    "collection": "07",
+    "domains": [
+      "origin-cause"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "origin-cause/correlation"
+    ],
+    "jurisdiction": "GCC",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY-NC 4.0 per OpenAlex",
+    "licence_evidence": "OpenAlex best_oa_location.license cc-by-nc; no licence in Crossref; journal site refused by egress proxy",
+    "ingestion": "review",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "OpenAlex W2997506687 and Crossref record retrieved; title, authors and date match",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "SPME and GC-MS study of how much kerosene survives on nylon, polyester, wool and cotton before and after burning. Supports interpretation of accelerant traces on textiles."
+  },
+  {
+    "id": "nauss-ajfsfm-ggiy2111",
+    "title": "Deep Learning-Based Forensic Detection of Suspicious Activities in CCTV Systems",
+    "publisher": "Naif Arab University for Security Sciences (Arab Journal of Forensic Sciences and Forensic Medicine)",
+    "authors": [
+      "Haq, Q.E.U.",
+      "Imran, M.",
+      "Waqas, M.",
+      "Faheem, M.H."
+    ],
+    "published": "2026-09-10",
+    "edition": null,
+    "url": "https://doi.org/10.26735/ggiy2111",
+    "download_url": null,
+    "doi": "10.26735/ggiy2111",
+    "collection": "07",
+    "domains": [
+      "digital-forensics"
+    ],
+    "technologies": [
+      "cv",
+      "ai-ml",
+      "forensics"
+    ],
+    "use_cases": [
+      "digital-forensics/cctv"
+    ],
+    "jurisdiction": "GCC",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY-NC 4.0",
+    "licence_evidence": "Crossref licence URL creativecommons.org/licenses/by-nc/4.0 (publisher deposit); OpenAlex cc-by-nc",
+    "ingestion": "review",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "OpenAlex W7212077671 and Crossref record retrieved; title, authors and date match",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Proposes a deep learning framework for real-time forensic analysis of CCTV footage to flag suspicious activity, with attention to privacy and regulation; authors include Naif Arab University for Security Sciences staff."
+  },
+  {
+    "id": "nauss-ajfsfm-fpfi3820",
+    "title": "تطويع الميتاداتا كدليل مساند ضمن عمليات التحقيق الجنائي الرقمي: نموذج مقترح",
+    "publisher": "Naif Arab University for Security Sciences (Arab Journal of Forensic Sciences and Forensic Medicine)",
+    "authors": [
+      "Almailubi, A.N."
+    ],
+    "published": "2021-12-30",
+    "edition": null,
+    "url": "https://doi.org/10.26735/fpfi3820",
+    "download_url": null,
+    "doi": "10.26735/fpfi3820",
+    "collection": "07",
+    "domains": [
+      "digital-forensics"
+    ],
+    "technologies": [
+      "forensics"
+    ],
+    "use_cases": [
+      "digital-forensics/device",
+      "digital-forensics/timeline"
+    ],
+    "jurisdiction": "GCC",
+    "language": "ar",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY-NC 4.0",
+    "licence_evidence": "Crossref licence URL creativecommons.org/licenses/by-nc/4.0 (publisher deposit); OpenAlex cc-by-nc",
+    "ingestion": "review",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "OpenAlex W4200216923 and Crossref record retrieved; title, authors and date match",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Arabic-language article (English title: 'Adapting Metadata as Supporting Evidence within Digital Forensic Investigations: A Proposed Model') from King Abdulaziz University proposing a model for using file metadata as corroborating digital evidence."
+  },
+  {
+    "id": "nauss-ajfsfm-ngso4969",
+    "title": "الطبيعة القانونية للتنبؤ بالجريمة بواسطة الذكاء الاصطناعي ومشروعيته",
+    "publisher": "Naif Arab University for Security Sciences (Arab Journal of Forensic Sciences and Forensic Medicine)",
+    "authors": [
+      "Elsherif, M.S."
+    ],
+    "published": "2021-12-30",
+    "edition": null,
+    "url": "https://doi.org/10.26735/ngso4969",
+    "download_url": null,
+    "doi": "10.26735/ngso4969",
+    "collection": "07",
+    "domains": [
+      "ai-agentic",
+      "arson-intelligence"
+    ],
+    "technologies": [
+      "predictive",
+      "ai-ml"
+    ],
+    "use_cases": [
+      "arson-intelligence/patterns",
+      "ai-agentic/review"
+    ],
+    "jurisdiction": "International",
+    "language": "ar",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY-NC 4.0",
+    "licence_evidence": "Crossref licence URL creativecommons.org/licenses/by-nc/4.0 (publisher deposit); OpenAlex cc-by-nc",
+    "ingestion": "review",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "OpenAlex W4200226844 and Crossref record retrieved; title, authors and date match",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Arabic-language legal analysis (English title: 'The Legal Nature and Legality of Crime Prediction by Artificial Intelligence') by an Alexandria University author, published by a Riyadh-based Arab security university. An Arab legal perspective on predictive policing."
+  }
+]

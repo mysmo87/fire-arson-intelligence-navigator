@@ -1,5 +1,15 @@
 # Changelog
 
+## Version 2.0 foundations (7 December 2026)
+
+The portal is unchanged and stays at version 1.2.0. This release adds the Version 2.0 knowledge base, which runs as a separate service.
+
+### Added
+
+- **Knowledge base service (`rag/`):** keyword and semantic search in English and Arabic over the Navigator's own 537 documents and 86 openly licensed external documents (22,650 passages with page references), with citations, filters and portal links. Admin ingestion is protected by a token and cannot be reached from a browser. It is not deployed until its Railway service is created; see `docs/v2/REPORT-PHASES-A-C.md`, section 10.
+- **Document registry:** 280 verified external documents with official links, licences and ingestion decisions, plus an acquisition report (`rag/knowledge/reports/`).
+- **Documents:** `docs/v2/ARCHITECTURE.md` and `docs/v2/REPORT-PHASES-A-C.md`.
+
 ## 1.2.0 (7 December 2026)
 
 ### Changed

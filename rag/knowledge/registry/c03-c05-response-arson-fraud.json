@@ -1,0 +1,3059 @@
+[
+  {
+    "id": "usfa-neris-home",
+    "title": "National Emergency Response Information System (NERIS)",
+    "publisher": "U.S. Fire Administration (FEMA)",
+    "authors": [],
+    "published": "2026-08-07",
+    "edition": "Web page, last reviewed 7 August 2026",
+    "url": "https://www.usfa.fema.gov/neris/",
+    "download_url": null,
+    "doi": null,
+    "collection": "03",
+    "domains": [
+      "emergency-response",
+      "prevention-risk"
+    ],
+    "technologies": [
+      "predictive"
+    ],
+    "use_cases": [
+      "emergency-response/monitoring",
+      "prevention-risk/history"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "US Government work (17 U.S.C. 105)",
+    "licence_evidence": "USFA web page (federal agency content); no third-party copyright notice on the page. Date is the page's 'last reviewed' date.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "GET 200 text/html; title and 'Page last reviewed: Aug. 7, 2026' read on page",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "USFA hub for NERIS, the all-hazards incident data and analytics platform that replaced NFIRS in 2026, with links to the National Viewpoint reports, GIS resources and fatality studies. Anchor document for any portal feature that ingests or explains US fire incident data."
+  },
+  {
+    "id": "usfa-neris-public",
+    "title": "NERIS Public",
+    "publisher": "U.S. Fire Administration (FEMA)",
+    "authors": [],
+    "published": "2026-08-18",
+    "edition": "Web page, last reviewed 18 August 2026",
+    "url": "https://www.usfa.fema.gov/neris/public/",
+    "download_url": null,
+    "doi": null,
+    "collection": "03",
+    "domains": [
+      "emergency-response",
+      "prevention-risk"
+    ],
+    "technologies": [
+      "predictive",
+      "geo"
+    ],
+    "use_cases": [
+      "prevention-risk/history",
+      "prevention-risk/predictive"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "US Government work (17 U.S.C. 105)",
+    "licence_evidence": "USFA web page (federal agency content); page states the data sets 'are freely available and can be used by researchers, organizations ... at no cost'.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "GET 200 text/html; title and data set table read; last reviewed 18 August 2026",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Describes the open NERIS Public data sets (fire department boundaries and stations; current-year incident basics with a 60-day lag) and their update cycle and caveats. Key source for predictive and geographic analysis of US incident data, noting it is not for operational decision-making."
+  },
+  {
+    "id": "usfa-about-neris",
+    "title": "About the National Emergency Response Information System (NERIS)",
+    "publisher": "U.S. Fire Administration (FEMA)",
+    "authors": [],
+    "published": "2026-05-22",
+    "edition": "Web page, last reviewed 22 May 2026",
+    "url": "https://www.usfa.fema.gov/nfirs/neris/about-neris/",
+    "download_url": null,
+    "doi": null,
+    "collection": "03",
+    "domains": [
+      "emergency-response"
+    ],
+    "technologies": [
+      "predictive"
+    ],
+    "use_cases": [
+      "emergency-response/monitoring"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "US Government work (17 U.S.C. 105)",
+    "licence_evidence": "USFA web page (federal agency content); describes FSRI as development contractor but carries no third-party copyright notice.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "GET 200 text/html; title and 'last reviewed May 22, 2026' read on page",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Explains the purpose, statutory basis and key features of NERIS (cloud-hosted, near real-time, integrated all-hazards data) and the USFA, DHS S&T and FSRI partnership behind it. Useful context for explaining data provenance in portal answers."
+  },
+  {
+    "id": "usfa-nfirs-history",
+    "title": "National Fire Incident Reporting System (NFIRS)",
+    "publisher": "U.S. Fire Administration (FEMA)",
+    "authors": [],
+    "published": "2026-07-02",
+    "edition": "Web page, last reviewed 2 July 2026",
+    "url": "https://www.usfa.fema.gov/data-insights/nfirs/",
+    "download_url": null,
+    "doi": null,
+    "collection": "03",
+    "domains": [
+      "emergency-response",
+      "prevention-risk"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "prevention-risk/history"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "US Government work (17 U.S.C. 105)",
+    "licence_evidence": "USFA web page (federal agency content).",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "GET 200 text/html; title read; page states 'NFIRS was decommissioned in 2026, and all fire departments now use ... NERIS'",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "History of NFIRS (1975 to its decommissioning in 2026) and how its module-based reports were used, now that NERIS has replaced it. Needed to interpret legacy NFIRS-based statistics and research cited across the knowledge base."
+  },
+  {
+    "id": "usfa-nfirs-complete-reference-guide-2015",
+    "title": "National Fire Incident Reporting System Version 5.0 Complete Reference Guide",
+    "publisher": "U.S. Fire Administration (FEMA)",
+    "authors": [],
+    "published": "2015-01",
+    "edition": "NFIRS 5.0, January 2015",
+    "url": "https://www.usfa.fema.gov/nfirs/documentation/",
+    "download_url": "https://www.usfa.fema.gov/downloads/pdf/nfirs/nfirs_complete_reference_guide_2015.pdf",
+    "doi": null,
+    "collection": "03",
+    "domains": [
+      "emergency-response",
+      "origin-cause",
+      "prevention-risk"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "prevention-risk/history"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "US Government work (17 U.S.C. 105)",
+    "licence_evidence": "USFA / National Fire Data Center publication; no copyright notice found on title page.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "Documentation page GET 200; PDF HEAD 200 application/pdf (5.3 MB); title page read ('Complete Reference Guide, January 2015, U.S. Fire Administration, National Fire Data Center')",
+    "currency": "historical",
+    "superseded_by": "usfa-neris-home (NERIS replaced NFIRS; NFIRS retired early 2026)",
+    "summary": "Field-by-field coding guide for all NFIRS 5.0 modules, including the Fire, Structure Fire and Arson modules. Historical now that NFIRS is retired, but essential for decoding legacy NFIRS data (1999 to 2025) used in trend and cause analysis."
+  },
+  {
+    "id": "usfa-nfirs-fire-data-analysis-guidelines-2011",
+    "title": "National Fire Incident Reporting System Version 5.0 Fire Data Analysis Guidelines and Issues",
+    "publisher": "U.S. Fire Administration (FEMA)",
+    "authors": [],
+    "published": "2011-07",
+    "edition": "July 2011",
+    "url": "https://www.usfa.fema.gov/nfirs/documentation/",
+    "download_url": "https://www.usfa.fema.gov/downloads/pdf/nfirs/nfirs_data_analysis_guidelines_issues.pdf",
+    "doi": null,
+    "collection": "03",
+    "domains": [
+      "emergency-response",
+      "prevention-risk",
+      "origin-cause"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "prevention-risk/history"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "US Government work (17 U.S.C. 105)",
+    "licence_evidence": "USFA / National Fire Data Center publication; no copyright notice found on title page.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "PDF HEAD 200 application/pdf (0.9 MB); title page read ('Fire Data Analysis Guidelines and Issues, July 2011')",
+    "currency": "historical",
+    "superseded_by": "usfa-neris-home (NERIS replaced NFIRS; NFIRS retired early 2026)",
+    "summary": "Methodological guidance on structuring, linking and analysing NFIRS 5.0 data, including cause hierarchies and known data-quality pitfalls. Historical, but the best reference for analysts and models working on legacy NFIRS extracts."
+  },
+  {
+    "id": "usfa-firefighter-fatalities-2024",
+    "title": "Firefighter Fatalities in the United States in 2024",
+    "publisher": "U.S. Fire Administration (FEMA) and National Fallen Firefighters Foundation",
+    "authors": [],
+    "published": "2026",
+    "edition": "Annual report (2024 data)",
+    "url": "https://www.usfa.fema.gov/statistics/reports/firefighters-departments/firefighter-fatalities.html",
+    "download_url": "https://www.usfa.fema.gov/downloads/pdf/publications/firefighter-fatalities-2024.pdf",
+    "doi": null,
+    "collection": "03",
+    "domains": [
+      "emergency-response"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "emergency-response/response"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "US Government work (17 U.S.C. 105); prepared with the National Fallen Firefighters Foundation",
+    "licence_evidence": "Title page: 'Prepared by U.S. Department of Homeland Security, Federal Emergency Management Agency, U.S. Fire Administration ... and The National Fallen Firefighters Foundation'; no copyright notice found. Co-preparer and any third-party photos should be checked before ingestion. Held for review before full-text ingestion: co-prepared with a non-federal foundation, and an appendix narrates individual deaths by name.",
+    "ingestion": "review",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "Report landing page GET 200 (states 2025 figures are provisional pending the 2025 report); PDF HEAD 200 application/pdf (3.2 MB); title and front matter read; no printed date found, PDF created July 2026",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Analysis of every on-duty US firefighter death in 2024 by cause, nature of injury, duty type and incident type, with incident narratives in an appendix. Primary evidence base for firefighter safety and emergency vehicle risk content; the appendix narrates individual deaths, so handle with care."
+  },
+  {
+    "id": "usfa-fa-336",
+    "title": "Emergency Vehicle Safety Initiative",
+    "publisher": "U.S. Fire Administration (FEMA)",
+    "authors": [],
+    "published": "2014-02",
+    "edition": "FA-336, February 2014",
+    "url": "https://www.usfa.fema.gov/downloads/pdf/publications/fa_336.pdf",
+    "download_url": "https://www.usfa.fema.gov/downloads/pdf/publications/fa_336.pdf",
+    "doi": null,
+    "collection": "03",
+    "domains": [
+      "emergency-response"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "emergency-response/response"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "US Government work (17 U.S.C. 105)",
+    "licence_evidence": "USFA publication FA-336; no copyright notice on title page. NIJ catalogue notes NIJ co-funding.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "PDF HEAD 200 application/pdf (7.7 MB); title page read ('Emergency Vehicle Safety Initiative, FA-336/February 2014')",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Best practices and recommendations for safer emergency vehicle operations and roadway incident scene safety, updating the 2004 FA-272 initiative. Supports response-phase guidance on apparatus driving, intersections and highway scene protection."
+  },
+  {
+    "id": "nist-sp-1191",
+    "title": "Research Roadmap for Smart Fire Fighting",
+    "publisher": "National Institute of Standards and Technology",
+    "authors": [
+      "Reneke, P.",
+      "Grant, C.",
+      "Bryner, N.P.",
+      "Jones, A.W.",
+      "Koepke, G.H."
+    ],
+    "published": "2015-06",
+    "edition": "NIST SP 1191",
+    "url": "https://doi.org/10.6028/NIST.SP.1191",
+    "download_url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.1191.pdf",
+    "doi": "10.6028/NIST.SP.1191",
+    "collection": "03",
+    "domains": [
+      "emergency-response",
+      "prevention-risk"
+    ],
+    "technologies": [
+      "iot",
+      "predictive",
+      "ai-ml"
+    ],
+    "use_cases": [
+      "emergency-response/command",
+      "emergency-response/monitoring"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "US Government work (17 U.S.C. 105)",
+    "licence_evidence": "NIST technical series publication (US federal agency); co-author C. Grant is from the Fire Protection Research Foundation, so check for any non-federal content before ingestion.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "Crossref record 10.6028/nist.sp.1191; nvlpubs PDF HEAD 200 application/pdf (12.0 MB)",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "NIST and FPRF roadmap setting out research needs for smart firefighting: sensor-rich buildings and equipment, data integration, analytics and decision support across pre-incident, response and post-incident phases. Foundational framing for the portal's emergency-response technology content."
+  },
+  {
+    "id": "nist-sp-1174",
+    "title": "Smart Firefighting Workshop Summary Report: March 24-25, 2014, Arlington, Virginia",
+    "publisher": "National Institute of Standards and Technology",
+    "authors": [
+      "Hamins, A.",
+      "Bryner, N.",
+      "Jones, A.",
+      "Koepke, G.",
+      "Grant, C.",
+      "Raghunathan, A."
+    ],
+    "published": "2014-08",
+    "edition": "NIST SP 1174",
+    "url": "https://doi.org/10.6028/NIST.SP.1174",
+    "download_url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.1174.pdf",
+    "doi": "10.6028/NIST.SP.1174",
+    "collection": "03",
+    "domains": [
+      "emergency-response"
+    ],
+    "technologies": [
+      "iot",
+      "predictive"
+    ],
+    "use_cases": [
+      "emergency-response/command",
+      "emergency-response/monitoring"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "US Government work (17 U.S.C. 105)",
+    "licence_evidence": "NIST technical series publication of a US federal agency; title page states 'This publication is available free of charge from' the DOI; no copyright restriction stated.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "Crossref record 10.6028/nist.sp.1174; nvlpubs PDF HEAD 200 application/pdf (3.9 MB); title page read",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Summary of the 2014 NIST workshop that scoped smart firefighting, capturing practitioner and researcher views on sensors, communications, data and situational awareness gaps. Companion to SP 1191 and useful for requirements framing."
+  },
+  {
+    "id": "nist-tn-1661",
+    "title": "Report on Residential Fireground Field Experiments",
+    "publisher": "National Institute of Standards and Technology",
+    "authors": [
+      "Averill, J.D.",
+      "Barowy, A.",
+      "Moore, M.",
+      "Notarianni, K.A.",
+      "Peacock, R.D.",
+      "Santos, R.",
+      "Wissoker, D.",
+      "Robinson, B."
+    ],
+    "published": "2010",
+    "edition": "NIST TN 1661",
+    "url": "https://doi.org/10.6028/NIST.TN.1661",
+    "download_url": "https://nvlpubs.nist.gov/nistpubs/Legacy/TN/nbstechnicalnote1661.pdf",
+    "doi": "10.6028/NIST.TN.1661",
+    "collection": "03",
+    "domains": [
+      "emergency-response"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "emergency-response/resources",
+      "emergency-response/response"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "US Government work (17 U.S.C. 105)",
+    "licence_evidence": "NIST technical series publication of a US federal agency; title page states 'This publication is available free of charge from' the DOI; no copyright restriction stated.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "Crossref record 10.6028/nist.tn.1661; nvlpubs legacy PDF HEAD 200 application/pdf (23.2 MB)",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Field experiments quantifying how crew size, apparatus arrival times and task sequencing affect fireground operations in a residential fire. Core evidence for resource deployment and staffing questions."
+  },
+  {
+    "id": "nist-tn-1797",
+    "title": "Report on High-Rise Fireground Field Experiments",
+    "publisher": "National Institute of Standards and Technology",
+    "authors": [
+      "Averill, J.D.",
+      "Moore-Merrell, L.",
+      "Ranellone, R.T.J.",
+      "Weinschenk, C.",
+      "Taylor, N.",
+      "Goldstein, R.",
+      "Santos, R.",
+      "Wissoker, D.",
+      "Notarianni, K.A.",
+      "Butler, K.M."
+    ],
+    "published": "2013-04",
+    "edition": "NIST TN 1797",
+    "url": "https://doi.org/10.6028/NIST.TN.1797",
+    "download_url": "https://nvlpubs.nist.gov/nistpubs/TechnicalNotes/NIST.TN.1797.pdf",
+    "doi": "10.6028/NIST.TN.1797",
+    "collection": "03",
+    "domains": [
+      "emergency-response"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "emergency-response/resources",
+      "emergency-response/response"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "US Government work (17 U.S.C. 105)",
+    "licence_evidence": "NIST technical series publication of a US federal agency; title page states 'This publication is available free of charge from' the DOI; no copyright restriction stated.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "Crossref record 10.6028/nist.tn.1797; nvlpubs PDF HEAD 200 application/pdf (13.0 MB)",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "High-rise counterpart to TN 1661, measuring the effect of crew size and response configuration on task times and occupant tenability in high-rise fires. Supports resource planning for complex structures."
+  },
+  {
+    "id": "nist-tn-2245",
+    "title": "Measuring water flow rate for a fire hose using a wireless sensor network for smart fire fighting: an update using various hose conditions",
+    "publisher": "National Institute of Standards and Technology",
+    "authors": [
+      "Brown, C.U.",
+      "Tam, W.C.",
+      "Vogl, G.W."
+    ],
+    "published": "2023-01",
+    "edition": "NIST TN 2245",
+    "url": "https://doi.org/10.6028/NIST.TN.2245",
+    "download_url": "https://nvlpubs.nist.gov/nistpubs/TechnicalNotes/NIST.TN.2245.pdf",
+    "doi": "10.6028/NIST.TN.2245",
+    "collection": "03",
+    "domains": [
+      "emergency-response"
+    ],
+    "technologies": [
+      "iot"
+    ],
+    "use_cases": [
+      "emergency-response/monitoring",
+      "emergency-response/resources"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "US Government work (17 U.S.C. 105)",
+    "licence_evidence": "NIST technical series publication of a US federal agency; title page states 'This publication is available free of charge from' the DOI; no copyright restriction stated.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "Crossref record 10.6028/nist.tn.2245; nvlpubs PDF HEAD 200 application/pdf; title page read ('January 2023'; approved by NIST ERB 2023-01-25)",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Tests a wireless sensor network that estimates hose-line water flow from vibration signals under varied hose conditions, a building block for real-time fireground telemetry. Concrete IoT example for smart firefighting monitoring."
+  },
+  {
+    "id": "nist-tn-2028",
+    "title": "Community Risk Ratings for the FireCARES System",
+    "publisher": "National Institute of Standards and Technology",
+    "authors": [
+      "Gilbert, S."
+    ],
+    "published": "2018-10",
+    "edition": "NIST TN 2028",
+    "url": "https://doi.org/10.6028/NIST.TN.2028",
+    "download_url": "https://nvlpubs.nist.gov/nistpubs/TechnicalNotes/NIST.TN.2028.pdf",
+    "doi": "10.6028/NIST.TN.2028",
+    "collection": "03",
+    "domains": [
+      "prevention-risk",
+      "emergency-response"
+    ],
+    "technologies": [
+      "predictive",
+      "geo"
+    ],
+    "use_cases": [
+      "prevention-risk/profile",
+      "prevention-risk/prioritise",
+      "emergency-response/resources"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "US Government work (17 U.S.C. 105)",
+    "licence_evidence": "NIST technical series publication of a US federal agency; title page states 'This publication is available free of charge from' the DOI; no copyright restriction stated.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "Crossref record 10.6028/nist.tn.2028; nvlpubs PDF HEAD 200 application/pdf (2.2 MB); title page read ('October 2018')",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Documents the statistical models behind FireCARES community risk ratings, predicting fire and casualty risk at census-tract level from incident and demographic data. Directly relevant to predictive risk profiling and resource prioritisation."
+  },
+  {
+    "id": "nist-ir-8235",
+    "title": "Security Guidance for First Responder Mobile and Wearable Devices",
+    "publisher": "National Institute of Standards and Technology",
+    "authors": [
+      "Howell, G.",
+      "Ledgerwood, S.",
+      "Brady Jr., K.G.",
+      "Harriss, D."
+    ],
+    "published": "2022-07",
+    "edition": "NIST IR 8235 (final)",
+    "url": "https://doi.org/10.6028/NIST.IR.8235",
+    "download_url": "https://nvlpubs.nist.gov/nistpubs/ir/2022/NIST.IR.8235.pdf",
+    "doi": "10.6028/NIST.IR.8235",
+    "collection": "03",
+    "domains": [
+      "emergency-response"
+    ],
+    "technologies": [
+      "iot"
+    ],
+    "use_cases": [
+      "emergency-response/monitoring"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "US Government work (17 U.S.C. 105)",
+    "licence_evidence": "NIST technical series publication of a US federal agency; title page states 'This publication is available free of charge from' the DOI; no copyright restriction stated.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "Crossref record 10.6028/nist.ir.8235; nvlpubs PDF HEAD 200 application/pdf (6.4 MB); title page read ('July 2022')",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Security requirements and guidance for mobile and wearable devices used by first responders, from authentication to data protection. Relevant wherever the portal discusses connected firefighter equipment and fireground data flows."
+  },
+  {
+    "id": "niosh-fffipp-reports",
+    "title": "Fire Fighter Fatality Investigation and Prevention Program Reports",
+    "publisher": "National Institute for Occupational Safety and Health (CDC)",
+    "authors": [],
+    "published": "2024-11-20",
+    "edition": "Web page, updated 31 July 2026, reviewed 6 November 2026",
+    "url": "https://www.cdc.gov/niosh/firefighters/fffipp/index.html",
+    "download_url": null,
+    "doi": null,
+    "collection": "03",
+    "domains": [
+      "emergency-response"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "emergency-response/command",
+      "emergency-response/response"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "US Government work (17 U.S.C. 105)",
+    "licence_evidence": "CDC/NIOSH web page (federal agency content).",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "GET 200 text/html; title read; page metadata 'Published: November 20, 2024; Updated: July 31, 2026; Reviewed: November 6, 2026'",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Index of NIOSH line-of-duty death and serious injury investigation reports (2017 onwards, with earlier reports in CDC Stacks), filterable by topic and location. Gateway to case-based lessons on command, communications and situational awareness."
+  },
+  {
+    "id": "niosh-fffipp-f2023-11",
+    "title": "Lieutenant and Probationary Firefighter Die after experiencing Thermal Degradation of Self-Contained Breathing Apparatus Facepiece Lenses – Maryland",
+    "publisher": "National Institute for Occupational Safety and Health (CDC)",
+    "authors": [],
+    "published": "2025-03",
+    "edition": "Report F2023-11",
+    "url": "https://www.cdc.gov/niosh/firefighters/programs/pdfs/face202311.pdf",
+    "download_url": "https://www.cdc.gov/niosh/firefighters/programs/pdfs/face202311.pdf",
+    "doi": null,
+    "collection": "03",
+    "domains": [
+      "emergency-response"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "emergency-response/command",
+      "emergency-response/response"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "US Government work (17 U.S.C. 105)",
+    "licence_evidence": "NIOSH investigation report (federal agency work); some photographs credited to third parties (for example 'Courtesy of Fire Marshal Office'), which should be excluded or checked.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "PDF HEAD 200 application/pdf (2.0 MB); first page read ('REPORT F2023-11, March 2025'); text confirms thermal imaging and situational awareness recommendations",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Investigation of a 2023 rowhouse fire in which two firefighters died after a hostile fire event, with recommendations including use of thermal imaging cameras to observe changing conditions and maintaining situational awareness. Representative case on TIC use and interior attack risk."
+  },
+  {
+    "id": "niosh-fffipp-f2025-09",
+    "title": "Career Firefighter Dies during Warehouse Fire at Unpermitted Film Studio – Georgia",
+    "publisher": "National Institute for Occupational Safety and Health (CDC)",
+    "authors": [],
+    "published": "2026-03",
+    "edition": "Report F2025-09",
+    "url": "https://www.cdc.gov/niosh/firefighters/programs/pdfs/f202509.pdf",
+    "download_url": "https://www.cdc.gov/niosh/firefighters/programs/pdfs/f202509.pdf",
+    "doi": null,
+    "collection": "03",
+    "domains": [
+      "emergency-response"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "emergency-response/command",
+      "emergency-response/response"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "US Government work (17 U.S.C. 105)",
+    "licence_evidence": "NIOSH investigation report (federal agency work); check embedded third-party images before ingestion.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "PDF HEAD 200 application/pdf (2.7 MB); first page read ('REPORT F2025-09, March 2026'); text confirms Mayday and radio-recording recommendations",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Investigation of a 2025 commercial warehouse fire where a firefighter became disoriented and died, recommending radio communication processes and recording of all fireground radio traffic. Recent case on command communications and accountability."
+  },
+  {
+    "id": "niosh-fffipp-f2020-10",
+    "title": "Career Captain and Career Firefighter Die After Running Out of Air During a Search in a Public Library – California",
+    "publisher": "National Institute for Occupational Safety and Health (CDC)",
+    "authors": [],
+    "published": "2022-03-28",
+    "edition": "Report F2020-10",
+    "url": "https://www.cdc.gov/niosh/firefighters/programs/pdfs/face202010.pdf",
+    "download_url": "https://www.cdc.gov/niosh/firefighters/programs/pdfs/face202010.pdf",
+    "doi": null,
+    "collection": "03",
+    "domains": [
+      "emergency-response"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "emergency-response/command",
+      "emergency-response/response"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "US Government work (17 U.S.C. 105)",
+    "licence_evidence": "NIOSH investigation report (federal agency work); check embedded third-party images before ingestion.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "PDF GET 200 application/pdf (1.4 MB; an initial HEAD returned a 65-byte text response, the retry succeeded); first page read ('REPORT F2020-10, DATE 3/28/2022')",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Investigation of a 2020 arson fire in a public library in which two firefighters ran out of air during a search, covering air management, radio discipline and search operations. Links emergency-response lessons to an incendiary fire scenario."
+  },
+  {
+    "id": "fema-nims-2017",
+    "title": "National Incident Management System, Third Edition",
+    "publisher": "Federal Emergency Management Agency",
+    "authors": [],
+    "published": "2017-10",
+    "edition": "Third Edition, October 2017",
+    "url": "https://training.fema.gov/EMIWeb/IS/IS700b/Handouts/National_Incident_Management%20System_Third%20Edition_October_2017.pdf",
+    "download_url": null,
+    "doi": null,
+    "collection": "03",
+    "domains": [
+      "emergency-response"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "emergency-response/command",
+      "emergency-response/resources"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "US Government work (17 U.S.C. 105), presumed; not confirmed on the document",
+    "licence_evidence": "Not read: www.fema.gov returned an Akamai 'Access Denied' (403) page and training.fema.gov is not reachable from this session, so the document could not be opened. As a FEMA publication it is presumably a US Government work; confirm at acquisition.",
+    "ingestion": "metadata-only",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "Web search result shows the FEMA-hosted PDF with title 'National Incident Management System Third Edition October 2017'; release confirmed by search snippets (FEMA released the refreshed NIMS on 17 October 2017). Not fetched (FEMA hosts refused or unreachable).",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Current NIMS doctrine defining resource management, command and coordination (ICS, EOCs, MAC groups, JIS) and communications and information management for all-hazards incidents. Baseline doctrine for any command-and-control content in the portal."
+  },
+  {
+    "id": "fema-nims-resource-management-preparedness-2021",
+    "title": "NIMS Guideline for Resource Management Preparedness",
+    "publisher": "Federal Emergency Management Agency",
+    "authors": [],
+    "published": "2021-06",
+    "edition": null,
+    "url": "https://www.fema.gov/sites/default/files/documents/nims-guideline-resource-management-preparedness.pdf",
+    "download_url": null,
+    "doi": null,
+    "collection": "03",
+    "domains": [
+      "emergency-response"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "emergency-response/resources"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "US Government work (17 U.S.C. 105), presumed; not confirmed on the document",
+    "licence_evidence": "Not read: www.fema.gov returned an Akamai 'Access Denied' (403) page and training.fema.gov is not reachable from this session, so the document could not be opened. As a FEMA publication it is presumably a US Government work; confirm at acquisition.",
+    "ingestion": "metadata-only",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "Web search result lists this fema.gov PDF and describes it as the June 2021 'National Incident Management System Guideline for Resource Management Preparedness'. Not fetched (www.fema.gov returned 403 to automated access).",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "NIMS guidance on identifying, typing, inventorying and planning for resources before incidents, the preparedness half of NIMS resource management. Relevant to resource planning and mutual-aid features."
+  },
+  {
+    "id": "fema-ics-training-reference-guide-2023",
+    "title": "ICS Training Reference Guide",
+    "publisher": "Federal Emergency Management Agency, Emergency Management Institute",
+    "authors": [],
+    "published": "2023-03",
+    "edition": null,
+    "url": "https://training.fema.gov/emiweb/is/icsresource/assets/ics_training_reference_guide.pdf",
+    "download_url": null,
+    "doi": null,
+    "collection": "03",
+    "domains": [
+      "emergency-response"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "emergency-response/command"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "US Government work (17 U.S.C. 105), presumed; not confirmed on the document",
+    "licence_evidence": "Not read: www.fema.gov returned an Akamai 'Access Denied' (403) page and training.fema.gov is not reachable from this session, so the document could not be opened. As a FEMA publication it is presumably a US Government work; confirm at acquisition.",
+    "ingestion": "metadata-only",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "Web search result lists this training.fema.gov PDF (ICS Resource Center) with a March 2023 date and a section on incident complexity. Not fetched (host not reachable from this session).",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "EMI reference summarising Incident Command System organisation, positions, incident complexity levels and associated training. Practical companion to NIMS for command-structure questions."
+  },
+  {
+    "id": "mhclg-fire-incident-statistics-ye-jun-2026",
+    "title": "Fire and rescue incident statistics, year ending June 2026",
+    "publisher": "Ministry of Housing, Communities and Local Government",
+    "authors": [],
+    "published": "2026-10-28",
+    "edition": "Accredited official statistics release",
+    "url": "https://www.gov.uk/government/statistics/fire-and-rescue-incident-statistics-year-ending-june-2026",
+    "download_url": "https://www.gov.uk/government/statistics/fire-and-rescue-incident-statistics-year-ending-june-2026/fire-and-rescue-incident-statistics-year-ending-june-2026",
+    "doi": null,
+    "collection": "03",
+    "domains": [
+      "emergency-response",
+      "prevention-risk"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "emergency-response/response",
+      "prevention-risk/history"
+    ],
+    "jurisdiction": "UK",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "Open Government Licence v3.0 (Crown copyright)",
+    "licence_evidence": "GOV.UK page states: 'This publication is licensed under the terms of the Open Government Licence v3.0 except where otherwise stated' (site footer: 'All content is available under the Open Government Licence v3.0, except where otherwise stated'); page fetched HTTP 200.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "GOV.UK content API and HTML release page GET 200; 'Published 28 October 2026' read; organisation MHCLG",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Latest quarterly England statistics on incidents attended, fires, fatalities, casualties and response times. Current baseline for UK operational and trend questions; fire and rescue policy moved from the Home Office to MHCLG on 1 April 2025."
+  },
+  {
+    "id": "mhclg-detailed-analysis-fires-ye-mar-2026",
+    "title": "Detailed analysis of fires and response times to fires attended by fire and rescue services, England, year ending March 2026",
+    "publisher": "Ministry of Housing, Communities and Local Government",
+    "authors": [],
+    "published": "2026-08-19",
+    "edition": "Annual release, year ending March 2026",
+    "url": "https://www.gov.uk/government/statistics/detailed-analysis-of-fires-england-year-ending-march-2026",
+    "download_url": "https://www.gov.uk/government/statistics/detailed-analysis-of-fires-england-year-ending-march-2026/detailed-analysis-of-fires-and-response-times-to-fires-attended-by-fire-and-rescue-services-england-year-ending-march-2026",
+    "doi": null,
+    "collection": "03",
+    "domains": [
+      "emergency-response",
+      "prevention-risk"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "emergency-response/response",
+      "prevention-risk/history"
+    ],
+    "jurisdiction": "UK",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "Open Government Licence v3.0 (Crown copyright)",
+    "licence_evidence": "GOV.UK page states: 'This publication is licensed under the terms of the Open Government Licence v3.0 except where otherwise stated' (site footer: 'All content is available under the Open Government Licence v3.0, except where otherwise stated'); page fetched HTTP 200.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "GOV.UK content API and HTML release page GET 200; 'Published 19 August 2026' read",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Annual deep-dive into fires attended, fire-related fatalities and casualties, and trends in average response times in England for April 2025 to March 2026. Combines what were previously separate fire and response-time releases."
+  },
+  {
+    "id": "mhclg-fire-statistics-incident-level-datasets",
+    "title": "Fire statistics incident level datasets",
+    "publisher": "Ministry of Housing, Communities and Local Government",
+    "authors": [],
+    "published": "2021-05-13",
+    "edition": "Last updated 22 July 2026",
+    "url": "https://www.gov.uk/government/statistics/fire-statistics-incident-level-datasets",
+    "download_url": null,
+    "doi": null,
+    "collection": "03",
+    "domains": [
+      "emergency-response",
+      "prevention-risk"
+    ],
+    "technologies": [
+      "predictive"
+    ],
+    "use_cases": [
+      "prevention-risk/predictive",
+      "prevention-risk/history"
+    ],
+    "jurisdiction": "UK",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "Open Government Licence v3.0 (Crown copyright)",
+    "licence_evidence": "GOV.UK page states: 'This publication is licensed under the terms of the Open Government Licence v3.0 except where otherwise stated' (site footer: 'All content is available under the Open Government Licence v3.0, except where otherwise stated'); page fetched HTTP 200.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "GOV.UK content API and HTML page GET 200; 'Published: 13 May 2021, Last updated: 22 July 2026' read; attachments listed (daily incidents 2017-18 onward, casualties in fires, guidance)",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Incident-level open datasets from the Incident Recording System (daily incidents, casualties, and others) with guidance notes. The most granular open UK data for training and validating demand and risk models."
+  },
+  {
+    "id": "mhclg-fire-statistics-definitions",
+    "title": "Fire statistics definitions",
+    "publisher": "Ministry of Housing, Communities and Local Government",
+    "authors": [],
+    "published": "2021-05-13",
+    "edition": "Latest update 25 November 2026",
+    "url": "https://www.gov.uk/government/publications/fire-statistics-guidance/fire-statistics-definitions",
+    "download_url": null,
+    "doi": null,
+    "collection": "03",
+    "domains": [
+      "emergency-response",
+      "prevention-risk"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "prevention-risk/history"
+    ],
+    "jurisdiction": "UK",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "Open Government Licence v3.0 (Crown copyright)",
+    "licence_evidence": "GOV.UK page states: 'This publication is licensed under the terms of the Open Government Licence v3.0 except where otherwise stated' (site footer: 'All content is available under the Open Government Licence v3.0, except where otherwise stated'); page fetched HTTP 200.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "GOV.UK content API (first published 2021-05-13, updated 2026-11-25) and HTML page GET 200",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Official definitions used across English fire statistics (fire types, primary and secondary fires, deliberate and accidental, response time measures). Needed so the assistant interprets UK statistics consistently."
+  },
+  {
+    "id": "homeoffice-fire-rescue-national-framework-2018",
+    "title": "Fire and Rescue National Framework for England",
+    "publisher": "Home Office",
+    "authors": [],
+    "published": "2018-05-08",
+    "edition": "2018 framework (replaces 2012 version)",
+    "url": "https://www.gov.uk/government/publications/fire-and-rescue-national-framework-for-england--2",
+    "download_url": "https://assets.publishing.service.gov.uk/media/5aec5974ed915d42f7c6bf18/National_Framework_-_final_for_web.pdf",
+    "doi": null,
+    "collection": "03",
+    "domains": [
+      "emergency-response",
+      "prevention-risk"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "prevention-risk/profile",
+      "emergency-response/resources"
+    ],
+    "jurisdiction": "UK",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "Open Government Licence v3.0 (Crown copyright)",
+    "licence_evidence": "GOV.UK page states: 'This publication is licensed under the terms of the Open Government Licence v3.0 except where otherwise stated' (site footer: 'All content is available under the Open Government Licence v3.0, except where otherwise stated'); page fetched HTTP 200.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "GOV.UK content API (first published 2018-05-08, Home Office) and HTML page GET 200; still listed as the framework in the MHCLG collection updated 26 October 2026 alongside the 2026 compliance progress report",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Statutory framework under the Fire and Rescue Services Act 2004 setting government priorities for fire and rescue authorities, including integrated risk management planning, collaboration and inspection. Governance context for UK response and risk content."
+  },
+  {
+    "id": "cems-brochure-2024",
+    "title": "The Copernicus Emergency Management Service",
+    "publisher": "European Commission, Joint Research Centre (Copernicus Emergency Management Service)",
+    "authors": [],
+    "published": "2024-06",
+    "edition": "Brochure, 2024",
+    "url": "https://emergency.copernicus.eu/about/",
+    "download_url": "https://emergency.copernicus.eu/documents/1/CEMS_Brochure_2024.pdf",
+    "doi": null,
+    "collection": "03",
+    "domains": [
+      "emergency-response"
+    ],
+    "technologies": [
+      "geo"
+    ],
+    "use_cases": [
+      "emergency-response/monitoring",
+      "emergency-response/recon"
+    ],
+    "jurisdiction": "EU",
+    "language": "en",
+    "source_type": "government",
+    "authority": "intergovernmental",
+    "access": "open",
+    "licence": "CC BY 4.0 (© European Union, 2024; cover image © ESA excluded)",
+    "licence_evidence": "Brochure imprint: 'Unless otherwise noted, the reuse of this document is authorised under the Creative Commons Attribution 4.0 International (CC BY 4.0) licence'; 'All content © European Union, 2024, except cover image: © ESA'.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "About page GET 200; PDF HEAD 200 application/pdf (11.5 MB); imprint and contents read",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Overview of CEMS components: early warning and monitoring (EFFIS, EFAS, GloFAS, drought observatories), on-demand rapid and risk mapping, and exposure mapping. Reference for satellite-based situational awareness available to responders."
+  },
+  {
+    "id": "jrc-effis-forest-fires-2025",
+    "title": "Forest Fires in Europe, Middle East and North Africa 2025",
+    "publisher": "European Commission, Joint Research Centre",
+    "authors": [
+      "Sedano, F.",
+      "Broglia, M.",
+      "Maianti, P.",
+      "Boca, R.",
+      "Suarez-Moreno, M.",
+      "Branco, A.",
+      "de Rigo, D.",
+      "Roglia, E.",
+      "San-Miguel-Ayanz, J.",
+      "Durrant, T.",
+      "Ferrari, D.",
+      "Scionti, N.",
+      "Nikonovas, T.",
+      "Oom, D.",
+      "Artès, T."
+    ],
+    "published": "2026",
+    "edition": "Annual EFFIS report (2025 fire season)",
+    "url": "https://doi.org/10.2760/3888324",
+    "download_url": "https://publications.jrc.ec.europa.eu/repository/bitstream/JRC148753/JRC148753_01.pdf",
+    "doi": "10.2760/3888324",
+    "collection": "03",
+    "domains": [
+      "emergency-response",
+      "prevention-risk"
+    ],
+    "technologies": [
+      "geo"
+    ],
+    "use_cases": [
+      "emergency-response/monitoring",
+      "prevention-risk/history"
+    ],
+    "jurisdiction": "EU",
+    "language": "en",
+    "source_type": "government",
+    "authority": "intergovernmental",
+    "access": "open",
+    "licence": "CC BY 4.0",
+    "licence_evidence": "OpenAlex record W7236463034: licence 'cc-by' at JRC repository location (JRC148753). Imprint not read because publications.jrc.ec.europa.eu is not reachable from this session; confirm at acquisition.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "OpenAlex record W7236463034 (DOI 10.2760/3888324, landing page publications.jrc.ec.europa.eu/repository/handle/JRC148753); JRC host not reachable from this session; author names normalised from the repository record",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Annual EFFIS report on the 2025 fire season in Europe, the Middle East and North Africa, combining national statistics from 35 countries with EFFIS satellite-based burnt-area mapping. Current authoritative source on wildfire activity and response context in Europe."
+  },
+  {
+    "id": "ctif-world-fire-statistics-31",
+    "title": "World Fire Statistics, Report No. 31",
+    "publisher": "CTIF Center for Fire Statistics",
+    "authors": [],
+    "published": "2026-06",
+    "edition": "Report No. 31 (data to 2024)",
+    "url": "https://www.ctif.org/world-fire-statistics",
+    "download_url": "https://www.ctif.org/sites/default/files/2026-06/CTIF_Report31_ERG.pdf",
+    "doi": null,
+    "collection": "03",
+    "domains": [
+      "emergency-response",
+      "prevention-risk"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "prevention-risk/history"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "professional",
+    "authority": "professional-body",
+    "access": "open",
+    "licence": "© Center for Fire Statistics of CTIF 2026, all rights reserved (no reuse grant found)",
+    "licence_evidence": "Every page footer: '© Copyright by Center for Fire Statistics of CTIF 2026'; no licence or reuse grant found in the front matter.",
+    "ingestion": "metadata-only",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "World Fire Statistics page GET 200 (links reports 24 to 31); PDF HEAD 200 application/pdf (3.4 MB); title page and introduction read",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "International compilation of fire counts, deaths, injuries and fire service resources for 2020 to 2024 from around 40 to 75 countries and many cities. Best available cross-country comparison, usable as metadata and citation only."
+  },
+  {
+    "id": "roldan-2021-drone-swarms-forest-firefighting",
+    "title": "A Survey on Robotic Technologies for Forest Firefighting: Applying Drone Swarms to Improve Firefighters’ Efficiency and Safety",
+    "publisher": "Multidisciplinary Digital Publishing Institute",
+    "authors": [
+      "Roldán, J.J.",
+      "González-Gironda, E.",
+      "Barrientos, A."
+    ],
+    "published": "2021-01-01",
+    "edition": "Applied Sciences, Vol. 11, no. 1, art. 363",
+    "url": "https://doi.org/10.3390/app11010363",
+    "download_url": "https://www.mdpi.com/2076-3417/11/1/363/pdf?version=1609492161",
+    "doi": "10.3390/app11010363",
+    "collection": "03",
+    "domains": [
+      "emergency-response"
+    ],
+    "technologies": [
+      "drones"
+    ],
+    "use_cases": [
+      "emergency-response/recon",
+      "emergency-response/monitoring",
+      "emergency-response/response"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY 4.0",
+    "licence_evidence": "Crossref licence (version of record): creativecommons.org/licenses/by/4.0; OpenAlex best OA location licence 'cc-by'.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "OpenAlex record W3116258726; Crossref record retrieved (title and date match); publisher site www.mdpi.com refused automated access (403), so verified from metadata records only",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Combines a survey of firefighters on operational problems with a review of ground and aerial robots for forest firefighting, and proposes drone swarms for surveillance, monitoring and support. Good grounding for robotics and drone use cases."
+  },
+  {
+    "id": "ming-2022-robust-fire-station-location",
+    "title": "Distributionally robust optimization for fire station location under uncertainties",
+    "publisher": "Nature Portfolio",
+    "authors": [
+      "Ming, J.",
+      "Richard, J.P.",
+      "Qin, R.",
+      "Zhu, J."
+    ],
+    "published": "2022-03-30",
+    "edition": "Scientific Reports, Vol. 12, no. 1, art. 5394",
+    "url": "https://doi.org/10.1038/s41598-022-08887-6",
+    "download_url": "https://www.nature.com/articles/s41598-022-08887-6.pdf",
+    "doi": "10.1038/s41598-022-08887-6",
+    "collection": "03",
+    "domains": [
+      "emergency-response"
+    ],
+    "technologies": [
+      "predictive"
+    ],
+    "use_cases": [
+      "emergency-response/resources"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY 4.0",
+    "licence_evidence": "Crossref licence (version of record): creativecommons.org/licenses/by/4.0; OpenAlex best OA location licence 'cc-by'.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "OpenAlex record W4220866432; Crossref record retrieved (title and date match)",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Proposes a distributionally robust optimisation model that jointly decides fire station locations, fire truck numbers and demand assignment under demand and travel-time uncertainty. Method reference for long-term resource planning."
+  },
+  {
+    "id": "wang-2021-mega-city-fire-station-optimisation",
+    "title": "Spatial Optimization of Mega-City Fire Stations Based on Multi-Source Geospatial Data: A Case Study in Beijing",
+    "publisher": "Multidisciplinary Digital Publishing Institute",
+    "authors": [
+      "Wang, W.",
+      "Xu, Z.",
+      "Sun, D.",
+      "Lan, T."
+    ],
+    "published": "2021-04-29",
+    "edition": "ISPRS International Journal of Geo-Information, Vol. 10, no. 5, art. 282",
+    "url": "https://doi.org/10.3390/ijgi10050282",
+    "download_url": "https://www.mdpi.com/2220-9964/10/5/282/pdf?version=1619684788",
+    "doi": "10.3390/ijgi10050282",
+    "collection": "03",
+    "domains": [
+      "emergency-response",
+      "prevention-risk"
+    ],
+    "technologies": [
+      "geo"
+    ],
+    "use_cases": [
+      "emergency-response/resources",
+      "prevention-risk/profile"
+    ],
+    "jurisdiction": "China",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY 4.0",
+    "licence_evidence": "Crossref licence (version of record): creativecommons.org/licenses/by/4.0; OpenAlex best OA location licence 'cc-by'.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "OpenAlex record W3159935990; Crossref record retrieved (title and date match); publisher site www.mdpi.com refused automated access (403), so verified from metadata records only",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Uses points-of-interest and multi-source geospatial data to profile urban fire risk in Beijing and optimise fire station siting and coverage. Example of geographic intelligence applied to station planning."
+  },
+  {
+    "id": "jain-2020-ml-wildfire-review",
+    "title": "A review of machine learning applications in wildfire science and management",
+    "publisher": "Canadian Science Publishing",
+    "authors": [
+      "Jain, P.",
+      "Coogan, S.C.P.",
+      "Subramanian, S.G.",
+      "Crowley, M.",
+      "Taylor, S.",
+      "Flannigan, M."
+    ],
+    "published": "2020-07-28",
+    "edition": "Environmental Reviews, Vol. 28, no. 4, pp. 478-505",
+    "url": "https://doi.org/10.1139/er-2020-0019",
+    "download_url": null,
+    "doi": "10.1139/er-2020-0019",
+    "collection": "03",
+    "domains": [
+      "emergency-response",
+      "prevention-risk"
+    ],
+    "technologies": [
+      "ai-ml",
+      "predictive",
+      "geo"
+    ],
+    "use_cases": [
+      "prevention-risk/predictive",
+      "emergency-response/monitoring"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY 4.0 (per OpenAlex; Crossref licence field points to publisher terms page)",
+    "licence_evidence": "OpenAlex best OA location licence 'cc-by' (hybrid OA); Crossref licence field links to the publisher's terms page rather than a Creative Commons URL. Marked for review until the licence is confirmed on the article page.",
+    "ingestion": "review",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "OpenAlex record W3008626511; Crossref record retrieved (title and date match)",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Scoping review of machine learning applications across wildfire science and management, from fuels and detection to fire behaviour prediction, fire effects and management decisions. Widely cited map of where AI helps in wildfire response."
+  },
+  {
+    "id": "tsai-2022-thermal-imaging-human-detection-smoke",
+    "title": "Using Deep Learning with Thermal Imaging for Human Detection in Heavy Smoke Scenarios",
+    "publisher": "Multidisciplinary Digital Publishing Institute",
+    "authors": [
+      "Tsai, P.",
+      "Liao, C.",
+      "Yuan, S."
+    ],
+    "published": "2022-07-18",
+    "edition": "Sensors, Vol. 22, no. 14, art. 5351",
+    "url": "https://doi.org/10.3390/s22145351",
+    "download_url": null,
+    "doi": "10.3390/s22145351",
+    "collection": "03",
+    "domains": [
+      "emergency-response"
+    ],
+    "technologies": [
+      "cv",
+      "ai-ml"
+    ],
+    "use_cases": [
+      "emergency-response/response"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY 4.0",
+    "licence_evidence": "Crossref licence (version of record): creativecommons.org/licenses/by/4.0; OpenAlex best OA location licence 'cc-by'.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "OpenAlex record W4285801208; Crossref record retrieved (title and date match); publisher site www.mdpi.com refused automated access (403), so verified from metadata records only",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Applies a YOLOv4 deep learning detector to long-wave infrared images from an NFPA 1801-qualified thermal imaging camera to find people in heavy smoke. Directly relevant to AI-assisted search and rescue with TICs."
+  },
+  {
+    "id": "bhattarai-2020-thermal-image-target-detection-firefighting",
+    "title": "A Deep Learning Framework for Detection of Targets in Thermal Images to Improve Firefighting",
+    "publisher": "Institute of Electrical and Electronics Engineers",
+    "authors": [
+      "Bhattarai, M.",
+      "Martínez‐Ramón, M."
+    ],
+    "published": "2020",
+    "edition": "IEEE Access, Vol. 8, pp. 88308-88321",
+    "url": "https://doi.org/10.1109/access.2020.2993767",
+    "download_url": "https://ieeexplore.ieee.org/ielx7/6287639/8948470/09090877.pdf",
+    "doi": "10.1109/access.2020.2993767",
+    "collection": "03",
+    "domains": [
+      "emergency-response"
+    ],
+    "technologies": [
+      "cv",
+      "ai-ml"
+    ],
+    "use_cases": [
+      "emergency-response/response",
+      "emergency-response/command"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY 4.0",
+    "licence_evidence": "Crossref licence (version of record): creativecommons.org/licenses/by/4.0; OpenAlex best OA location licence 'cc-by'.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "OpenAlex record W3016073274; Crossref record retrieved (title and date match)",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Develops a deep learning framework that detects and recognises people, doors and other targets in firefighter thermal imagery in real time to improve situational awareness. Early reference for TIC-based computer vision."
+  },
+  {
+    "id": "sun-2025-uav-edge-computing-fire-rescue",
+    "title": "Review of the Application of UAV Edge Computing in Fire Rescue",
+    "publisher": "Multidisciplinary Digital Publishing Institute",
+    "authors": [
+      "Sun, H.",
+      "Xu, R.",
+      "Luo, J.",
+      "Han, C."
+    ],
+    "published": "2025-05-24",
+    "edition": "Sensors, Vol. 25, no. 11, art. 3304",
+    "url": "https://doi.org/10.3390/s25113304",
+    "download_url": "https://www.mdpi.com/1424-8220/25/11/3304/pdf?version=1748076269",
+    "doi": "10.3390/s25113304",
+    "collection": "03",
+    "domains": [
+      "emergency-response"
+    ],
+    "technologies": [
+      "drones",
+      "iot"
+    ],
+    "use_cases": [
+      "emergency-response/recon",
+      "emergency-response/monitoring"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY 4.0",
+    "licence_evidence": "Crossref licence (version of record): creativecommons.org/licenses/by/4.0; OpenAlex best OA location licence 'cc-by'.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "OpenAlex record W4410721785; Crossref record retrieved (title and date match); publisher site www.mdpi.com refused automated access (403), so verified from metadata records only",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Reviews how edge computing on UAVs processes sensor data during fire rescue (detection, mapping, communications relay and task offloading) and the open challenges. Current overview for drone-based reconnaissance architectures."
+  },
+  {
+    "id": "damasevicius-2023-internet-of-emergency-services",
+    "title": "From Sensors to Safety: Internet of Emergency Services (IoES) for Emergency Response and Disaster Management",
+    "publisher": "Multidisciplinary Digital Publishing Institute",
+    "authors": [
+      "Damaševičius, R.",
+      "Bačanin, N.",
+      "Misra, S."
+    ],
+    "published": "2023-05-16",
+    "edition": "Journal of Sensor and Actuator Networks, Vol. 12, no. 3, art. 41",
+    "url": "https://doi.org/10.3390/jsan12030041",
+    "download_url": "https://www.mdpi.com/2224-2708/12/3/41/pdf?version=1684309949",
+    "doi": "10.3390/jsan12030041",
+    "collection": "03",
+    "domains": [
+      "emergency-response"
+    ],
+    "technologies": [
+      "iot",
+      "ai-ml"
+    ],
+    "use_cases": [
+      "emergency-response/monitoring",
+      "emergency-response/command"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY 4.0",
+    "licence_evidence": "Crossref licence (version of record): creativecommons.org/licenses/by/4.0; OpenAlex best OA location licence 'cc-by'.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "OpenAlex record W4377043457; Crossref record retrieved (title and date match); publisher site www.mdpi.com refused automated access (403), so verified from metadata records only",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Review of the Internet of Emergency Services: connected sensors, devices and platforms for real-time data collection and inter-agency coordination in emergency response, with challenges such as security and interoperability. Broad framing for IoT-enabled command."
+  },
+  {
+    "id": "boyle-2022-indoor-localisation-emergency-responders",
+    "title": "Localization within Hostile Indoor Environments for Emergency Responders",
+    "publisher": "Multidisciplinary Digital Publishing Institute",
+    "authors": [
+      "Boyle, A.",
+      "Tolentino, M.E."
+    ],
+    "published": "2022-07-08",
+    "edition": "Sensors, Vol. 22, no. 14, art. 5134",
+    "url": "https://doi.org/10.3390/s22145134",
+    "download_url": "https://www.mdpi.com/1424-8220/22/14/5134/pdf?version=1657269910",
+    "doi": "10.3390/s22145134",
+    "collection": "03",
+    "domains": [
+      "emergency-response"
+    ],
+    "technologies": [
+      "iot"
+    ],
+    "use_cases": [
+      "emergency-response/monitoring"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY 4.0",
+    "licence_evidence": "Crossref licence (version of record): creativecommons.org/licenses/by/4.0; OpenAlex best OA location licence 'cc-by'.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "OpenAlex record W4285010191; Crossref record retrieved (title and date match); publisher site www.mdpi.com refused automated access (403), so verified from metadata records only",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Examines indoor localisation techniques for tracking emergency responders in hostile building environments where GPS and infrastructure are unavailable. Relevant to firefighter accountability and location tracking."
+  },
+  {
+    "id": "scheepbouwer-2026-ai-decision-support-urban-fire-risk",
+    "title": "AI Decision Support for Urban Fire Risk Management: A Framework for Validation, Governance, and Bounded Deployment",
+    "publisher": "Multidisciplinary Digital Publishing Institute",
+    "authors": [
+      "Scheepbouwer, E."
+    ],
+    "published": "2026-08-04",
+    "edition": "Fire, Vol. 9, no. 8, art. 331",
+    "url": "https://doi.org/10.3390/fire9080331",
+    "download_url": "https://www.mdpi.com/2571-6255/9/8/331/pdf?version=1785807754",
+    "doi": "10.3390/fire9080331",
+    "collection": "03",
+    "domains": [
+      "prevention-risk",
+      "emergency-response",
+      "ai-agentic"
+    ],
+    "technologies": [
+      "ai-ml",
+      "predictive"
+    ],
+    "use_cases": [
+      "prevention-risk/prioritise",
+      "emergency-response/resources"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY 4.0",
+    "licence_evidence": "Crossref licence (version of record): creativecommons.org/licenses/by/4.0; OpenAlex best OA location licence 'cc-by'.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "OpenAlex record W7172416802; Crossref record retrieved (title and date match); publisher site www.mdpi.com refused automated access (403), so verified from metadata records only",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Proposes a validation and governance framework for AI decision support in urban fire risk management (inspection prioritisation, risk analysis, station coverage, evacuation), focusing on keeping tool outputs within their validated role. Directly relevant to responsible deployment of the portal's own AI features."
+  },
+  {
+    "id": "afolabi-2026-ai-sensing-digital-twins-firefighter-safety",
+    "title": "AI-Driven Sensing Technologies and Digital Twins for Firefighter Safety: Technologies, Challenges, and Future Directions",
+    "publisher": "Multidisciplinary Digital Publishing Institute",
+    "authors": [
+      "Afolabi, A.",
+      "Mishra, A.",
+      "Rahbar, E.",
+      "Mendoza, N."
+    ],
+    "published": "2026-07-12",
+    "edition": "Smart Cities, Vol. 9, no. 7, art. 118",
+    "url": "https://doi.org/10.3390/smartcities9070118",
+    "download_url": "https://www.mdpi.com/2624-6511/9/7/118/pdf?version=1783847583",
+    "doi": "10.3390/smartcities9070118",
+    "collection": "03",
+    "domains": [
+      "emergency-response"
+    ],
+    "technologies": [
+      "twins",
+      "ai-ml",
+      "iot"
+    ],
+    "use_cases": [
+      "emergency-response/monitoring"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY 4.0",
+    "licence_evidence": "Crossref licence (version of record): creativecommons.org/licenses/by/4.0; OpenAlex best OA location licence 'cc-by'.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "OpenAlex record W7168146132; Crossref record retrieved (title and date match); publisher site www.mdpi.com refused automated access (403), so verified from metadata records only",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Bibliometric and systematic mapping of real-time AI-driven digital twins and sensing for environmental and physiological risk prediction in firefighting. Current state-of-the-art summary for twins and wearables."
+  },
+  {
+    "id": "jin-2023-video-fire-detection-deep-learning",
+    "title": "Video Fire Detection Methods Based on Deep Learning: Datasets, Methods, and Future Directions",
+    "publisher": "Multidisciplinary Digital Publishing Institute",
+    "authors": [
+      "Jin, C.",
+      "Wang, T.",
+      "Alhusaini, N.",
+      "Zhao, S.",
+      "Liu, H.",
+      "Xu, K.",
+      "Zhang, J."
+    ],
+    "published": "2023-08-14",
+    "edition": "Fire, Vol. 6, no. 8, art. 315",
+    "url": "https://doi.org/10.3390/fire6080315",
+    "download_url": "https://www.mdpi.com/2571-6255/6/8/315/pdf?version=1692001750",
+    "doi": "10.3390/fire6080315",
+    "collection": "03",
+    "domains": [
+      "emergency-response",
+      "prevention-risk"
+    ],
+    "technologies": [
+      "cv",
+      "ai-ml"
+    ],
+    "use_cases": [
+      "emergency-response/monitoring"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY 4.0",
+    "licence_evidence": "Crossref licence (version of record): creativecommons.org/licenses/by/4.0; OpenAlex best OA location licence 'cc-by'.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "OpenAlex record W4385812309; Crossref record retrieved (title and date match); publisher site www.mdpi.com refused automated access (403), so verified from metadata records only",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Reviews deep learning methods and datasets for video-based fire and smoke detection and outlines future directions. Reference for CCTV and camera-based detection capability."
+  },
+  {
+    "id": "gragnaniello-2024-fire-smoke-detection-videos-review",
+    "title": "Fire and smoke detection from videos: A literature review under a novel taxonomy",
+    "publisher": "Elsevier BV",
+    "authors": [
+      "Gragnaniello, D.",
+      "Greco, A.",
+      "Sansone, C.",
+      "Vento, B."
+    ],
+    "published": "2024-07-14",
+    "edition": "Expert Systems with Applications, Vol. 255, art. 124783",
+    "url": "https://doi.org/10.1016/j.eswa.2024.124783",
+    "download_url": null,
+    "doi": "10.1016/j.eswa.2024.124783",
+    "collection": "03",
+    "domains": [
+      "emergency-response",
+      "prevention-risk"
+    ],
+    "technologies": [
+      "cv",
+      "ai-ml"
+    ],
+    "use_cases": [
+      "emergency-response/monitoring"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY 4.0",
+    "licence_evidence": "Crossref licence (version of record): creativecommons.org/licenses/by/4.0; OpenAlex best OA location licence 'cc-by'.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "OpenAlex record W4400623715; Crossref record retrieved (title and date match)",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Survey of 153 papers on video fire and smoke detection organised under a new taxonomy, with attention to datasets and edge deployment on smart cameras. Complements the Fire (2023) review with a critical view of robustness."
+  },
+  {
+    "id": "zhang-2022-real-time-flashover-forecast",
+    "title": "Real-time forecast of compartment fire and flashover based on deep learning",
+    "publisher": "Elsevier BV",
+    "authors": [
+      "Zhang, T.",
+      "Wang, Z.",
+      "Wong, H.Y.",
+      "Tam, W.C.",
+      "Huang, X.",
+      "Xiao, F."
+    ],
+    "published": "2022-04-06",
+    "edition": "Fire Safety Journal, Vol. 130, art. 103579",
+    "url": "https://doi.org/10.1016/j.firesaf.2022.103579",
+    "download_url": "https://ira.lib.polyu.edu.hk/bitstream/10397/108060/1/Zhang_Real-Time_Forecast_Compartment.pdf",
+    "doi": "10.1016/j.firesaf.2022.103579",
+    "collection": "03",
+    "domains": [
+      "emergency-response"
+    ],
+    "technologies": [
+      "ai-ml",
+      "predictive",
+      "iot"
+    ],
+    "use_cases": [
+      "emergency-response/command",
+      "emergency-response/monitoring"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY-NC-ND 4.0 (accepted manuscript in repository); publisher version not open access",
+    "licence_evidence": "OpenAlex: oa_status 'green', best OA location licence 'cc-by-nc-nd' (repository accepted manuscript); Crossref shows only Elsevier publisher terms for the version of record.",
+    "ingestion": "review",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "OpenAlex record W4224315079; Crossref record retrieved (title and date match)",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Deep learning model that forecasts compartment fire development and flashover in real time from sensor data, aimed at fireground decision support. Key example of predictive analytics for crew safety."
+  },
+  {
+    "id": "almatared-2023-digital-twin-fire-safety-management",
+    "title": "Digital-Twin-Based Fire Safety Management Framework for Smart Buildings",
+    "publisher": "Multidisciplinary Digital Publishing Institute",
+    "authors": [
+      "Almatared, M.",
+      "Liu, H.",
+      "Abudayyeh, O.Y.",
+      "Hakimi, O.",
+      "Sulaiman, M."
+    ],
+    "published": "2023-12-19",
+    "edition": "Buildings, Vol. 14, no. 1, art. 4",
+    "url": "https://doi.org/10.3390/buildings14010004",
+    "download_url": "https://www.mdpi.com/2075-5309/14/1/4/pdf?version=1702976159",
+    "doi": "10.3390/buildings14010004",
+    "collection": "03",
+    "domains": [
+      "prevention-risk",
+      "emergency-response"
+    ],
+    "technologies": [
+      "twins",
+      "iot"
+    ],
+    "use_cases": [
+      "emergency-response/monitoring",
+      "prevention-risk/profile"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY 4.0",
+    "licence_evidence": "Crossref licence (version of record): creativecommons.org/licenses/by/4.0; OpenAlex best OA location licence 'cc-by'.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "OpenAlex record W4389937607; Crossref record retrieved (title and date match); publisher site www.mdpi.com refused automated access (403), so verified from metadata records only",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Explores the barriers and opportunities for digital twins in building fire safety management and proposes a framework linking BIM, IoT sensing and real-time monitoring. Useful bridge between building data and response."
+  },
+  {
+    "id": "becker-2023-dynamic-ambulance-relocation",
+    "title": "Dynamic ambulance relocation: a scoping review",
+    "publisher": "BMJ",
+    "authors": [
+      "Becker, J.",
+      "Kurland, L.",
+      "Höglund, E.",
+      "Hugelius, K."
+    ],
+    "published": "2023-12-01",
+    "edition": "BMJ Open, Vol. 13, no. 12, art. e073394",
+    "url": "https://doi.org/10.1136/bmjopen-2023-073394",
+    "download_url": "https://bmjopen.bmj.com/content/bmjopen/13/12/e073394.full.pdf",
+    "doi": "10.1136/bmjopen-2023-073394",
+    "collection": "03",
+    "domains": [
+      "emergency-response"
+    ],
+    "technologies": [
+      "predictive"
+    ],
+    "use_cases": [
+      "emergency-response/resources"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY 4.0",
+    "licence_evidence": "Crossref licence (version of record): creativecommons.org/licenses/by/4.0; OpenAlex best OA location licence 'cc-by'.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "OpenAlex record W4389817462; Crossref record retrieved (title and date match)",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Scoping review of 21 studies on dynamic relocation of ambulances to maintain coverage and response times. Transferable evidence for dynamic fire apparatus move-up and cover policies."
+  },
+  {
+    "id": "donezar-hoyos-2019-sentinel1-burnt-area-cems",
+    "title": "Applicability of the MultiTemporal Coherence Approach to Sentinel-1 for the Detection and Delineation of Burnt Areas in the Context of the Copernicus Emergency Management Service",
+    "publisher": "Multidisciplinary Digital Publishing Institute",
+    "authors": [
+      "Donezar-Hoyos, U.",
+      "Blas, T.D.",
+      "Larrañaga, A.",
+      "Elso, F.R.",
+      "Albizua, L.",
+      "Steel, A.",
+      "Marco, B."
+    ],
+    "published": "2019-11-07",
+    "edition": "Remote Sensing, Vol. 11, no. 22, art. 2607",
+    "url": "https://doi.org/10.3390/rs11222607",
+    "download_url": "https://www.mdpi.com/2072-4292/11/22/2607/pdf?version=1573638105",
+    "doi": "10.3390/rs11222607",
+    "collection": "03",
+    "domains": [
+      "emergency-response"
+    ],
+    "technologies": [
+      "geo"
+    ],
+    "use_cases": [
+      "emergency-response/recon"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY 4.0",
+    "licence_evidence": "Crossref licence (version of record): creativecommons.org/licenses/by/4.0; OpenAlex best OA location licence 'cc-by'.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "OpenAlex record W2987544142; Crossref record retrieved (title and date match); publisher site www.mdpi.com refused automated access (403), so verified from metadata records only",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Tests the Sentinel-1 multitemporal coherence technique for detecting and delineating burnt areas within the Copernicus EMS mapping validation framework. Shows how radar imagery supports rapid post-fire mapping regardless of cloud cover."
+  },
+  {
+    "id": "fernandez-2023-autonomous-ground-robot-indoor-emergencies",
+    "title": "An autonomous ground robot to support firefighters' interventions in indoor emergencies",
+    "publisher": "Wiley",
+    "authors": [
+      "Fernandez, N.",
+      "Roldán, J.J.",
+      "Martín, F.",
+      "Rodriguez‐Sanchez, M.C."
+    ],
+    "published": "2023-01-11",
+    "edition": "Journal of Field Robotics, Vol. 40, no. 3, pp. 614-625",
+    "url": "https://doi.org/10.1002/rob.22150",
+    "download_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/rob.22150",
+    "doi": "10.1002/rob.22150",
+    "collection": "03",
+    "domains": [
+      "emergency-response"
+    ],
+    "technologies": [
+      "drones",
+      "iot"
+    ],
+    "use_cases": [
+      "emergency-response/recon"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY-NC-ND 4.0",
+    "licence_evidence": "Crossref licence (version of record): creativecommons.org/licenses/by-nc-nd/4.0; OpenAlex best OA location licence 'cc-by-nc-nd'.",
+    "ingestion": "review",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "OpenAlex record W4319840304; Crossref record retrieved (title and date match)",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Presents an autonomous ground robot that maps indoor emergency scenes and locates fires and hazardous gases to support firefighter interventions. Example of robotic reconnaissance in structures."
+  },
+  {
+    "id": "europol-ai-and-policing-2024",
+    "title": "AI and policing: The benefits and challenges of artificial intelligence for law enforcement",
+    "publisher": "Europol (European Union Agency for Law Enforcement Cooperation)",
+    "authors": [],
+    "published": "2024-09-10",
+    "edition": "An Observatory Report from the Europol Innovation Lab",
+    "url": "https://www.europol.europa.eu/publication-events/main-reports/ai-and-policing",
+    "download_url": "https://www.europol.europa.eu/cms/sites/default/files/documents/AI-and-policing.pdf",
+    "doi": "10.2813/0321023",
+    "collection": "05",
+    "domains": [
+      "ai-agentic",
+      "arson-intelligence",
+      "digital-forensics"
+    ],
+    "technologies": [
+      "ai-ml",
+      "genai",
+      "predictive"
+    ],
+    "use_cases": [
+      "ai-agentic/review",
+      "arson-intelligence/patterns"
+    ],
+    "jurisdiction": "EU",
+    "language": "en",
+    "source_type": "government",
+    "authority": "intergovernmental",
+    "access": "open",
+    "licence": "Reproduction authorised with acknowledgement (© Europol, 2024)",
+    "licence_evidence": "Imprint: '© European Union Agency for Law Enforcement Cooperation, 2024. Reproduction is authorised provided the source is acknowledged.' Third-party photos and material excluded.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "Landing page GET 200 (title matches; datePublished 2024-09-10); PDF HEAD 200 application/pdf (2.3 MB); imprint read (ISBN 978-92-95236-35-6, DOI 10.2813/0321023)",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Europol Innovation Lab overview of how law enforcement uses AI (data analytics, OSINT, digital forensics, computer vision, generative AI) and of the legal, ethical and fundamental-rights constraints. Core policy reference for the portal's AI-assisted investigation features."
+  },
+  {
+    "id": "europol-eu-socta-2025",
+    "title": "EU Serious and Organised Crime Threat Assessment 2025: The changing DNA of serious and organised crime",
+    "publisher": "Europol (European Union Agency for Law Enforcement Cooperation)",
+    "authors": [],
+    "published": "2025-03-18",
+    "edition": "EU-SOCTA 2025",
+    "url": "https://www.europol.europa.eu/publication-events/main-reports/changing-dna-of-serious-and-organised-crime",
+    "download_url": "https://www.europol.europa.eu/cms/sites/default/files/documents/EU-SOCTA-2025.pdf",
+    "doi": "10.2813/0758057",
+    "collection": "05",
+    "domains": [
+      "arson-intelligence",
+      "insurance-fraud"
+    ],
+    "technologies": [
+      "network",
+      "ai-ml"
+    ],
+    "use_cases": [
+      "arson-intelligence/network"
+    ],
+    "jurisdiction": "EU",
+    "language": "en",
+    "source_type": "government",
+    "authority": "intergovernmental",
+    "access": "open",
+    "licence": "Reproduction authorised with acknowledgement (© Europol, 2025)",
+    "licence_evidence": "Imprint: '© European Union Agency for Law Enforcement Cooperation, 2025. Reproduction is authorised provided the source is acknowledged.' Third-party photos and material excluded.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "Landing page GET 200 (title matches; datePublished 2025-03-18); PDF GET 200 application/pdf (27 MB, 100 pp.); imprint read (ISBN 978-92-9414-000-5, DOI 10.2813/0758057)",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Europol's four-yearly strategic assessment of serious and organised crime in the EU, covering criminal networks, their use of digital tools and AI, and crime areas including fraud schemes. Context for organised insurance fraud and network analysis use cases."
+  },
+  {
+    "id": "europol-iocta-2026",
+    "title": "Internet Organised Crime Threat Assessment (IOCTA) 2026: The evolving threat landscape. How encryption, proxies and AI are expanding cybercrime",
+    "publisher": "Europol (European Union Agency for Law Enforcement Cooperation)",
+    "authors": [],
+    "published": "2026",
+    "edition": "IOCTA 2026",
+    "url": "https://www.europol.europa.eu/cms/sites/default/files/documents/IOCTA-2026.pdf",
+    "download_url": "https://www.europol.europa.eu/cms/sites/default/files/documents/IOCTA-2026.pdf",
+    "doi": "10.2813/5737847",
+    "collection": "05",
+    "domains": [
+      "insurance-fraud",
+      "digital-forensics",
+      "ai-agentic"
+    ],
+    "technologies": [
+      "ai-ml",
+      "genai"
+    ],
+    "use_cases": [],
+    "jurisdiction": "EU",
+    "language": "en",
+    "source_type": "government",
+    "authority": "intergovernmental",
+    "access": "open",
+    "licence": "Reproduction authorised with acknowledgement (© Europol, 2026)",
+    "licence_evidence": "Imprint: '© European Union Agency for Law Enforcement Cooperation, 2026. Reproduction is authorised provided the source is acknowledged.' Third-party photos and material excluded.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "PDF HEAD 200 application/pdf (7.1 MB); title page and imprint read (ISBN 978-92-9414-096-8, DOI 10.2813/5737847, Publications Office 2026); landing page not located",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Europol's 2026 assessment of cybercrime trends, including criminal use of encryption, proxy services and AI, and online fraud schemes. Background for digitally enabled fraud and evidence challenges."
+  },
+  {
+    "id": "europol-techwatch-llm-2023",
+    "title": "ChatGPT: The impact of Large Language Models on Law Enforcement",
+    "publisher": "Europol (European Union Agency for Law Enforcement Cooperation)",
+    "authors": [],
+    "published": "2023-03-27",
+    "edition": "Tech Watch Flash report from the Europol Innovation Lab",
+    "url": "https://www.europol.europa.eu/publications-events/publications/chatgpt-impact-of-large-language-models-law-enforcement",
+    "download_url": "https://www.europol.europa.eu/cms/sites/default/files/documents/Tech%20Watch%20Flash%20-%20The%20Impact%20of%20Large%20Language%20Models%20on%20Law%20Enforcement.pdf",
+    "doi": "10.2813/255453",
+    "collection": "05",
+    "domains": [
+      "ai-agentic",
+      "insurance-fraud",
+      "digital-forensics"
+    ],
+    "technologies": [
+      "genai"
+    ],
+    "use_cases": [
+      "ai-agentic/assistant"
+    ],
+    "jurisdiction": "EU",
+    "language": "en",
+    "source_type": "government",
+    "authority": "intergovernmental",
+    "access": "open",
+    "licence": "Reproduction authorised with acknowledgement (© Europol, 2023)",
+    "licence_evidence": "Imprint: '© European Union Agency for Law Enforcement Cooperation, 2023. Reproduction is authorised provided the source is acknowledged.' Third-party photos and material excluded.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "Landing page GET 200 (title matches; datePublished 2023-03-27); PDF HEAD 200 application/pdf (1.0 MB); imprint read (ISBN 978-92-95220-57-7, DOI 10.2813/255453)",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Short Europol assessment of how large language models can be misused for fraud, impersonation, social engineering and cybercrime, with recommendations for law enforcement. Relevant to GenAI-enabled claims fraud and to safeguards for the portal's own assistant."
+  },
+  {
+    "id": "eiopa-bos-25-360",
+    "title": "Opinion on Artificial Intelligence Governance and Risk Management",
+    "publisher": "European Insurance and Occupational Pensions Authority (EIOPA)",
+    "authors": [],
+    "published": "2025-08-06",
+    "edition": "EIOPA-BoS-25-360",
+    "url": "https://www.eiopa.europa.eu/publications/opinion-artificial-intelligence-governance-and-risk-management_en",
+    "download_url": "https://www.eiopa.europa.eu/document/download/88342342-a17f-4f88-842f-bf62c93012d6_en?filename=Opinion%20on%20Artificial%20Intelligence%20governance%20and%20risk%20management.pdf",
+    "doi": null,
+    "collection": "05",
+    "domains": [
+      "insurance-fraud",
+      "ai-agentic"
+    ],
+    "technologies": [
+      "ai-ml"
+    ],
+    "use_cases": [
+      "insurance-fraud/claims"
+    ],
+    "jurisdiction": "EU",
+    "language": "en",
+    "source_type": "regulation",
+    "authority": "intergovernmental",
+    "access": "open",
+    "licence": "Reproduction authorised with acknowledgement (© EIOPA)",
+    "licence_evidence": "EIOPA legal notice (fetched): 'Reproduction of information and documents from the Authority's website is authorised without prior permission, provided that the user acknowledges the Authority' as source; third-party material excluded.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "Publication page GET 200 ('Publication date 6 August 2025'); PDF GET 200 (17 pp.), first page read ('EIOPA-BoS-25-360, 06 August 2025'); text notes AI use in claims management and fraud detection",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Supervisory opinion clarifying how existing insurance legislation applies to AI systems (data governance, record-keeping, fairness, explainability, human oversight), explicitly covering uses such as claims management and fraud detection. Governing reference for AI-based claims fraud screening in the EU."
+  },
+  {
+    "id": "eiopa-big-data-analytics-motor-health-2019",
+    "title": "Big Data Analytics in motor and health insurance: A thematic review",
+    "publisher": "European Insurance and Occupational Pensions Authority (EIOPA)",
+    "authors": [],
+    "published": "2019-06-19",
+    "edition": "Thematic review (files re-issued 31 January 2023)",
+    "url": "https://www.eiopa.europa.eu/publications/big-data-analytics-motor-and-health-insurance_en",
+    "download_url": null,
+    "doi": null,
+    "collection": "05",
+    "domains": [
+      "insurance-fraud"
+    ],
+    "technologies": [
+      "ai-ml",
+      "predictive"
+    ],
+    "use_cases": [
+      "insurance-fraud/claims"
+    ],
+    "jurisdiction": "EU",
+    "language": "en",
+    "source_type": "government",
+    "authority": "intergovernmental",
+    "access": "open",
+    "licence": "Reproduction authorised with acknowledgement (© EIOPA)",
+    "licence_evidence": "EIOPA legal notice (fetched): 'Reproduction of information and documents from the Authority's website is authorised without prior permission, provided that the user acknowledges the Authority' as source; third-party material excluded.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "Publication page GET 200 (title, 'Publication date 19 June 2019' and file list read); the PDF download then returned a bot-protection page, so the document itself was not opened and EIOPA was not queried further",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "EIOPA's evidence-gathering review of how insurers and intermediaries use big data analytics across the motor and health insurance value chain, including claims handling and fraud detection, and the consumer risks involved. Baseline on data-driven fraud analytics in European insurance."
+  },
+  {
+    "id": "unicri-interpol-ai-toolkit",
+    "title": "Toolkit for Responsible AI Innovation in Law Enforcement",
+    "publisher": "INTERPOL and UNICRI (United Nations Interregional Crime and Justice Research Institute)",
+    "authors": [],
+    "published": "2024-02",
+    "edition": "Revised February 2024 (toolkit files dated March 2025)",
+    "url": "https://unicri.org/node/3632",
+    "download_url": "https://unicri.org/sites/default/files/2025-03/Intro_Resp_AI_Innovation_Mar25.pdf",
+    "doi": null,
+    "collection": "05",
+    "domains": [
+      "ai-agentic"
+    ],
+    "technologies": [
+      "ai-ml"
+    ],
+    "use_cases": [
+      "ai-agentic/review"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "government",
+    "authority": "intergovernmental",
+    "access": "open",
+    "licence": "Reproduction authorised with acknowledgement (INTERPOL and UNICRI)",
+    "licence_evidence": "Toolkit documents state: 'The contents of this document may be quoted or reproduced, provided that the source of information is acknowledged.' (read in the Principles document of the same set).",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "UNICRI toolkit pages (node 3632 and node 3952) GET 200, titles match, linking to the toolkit resources and a README dated March 2025; INTERPOL site not fetched (excluded by brief)",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "INTERPOL and UNICRI toolkit of resources (introduction, principles, organisational roadmap, readiness assessment, risk assessment questionnaire and user guide) for law enforcement agencies adopting AI responsibly. Practical governance scaffold for the portal's agentic investigation tools."
+  },
+  {
+    "id": "unicri-interpol-principles-responsible-ai",
+    "title": "Principles for Responsible AI Innovation",
+    "publisher": "INTERPOL and UNICRI (United Nations Interregional Crime and Justice Research Institute)",
+    "authors": [],
+    "published": "2024-02",
+    "edition": "Revised February 2024 (file dated March 2025)",
+    "url": "https://unicri.org/node/3632",
+    "download_url": "https://unicri.org/sites/default/files/2025-03/Principles_Resp_AI_Innovation_Mar25.pdf",
+    "doi": null,
+    "collection": "05",
+    "domains": [
+      "ai-agentic"
+    ],
+    "technologies": [
+      "ai-ml"
+    ],
+    "use_cases": [
+      "ai-agentic/review",
+      "ai-agentic/custody"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "government",
+    "authority": "intergovernmental",
+    "access": "open",
+    "licence": "Reproduction authorised with acknowledgement (INTERPOL and UNICRI)",
+    "licence_evidence": "Front matter: 'The contents of this document may be quoted or reproduced, provided that the source of information is acknowledged. INTERPOL and UNICRI would like to receive a copy of the document in which this publication is used or quoted.'",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "PDF HEAD 200 application/pdf (1.6 MB); title page ('REVISED FEBRUARY 2024') and disclaimer read",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Sets out principles for lawful, harm-minimising, human-autonomy-respecting, fair and well-governed use of AI by police, as part of the INTERPOL and UNICRI AI Toolkit. Reference for review, accountability and custody safeguards in AI-assisted investigation."
+  },
+  {
+    "id": "atf-usbdc-arson-incident-report-2025",
+    "title": "2025 Arson Incident Report (AIR)",
+    "publisher": "Bureau of Alcohol, Tobacco, Firearms and Explosives, United States Bomb Data Center",
+    "authors": [],
+    "published": null,
+    "edition": "Calendar year 2025 data",
+    "url": "https://www.atf.gov/media/30721/download",
+    "download_url": null,
+    "doi": null,
+    "collection": "05",
+    "domains": [
+      "arson-intelligence"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "arson-intelligence/patterns"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "US Government work (17 U.S.C. 105), presumed; not confirmed on the document",
+    "licence_evidence": "Not fetched: the brief prohibits automated access to www.atf.gov. Presumed US Government work; confirm at acquisition.",
+    "ingestion": "metadata-only",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "Web search results only: the atf.gov download URL is described as the 2025 Arson Incident Report, a USBDC statistical product reviewing fire and arson incidents reported through BATS for calendar year 2025. Publication date not confirmed. Not fetched (atf.gov excluded by brief).",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Annual USBDC statistics on fire and arson incidents reported to ATF's Bomb Arson Tracking System (BATS), including incendiary fire subtypes and targeted property types. Main national US arson incident dataset, though BATS reporting is voluntary and incomplete."
+  },
+  {
+    "id": "atf-us-bomb-data-center",
+    "title": "U.S. Bomb Data Center",
+    "publisher": "Bureau of Alcohol, Tobacco, Firearms and Explosives",
+    "authors": [],
+    "published": null,
+    "edition": "Web page",
+    "url": "https://www.atf.gov/explosives/us-bomb-data-center",
+    "download_url": null,
+    "doi": null,
+    "collection": "05",
+    "domains": [
+      "arson-intelligence"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "arson-intelligence/integration"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "US Government work (17 U.S.C. 105), presumed; not confirmed",
+    "licence_evidence": "Not fetched: the brief prohibits automated access to www.atf.gov. Presumed US Government work.",
+    "ingestion": "metadata-only",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "Web search results only (atf.gov USBDC page title and URL); not fetched (atf.gov excluded by brief)",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "ATF's national repository for arson and explosives incident data, which runs the Bomb Arson Tracking System (BATS) and publishes the annual Arson and Explosives Incident Reports. Key reference for arson intelligence data sharing in the US."
+  },
+  {
+    "id": "caif-impact-insurance-fraud-us-economy-2022",
+    "title": "The Impact of Insurance Fraud on the U.S. Economy",
+    "publisher": "Coalition Against Insurance Fraud; Colorado State University Global White Collar Crime Task Force",
+    "authors": [],
+    "published": "2022-08",
+    "edition": "2022 report",
+    "url": "https://insurancefraud.org/wp-content/uploads/The-Impact-of-Insurance-Fraud-on-the-U.S.-Economy-Report-2022-8.26.2022.pdf",
+    "download_url": null,
+    "doi": null,
+    "collection": "05",
+    "domains": [
+      "insurance-fraud"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "insurance-fraud/indicators"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "professional",
+    "authority": "professional-body",
+    "access": "open",
+    "licence": "Not confirmed; treat as all rights reserved",
+    "licence_evidence": "Not read: insurancefraud.org is not reachable from this session's network, so terms could not be checked.",
+    "ingestion": "metadata-only",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "Web search result shows the PDF at this URL with title 'The Impact of Insurance Fraud on the U.S. Economy', dated 2022 (file name dated 26 August 2022), study by the CSU Global White Collar Crime Task Force with the Coalition; not fetched (host not allowed by session network)",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Industry-sponsored estimate of the annual cost of insurance fraud across all US lines of insurance (headline 308.6 billion US dollars). Widely quoted, but its methodology has been publicly criticised, so cite with care."
+  },
+  {
+    "id": "fbi-ncavc-serial-arsonists-1994",
+    "title": "Report of Essential Findings From a Study of Serial Arsonists",
+    "publisher": "Federal Bureau of Investigation, National Center for the Analysis of Violent Crime",
+    "authors": [
+      "Sapp, A.D.",
+      "Huff, T.G.",
+      "Gary, G.P.",
+      "Icove, D.J.",
+      "Horbert, P."
+    ],
+    "published": "1994",
+    "edition": "NCJ 149950",
+    "url": "https://www.ojp.gov/ncjrs/virtual-library/abstracts/report-essential-findings-study-serial-arsonists",
+    "download_url": "https://www.ojp.gov/pdffiles1/Photocopy/149950NCJRS.pdf",
+    "doi": null,
+    "collection": "05",
+    "domains": [
+      "arson-intelligence"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "arson-intelligence/patterns",
+      "insurance-fraud/motive"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "US Government work (17 U.S.C. 105)",
+    "licence_evidence": "FBI (federal agency) study distributed by NCJRS; no copyright notice on the NCJRS record.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "NCJRS abstract page GET 200 (title, authors, 1994, 112 pages read); PDF HEAD 200 application/pdf (4.5 MB, scanned photocopy so OCR may be needed)",
+    "currency": "historical",
+    "superseded_by": null,
+    "summary": "FBI NCAVC study of 83 incarcerated serial arsonists, describing their characteristics, motives and offending patterns, with serial arson defined as three or more fires with a cooling-off period. Classic baseline for serial arson profiling and motive analysis."
+  },
+  {
+    "id": "nij-ncj-309128",
+    "title": "Introducing the NIJ Forensic Intelligence Framework: Pillars and Guiding Principles for Successful Implementation",
+    "publisher": "National Institute of Justice",
+    "authors": [
+      "Johnson, T.L.",
+      "Lopez, B.E.",
+      "McGrath, J.",
+      "Hudgins, C.D.",
+      "Pimsler, M.L.",
+      "White, V."
+    ],
+    "published": "2024-11",
+    "edition": "NCJ 309128",
+    "url": "https://nij.ojp.gov/library/publications/introducing-nij-forensic-intelligence-framework-pillars-and-guiding-principles",
+    "download_url": "https://www.ojp.gov/pdffiles1/nij/309128.pdf",
+    "doi": null,
+    "collection": "05",
+    "domains": [
+      "arson-intelligence",
+      "digital-forensics"
+    ],
+    "technologies": [
+      "network"
+    ],
+    "use_cases": [
+      "arson-intelligence/linkage",
+      "arson-intelligence/integration"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "US Government work (17 U.S.C. 105)",
+    "licence_evidence": "NIJ (US Department of Justice) publication; no copyright notice found in the PDF.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "NIJ publication page GET 200 (NCJ 309128, November 2024, authors read); PDF HEAD 200 application/pdf (3.5 MB); title page read ('NOVEMBER 2024')",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Introduces NIJ's Forensic Intelligence (FOR-INT) Framework, five pillars and seven guiding principles for turning forensic case data into actionable intelligence that links cases and tracks crime series. Directly applicable to integrating fire scene evidence into arson series analysis."
+  },
+  {
+    "id": "hmt-insurance-fraud-taskforce-final-report-2016",
+    "title": "Insurance Fraud Taskforce final report",
+    "publisher": "HM Treasury",
+    "authors": [],
+    "published": "2016-01-18",
+    "edition": "Final report, January 2016",
+    "url": "https://www.gov.uk/government/publications/insurance-fraud-taskforce-final-report",
+    "download_url": "https://assets.publishing.service.gov.uk/media/5a75962040f0b67b3d5c7a70/PU1817_Insurance_Fraud_Taskforce.pdf",
+    "doi": null,
+    "collection": "05",
+    "domains": [
+      "insurance-fraud"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "insurance-fraud/claims",
+      "insurance-fraud/indicators"
+    ],
+    "jurisdiction": "UK",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "Open Government Licence v3.0 (Crown copyright)",
+    "licence_evidence": "GOV.UK publication page footer: 'All content is available under the Open Government Licence v3.0, except where otherwise stated'; page fetched HTTP 200. The PDF host (assets.publishing.service.gov.uk) is not reachable from this session.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "GOV.UK content API (first published 2016-01-18, HM Treasury, policy paper) and HTML page GET 200",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Independent UK taskforce report mapping the scale and drivers of insurance fraud, existing regulatory and legal responses, and recommendations spanning organised and opportunistic fraud and data sharing. Still the main UK policy reference on insurance fraud."
+  },
+  {
+    "id": "evans-2026-interpol-review-fire-investigation-2023-2025",
+    "title": "Interpol review of forensic fire debris analysis and fire investigation, 2023-2025",
+    "publisher": "Elsevier BV",
+    "authors": [
+      "Evans, M."
+    ],
+    "published": "2026-06-15",
+    "edition": "Forensic Science International Synergy, Vol. 13, art. 100699",
+    "url": "https://doi.org/10.1016/j.fsisyn.2026.100699",
+    "download_url": null,
+    "doi": "10.1016/j.fsisyn.2026.100699",
+    "collection": "05",
+    "domains": [
+      "origin-cause",
+      "arson-intelligence"
+    ],
+    "technologies": [
+      "forensics"
+    ],
+    "use_cases": [
+      "origin-cause/hypotheses",
+      "ai-agentic/knowledge"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY-NC-ND 4.0",
+    "licence_evidence": "Crossref licence (version of record): creativecommons.org/licenses/by-nc-nd/4.0; OpenAlex best OA location licence 'cc-by-nc-nd'.",
+    "ingestion": "review",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "OpenAlex record W7164803075; Crossref record retrieved (title and date match); supersedes the 2019-2022 review (10.1016/j.fsisyn.2022.100310)",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "INTERPOL International Forensic Science Managers Symposium review of fire debris analysis and fire investigation literature for 2023 to 2025. Most current international overview of developments relevant to arson cases."
+  },
+  {
+    "id": "pourhabibi-2020-graph-anomaly-detection-fraud-review",
+    "title": "Fraud detection: A systematic literature review of graph-based anomaly detection approaches",
+    "publisher": "Elsevier BV",
+    "authors": [
+      "Pourhabibi, T.",
+      "Ong, K.",
+      "Kam, B.",
+      "Boo, Y.L."
+    ],
+    "published": "2020-04-16",
+    "edition": "Decision Support Systems, Vol. 133, art. 113303",
+    "url": "https://doi.org/10.1016/j.dss.2020.113303",
+    "download_url": "https://www.sciencedirect.com/science/article/pii/S0167923620300580/pdf",
+    "doi": "10.1016/j.dss.2020.113303",
+    "collection": "05",
+    "domains": [
+      "insurance-fraud"
+    ],
+    "technologies": [
+      "network",
+      "ai-ml"
+    ],
+    "use_cases": [
+      "insurance-fraud/entities"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY 4.0",
+    "licence_evidence": "Crossref licence (version of record): creativecommons.org/licenses/by/4.0; OpenAlex best OA location licence 'cc-by'.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "OpenAlex record W3016757214; Crossref record retrieved (title and date match)",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Systematic review of graph-based anomaly detection methods for fraud detection published 2007 to 2018, with a framework classifying approaches and application domains. Methodological anchor for entity and network analytics on claims data."
+  },
+  {
+    "id": "schrijver-2024-automobile-insurance-fraud-detection-review",
+    "title": "Automobile insurance fraud detection using data mining: A systematic literature review",
+    "publisher": "Elsevier BV",
+    "authors": [
+      "Schrijver, G.",
+      "Sarmah, D.K.",
+      "El-Hajj, M.I."
+    ],
+    "published": "2024-02-13",
+    "edition": "Intelligent Systems with Applications, Vol. 21, art. 200340",
+    "url": "https://doi.org/10.1016/j.iswa.2024.200340",
+    "download_url": null,
+    "doi": "10.1016/j.iswa.2024.200340",
+    "collection": "05",
+    "domains": [
+      "insurance-fraud"
+    ],
+    "technologies": [
+      "ai-ml"
+    ],
+    "use_cases": [
+      "insurance-fraud/claims",
+      "insurance-fraud/indicators"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY 4.0",
+    "licence_evidence": "Crossref licence (version of record): creativecommons.org/licenses/by/4.0; OpenAlex best OA location licence 'cc-by'.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "OpenAlex record W4391774182; Crossref record retrieved (title and date match)",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Systematic review of fifty recent studies on automobile insurance fraud detection using data mining, covering datasets, class imbalance, features and model performance. Current reference for claims-scoring design."
+  },
+  {
+    "id": "nabrawi-2023-healthcare-insurance-fraud-ml",
+    "title": "Fraud Detection in Healthcare Insurance Claims Using Machine Learning",
+    "publisher": "Multidisciplinary Digital Publishing Institute",
+    "authors": [
+      "Nabrawi, E.",
+      "Alanazi, A."
+    ],
+    "published": "2023-09-05",
+    "edition": "Risks, Vol. 11, no. 9, art. 160",
+    "url": "https://doi.org/10.3390/risks11090160",
+    "download_url": "https://www.mdpi.com/2227-9091/11/9/160/pdf?version=1693893045",
+    "doi": "10.3390/risks11090160",
+    "collection": "05",
+    "domains": [
+      "insurance-fraud"
+    ],
+    "technologies": [
+      "ai-ml"
+    ],
+    "use_cases": [
+      "insurance-fraud/claims"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY 4.0",
+    "licence_evidence": "Crossref licence (version of record): creativecommons.org/licenses/by/4.0; OpenAlex best OA location licence 'cc-by'.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "OpenAlex record W4386461375; Crossref record retrieved (title and date match); publisher site www.mdpi.com refused automated access (403), so verified from metadata records only",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Applies supervised machine learning (random forest, logistic regression, neural networks) to detect fraudulent health insurance claims. Illustrates a standard supervised pipeline for claims fraud classification."
+  },
+  {
+    "id": "ali-2022-financial-fraud-detection-ml-review",
+    "title": "Financial Fraud Detection Based on Machine Learning: A Systematic Literature Review",
+    "publisher": "Multidisciplinary Digital Publishing Institute",
+    "authors": [
+      "Ali, A.",
+      "Razak, S.B.A.",
+      "Othman, S.H.",
+      "Eisa, T.A.E.",
+      "Al-Dhaqm, A.",
+      "Nasser, M.",
+      "Elhassan, T.A.M.",
+      "Elshafie, H.",
+      "Saif, A."
+    ],
+    "published": "2022-09-26",
+    "edition": "Applied Sciences, Vol. 12, no. 19, art. 9637",
+    "url": "https://doi.org/10.3390/app12199637",
+    "download_url": "https://www.mdpi.com/2076-3417/12/19/9637/pdf?version=1664239132",
+    "doi": "10.3390/app12199637",
+    "collection": "05",
+    "domains": [
+      "insurance-fraud"
+    ],
+    "technologies": [
+      "ai-ml"
+    ],
+    "use_cases": [
+      "insurance-fraud/indicators"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY 4.0",
+    "licence_evidence": "Crossref licence (version of record): creativecommons.org/licenses/by/4.0; OpenAlex best OA location licence 'cc-by'.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "OpenAlex record W4297347671; Crossref record retrieved (title and date match); publisher site www.mdpi.com refused automated access (403), so verified from metadata records only",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Systematic literature review of machine learning techniques for financial fraud detection, including insurance fraud, mapping algorithms, fraud types and performance. Broad overview of the ML methods available for fraud indicators."
+  },
+  {
+    "id": "jensen-2023-anti-money-laundering-statistics-ml",
+    "title": "Fighting Money Laundering With Statistics and Machine Learning",
+    "publisher": "Institute of Electrical and Electronics Engineers",
+    "authors": [
+      "Jensen, R.I.T.",
+      "Iosifidis, A."
+    ],
+    "published": "2023",
+    "edition": "IEEE Access, Vol. 11, pp. 8889-8903",
+    "url": "https://doi.org/10.1109/access.2023.3239549",
+    "download_url": "https://ieeexplore.ieee.org/ielx7/6287639/10005208/10025710.pdf",
+    "doi": "10.1109/access.2023.3239549",
+    "collection": "05",
+    "domains": [
+      "insurance-fraud"
+    ],
+    "technologies": [
+      "ai-ml",
+      "network"
+    ],
+    "use_cases": [
+      "insurance-fraud/entities"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY 4.0",
+    "licence_evidence": "Crossref licence (version of record): creativecommons.org/licenses/by/4.0; OpenAlex best OA location licence 'cc-by'.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "OpenAlex record W4319988684; Crossref record retrieved (title and date match)",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Introduction and literature review of statistical and machine learning methods for anti-money laundering in banks, organised around client risk profiling and suspicious behaviour flagging. Transferable framing for financial intelligence on claimants and entities."
+  },
+  {
+    "id": "davies-2019-practice-of-crime-linkage-review",
+    "title": "The practice of crime linkage: A review of the literature",
+    "publisher": "Wiley",
+    "authors": [
+      "Davies, K.",
+      "Woodhams, J."
+    ],
+    "published": "2019-07-19",
+    "edition": "Journal of Investigative Psychology and Offender Profiling, Vol. 16, no. 3, pp. 169-200",
+    "url": "https://doi.org/10.1002/jip.1531",
+    "download_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/jip.1531",
+    "doi": "10.1002/jip.1531",
+    "collection": "05",
+    "domains": [
+      "arson-intelligence"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "arson-intelligence/linkage"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY 4.0",
+    "licence_evidence": "Crossref licence (version of record): creativecommons.org/licenses/by/4.0; OpenAlex best OA location licence 'cc-by'.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "OpenAlex record W2963779185; Crossref record retrieved (title and date match)",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Literature review of how crime linkage is actually practised, from analysts' methods and tools to its use in court. Practitioner-facing grounding for linking serial fires."
+  },
+  {
+    "id": "kelkar-2026-statistical-models-crime-linkage-meta-analysis",
+    "title": "The Accuracy of Statistical Models to Link Serial Crimes: A Meta-Analysis",
+    "publisher": "Springer Science+Business Media",
+    "authors": [
+      "Kelkar, G.M.",
+      "Jones, C.",
+      "Woodhams, J."
+    ],
+    "published": "2026-06-29",
+    "edition": "Journal of Police and Criminal Psychology",
+    "url": "https://doi.org/10.1007/s11896-026-09828-z",
+    "download_url": "https://link.springer.com/content/pdf/10.1007/s11896-026-09828-z.pdf",
+    "doi": "10.1007/s11896-026-09828-z",
+    "collection": "05",
+    "domains": [
+      "arson-intelligence"
+    ],
+    "technologies": [
+      "ai-ml",
+      "predictive"
+    ],
+    "use_cases": [
+      "arson-intelligence/linkage",
+      "arson-intelligence/patterns"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY 4.0",
+    "licence_evidence": "Crossref licence (version of record): creativecommons.org/licenses/by/4.0; OpenAlex best OA location licence 'cc-by'.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "OpenAlex record W7166537957; Crossref record retrieved (title and date match)",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Meta-analysis of the accuracy (area under the curve) of statistical models that prioritise potential crime links for analysts, across crime types. Evidence base for semi-automated linkage of arson series."
+  },
+  {
+    "id": "meyer-2026-arson-prevention-spatiotemporal-factors",
+    "title": "Crimino-forensic applications to arson prevention: spatiotemporal factors",
+    "publisher": "Elsevier BV",
+    "authors": [
+      "Meyer, T.",
+      "Keatley, D.A.",
+      "Coumbaros, J.",
+      "Chapman, B."
+    ],
+    "published": "2026-01-23",
+    "edition": "Science & Justice, Vol. 66, no. 2, art. 101400",
+    "url": "https://doi.org/10.1016/j.scijus.2026.101400",
+    "download_url": null,
+    "doi": "10.1016/j.scijus.2026.101400",
+    "collection": "05",
+    "domains": [
+      "arson-intelligence",
+      "prevention-risk"
+    ],
+    "technologies": [
+      "geo",
+      "predictive"
+    ],
+    "use_cases": [
+      "arson-intelligence/patterns",
+      "prevention-risk/predictive"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY 4.0",
+    "licence_evidence": "Crossref licence (version of record): creativecommons.org/licenses/by/4.0; OpenAlex best OA location licence 'cc-by'.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "OpenAlex record W7125528589; Crossref record retrieved (title and date match)",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Examines spatiotemporal clustering of arson and argues that hotspot predictions improve when criminological factors are integrated with geographic analysis. Directly relevant to arson hotspot and pattern analysis."
+  },
+  {
+    "id": "palix-2025-serial-arson-classification-case-report",
+    "title": "Implementing a classification methodology for serial arson: a case report",
+    "publisher": "Elsevier BV",
+    "authors": [
+      "Palix, J.",
+      "Broillet, A.",
+      "Abbiati, M."
+    ],
+    "published": "2025-12-21",
+    "edition": "Psychiatry Research Case Reports, Vol. 5, no. 1, art. 100308",
+    "url": "https://doi.org/10.1016/j.psycr.2025.100308",
+    "download_url": null,
+    "doi": "10.1016/j.psycr.2025.100308",
+    "collection": "05",
+    "domains": [
+      "arson-intelligence"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "arson-intelligence/patterns"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY 4.0",
+    "licence_evidence": "Crossref licence (version of record): creativecommons.org/licenses/by/4.0; OpenAlex best OA location licence 'cc-by'.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "OpenAlex record W7116762439; Crossref record retrieved (title and date match)",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Published case report applying a classification methodology to support early identification of serial arsonists in forensic practice. Example of structured offender classification; anonymised clinical case."
+  },
+  {
+    "id": "sambrooks-2021-firesetting-reoffending-meta-analysis",
+    "title": "Firesetting Reoffending: A Meta-Analysis",
+    "publisher": "SAGE Publishing",
+    "authors": [
+      "Sambrooks, K.",
+      "Olver, M.E.",
+      "Page, T.E.",
+      "Gannon, T.A."
+    ],
+    "published": "2021-05-19",
+    "edition": "Criminal Justice and Behavior, Vol. 48, no. 11, pp. 1634-1651",
+    "url": "https://doi.org/10.1177/00938548211013577",
+    "download_url": "https://journals.sagepub.com/doi/pdf/10.1177/00938548211013577",
+    "doi": "10.1177/00938548211013577",
+    "collection": "05",
+    "domains": [
+      "arson-intelligence"
+    ],
+    "technologies": [
+      "predictive"
+    ],
+    "use_cases": [
+      "arson-intelligence/patterns"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY 4.0",
+    "licence_evidence": "Crossref licence (version of record): creativecommons.org/licenses/by/4.0; OpenAlex best OA location licence 'cc-by'.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "OpenAlex record W3160065056; Crossref record retrieved (title and date match)",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Meta-analysis of 25 samples estimating base rates of firesetting and general reoffending among untreated adults and children with a firesetting history. Informs risk and recidivism reasoning in arson intelligence."
+  },
+  {
+    "id": "tyler-2019-deliberate-firesetting-public-health",
+    "title": "Deliberate firesetting: an international public health issue",
+    "publisher": "Elsevier BV",
+    "authors": [
+      "Tyler, N.",
+      "Gannon, T.A.",
+      "Ó Ciardha, C.",
+      "Ogloff, J.R.P.",
+      "Stadolnik, R.F."
+    ],
+    "published": "2019-07-31",
+    "edition": "The Lancet Public Health, Vol. 4, no. 8, pp. e371-e372",
+    "url": "https://doi.org/10.1016/s2468-2667(19)30136-7",
+    "download_url": "https://www.thelancet.com/article/S2468266719301367/pdf",
+    "doi": "10.1016/s2468-2667(19)30136-7",
+    "collection": "05",
+    "domains": [
+      "arson-intelligence",
+      "prevention-risk"
+    ],
+    "technologies": [],
+    "use_cases": [],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY 4.0",
+    "licence_evidence": "Crossref licence (version of record): creativecommons.org/licenses/by/4.0; OpenAlex best OA location licence 'cc-by'.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "OpenAlex record W2965097097; Crossref record retrieved (title and date match)",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Commentary framing deliberate firesetting as an international public health problem and calling for coordinated prevention, research and intervention. Short, citable framing piece."
+  },
+  {
+    "id": "prestemon-2019-arrests-intentional-wildfires-spain",
+    "title": "Net reductions or spatiotemporal displacement of intentional wildfires in response to arrests? Evidence from Spain",
+    "publisher": "CSIRO Publishing",
+    "authors": [
+      "Prestemon, J.P.",
+      "Butry, D.T.",
+      "Chas-Amil, M.L.",
+      "Touza, J.M."
+    ],
+    "published": "2019-05-31",
+    "edition": "International Journal of Wildland Fire, Vol. 28, no. 6, pp. 397-411",
+    "url": "https://doi.org/10.1071/wf18234",
+    "download_url": "https://www.publish.csiro.au/wf/pdf/WF18234",
+    "doi": "10.1071/wf18234",
+    "collection": "05",
+    "domains": [
+      "arson-intelligence"
+    ],
+    "technologies": [
+      "geo",
+      "predictive"
+    ],
+    "use_cases": [
+      "arson-intelligence/patterns"
+    ],
+    "jurisdiction": "Spain",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY-NC-ND 4.0",
+    "licence_evidence": "Crossref licence (version of record): creativecommons.org/licenses/by-nc-nd/4.0; OpenAlex best OA location licence 'cc-by-nc-nd'.",
+    "ingestion": "review",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "OpenAlex record W2948255584; Crossref record retrieved (title and date match)",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Uses daily municipality-level wildfire counts from Galicia (1999 to 2014) to test whether arrests reduce intentional firesetting or displace it in space and time. Rare quantitative evidence on enforcement effects in arson series."
+  },
+  {
+    "id": "ribeiro-2024-typology-rural-arsonists",
+    "title": "A typology of rural arsonists: characterising patterns of criminal behaviour",
+    "publisher": "Taylor & Francis",
+    "authors": [
+      "Ribeiro, R.",
+      "Teles, D.",
+      "Proença, L.",
+      "Almeida, I.",
+      "Soeiro, C."
+    ],
+    "published": "2024-02-19",
+    "edition": "Psychology Crime and Law, Vol. 31, no. 8, pp. 895-914",
+    "url": "https://doi.org/10.1080/1068316x.2024.2318373",
+    "download_url": null,
+    "doi": "10.1080/1068316x.2024.2318373",
+    "collection": "05",
+    "domains": [
+      "arson-intelligence"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "arson-intelligence/patterns"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY 4.0",
+    "licence_evidence": "Crossref licence (version of record): creativecommons.org/licenses/by/4.0; OpenAlex best OA location licence 'cc-by'.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "OpenAlex record W4391924779; Crossref record retrieved (title and date match)",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Identifies discriminating characteristics of rural arsonists and develops a typology of their criminal behaviour patterns. Supports offender pattern analysis for wildland and rural arson."
+  },
+  {
+    "id": "korver-2020-ai-thermodynamics-arson-cases",
+    "title": "Artificial intelligence and thermodynamics help solving arson cases",
+    "publisher": "Nature Portfolio",
+    "authors": [
+      "Korver, S.",
+      "Schouten, E.",
+      "Moultos, O.A.",
+      "Vergeer, P.",
+      "Grutters, M.M.P.",
+      "Peschier, L.J.C.",
+      "Vlugt, T.J.H.",
+      "Ramdin, M."
+    ],
+    "published": "2020-11-25",
+    "edition": "Scientific Reports, Vol. 10, no. 1, art. 20502",
+    "url": "https://doi.org/10.1038/s41598-020-77516-x",
+    "download_url": "https://www.nature.com/articles/s41598-020-77516-x.pdf",
+    "doi": "10.1038/s41598-020-77516-x",
+    "collection": "05",
+    "domains": [
+      "origin-cause",
+      "arson-intelligence"
+    ],
+    "technologies": [
+      "ai-ml",
+      "forensics"
+    ],
+    "use_cases": [
+      "origin-cause/correlation",
+      "arson-intelligence/linkage"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY 4.0",
+    "licence_evidence": "Crossref licence (version of record): creativecommons.org/licenses/by/4.0; OpenAlex best OA location licence 'cc-by'.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "OpenAlex record W3108453215; Crossref record retrieved (title and date match)",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Combines thermodynamic modelling of gasoline weathering with machine learning to assess whether a fire-scene gasoline sample relates to a suspect's sample. Example of AI linking physical evidence to suspects in arson cases."
+  }
+]

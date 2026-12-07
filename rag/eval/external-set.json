@@ -1,0 +1,285 @@
+{
+ "schema": 1,
+ "about": "Retrieval questions answered by acquired external documents (collections 01 to 07). Expected ids are document ids; any chunk of the document counts. A development set: the same people wrote the questions and tuned the pipeline.",
+ "items": [
+  {
+   "id": "x-1",
+   "lang": "en",
+   "q": "What went wrong with the cladding and the stay-put advice at Grenfell Tower?",
+   "expect": [
+    "ext:uk-gti-phase1-2019",
+    "ext:uk-gti-phase2-2024",
+    "ext:uk-mhclg-hackitt-2018"
+   ]
+  },
+  {
+   "id": "x-2",
+   "lang": "en",
+   "q": "How should an examiner acquire data from a mobile phone without altering it?",
+   "expect": [
+    "ext:nist-sp-800-101r1",
+    "ext:nist-cftt-mobile-device-spec-v3-3",
+    "ext:nist-ir-8387",
+    "ext:nij-ncj-219941",
+    "ext:nij-ncj-199408"
+   ]
+  },
+  {
+   "id": "x-3",
+   "lang": "en",
+   "q": "What should first responders do to secure a fire scene so that evidence is not lost?",
+   "expect": [
+    "ext:nij-ncj-181584",
+    "ext:nij-guide-investigating-fire-arson-2009",
+    "ext:uk-fsr-gui-0006-issue-2"
+   ]
+  },
+  {
+   "id": "x-4",
+   "lang": "en",
+   "q": "Legal authority to search and seize computers and electronic evidence in US criminal cases",
+   "expect": [
+    "ext:doj-ccips-searching-seizing-computers-2009"
+   ]
+  },
+  {
+   "id": "x-5",
+   "lang": "en",
+   "q": "Characteristics and motives of serial arsonists",
+   "expect": [
+    "ext:fbi-ncavc-serial-arsonists-1994"
+   ]
+  },
+  {
+   "id": "x-6",
+   "lang": "en",
+   "q": "How can water flow in a fire hose be measured with wireless sensors?",
+   "expect": [
+    "ext:nist-tn-2074",
+    "ext:nist-tn-2245"
+   ]
+  },
+  {
+   "id": "x-7",
+   "lang": "en",
+   "q": "Risks of generative AI such as confabulation and harmful content, and how to manage them",
+   "expect": [
+    "ext:nist-ai-600-1",
+    "ext:nist-ai-100-1",
+    "ext:nist-ai-rmf-playbook"
+   ]
+  },
+  {
+   "id": "x-8",
+   "lang": "en",
+   "q": "Techniques for watermarking and detecting AI-generated content",
+   "expect": [
+    "ext:nist-ai-100-4",
+    "ext:europol-facing-reality-deepfakes"
+   ]
+  },
+  {
+   "id": "x-9",
+   "lang": "en",
+   "q": "What makes an explanation from an AI system meaningful and accurate?",
+   "expect": [
+    "ext:nist-ir-8312"
+   ]
+  },
+  {
+   "id": "x-10",
+   "lang": "en",
+   "q": "Does face recognition accuracy differ by age, sex or race?",
+   "expect": [
+    "ext:nist-ir-8280"
+   ]
+  },
+  {
+   "id": "x-11",
+   "lang": "en",
+   "q": "How can a police organisation assess whether it is ready to adopt AI responsibly?",
+   "expect": [
+    "ext:unicri-ai-toolkit-readiness",
+    "ext:unicri-interpol-ai-toolkit",
+    "ext:unicri-ai-toolkit-roadmap",
+    "ext:unicri-interpol-principles-responsible-ai",
+    "ext:unicri-ai-toolkit-workbook",
+    "ext:unicri-ai-toolkit-risk-assessment"
+   ]
+  },
+  {
+   "id": "x-12",
+   "lang": "en",
+   "q": "How do criminals misuse large language models such as ChatGPT?",
+   "expect": [
+    "ext:europol-techwatch-llm-2023",
+    "ext:europol-iocta-2026",
+    "ext:europol-ai-and-policing-2024"
+   ]
+  },
+  {
+   "id": "x-13",
+   "lang": "en",
+   "q": "Recommendations on claims management companies and sharing fraud data between insurers in the UK",
+   "expect": [
+    "ext:hmt-insurance-fraud-taskforce-final-report-2016"
+   ]
+  },
+  {
+   "id": "x-14",
+   "lang": "en",
+   "q": "How quickly did the Camp Fire spread through Paradise?",
+   "expect": [
+    "ext:nist-tn-2135"
+   ]
+  },
+  {
+   "id": "x-15",
+   "lang": "en",
+   "q": "Burnt area and number of wildfires in Europe, the Middle East and North Africa last season",
+   "expect": [
+    "ext:jrc-effis-forest-fires-2025"
+   ]
+  },
+  {
+   "id": "x-16",
+   "lang": "en",
+   "q": "Lithium-ion battery fires in e-bikes and e-scooters",
+   "expect": [
+    "ext:uk-opss-plev-battery-2025",
+    "ext:nist-tn-2365"
+   ]
+  },
+  {
+   "id": "x-17",
+   "lang": "en",
+   "q": "Validating methods used in digital forensics before results are reported",
+   "expect": [
+    "ext:uk-fsr-g-218",
+    "ext:uk-fsr-code-of-practice-v2"
+   ]
+  },
+  {
+   "id": "x-18",
+   "lang": "en",
+   "q": "Firefighters who ran out of air during a search: lessons from fatality investigations",
+   "expect": [
+    "ext:niosh-fffipp-f2020-10",
+    "ext:niosh-fffipp-reports",
+    "ext:niosh-fffipp-f2023-11"
+   ]
+  },
+  {
+   "id": "x-19",
+   "lang": "en",
+   "q": "Recovering CCTV footage as evidence for police investigations",
+   "expect": [
+    "ext:uk-dstl-rave-v3",
+    "ext:uk-dstl-police-cctv-requirements-2022"
+   ]
+  },
+  {
+   "id": "x-20",
+   "lang": "en",
+   "q": "What is replacing NFIRS for national fire incident data in the United States?",
+   "expect": [
+    "ext:usfa-neris-home",
+    "ext:usfa-about-neris",
+    "ext:usfa-neris-public",
+    "ext:usfa-nfirs-history"
+   ]
+  },
+  {
+   "id": "x-21",
+   "lang": "en",
+   "q": "Why did the Station nightclub fire spread so quickly?",
+   "expect": [
+    "ext:nist-ncstar-2v1"
+   ]
+  },
+  {
+   "id": "x-22",
+   "lang": "en",
+   "q": "What did the independent review of building regulations recommend after Grenfell?",
+   "expect": [
+    "ext:uk-mhclg-hackitt-2018"
+   ]
+  },
+  {
+   "id": "x-23",
+   "lang": "en",
+   "q": "Research roadmap for smart firefighting: sensors, data and robotics",
+   "expect": [
+    "ext:nist-sp-1191",
+    "ext:nist-sp-1174"
+   ]
+  },
+  {
+   "id": "x-24",
+   "lang": "en",
+   "q": "Setting up a Fire Dynamics Simulator model",
+   "expect": [
+    "ext:nist-sp-1019-6",
+    "ext:nist-sp-1018e6"
+   ]
+  },
+  {
+   "id": "x-25",
+   "lang": "ar",
+   "q": "ما الدروس المستفادة من حريق برج جرينفيل بشأن الكسوة الخارجية؟",
+   "expect": [
+    "ext:uk-gti-phase1-2019",
+    "ext:uk-gti-phase2-2024",
+    "ext:uk-mhclg-hackitt-2018"
+   ]
+  },
+  {
+   "id": "x-26",
+   "lang": "ar",
+   "q": "كيف يتم الحفاظ على الأدلة الرقمية من الهواتف المحمولة؟",
+   "expect": [
+    "ext:nist-sp-800-101r1",
+    "ext:nist-ir-8387",
+    "ext:nist-cftt-mobile-device-spec-v3-3",
+    "ext:nij-ncj-219941",
+    "ext:nij-ncj-199408"
+   ]
+  },
+  {
+   "id": "x-27",
+   "lang": "ar",
+   "q": "مخاطر الذكاء الاصطناعي التوليدي وكيفية إدارتها",
+   "expect": [
+    "ext:nist-ai-600-1",
+    "ext:nist-ai-100-1",
+    "ext:nist-ai-rmf-playbook"
+   ]
+  },
+  {
+   "id": "x-28",
+   "lang": "ar",
+   "q": "التزييف العميق وتحديات إنفاذ القانون",
+   "expect": [
+    "ext:europol-facing-reality-deepfakes",
+    "ext:nist-ai-100-4"
+   ]
+  },
+  {
+   "id": "x-29",
+   "lang": "ar",
+   "q": "حرائق بطاريات الليثيوم أيون في الدراجات والسكوترات الكهربائية",
+   "expect": [
+    "ext:uk-opss-plev-battery-2025",
+    "ext:nist-tn-2365"
+   ]
+  },
+  {
+   "id": "x-30",
+   "lang": "ar",
+   "q": "خصائص مرتكبي الحرائق المتسلسلة ودوافعهم",
+   "expect": [
+    "ext:fbi-ncavc-serial-arsonists-1994"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,2698 @@
+[
+  {
+    "id": "nfpa-921-2024",
+    "title": "NFPA 921, Guide for Fire and Explosion Investigations",
+    "publisher": "National Fire Protection Association",
+    "authors": [],
+    "published": "2024",
+    "edition": "2024 edition",
+    "url": "https://www.nfpa.org/codes-and-standards/nfpa-921-standard-development/921",
+    "download_url": null,
+    "doi": null,
+    "collection": "01",
+    "domains": [
+      "origin-cause",
+      "insurance-fraud"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "origin-cause/documentation",
+      "origin-cause/hypotheses",
+      "origin-cause/reconstruction"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "standard",
+    "authority": "official-standard",
+    "access": "purchase",
+    "licence": "(c) NFPA, all rights reserved",
+    "licence_evidence": "Copyrighted NFPA code (brief rule for NFPA); nfpa.org offers purchase and a read-only Free Access view only; no reuse grant.",
+    "ingestion": "not-permitted",
+    "status": "licence-required",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "nfpa.org document page 200 (status Active, currentEditionYear 2024, nextEditionYear 2027); OSAC Registry lists NFPA 921:2021 and the OSAC FEI page lists NFPA 921:2024 as pending evaluation",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "The principal US guide to systematic, scientific-method fire and explosion investigation, covering fire dynamics, patterns, origin and cause analysis, evidence and failure analysis. Core reference for every origin-and-cause workflow in the portal; the 2027 edition is in revision."
+  },
+  {
+    "id": "nfpa-1033-2027",
+    "title": "NFPA 1033, Standard for Professional Qualifications for Fire Investigator",
+    "publisher": "National Fire Protection Association",
+    "authors": [],
+    "published": "2027",
+    "edition": "2027 edition",
+    "url": "https://www.nfpa.org/codes-and-standards/nfpa-1033-standard-development/1033",
+    "download_url": null,
+    "doi": null,
+    "collection": "01",
+    "domains": [
+      "origin-cause"
+    ],
+    "technologies": [],
+    "use_cases": [],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "standard",
+    "authority": "official-standard",
+    "access": "purchase",
+    "licence": "(c) NFPA, all rights reserved",
+    "licence_evidence": "Copyrighted NFPA code (brief rule for NFPA); nfpa.org offers purchase and a read-only Free Access view only; no reuse grant.",
+    "ingestion": "not-permitted",
+    "status": "licence-required",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "nfpa.org document page 200 (status Active, currentEditionYear 2027); product page p1033code 200 shows the '2027 Edition' cover; OSAC Registry lists the earlier NFPA 1033:2022",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Sets the minimum job performance requirements and knowledge areas for fire investigators. Defines the competence baseline the portal's guidance and training content should assume; the 2022 edition is the one currently on the OSAC Registry."
+  },
+  {
+    "id": "nfpa-1321-2025",
+    "title": "NFPA 1321, Standard for Fire Investigation Units",
+    "publisher": "National Fire Protection Association",
+    "authors": [],
+    "published": "2025",
+    "edition": "2025 edition",
+    "url": "https://www.nfpa.org/codes-and-standards/nfpa-1321-standard-development/1321",
+    "download_url": null,
+    "doi": null,
+    "collection": "01",
+    "domains": [
+      "origin-cause",
+      "emergency-response"
+    ],
+    "technologies": [],
+    "use_cases": [],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "standard",
+    "authority": "official-standard",
+    "access": "purchase",
+    "licence": "(c) NFPA, all rights reserved",
+    "licence_evidence": "Copyrighted NFPA code (brief rule for NFPA); nfpa.org offers purchase and a read-only Free Access view only; no reuse grant.",
+    "ingestion": "not-permitted",
+    "status": "licence-required",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "nfpa.org document page 200 (status Active, currentEditionYear 2025, nextEditionYear 2030); OSAC FEI subcommittee page lists NFPA 1321:2025",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Establishes requirements for the organisation, deployment and operation of fire investigation units. Relevant to how agencies resource, equip and govern their investigation capability."
+  },
+  {
+    "id": "astm-e1618-25",
+    "title": "Standard Test Method for Identification of Ignitable Liquids in Fire Debris Analysis by Gas Chromatography-Mass Spectrometry",
+    "publisher": "ASTM International",
+    "authors": [],
+    "published": "2025-12",
+    "edition": "ASTM E1618-25",
+    "url": "https://doi.org/10.1520/E1618-25",
+    "download_url": null,
+    "doi": "10.1520/E1618-25",
+    "collection": "01",
+    "domains": [
+      "origin-cause"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "origin-cause/correlation"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "standard",
+    "authority": "official-standard",
+    "access": "purchase",
+    "licence": "(c) ASTM International, all rights reserved",
+    "licence_evidence": "Licensed ASTM standard (brief rule for ASTM); Crossref record lists ASTM International as publisher; full text sold through ASTM Compass.",
+    "ingestion": "not-permitted",
+    "status": "licence-required",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "Crossref record 10.1520/E1618-25 (title, ASTM E30 Committee, approval date); title changed from earlier editions (E1618-19: 'Ignitable Liquid Residues in Extracts from Fire Debris Samples')",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Core laboratory method for identifying and classifying ignitable liquids in fire debris extracts by GC-MS. Underpins how laboratory findings on accelerants are reported and correlated with scene hypotheses."
+  },
+  {
+    "id": "astm-e1412-19",
+    "title": "Standard Practice for Separation of Ignitable Liquid Residues from Fire Debris Samples by Passive Headspace Concentration with Activated Charcoal",
+    "publisher": "ASTM International",
+    "authors": [],
+    "published": "2019-11",
+    "edition": "ASTM E1412-19",
+    "url": "https://doi.org/10.1520/E1412-19",
+    "download_url": null,
+    "doi": "10.1520/E1412-19",
+    "collection": "01",
+    "domains": [
+      "origin-cause"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "origin-cause/correlation"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "standard",
+    "authority": "official-standard",
+    "access": "purchase",
+    "licence": "(c) ASTM International, all rights reserved",
+    "licence_evidence": "Licensed ASTM standard (brief rule for ASTM); Crossref record lists ASTM International as publisher; full text sold through ASTM Compass.",
+    "ingestion": "not-permitted",
+    "status": "licence-required",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "Crossref record 10.1520/E1412-19 (title, ASTM E30 Committee, approval date); on the OSAC Registry (CSV export)",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "The most widely used extraction practice for recovering ignitable liquid residues from fire debris. Explains a key step between scene sampling and laboratory identification."
+  },
+  {
+    "id": "astm-e1413-19",
+    "title": "Standard Practice for Separation of Ignitable Liquid Residues from Fire Debris Samples by Dynamic Headspace Concentration onto an Adsorbent Tube",
+    "publisher": "ASTM International",
+    "authors": [],
+    "published": "2019-06",
+    "edition": "ASTM E1413-19",
+    "url": "https://doi.org/10.1520/E1413-19",
+    "download_url": null,
+    "doi": "10.1520/E1413-19",
+    "collection": "01",
+    "domains": [
+      "origin-cause"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "origin-cause/correlation"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "standard",
+    "authority": "official-standard",
+    "access": "purchase",
+    "licence": "(c) ASTM International, all rights reserved",
+    "licence_evidence": "Licensed ASTM standard (brief rule for ASTM); Crossref record lists ASTM International as publisher; full text sold through ASTM Compass.",
+    "ingestion": "not-permitted",
+    "status": "licence-required",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "Crossref record 10.1520/E1413-19 (title, ASTM E30 Committee, approval date); on the OSAC Registry (CSV export)",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Dynamic headspace extraction practice for fire debris, an alternative to passive charcoal strips. Supports interpretation of laboratory method choice in case files."
+  },
+  {
+    "id": "astm-e1386-23",
+    "title": "Standard Practice for Separation of Ignitable Liquid Residues from Fire Debris Samples by Solvent Extraction",
+    "publisher": "ASTM International",
+    "authors": [],
+    "published": "2023-08",
+    "edition": "ASTM E1386-23",
+    "url": "https://doi.org/10.1520/E1386-23",
+    "download_url": null,
+    "doi": "10.1520/E1386-23",
+    "collection": "01",
+    "domains": [
+      "origin-cause"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "origin-cause/correlation"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "standard",
+    "authority": "official-standard",
+    "access": "purchase",
+    "licence": "(c) ASTM International, all rights reserved",
+    "licence_evidence": "Licensed ASTM standard (brief rule for ASTM); Crossref record lists ASTM International as publisher; full text sold through ASTM Compass.",
+    "ingestion": "not-permitted",
+    "status": "licence-required",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "Crossref record 10.1520/E1386-23 (title, ASTM E30 Committee, approval date); on the OSAC Registry (CSV export)",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Solvent extraction practice for ignitable liquid residues, used mainly for small or heavily loaded samples. Part of the standard fire debris method suite."
+  },
+  {
+    "id": "astm-e1388-24",
+    "title": "Standard Practice for Static Headspace Sampling of Vapors from Fire Debris Samples",
+    "publisher": "ASTM International",
+    "authors": [],
+    "published": "2024-03",
+    "edition": "ASTM E1388-24",
+    "url": "https://doi.org/10.1520/E1388-24",
+    "download_url": null,
+    "doi": "10.1520/E1388-24",
+    "collection": "01",
+    "domains": [
+      "origin-cause"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "origin-cause/correlation"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "standard",
+    "authority": "official-standard",
+    "access": "purchase",
+    "licence": "(c) ASTM International, all rights reserved",
+    "licence_evidence": "Licensed ASTM standard (brief rule for ASTM); Crossref record lists ASTM International as publisher; full text sold through ASTM Compass.",
+    "ingestion": "not-permitted",
+    "status": "licence-required",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "Crossref record 10.1520/E1388-24 (title, ASTM E30 Committee, approval date); on the OSAC Registry (CSV export)",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Screening practice for sampling vapours from fire debris containers by static headspace. Helps laboratories triage samples before full extraction."
+  },
+  {
+    "id": "astm-e3189-19",
+    "title": "Standard Practice for Separation of Ignitable Liquid Residues from Fire Debris Samples by Static Headspace Concentration onto an Adsorbent Tube",
+    "publisher": "ASTM International",
+    "authors": [],
+    "published": "2019-06",
+    "edition": "ASTM E3189-19",
+    "url": "https://doi.org/10.1520/E3189-19",
+    "download_url": null,
+    "doi": "10.1520/E3189-19",
+    "collection": "01",
+    "domains": [
+      "origin-cause"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "origin-cause/correlation"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "standard",
+    "authority": "official-standard",
+    "access": "purchase",
+    "licence": "(c) ASTM International, all rights reserved",
+    "licence_evidence": "Licensed ASTM standard (brief rule for ASTM); Crossref record lists ASTM International as publisher; full text sold through ASTM Compass.",
+    "ingestion": "not-permitted",
+    "status": "licence-required",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "Crossref record 10.1520/E3189-19 (title, ASTM E30 Committee, approval date); on the OSAC Registry (CSV export)",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Static headspace concentration onto adsorbent tubes for thermal desorption analysis of fire debris. Completes the set of recognised extraction approaches."
+  },
+  {
+    "id": "astm-e2451-21",
+    "title": "Standard Practice for Preserving Ignitable Liquids and Ignitable Liquid Residue Extracts from Fire Debris Samples",
+    "publisher": "ASTM International",
+    "authors": [],
+    "published": "2021-09",
+    "edition": "ASTM E2451-21",
+    "url": "https://doi.org/10.1520/E2451-21",
+    "download_url": null,
+    "doi": "10.1520/E2451-21",
+    "collection": "01",
+    "domains": [
+      "origin-cause"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "origin-cause/documentation"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "standard",
+    "authority": "official-standard",
+    "access": "purchase",
+    "licence": "(c) ASTM International, all rights reserved",
+    "licence_evidence": "Licensed ASTM standard (brief rule for ASTM); Crossref record lists ASTM International as publisher; full text sold through ASTM Compass.",
+    "ingestion": "not-permitted",
+    "status": "licence-required",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "Crossref record 10.1520/E2451-21 (title, ASTM E30 Committee, approval date); on the OSAC Registry (CSV export, where the title reads 'Fire Debris Standards')",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Covers preservation of ignitable liquid samples and extracts so they remain available for re-examination. Relevant to evidence retention and independent re-testing."
+  },
+  {
+    "id": "astm-e3197-23",
+    "title": "Standard Terminology Relating to Examination of Fire Debris",
+    "publisher": "ASTM International",
+    "authors": [],
+    "published": "2023-06",
+    "edition": "ASTM E3197-23",
+    "url": "https://doi.org/10.1520/E3197-23",
+    "download_url": null,
+    "doi": "10.1520/E3197-23",
+    "collection": "01",
+    "domains": [
+      "origin-cause"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "origin-cause/correlation"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "standard",
+    "authority": "official-standard",
+    "access": "purchase",
+    "licence": "(c) ASTM International, all rights reserved",
+    "licence_evidence": "Licensed ASTM standard (brief rule for ASTM); Crossref record lists ASTM International as publisher; full text sold through ASTM Compass.",
+    "ingestion": "not-permitted",
+    "status": "licence-required",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "Crossref record 10.1520/E3197-23 (title, ASTM E30 Committee, approval date); on the OSAC Registry (CSV export)",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Controlled vocabulary for fire debris examination. Useful for normalising terms in retrieval, extraction and report-drafting tools."
+  },
+  {
+    "id": "astm-e3245-20e1",
+    "title": "Standard Guide for Systematic Approach to the Extraction, Analysis, and Classification of Ignitable Liquids and Ignitable Liquid Residues in Fire Debris Samples",
+    "publisher": "ASTM International",
+    "authors": [],
+    "published": "2020-06",
+    "edition": "ASTM E3245-20e1",
+    "url": "https://doi.org/10.1520/E3245-20E01",
+    "download_url": null,
+    "doi": "10.1520/E3245-20E01",
+    "collection": "01",
+    "domains": [
+      "origin-cause"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "origin-cause/correlation"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "standard",
+    "authority": "official-standard",
+    "access": "purchase",
+    "licence": "(c) ASTM International, all rights reserved",
+    "licence_evidence": "Licensed ASTM standard (brief rule for ASTM); Crossref record lists ASTM International as publisher; full text sold through ASTM Compass.",
+    "ingestion": "not-permitted",
+    "status": "licence-required",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "Crossref record 10.1520/E3245-20E01 (title, ASTM E30 Committee, approval date); on the OSAC Registry (CSV export)",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Guide to an end-to-end, systematic laboratory approach to fire debris analysis, from extraction choice to classification. In practice the successor to the TWGFEX systematic approach guide."
+  },
+  {
+    "id": "astm-e2881-25",
+    "title": "Standard Test Method for Extraction and Derivatization of Vegetable Oils and Fats from Fire Debris and Liquid Samples with Analysis by Gas Chromatography-Mass Spectrometry",
+    "publisher": "ASTM International",
+    "authors": [],
+    "published": "2025-11",
+    "edition": "ASTM E2881-25",
+    "url": "https://doi.org/10.1520/E2881-25",
+    "download_url": null,
+    "doi": "10.1520/E2881-25",
+    "collection": "01",
+    "domains": [
+      "origin-cause"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "origin-cause/hypotheses"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "standard",
+    "authority": "official-standard",
+    "access": "purchase",
+    "licence": "(c) ASTM International, all rights reserved",
+    "licence_evidence": "Licensed ASTM standard (brief rule for ASTM); Crossref record lists ASTM International as publisher; full text sold through ASTM Compass.",
+    "ingestion": "not-permitted",
+    "status": "licence-required",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "Crossref record 10.1520/E2881-25 (title, ASTM E30 Committee, approval date); on the OSAC Registry (CSV export)",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Method for detecting vegetable oils and fats in fire debris, relevant to self-heating and spontaneous combustion hypotheses. Helps test alternative ignition scenarios."
+  },
+  {
+    "id": "astm-e3253-21",
+    "title": "Standard Practice for Establishing an Examination Scheme for Intact Explosives",
+    "publisher": "ASTM International",
+    "authors": [],
+    "published": "2021-11",
+    "edition": "ASTM E3253-21",
+    "url": "https://doi.org/10.1520/E3253-21",
+    "download_url": null,
+    "doi": "10.1520/E3253-21",
+    "collection": "01",
+    "domains": [
+      "origin-cause"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "origin-cause/correlation"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "standard",
+    "authority": "official-standard",
+    "access": "purchase",
+    "licence": "(c) ASTM International, all rights reserved",
+    "licence_evidence": "Licensed ASTM standard (brief rule for ASTM); Crossref record lists ASTM International as publisher; full text sold through ASTM Compass.",
+    "ingestion": "not-permitted",
+    "status": "licence-required",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "Crossref record 10.1520/E3253-21 (title, ASTM E30 Committee, approval date); on the OSAC Registry (CSV export)",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Framework for laboratory examination schemes for intact (unconsumed) explosives. Relevant to explosion investigations within the portal's scope."
+  },
+  {
+    "id": "astm-e3329-21e1",
+    "title": "Standard Practice for Establishing an Examination Scheme for Explosive Residues",
+    "publisher": "ASTM International",
+    "authors": [],
+    "published": "2021-11",
+    "edition": "ASTM E3329-21e1",
+    "url": "https://doi.org/10.1520/E3329-21E01",
+    "download_url": null,
+    "doi": "10.1520/E3329-21E01",
+    "collection": "01",
+    "domains": [
+      "origin-cause"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "origin-cause/correlation"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "standard",
+    "authority": "official-standard",
+    "access": "purchase",
+    "licence": "(c) ASTM International, all rights reserved",
+    "licence_evidence": "Licensed ASTM standard (brief rule for ASTM); Crossref record lists ASTM International as publisher; full text sold through ASTM Compass.",
+    "ingestion": "not-permitted",
+    "status": "licence-required",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "Crossref record 10.1520/E3329-21E01 (title, ASTM E30 Committee, approval date); on the OSAC Registry (CSV export)",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Framework for examining post-blast explosive residues. Supports correlation of laboratory results with explosion scene findings."
+  },
+  {
+    "id": "astm-e1188-23",
+    "title": "Standard Practice for Collection and Preservation of Information and Physical Items by a Technical Investigator",
+    "publisher": "ASTM International",
+    "authors": [],
+    "published": "2023-09",
+    "edition": "ASTM E1188-23",
+    "url": "https://doi.org/10.1520/E1188-23",
+    "download_url": null,
+    "doi": "10.1520/E1188-23",
+    "collection": "01",
+    "domains": [
+      "origin-cause",
+      "insurance-fraud"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "origin-cause/documentation"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "standard",
+    "authority": "official-standard",
+    "access": "purchase",
+    "licence": "(c) ASTM International, all rights reserved",
+    "licence_evidence": "Licensed ASTM standard (brief rule for ASTM); Crossref record lists ASTM International as publisher; full text sold through ASTM Compass.",
+    "ingestion": "not-permitted",
+    "status": "licence-required",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "Crossref record 10.1520/E1188-23 (title, ASTM E30 Committee, approval date); listed in the OSAC Fire & Explosion Investigation bibliographic references (nist.gov page, fetched 200)",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Practice for collecting and preserving information and physical items during technical investigations, including documentation and chain of custody. Cited in the OSAC fire investigation bibliography."
+  },
+  {
+    "id": "astm-e860-22",
+    "title": "Standard Practice for Examining and Preparing Items That Are or May Become Involved in Criminal or Civil Litigation",
+    "publisher": "ASTM International",
+    "authors": [],
+    "published": "2022-09",
+    "edition": "ASTM E860-22",
+    "url": "https://doi.org/10.1520/E0860-22",
+    "download_url": null,
+    "doi": "10.1520/E0860-22",
+    "collection": "01",
+    "domains": [
+      "origin-cause",
+      "insurance-fraud"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "origin-cause/documentation"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "standard",
+    "authority": "official-standard",
+    "access": "purchase",
+    "licence": "(c) ASTM International, all rights reserved",
+    "licence_evidence": "Licensed ASTM standard (brief rule for ASTM); Crossref record lists ASTM International as publisher; full text sold through ASTM Compass.",
+    "ingestion": "not-permitted",
+    "status": "licence-required",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "Crossref record 10.1520/E0860-22 (title, ASTM E30 Committee, approval date); listed in the OSAC Fire & Explosion Investigation bibliographic references",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Sets out how items that may become involved in litigation are examined and prepared, including notice to interested parties before destructive testing. Important for joint examinations in insurance and civil fire cases."
+  },
+  {
+    "id": "astm-e620-18",
+    "title": "Standard Practice for Reporting Opinions of Scientific or Technical Experts",
+    "publisher": "ASTM International",
+    "authors": [],
+    "published": "2018-04",
+    "edition": "ASTM E620-18",
+    "url": "https://doi.org/10.1520/E0620-18",
+    "download_url": null,
+    "doi": "10.1520/E0620-18",
+    "collection": "01",
+    "domains": [
+      "origin-cause",
+      "ai-agentic"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "ai-agentic/reporting"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "standard",
+    "authority": "official-standard",
+    "access": "purchase",
+    "licence": "(c) ASTM International, all rights reserved",
+    "licence_evidence": "Licensed ASTM standard (brief rule for ASTM); Crossref record lists ASTM International as publisher; full text sold through ASTM Compass.",
+    "ingestion": "not-permitted",
+    "status": "licence-required",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "Crossref record 10.1520/E0620-18 (title, ASTM E30 Committee, approval date); latest edition found in Crossref (probes for 2024 to 2026 editions returned 404); listed in the OSAC Fire & Explosion Investigation bibliographic references",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Specifies the content of expert opinion reports, including the facts relied on, assumptions and the basis for conclusions. A template for structured, defensible investigation reports, including AI-assisted drafts."
+  },
+  {
+    "id": "nij-ncj-181584",
+    "title": "Fire and Arson Scene Evidence: A Guide for Public Safety Personnel",
+    "publisher": "National Institute of Justice (US Department of Justice)",
+    "authors": [
+      "Technical Working Group on Fire/Arson Scene Investigation"
+    ],
+    "published": "2000-06",
+    "edition": "Original 2000 edition (NCJ 181584)",
+    "url": "https://nij.ojp.gov/library/publications/fire-and-arson-scene-evidence-guide-public-safety-personnel",
+    "download_url": "https://www.ojp.gov/pdffiles1/nij/181584.pdf",
+    "doi": null,
+    "collection": "01",
+    "domains": [
+      "origin-cause",
+      "emergency-response"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "origin-cause/documentation",
+      "emergency-response/response"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "US Government work (17 U.S.C. 105)",
+    "licence_evidence": "US federal (NIJ, Department of Justice) research report; no copyright notice found in the PDF text searched in this session.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "NIJ library page 200 (NCJ 181584, June 2000, 78 pages); PDF 200 application/pdf, title page read",
+    "currency": "superseded",
+    "superseded_by": "nij-guide-investigating-fire-arson-2009",
+    "summary": "Technical working group guide to recognising, documenting, collecting and preserving evidence at fire and arson scenes, written for first responders and investigators. Still the fullest NIJ text on scene evidence; NIJ issued an updated web version in 2009."
+  },
+  {
+    "id": "nij-guide-investigating-fire-arson-2009",
+    "title": "A Guide for Investigating Fire and Arson",
+    "publisher": "National Institute of Justice (US Department of Justice)",
+    "authors": [],
+    "published": "2009-05-31",
+    "edition": "2009 update (web)",
+    "url": "https://nij.ojp.gov/topics/articles/guide-investigating-fire-and-arson",
+    "download_url": null,
+    "doi": null,
+    "collection": "01",
+    "domains": [
+      "origin-cause",
+      "emergency-response"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "origin-cause/documentation",
+      "emergency-response/response"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "US Government work (17 U.S.C. 105)",
+    "licence_evidence": "US federal (NIJ) web publication; no copyright restriction shown on the page.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "NIJ page 200, title matches; page marked 'Archived', Date Published May 31, 2009; the NIJ library entry for NCJ 181584 lists it as 'Update June 1, 2009 (HTML)'",
+    "currency": "historical",
+    "superseded_by": null,
+    "summary": "NIJ's updated web handbook of recommended practice for collecting and preserving evidence at fire and arson scenes, aligned to the NFPA 921 scientific method. Archived by NIJ but the most recent federal scene-evidence guidance."
+  },
+  {
+    "id": "nij-ncj-181869",
+    "title": "A Guide for Explosion and Bombing Scene Investigation",
+    "publisher": "National Institute of Justice (US Department of Justice)",
+    "authors": [
+      "Technical Working Group for Bombing Scene Investigation"
+    ],
+    "published": "2000-06",
+    "edition": "NCJ 181869",
+    "url": "https://nij.ojp.gov/library/publications/guide-explosion-and-bombing-scene-investigation",
+    "download_url": "https://www.ojp.gov/pdffiles1/nij/181869.pdf",
+    "doi": null,
+    "collection": "01",
+    "domains": [
+      "origin-cause",
+      "emergency-response"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "origin-cause/documentation",
+      "emergency-response/response"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "US Government work (17 U.S.C. 105)",
+    "licence_evidence": "US federal (NIJ) research report; no copyright notice found in the PDF text searched in this session.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "NIJ library page 200 (NCJ 181869, June 2000, 64 pages); PDF 200 application/pdf, title page read",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Task-by-task outline for explosion and bombing scenes: preparation, scene evaluation, documentation, evidence processing and reporting. The standard federal checklist for explosion scene work, although dated."
+  },
+  {
+    "id": "nij-ncj-241441",
+    "title": "Forensic Analysis of Ignitable Liquid Fuel Fires in Buildings",
+    "publisher": "National Institute of Justice (US Department of Justice); prepared by Hughes Associates, Inc.",
+    "authors": [
+      "Mealy, C. L.",
+      "Wolfe, A. J.",
+      "Gottuk, D. T."
+    ],
+    "published": "2013-02",
+    "edition": "Final report, award 2009-DN-BX-K232",
+    "url": "https://nij.ojp.gov/library/publications/forensic-analysis-ignitable-liquid-fuel-fires-buildings",
+    "download_url": "https://www.ojp.gov/pdffiles1/nij/grants/241441.pdf",
+    "doi": null,
+    "collection": "01",
+    "domains": [
+      "origin-cause",
+      "arson-intelligence"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "origin-cause/hypotheses",
+      "origin-cause/reconstruction",
+      "origin-cause/documentation"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "Grantee-authored report (not a US Government work); no reuse grant stated",
+    "licence_evidence": "Cover sheet (read): 'The author(s) shown below used Federal funds provided by the U.S. Department of Justice ... This report has not been published by the U.S. Department of Justice'; prepared by Hughes Associates, Inc.; no licence statement.",
+    "ingestion": "metadata-only",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "NIJ library page 200 (NCJ 241441, February 2013, 214 pages); PDF 200 application/pdf, cover sheet read",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "NIJ-funded experimental study of how ignitable liquid fires in compartments differ from open burns, and of how reliably fire patterns and debris sampling identify ignitable liquid use. Evidence base for testing hypotheses in suspected accelerant fires."
+  },
+  {
+    "id": "nist-nij-report-601-97",
+    "title": "Full Scale Room Burn Pattern Study (NIJ Report 601-97)",
+    "publisher": "National Institute of Standards and Technology for the National Institute of Justice",
+    "authors": [
+      "Putorti, A. D."
+    ],
+    "published": "1997-12-01",
+    "edition": "NIJ Report 601-97",
+    "url": "https://www.nist.gov/publications/full-scale-room-burn-pattern-study-nij-report-601-97",
+    "download_url": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=911214",
+    "doi": null,
+    "collection": "01",
+    "domains": [
+      "origin-cause"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "origin-cause/hypotheses",
+      "origin-cause/reconstruction"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "US Government work (17 U.S.C. 105)",
+    "licence_evidence": "NIST Copyright, Fair Use, and Licensing Statements page (fetched 200): 'Works authored by NIST employees are not subject to Copyright protection within the United States; foreign rights are reserved. To the extent NIST may assert rights outside of the United States, the public is granted the non-exclusive, perpetual, paid-up, royalty-free, worldwide right to reprint works in all formats'. The author was a NIST employee.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "NIST publication page 200 (Published December 1, 1997; NIJ Report 601-97); download link taken from the page citation, file not fetched",
+    "currency": "historical",
+    "superseded_by": null,
+    "summary": "Full-scale furnished room burns examining traditional fire pattern indicators, concluding that some have little technically defensible basis. A foundational study behind modern caution on pattern interpretation."
+  },
+  {
+    "id": "nist-sp-1019-6",
+    "title": "Fire Dynamics Simulator User's Guide, Sixth Edition",
+    "publisher": "National Institute of Standards and Technology",
+    "authors": [
+      "McGrattan, K. B.",
+      "McDermott, R. J.",
+      "Weinschenk, C. G.",
+      "Forney, G. P."
+    ],
+    "published": "2013-11-04",
+    "edition": "Sixth edition (NIST SP 1019); revised with each FDS release",
+    "url": "https://www.nist.gov/publications/fire-dynamics-simulator-users-guide-sixth-edition",
+    "download_url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication1019.pdf",
+    "doi": "10.6028/NIST.SP.1019",
+    "collection": "01",
+    "domains": [
+      "origin-cause"
+    ],
+    "technologies": [
+      "twins"
+    ],
+    "use_cases": [
+      "origin-cause/reconstruction"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "US Government work (17 U.S.C. 105)",
+    "licence_evidence": "NIST Copyright, Fair Use, and Licensing Statements page (fetched 200): 'Works authored by NIST employees are not subject to Copyright protection within the United States; foreign rights are reserved. To the extent NIST may assert rights outside of the United States, the public is granted the non-exclusive, perpetual, paid-up, royalty-free, worldwide right to reprint works in all formats'.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "NIST publication page 200 (Published November 4, 2013; SP 1019). The DOI's Crossref record still describes the version 4 guide (2004); release-specific guides are on pages.nist.gov, not reachable from this session",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "User guide for NIST's Fire Dynamics Simulator, the computational fire model most used for fire reconstruction and hypothesis testing. Supports simulation-based and digital-twin reconstruction; use the guide matching the FDS release in question."
+  },
+  {
+    "id": "osac-fei-process-map-2023",
+    "title": "Fire Investigation Process Map (Current Practice)",
+    "publisher": "OSAC Fire & Explosion Investigation Subcommittee; NIST Forensic Science Research Program",
+    "authors": [],
+    "published": "2023-03-14",
+    "edition": null,
+    "url": "https://www.nist.gov/document/osac-fire-investigation-process-mapmarch-2023",
+    "download_url": "https://www.nist.gov/system/files/documents/2023/08/29/_Fire%20Investigation%20PM%20FINAL.pdf",
+    "doi": null,
+    "collection": "01",
+    "domains": [
+      "origin-cause",
+      "ai-agentic"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "origin-cause/documentation",
+      "origin-cause/hypotheses",
+      "ai-agentic/knowledge"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "No copyright or reuse statement; mixed federal and non-federal (practitioner) authorship",
+    "licence_evidence": "Full PDF text searched for copyright or reuse statements: none found. Developed by NIST with OSAC practitioners, so not clearly a wholly federal work.",
+    "ingestion": "review",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "NIST document link 200 application/pdf (18 pages, dated Mar 14, 2023); linked from the OSAC FEI subcommittee page",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Visual map of the decision points and process flow of forensic fire investigation, from data collection to origin and cause determination. Directly reusable as a workflow skeleton for investigation assistants and checklists."
+  },
+  {
+    "id": "osac-tg-0005",
+    "title": "Strengthening Fire and Explosion Investigation in the United States: A Strategic Vision for Moving Forward",
+    "publisher": "Organization of Scientific Area Committees (OSAC) for Forensic Science, Fire & Explosion Investigation Subcommittee",
+    "authors": [],
+    "published": "2021-04",
+    "edition": "OSAC Technical Guidance Document 0005",
+    "url": "https://doi.org/10.29325/OSAC.TG.0005",
+    "download_url": "https://www.nist.gov/system/files/documents/2021/07/28/Technical%20Guidance%20Document_Strengthening%20Fire%20and%20Explosion%20Investigation%20in%20the%20U.S._A%20Strategic%20Vision%20for%20Moving%20Forward_April%202021.pdf",
+    "doi": "10.29325/OSAC.TG.0005",
+    "collection": "01",
+    "domains": [
+      "origin-cause",
+      "arson-intelligence"
+    ],
+    "technologies": [],
+    "use_cases": [],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "Mixed: US Government contributions not subject to US copyright; other contributions all rights reserved",
+    "licence_evidence": "Copyright Status section (read): 'Contributions to the OSAC Technical Guidance Documents made by employees of the U.S. Government acting in their official capacity are not subject to copyright protection in the United States ... Contributions ... made by others are generally subject to copyright held by the authors or creators of such contributions, all rights reserved.'",
+    "ingestion": "metadata-only",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "Crossref record 10.29325/OSAC.TG.0005; PDF 200 application/pdf (177 pages), title page and copyright status read",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "OSAC's strategic assessment of the US fire and explosion investigation system, covering standards, training, certification, research and data gaps. Context for why and how investigation standards are evolving; the subcommittee itself sunset on 1 October 2025."
+  },
+  {
+    "id": "twgfex-qa-guide-ignitable-liquids-v2",
+    "title": "Quality Assurance Guide for the Forensic Analysis of Ignitable Liquids",
+    "publisher": "Technical/Scientific Working Group for Fire and Explosions (TWGFEX), Laboratory Fire Standards and Protocols Committee",
+    "authors": [],
+    "published": "2003-12",
+    "edition": "Version 2.0",
+    "url": "https://www.nist.gov/document/twgfexqaguidefortheforensicanalysisofilspdf",
+    "download_url": null,
+    "doi": null,
+    "collection": "01",
+    "domains": [
+      "origin-cause"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "origin-cause/correlation"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "professional",
+    "authority": "professional-body",
+    "access": "open",
+    "licence": "No copyright or reuse statement found",
+    "licence_evidence": "Full PDF text searched: no copyright or licence statement; a working-group document hosted by NIST/OSAC as a reference.",
+    "ingestion": "metadata-only",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "NIST document link 200 application/pdf (9 pages), title page read; listed on the OSAC Ignitable Liquids, Explosives & GSR subcommittee page",
+    "currency": "historical",
+    "superseded_by": null,
+    "summary": "Working-group framework for quality management in fire debris laboratories (personnel, methods, controls, reporting). Historical precursor to the ASTM fire debris standards, retained by OSAC as a reference."
+  },
+  {
+    "id": "uk-fsr-code-of-practice-v2",
+    "title": "Forensic science activities: statutory code of practice - version 2",
+    "publisher": "Forensic Science Regulator and Home Office",
+    "authors": [],
+    "published": "2025-06-05",
+    "edition": "Version 2 (in force 2 October 2025)",
+    "url": "https://www.gov.uk/government/publications/forensic-science-activities-statutory-code-of-practice-version-2",
+    "download_url": "https://www.gov.uk/government/publications/forensic-science-activities-statutory-code-of-practice-version-2/forensic-science-activities-statutory-code-of-practice-version-2-accessible",
+    "doi": null,
+    "collection": "01",
+    "domains": [
+      "origin-cause",
+      "digital-forensics"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "origin-cause/documentation",
+      "digital-forensics/lab",
+      "digital-forensics/cctv"
+    ],
+    "jurisdiction": "UK",
+    "language": "en",
+    "source_type": "regulation",
+    "authority": "government",
+    "access": "open",
+    "licence": "Crown copyright; free reproduction with acknowledgement (the document states it is not under the OGL)",
+    "licence_evidence": "Accessible HTML version (read): 'The text in this document (excluding the Forensic Science Regulator's logo, any other logo, and material quoted from other sources) may be reproduced free of charge in any format or medium providing it is reproduced accurately and not used in a misleading context. The material must be acknowledged as Crown Copyright and its title specified. This document is not subject to the Open Government Licence.'",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "gov.uk publication page 200 (published 5 June 2025; comes into force 2 October 2025); accessible HTML version 200; the version 1 page is marked withdrawn on 6 March 2026",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Statutory code for forensic science activities in England and Wales. Defines FSA INC 102 (examination of fire scenes) and INC 103 (explosion origin and cause), currently outside mandatory compliance, alongside regulated digital activities such as DIG 100 and CCTV recovery (DIG 300)."
+  },
+  {
+    "id": "uk-fsr-gui-0006-issue-2",
+    "title": "Incident scene examination (FSR-GUI-0006)",
+    "publisher": "Forensic Science Regulator",
+    "authors": [],
+    "published": "2026-08",
+    "edition": "Issue 2",
+    "url": "https://www.gov.uk/government/publications/incident-scene-examination-fsr-gui-0006",
+    "download_url": "https://www.gov.uk/government/publications/incident-scene-examination-fsr-gui-0006/incident-scene-examination-accessible",
+    "doi": null,
+    "collection": "01",
+    "domains": [
+      "origin-cause"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "origin-cause/documentation"
+    ],
+    "jurisdiction": "UK",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "Open Government Licence v3.0 (Crown copyright)",
+    "licence_evidence": "Accessible HTML version (read): 'Crown copyright 2026. This publication is licensed under the terms of the Open Government Licence v3.0 except where otherwise stated.'",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "gov.uk publication page 200 (first published 3 June 2025; issue 2 published 24 August 2026); accessible HTML 200, issue and licence read; PDF host not reachable from this session",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Regulator guidance on applying the code to incident scene examination. States that examining fire scenes to determine origin, cause and development is FSA INC 102 with no compliance required, while recovery of contact traces at a fire scene falls within the regulated scene activity."
+  },
+  {
+    "id": "uk-fsb-fire-investigation-standard",
+    "title": "Fire Investigation (Fire Standard)",
+    "publisher": "Fire Standards Board (England)",
+    "authors": [],
+    "published": "2025-10-08",
+    "edition": "Re-published October 2025 after periodic review (first published March 2022)",
+    "url": "https://www.firestandards.org/standards/approved/fire-investigation/",
+    "download_url": "https://www.firestandards.org/app/uploads/2025/10/20251008-Fire-Investigation.pdf",
+    "doi": null,
+    "collection": "01",
+    "domains": [
+      "origin-cause",
+      "emergency-response"
+    ],
+    "technologies": [],
+    "use_cases": [],
+    "jurisdiction": "UK",
+    "language": "en",
+    "source_type": "standard",
+    "authority": "professional-body",
+    "access": "open",
+    "licence": "Not verified (site not reachable from this session)",
+    "licence_evidence": "firestandards.org was refused by this session's network policy; licence to be confirmed at acquisition.",
+    "ingestion": "metadata-only",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "Search results only (firestandards.org approved-standard page, 2025 review page and PDF URL); site not fetched",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Professional standard for fire and rescue services in England on fire investigation capability, referencing ISO/IEC 17020. Sets expectations for UK fire service investigation units, complementing the FSR code."
+  },
+  {
+    "id": "atf-frl-technical-bulletin-002",
+    "title": "Arc Mapping as a Tool for Fire Investigations (ATF Fire Research Laboratory Technical Bulletin 002)",
+    "publisher": "Bureau of Alcohol, Tobacco, Firearms and Explosives, Fire Research Laboratory",
+    "authors": [],
+    "published": "2017-03",
+    "edition": "Technical Bulletin 002",
+    "url": "https://www.atf.gov/file/114497",
+    "download_url": null,
+    "doi": null,
+    "collection": "01",
+    "domains": [
+      "origin-cause"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "origin-cause/hypotheses",
+      "origin-cause/reconstruction"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "Presumed US Government work (17 U.S.C. 105); not confirmed",
+    "licence_evidence": "Not fetched (atf.gov excluded by the brief); federal agency publication.",
+    "ingestion": "metadata-only",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "Search result only (atf.gov file 114497, title and March 2017 date); atf.gov not fetched, per the brief",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "ATF laboratory guidance on using arc mapping of electrical circuits to help locate the area of fire origin. Practical federal guidance on an evidence technique described in NFPA 921."
+  },
+  {
+    "id": "iaai-health-safety-best-practices-3",
+    "title": "Fire Investigator Health and Safety Best Practices",
+    "publisher": "International Association of Arson Investigators, Health & Safety Committee",
+    "authors": [],
+    "published": "2022-04-13",
+    "edition": "Third edition",
+    "url": "https://www.firearson.com/publications-resources/fire-investigator-health-and-safety-best-practices/",
+    "download_url": "https://www.firearson.com/media/exnp1434/fire-investigator-health-and-safety-best-practices-3rd-edition.pdf",
+    "doi": null,
+    "collection": "01",
+    "domains": [
+      "origin-cause",
+      "emergency-response"
+    ],
+    "technologies": [],
+    "use_cases": [],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "professional",
+    "authority": "professional-body",
+    "access": "open",
+    "licence": "(c) IAAI, all rights reserved",
+    "licence_evidence": "PDF (read): '(c) 2018, 2020, 2022 The International Association of Arson Investigators, Inc. All rights reserved.' Site terms: materials 'may not be copied, reproduced, sold, or distributed without the express permission of the copyright holder'.",
+    "ingestion": "metadata-only",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "firearson.com page 200; PDF 206 application/pdf, title page and copyright notice read",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Best-practice guidance on protecting fire investigators from contaminants and hazards at fire scenes, including PPE, decontamination and exposure records. Relevant to scene-safety prompts and checklists."
+  },
+  {
+    "id": "wires-fs-2025-fire-origin-matrix",
+    "title": "Navigating the Challenges of Implementing New Fire Investigation Tools in Australia: The Fire Origin Matrix Method",
+    "publisher": "Wiley (WIREs Forensic Science)",
+    "authors": [
+      "Aldrick, A.",
+      "de la Hunty, M."
+    ],
+    "published": "2025-04-13",
+    "edition": null,
+    "url": "https://doi.org/10.1002/wfs2.70009",
+    "download_url": null,
+    "doi": "10.1002/wfs2.70009",
+    "collection": "01",
+    "domains": [
+      "origin-cause"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "origin-cause/hypotheses",
+      "origin-cause/documentation"
+    ],
+    "jurisdiction": "Australia",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY 4.0",
+    "licence_evidence": "Crossref licence http://creativecommons.org/licenses/by/4.0/; OpenAlex W4409405189 primary location cc-by.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "Crossref record 10.1002/wfs2.70009; OpenAlex W4409405189",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Examines barriers to adopting the Fire Origin Matrix, a structured method for weighing origin hypotheses, in Australian practice. Useful evidence on implementing structured, standardised origin analysis."
+  },
+  {
+    "id": "mdpi-separations-2019-fire-debris",
+    "title": "Advances in Fire Debris Analysis",
+    "publisher": "MDPI (Separations)",
+    "authors": [
+      "Sigman, M. E.",
+      "Williams, M. R."
+    ],
+    "published": "2019-02-26",
+    "edition": null,
+    "url": "https://doi.org/10.3390/separations6010013",
+    "download_url": null,
+    "doi": "10.3390/separations6010013",
+    "collection": "01",
+    "domains": [
+      "origin-cause"
+    ],
+    "technologies": [
+      "ai-ml"
+    ],
+    "use_cases": [
+      "origin-cause/correlation"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY 4.0",
+    "licence_evidence": "Crossref licence https://creativecommons.org/licenses/by/4.0/; OpenAlex W2590221464 cc-by.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "Crossref record 10.3390/separations6010013; OpenAlex W2590221464",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Review of fire debris analysis in relation to the ASTM methods, including chemometric and statistical interpretation. Bridges the standard methods and emerging data-driven classification."
+  },
+  {
+    "id": "nist-sp-800-86",
+    "title": "Guide to Integrating Forensic Techniques into Incident Response",
+    "publisher": "National Institute of Standards and Technology",
+    "authors": [
+      "Kent, K.",
+      "Chevalier, S.",
+      "Grance, T.",
+      "Dang, H."
+    ],
+    "published": "2006-09",
+    "edition": "NIST SP 800-86",
+    "url": "https://www.nist.gov/publications/guide-integrating-forensic-techniques-incident-response",
+    "download_url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-86.pdf",
+    "doi": "10.6028/NIST.SP.800-86",
+    "collection": "04",
+    "domains": [
+      "digital-forensics"
+    ],
+    "technologies": [
+      "forensics"
+    ],
+    "use_cases": [
+      "digital-forensics/device",
+      "digital-forensics/lab"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "US Government work (17 U.S.C. 105)",
+    "licence_evidence": "NIST Copyright, Fair Use, and Licensing Statements page (fetched 200): 'Works authored by NIST employees are not subject to Copyright protection within the United States; foreign rights are reserved. To the extent NIST may assert rights outside of the United States, the public is granted the non-exclusive, perpetual, paid-up, royalty-free, worldwide right to reprint works in all formats'.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "Crossref record 10.6028/NIST.SP.800-86; NIST publication page 200 (Published September 1, 2006); PDF range GET 206 application/pdf, title page read",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "NIST's general guide to the forensic process (collection, examination, analysis, reporting) for files, operating systems, network traffic and applications. Foundational reference for structuring digital evidence handling, although it predates cloud and mobile-first practice."
+  },
+  {
+    "id": "nist-sp-800-101r1",
+    "title": "Guidelines on Mobile Device Forensics",
+    "publisher": "National Institute of Standards and Technology",
+    "authors": [
+      "Ayers, R.",
+      "Brothers, S.",
+      "Jansen, W."
+    ],
+    "published": "2014-05",
+    "edition": "NIST SP 800-101 Revision 1",
+    "url": "https://www.nist.gov/publications/guidelines-mobile-device-forensics",
+    "download_url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-101r1.pdf",
+    "doi": "10.6028/NIST.SP.800-101r1",
+    "collection": "04",
+    "domains": [
+      "digital-forensics"
+    ],
+    "technologies": [
+      "forensics"
+    ],
+    "use_cases": [
+      "digital-forensics/device"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "US Government work (17 U.S.C. 105)",
+    "licence_evidence": "NIST Copyright, Fair Use, and Licensing Statements page (fetched 200): 'Works authored by NIST employees are not subject to Copyright protection within the United States; foreign rights are reserved. To the extent NIST may assert rights outside of the United States, the public is granted the non-exclusive, perpetual, paid-up, royalty-free, worldwide right to reprint works in all formats'.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "Crossref record 10.6028/NIST.SP.800-101r1; NIST publication page 200 (Published May 15, 2014); PDF range GET 206, title page read",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Guidance on preserving, acquiring, examining and reporting evidence from mobile devices, including acquisition levels and tool classification. Key reference for phone evidence in fire and arson cases."
+  },
+  {
+    "id": "nist-ir-8354",
+    "title": "Digital Investigation Techniques: A NIST Scientific Foundation Review",
+    "publisher": "National Institute of Standards and Technology",
+    "authors": [
+      "Lyle, J. R.",
+      "Guttman, B.",
+      "Butler, J. M.",
+      "Sauerwein, K.",
+      "Reed, C.",
+      "Lloyd, C. E."
+    ],
+    "published": "2022-11-21",
+    "edition": "NIST IR 8354",
+    "url": "https://www.nist.gov/publications/digital-investigation-techniques-nist-scientific-foundation-review",
+    "download_url": "https://nvlpubs.nist.gov/nistpubs/ir/2022/NIST.IR.8354.pdf",
+    "doi": "10.6028/NIST.IR.8354",
+    "collection": "04",
+    "domains": [
+      "digital-forensics"
+    ],
+    "technologies": [
+      "forensics"
+    ],
+    "use_cases": [
+      "digital-forensics/lab",
+      "digital-forensics/device",
+      "ai-agentic/review"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "US Government work (17 U.S.C. 105)",
+    "licence_evidence": "NIST Copyright, Fair Use, and Licensing Statements page (fetched 200): 'Works authored by NIST employees are not subject to Copyright protection within the United States; foreign rights are reserved. To the extent NIST may assert rights outside of the United States, the public is granted the non-exclusive, perpetual, paid-up, royalty-free, worldwide right to reprint works in all formats'.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "Crossref record 10.6028/NIST.IR.8354; OpenAlex W4312779492; NIST publication page 200; PDF range GET 206",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "NIST's assessment of the scientific foundations of digital forensics, concluding that the techniques are reliable when used appropriately and recommending error mitigation and validation practices. Authoritative basis for explaining the reliability of digital evidence."
+  },
+  {
+    "id": "nist-ir-8387",
+    "title": "Digital Evidence Preservation: Considerations for Evidence Handlers",
+    "publisher": "National Institute of Standards and Technology",
+    "authors": [
+      "Guttman, B.",
+      "White, D. R.",
+      "Walraven, T."
+    ],
+    "published": "2022-09-08",
+    "edition": "NIST IR 8387",
+    "url": "https://www.nist.gov/publications/digital-evidence-preservation-considerations-evidence-handlers",
+    "download_url": "https://nvlpubs.nist.gov/nistpubs/ir/2022/NIST.IR.8387.pdf",
+    "doi": "10.6028/NIST.IR.8387",
+    "collection": "04",
+    "domains": [
+      "digital-forensics"
+    ],
+    "technologies": [
+      "forensics"
+    ],
+    "use_cases": [
+      "digital-forensics/device"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "US Government work (17 U.S.C. 105)",
+    "licence_evidence": "NIST Copyright, Fair Use, and Licensing Statements page (fetched 200): 'Works authored by NIST employees are not subject to Copyright protection within the United States; foreign rights are reserved. To the extent NIST may assert rights outside of the United States, the public is granted the non-exclusive, perpetual, paid-up, royalty-free, worldwide right to reprint works in all formats'.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "Crossref record 10.6028/NIST.IR.8387; NIST publication page 200 (Published September 8, 2022); PDF downloaded, title page read (authors Guttman, White, Walraven)",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Practical considerations for evidence handlers on preserving digital evidence and media over time, including storage, retention and integrity. Directly relevant to evidence management for seized devices and recordings."
+  },
+  {
+    "id": "nist-ir-8006",
+    "title": "NIST Cloud Computing Forensic Science Challenges",
+    "publisher": "National Institute of Standards and Technology",
+    "authors": [
+      "Herman, M.",
+      "Iorga, M.",
+      "Salim, A. M.",
+      "Jackson, R. H.",
+      "Hurst, M. R.",
+      "Leo, R.",
+      "Lee, R.",
+      "Landreville, N. M.",
+      "Mishra, A. K.",
+      "Wang, Y.",
+      "Sardinas, R."
+    ],
+    "published": "2020-08",
+    "edition": "NIST IR 8006",
+    "url": "https://www.nist.gov/publications/nist-cloud-computing-forensic-science-challenges",
+    "download_url": "https://nvlpubs.nist.gov/nistpubs/ir/2020/NIST.IR.8006.pdf",
+    "doi": "10.6028/NIST.IR.8006",
+    "collection": "04",
+    "domains": [
+      "digital-forensics"
+    ],
+    "technologies": [
+      "forensics"
+    ],
+    "use_cases": [],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "NIST Technical Series; US Government work for NIST-authored content, working-group contributions may carry third-party copyright",
+    "licence_evidence": "NIST Copyright, Fair Use, and Licensing Statements page (fetched 200): 'Works authored by NIST employees are not subject to Copyright protection within the United States; foreign rights are reserved. To the extent NIST may assert rights outside of the United States, the public is granted the non-exclusive, perpetual, paid-up, royalty-free, worldwide right to reprint works in all formats'. The same page adds: 'Some works published by NIST may have been written by third parties and may be subject to copyright protection.' The report was developed by the NIST Cloud Computing Forensic Science Working Group with non-NIST members.",
+    "ingestion": "review",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "Crossref record 10.6028/NIST.IR.8006; NIST publication page 200 (Published August 25, 2020); PDF downloaded, acknowledgements read",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Catalogue of the forensic challenges of cloud computing (data location, multi-tenancy, logs, chain of custody). Relevant where CCTV, IoT and phone data sit in cloud services."
+  },
+  {
+    "id": "nist-cftt-mobile-device-spec-v3-3",
+    "title": "Mobile Device Forensic Tool Specification, Test Assertions and Test Cases",
+    "publisher": "National Institute of Standards and Technology, Computer Forensics Tool Testing Program",
+    "authors": [],
+    "published": "2025-01",
+    "edition": "Version 3.3",
+    "url": "https://www.nist.gov/document/mobile-device-forensic-tool-test-specification-v33",
+    "download_url": "https://www.nist.gov/system/files/documents/2025/01/17/Mobile%20Device%20Forensic%20Tool%20Test%20Specification%20V%203.3.pdf",
+    "doi": null,
+    "collection": "04",
+    "domains": [
+      "digital-forensics"
+    ],
+    "technologies": [
+      "forensics"
+    ],
+    "use_cases": [
+      "digital-forensics/device",
+      "digital-forensics/lab"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "US Government work (17 U.S.C. 105)",
+    "licence_evidence": "NIST Copyright, Fair Use, and Licensing Statements page (fetched 200): 'Works authored by NIST employees are not subject to Copyright protection within the United States; foreign rights are reserved. To the extent NIST may assert rights outside of the United States, the public is granted the non-exclusive, perpetual, paid-up, royalty-free, worldwide right to reprint works in all formats'.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "NIST document link 200 application/pdf (22 pages, January 2025), title page and abstract read; linked from the CFTT Mobile Devices page",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "CFTT requirements, test assertions and test cases for mobile forensic acquisition tools, including iOS usage logs (KnowledgeC and Biome) added in v3.3. Basis for judging whether a tool's phone extraction can be relied on."
+  },
+  {
+    "id": "nij-ncj-219941",
+    "title": "Electronic Crime Scene Investigation: A Guide for First Responders, Second Edition",
+    "publisher": "National Institute of Justice (US Department of Justice)",
+    "authors": [],
+    "published": "2008-04",
+    "edition": "Second edition (NCJ 219941)",
+    "url": "https://nij.ojp.gov/library/publications/electronic-crime-scene-investigation-guide-first-responders-second-edition",
+    "download_url": "https://www.ojp.gov/pdffiles1/nij/219941.pdf",
+    "doi": null,
+    "collection": "04",
+    "domains": [
+      "digital-forensics",
+      "emergency-response"
+    ],
+    "technologies": [
+      "forensics"
+    ],
+    "use_cases": [
+      "digital-forensics/device"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "US Government work (17 U.S.C. 105)",
+    "licence_evidence": "US federal (NIJ) publication; the PDF notes 'Cover photographs copyright 2001 PhotoDisc, Inc.' (third-party images excluded).",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "NIJ library page 200 (NCJ 219941, April 2008, 76 pages); PDF 200 application/pdf, title page read",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "First-responder guide to recognising, documenting, collecting, packaging and transporting electronic devices at a scene. Still the standard US first-responder text, although it predates current smartphones and IoT."
+  },
+  {
+    "id": "nij-ncj-199408",
+    "title": "Forensic Examination of Digital Evidence: A Guide for Law Enforcement",
+    "publisher": "National Institute of Justice (US Department of Justice)",
+    "authors": [],
+    "published": "2004-04",
+    "edition": "NCJ 199408",
+    "url": "https://nij.ojp.gov/library/publications/forensic-examination-digital-evidence-guide-law-enforcement",
+    "download_url": "https://www.ojp.gov/pdffiles1/nij/199408.pdf",
+    "doi": null,
+    "collection": "04",
+    "domains": [
+      "digital-forensics"
+    ],
+    "technologies": [
+      "forensics"
+    ],
+    "use_cases": [
+      "digital-forensics/lab"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "US Government work (17 U.S.C. 105)",
+    "licence_evidence": "US federal (NIJ, produced with NIST under interagency agreement 1999-IJ-R-094); no copyright notice found in the PDF text searched.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "NIJ library page 200 (NCJ 199408, April 2004, 101 pages); PDF 200 application/pdf, title page read",
+    "currency": "historical",
+    "superseded_by": null,
+    "summary": "Guide to examination policy, evidence assessment, acquisition, examination and reporting for digital evidence laboratories. Early but still cited baseline for laboratory procedure."
+  },
+  {
+    "id": "doj-ccips-searching-seizing-computers-2009",
+    "title": "Searching and Seizing Computers and Obtaining Electronic Evidence in Criminal Investigations",
+    "publisher": "US Department of Justice, Criminal Division, Computer Crime and Intellectual Property Section (Office of Legal Education)",
+    "authors": [],
+    "published": "2009",
+    "edition": "Third edition",
+    "url": "https://www.justice.gov/d9/criminal-ccips/legacy/2015/01/14/ssmanual2009_002.pdf",
+    "download_url": "https://www.justice.gov/d9/criminal-ccips/legacy/2015/01/14/ssmanual2009_002.pdf",
+    "doi": null,
+    "collection": "04",
+    "domains": [
+      "digital-forensics"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "digital-forensics/device"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "US Government work (17 U.S.C. 105)",
+    "licence_evidence": "US federal (DOJ) manual; no copyright notice found in the front matter read.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "justice.gov PDF 200 application/pdf (299 pages); title and 'third edition' statement read",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "DOJ manual on the law of searching and seizing computers and obtaining electronic evidence (Fourth Amendment, Stored Communications Act, pen register rules). Legal framework for device and data seizure in US investigations."
+  },
+  {
+    "id": "swgde-18-f-002-2-0",
+    "title": "Best Practices for Digital Evidence Collection",
+    "publisher": "Scientific Working Group on Digital Evidence (SWGDE)",
+    "authors": [],
+    "published": "2025-11-20",
+    "edition": "SWGDE 18-F-002-2.0",
+    "url": "https://www.swgde.org/18-f-002-2-0/",
+    "download_url": "https://www.swgde.org/wp-content/uploads/2025/12/2025-11-20-Best-Practices-for-Digital-Evidence-Collection-18-F-002-2.0.pdf",
+    "doi": null,
+    "collection": "04",
+    "domains": [
+      "digital-forensics"
+    ],
+    "technologies": [
+      "forensics"
+    ],
+    "use_cases": [
+      "digital-forensics/device"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "professional",
+    "authority": "professional-body",
+    "access": "open",
+    "licence": "SWGDE Redistribution Policy: conditional permission to redistribute and use (retain cover page and disclaimer; no endorsement; cite version)",
+    "licence_evidence": "Cover page of the PDF (read in this session): 'SWGDE grants permission for redistribution and use of all publicly posted documents created by SWGDE, provided that the following conditions are met': redistribution of documents or parts must retain the SWGDE cover page containing the Disclaimer; SWGDE and contributor names may not be used to endorse products; any reference or quote must include the version number or creation date and draft status. Note the separate Intellectual Property clause on images, tables and figures. Held for review: the SWGDE redistribution policy conditions copying on keeping the cover page and disclaimer with the document, which excerpted retrieval may not satisfy.",
+    "ingestion": "review",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "SWGDE page 200, title matches; PDF 200 application/pdf, cover page and version line read",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Best practice for searching for, acquiring, hashing and documenting digital evidence at scenes, including live acquisition and third-party productions. Core collection checklist for investigators."
+  },
+  {
+    "id": "swgde-17-f-002-2-1",
+    "title": "Best Practices for Computer Forensic Acquisitions",
+    "publisher": "Scientific Working Group on Digital Evidence (SWGDE)",
+    "authors": [],
+    "published": "2025-08-03",
+    "edition": "SWGDE 17-F-002-2.1",
+    "url": "https://www.swgde.org/17-f-002-2-1/",
+    "download_url": "https://www.swgde.org/wp-content/uploads/2025/09/2025-08-05-Best-Practices-for-Computer-Forensic-Acquisitions-17-F-002-2.1.pdf",
+    "doi": null,
+    "collection": "04",
+    "domains": [
+      "digital-forensics"
+    ],
+    "technologies": [
+      "forensics"
+    ],
+    "use_cases": [
+      "digital-forensics/device",
+      "digital-forensics/lab"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "professional",
+    "authority": "professional-body",
+    "access": "open",
+    "licence": "SWGDE Redistribution Policy: conditional permission to redistribute and use (retain cover page and disclaimer; no endorsement; cite version)",
+    "licence_evidence": "Cover page of the PDF (read in this session): 'SWGDE grants permission for redistribution and use of all publicly posted documents created by SWGDE, provided that the following conditions are met': redistribution of documents or parts must retain the SWGDE cover page containing the Disclaimer; SWGDE and contributor names may not be used to endorse products; any reference or quote must include the version number or creation date and draft status. Note the separate Intellectual Property clause on images, tables and figures. Held for review: the SWGDE redistribution policy conditions copying on keeping the cover page and disclaimer with the document, which excerpted retrieval may not satisfy.",
+    "ingestion": "review",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "SWGDE page 200, title matches; PDF 200 application/pdf, cover page and version line read; on the OSAC Registry (CSV export)",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Best practice for forensically sound acquisition of computer storage, covering write protection, verification and documentation. On the OSAC Registry."
+  },
+  {
+    "id": "swgde-18-f-003-2-0",
+    "title": "Best Practices for Mobile Device Evidence Collection & Preservation Handling and Acquisition",
+    "publisher": "Scientific Working Group on Digital Evidence (SWGDE)",
+    "authors": [],
+    "published": "2025-08-21",
+    "edition": "SWGDE 18-F-003-2.0",
+    "url": "https://www.swgde.org/18-f-003-2/",
+    "download_url": "https://www.swgde.org/wp-content/uploads/2025/09/2025-08-21-Best-Practices-for-Mobile-Device-Evidence-Collection-Preservation-Handling-and-Acquisition-18-F-003-2.0.pdf",
+    "doi": null,
+    "collection": "04",
+    "domains": [
+      "digital-forensics"
+    ],
+    "technologies": [
+      "forensics"
+    ],
+    "use_cases": [
+      "digital-forensics/device"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "professional",
+    "authority": "professional-body",
+    "access": "open",
+    "licence": "SWGDE Redistribution Policy: conditional permission to redistribute and use (retain cover page and disclaimer; no endorsement; cite version)",
+    "licence_evidence": "Cover page of the PDF (read in this session): 'SWGDE grants permission for redistribution and use of all publicly posted documents created by SWGDE, provided that the following conditions are met': redistribution of documents or parts must retain the SWGDE cover page containing the Disclaimer; SWGDE and contributor names may not be used to endorse products; any reference or quote must include the version number or creation date and draft status. Note the separate Intellectual Property clause on images, tables and figures. Held for review: the SWGDE redistribution policy conditions copying on keeping the cover page and disclaimer with the document, which excerpted retrieval may not satisfy.",
+    "ingestion": "review",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "SWGDE page 200, title matches; PDF 200 application/pdf, cover page and version line read; on the OSAC Registry (CSV export)",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Best practice for collecting, isolating, preserving and acquiring mobile devices. On the OSAC Registry; directly applicable to phones recovered at fire scenes."
+  },
+  {
+    "id": "swgde-17-v-002-1-4",
+    "title": "Best Practices for Data Acquisition from Digital Video Recorders",
+    "publisher": "Scientific Working Group on Digital Evidence (SWGDE)",
+    "authors": [],
+    "published": "2026-06-02",
+    "edition": "SWGDE 17-V-002-1.4",
+    "url": "https://www.swgde.org/17-v-002-1-4/",
+    "download_url": "https://www.swgde.org/wp-content/uploads/2026/06/2026-06-02-Best-Practices-for-Data-Acquisition-from-Digital-Video-Recorders-17-V-002-1.4.pdf",
+    "doi": null,
+    "collection": "04",
+    "domains": [
+      "digital-forensics"
+    ],
+    "technologies": [
+      "forensics"
+    ],
+    "use_cases": [
+      "digital-forensics/cctv"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "professional",
+    "authority": "professional-body",
+    "access": "open",
+    "licence": "SWGDE Redistribution Policy: conditional permission to redistribute and use (retain cover page and disclaimer; no endorsement; cite version)",
+    "licence_evidence": "Cover page of the PDF (read in this session): 'SWGDE grants permission for redistribution and use of all publicly posted documents created by SWGDE, provided that the following conditions are met': redistribution of documents or parts must retain the SWGDE cover page containing the Disclaimer; SWGDE and contributor names may not be used to endorse products; any reference or quote must include the version number or creation date and draft status. Note the separate Intellectual Property clause on images, tables and figures. Held for review: the SWGDE redistribution policy conditions copying on keeping the cover page and disclaimer with the document, which excerpted retrieval may not satisfy.",
+    "ingestion": "review",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "SWGDE page 200, title matches; PDF 200 application/pdf, cover page and version line read; on the OSAC Registry (CSV export)",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Best practice for acquiring recordings from CCTV digital video recorders, including native export, imaging and verification. On the OSAC Registry; central to CCTV recovery around fire scenes."
+  },
+  {
+    "id": "swgde-18-v-001-2-0",
+    "title": "Best Practices for Digital Forensic Video Analysis",
+    "publisher": "Scientific Working Group on Digital Evidence (SWGDE)",
+    "authors": [],
+    "published": "2025-12-10",
+    "edition": "SWGDE 18-V-001-2.0",
+    "url": "https://www.swgde.org/18-v-001-2-0/",
+    "download_url": "https://www.swgde.org/wp-content/uploads/2025/12/2025-12-10-Best-Practices-for-Digital-Forensic-Video-Analysis-18-V-001-2.0.pdf",
+    "doi": null,
+    "collection": "04",
+    "domains": [
+      "digital-forensics"
+    ],
+    "technologies": [
+      "forensics"
+    ],
+    "use_cases": [
+      "digital-forensics/cctv",
+      "digital-forensics/lab"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "professional",
+    "authority": "professional-body",
+    "access": "open",
+    "licence": "SWGDE Redistribution Policy: conditional permission to redistribute and use (retain cover page and disclaimer; no endorsement; cite version)",
+    "licence_evidence": "Cover page of the PDF (read in this session): 'SWGDE grants permission for redistribution and use of all publicly posted documents created by SWGDE, provided that the following conditions are met': redistribution of documents or parts must retain the SWGDE cover page containing the Disclaimer; SWGDE and contributor names may not be used to endorse products; any reference or quote must include the version number or creation date and draft status. Note the separate Intellectual Property clause on images, tables and figures. Held for review: the SWGDE redistribution policy conditions copying on keeping the cover page and disclaimer with the document, which excerpted retrieval may not satisfy.",
+    "ingestion": "review",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "SWGDE page 200, title matches; PDF 200 application/pdf, cover page and version line read",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Best practice for forensic video analysis workflows: technical preparation, examination, interpretation and reporting of video evidence. Governs how CCTV footage is processed and explained."
+  },
+  {
+    "id": "swgde-20-v-002-1-0",
+    "title": "SWGDE Guidelines for Video Evidence Canvassing and Collection",
+    "publisher": "Scientific Working Group on Digital Evidence (SWGDE)",
+    "authors": [],
+    "published": "2021-01-14",
+    "edition": "SWGDE 20-V-002, Version 1.0",
+    "url": "https://www.swgde.org/documents/published-complete-listing/20-v-002-swgde-guidelines-for-video-evidence-canvassing-and-collection/",
+    "download_url": "https://www.swgde.org/wp-content/uploads/2023/11/2021-01-14-SWGDE-Guidelines-for-Video-Evidence-Canvassing-and-Collection_v1.0.pdf",
+    "doi": null,
+    "collection": "04",
+    "domains": [
+      "digital-forensics"
+    ],
+    "technologies": [
+      "forensics"
+    ],
+    "use_cases": [
+      "digital-forensics/cctv"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "professional",
+    "authority": "professional-body",
+    "access": "open",
+    "licence": "SWGDE Redistribution Policy: conditional permission to redistribute and use (retain cover page and disclaimer; no endorsement; cite version)",
+    "licence_evidence": "Cover page of the PDF (read in this session): 'SWGDE grants permission for redistribution and use of all publicly posted documents created by SWGDE, provided that the following conditions are met': redistribution of documents or parts must retain the SWGDE cover page containing the Disclaimer; SWGDE and contributor names may not be used to endorse products; any reference or quote must include the version number or creation date and draft status. Note the separate Intellectual Property clause on images, tables and figures. Held for review: the SWGDE redistribution policy conditions copying on keeping the cover page and disclaimer with the document, which excerpted retrieval may not satisfy.",
+    "ingestion": "review",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "SWGDE page 200, title matches; PDF 200 application/pdf, cover page and version line read",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Guidance on canvassing an area for video sources and collecting footage before it is overwritten. Directly supports early CCTV canvassing after a fire."
+  },
+  {
+    "id": "swgde-18-i-001-2-0",
+    "title": "Best Practices for Image Authentication",
+    "publisher": "Scientific Working Group on Digital Evidence (SWGDE)",
+    "authors": [],
+    "published": "2025-03-03",
+    "edition": "SWGDE 18-I-001-2.0",
+    "url": "https://www.swgde.org/documents/published-complete-listing/18-i-001-best-practices-for-image-authentication/",
+    "download_url": "https://www.swgde.org/wp-content/uploads/2025/03/2025-03-03-Best-Practices-for-Image-Authentication-18-I-001-2.0.pdf",
+    "doi": null,
+    "collection": "04",
+    "domains": [
+      "digital-forensics"
+    ],
+    "technologies": [
+      "forensics",
+      "cv"
+    ],
+    "use_cases": [
+      "digital-forensics/lab"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "professional",
+    "authority": "professional-body",
+    "access": "open",
+    "licence": "SWGDE Redistribution Policy: conditional permission to redistribute and use (retain cover page and disclaimer; no endorsement; cite version)",
+    "licence_evidence": "Cover page of the PDF (read in this session): 'SWGDE grants permission for redistribution and use of all publicly posted documents created by SWGDE, provided that the following conditions are met': redistribution of documents or parts must retain the SWGDE cover page containing the Disclaimer; SWGDE and contributor names may not be used to endorse products; any reference or quote must include the version number or creation date and draft status. Note the separate Intellectual Property clause on images, tables and figures. Held for review: the SWGDE redistribution policy conditions copying on keeping the cover page and disclaimer with the document, which excerpted retrieval may not satisfy.",
+    "ingestion": "review",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "SWGDE page 200, title matches; PDF 200 application/pdf, cover page and version line read",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Best practice for determining whether an image is an accurate representation of what it purports to show, including background on manipulation and AI-generated imagery. Relevant to scene photographs and user-submitted images."
+  },
+  {
+    "id": "swgde-23-v-001-1-2",
+    "title": "Best Practices for Digital Video Authentication",
+    "publisher": "Scientific Working Group on Digital Evidence (SWGDE)",
+    "authors": [],
+    "published": "2024-03-07",
+    "edition": "SWGDE 23-V-001-1.2",
+    "url": "https://www.swgde.org/documents/published-complete-listing/23-v-001-best-practices-for-digital-video-authentication/",
+    "download_url": "https://www.swgde.org/wp-content/uploads/2026/02/23-V-001-1.2-Best-Practices-for-Digital-Video-Authentication.pdf",
+    "doi": null,
+    "collection": "04",
+    "domains": [
+      "digital-forensics"
+    ],
+    "technologies": [
+      "forensics",
+      "cv"
+    ],
+    "use_cases": [
+      "digital-forensics/cctv",
+      "digital-forensics/lab"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "professional",
+    "authority": "professional-body",
+    "access": "open",
+    "licence": "SWGDE Redistribution Policy: conditional permission to redistribute and use (retain cover page and disclaimer; no endorsement; cite version)",
+    "licence_evidence": "Cover page of the PDF (read in this session): 'SWGDE grants permission for redistribution and use of all publicly posted documents created by SWGDE, provided that the following conditions are met': redistribution of documents or parts must retain the SWGDE cover page containing the Disclaimer; SWGDE and contributor names may not be used to endorse products; any reference or quote must include the version number or creation date and draft status. Note the separate Intellectual Property clause on images, tables and figures. Held for review: the SWGDE redistribution policy conditions copying on keeping the cover page and disclaimer with the document, which excerpted retrieval may not satisfy.",
+    "ingestion": "review",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "SWGDE page 200, title matches; PDF 200 application/pdf, cover page and version line read",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Best practice for authenticating digital video, including container, stream and metadata analysis to detect editing. Important where CCTV or phone video is disputed."
+  },
+  {
+    "id": "swgde-17-i-001-1-1",
+    "title": "Best Practices for Maintaining the Integrity of Imagery",
+    "publisher": "Scientific Working Group on Digital Evidence (SWGDE)",
+    "authors": [],
+    "published": "2025-03-03",
+    "edition": "SWGDE 17-I-001-1.1",
+    "url": "https://www.swgde.org/documents/published-complete-listing/17-i-001-best-practices-for-maintaining-the-integrity-of-imagery/",
+    "download_url": "https://www.swgde.org/wp-content/uploads/2025/03/2025-03-03-Best-Practices-for-Maintaining-the-Integrity-of-Imagery-17-I-001-1.1.pdf",
+    "doi": null,
+    "collection": "04",
+    "domains": [
+      "digital-forensics"
+    ],
+    "technologies": [
+      "forensics"
+    ],
+    "use_cases": [
+      "digital-forensics/cctv",
+      "digital-forensics/lab"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "professional",
+    "authority": "professional-body",
+    "access": "open",
+    "licence": "SWGDE Redistribution Policy: conditional permission to redistribute and use (retain cover page and disclaimer; no endorsement; cite version)",
+    "licence_evidence": "Cover page of the PDF (read in this session): 'SWGDE grants permission for redistribution and use of all publicly posted documents created by SWGDE, provided that the following conditions are met': redistribution of documents or parts must retain the SWGDE cover page containing the Disclaimer; SWGDE and contributor names may not be used to endorse products; any reference or quote must include the version number or creation date and draft status. Note the separate Intellectual Property clause on images, tables and figures. Held for review: the SWGDE redistribution policy conditions copying on keeping the cover page and disclaimer with the document, which excerpted retrieval may not satisfy.",
+    "ingestion": "review",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "SWGDE page 200, title matches; PDF 200 application/pdf, cover page and version line read",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Best practice for preserving the integrity of images and video through capture, transfer, storage and processing, using chain of custody, hash verification and digital signatures. A key evidence-management control for imagery."
+  },
+  {
+    "id": "swgde-21-f-002-1-2",
+    "title": "Best Practices for Drone Forensics",
+    "publisher": "Scientific Working Group on Digital Evidence (SWGDE)",
+    "authors": [],
+    "published": "2025-07-31",
+    "edition": "SWGDE 21-F-002-1.2",
+    "url": "https://www.swgde.org/21-f-002-2/",
+    "download_url": "https://www.swgde.org/wp-content/uploads/2025/09/2025-07-31-Best-Practices-for-Drone-Forensics-21-F-002-1.2.pdf",
+    "doi": null,
+    "collection": "04",
+    "domains": [
+      "digital-forensics"
+    ],
+    "technologies": [
+      "forensics",
+      "drones"
+    ],
+    "use_cases": [
+      "digital-forensics/device"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "professional",
+    "authority": "professional-body",
+    "access": "open",
+    "licence": "SWGDE Redistribution Policy: conditional permission to redistribute and use (retain cover page and disclaimer; no endorsement; cite version)",
+    "licence_evidence": "Cover page of the PDF (read in this session): 'SWGDE grants permission for redistribution and use of all publicly posted documents created by SWGDE, provided that the following conditions are met': redistribution of documents or parts must retain the SWGDE cover page containing the Disclaimer; SWGDE and contributor names may not be used to endorse products; any reference or quote must include the version number or creation date and draft status. Note the separate Intellectual Property clause on images, tables and figures. Held for review: the SWGDE redistribution policy conditions copying on keeping the cover page and disclaimer with the document, which excerpted retrieval may not satisfy.",
+    "ingestion": "review",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "SWGDE page 200, title matches; PDF 200 application/pdf, cover page and version line read",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Best practice for seizing and examining unmanned aircraft systems and their controllers and media. Relevant both to drone imagery used at fire scenes and to drones as evidence."
+  },
+  {
+    "id": "swgde-23-f-003-1-0",
+    "title": "Best Practices for Internet of Things Seizure and Analysis",
+    "publisher": "Scientific Working Group on Digital Evidence (SWGDE)",
+    "authors": [],
+    "published": "2024-12-06",
+    "edition": "SWGDE 23-F-003-1.0",
+    "url": "https://www.swgde.org/documents/published-complete-listing/23-f-003-best-practices-for-internet-of-things-seizure-and-analysis/",
+    "download_url": "https://www.swgde.org/wp-content/uploads/2024/12/2024-12-06-Best-Practices-for-Internet-of-Things-Seizure-and-Analysis-23-F-003-1.0.pdf",
+    "doi": null,
+    "collection": "04",
+    "domains": [
+      "digital-forensics"
+    ],
+    "technologies": [
+      "forensics",
+      "iot"
+    ],
+    "use_cases": [
+      "digital-forensics/device",
+      "digital-forensics/timeline"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "professional",
+    "authority": "professional-body",
+    "access": "open",
+    "licence": "SWGDE Redistribution Policy: conditional permission to redistribute and use (retain cover page and disclaimer; no endorsement; cite version)",
+    "licence_evidence": "Cover page of the PDF (read in this session): 'SWGDE grants permission for redistribution and use of all publicly posted documents created by SWGDE, provided that the following conditions are met': redistribution of documents or parts must retain the SWGDE cover page containing the Disclaimer; SWGDE and contributor names may not be used to endorse products; any reference or quote must include the version number or creation date and draft status. Note the separate Intellectual Property clause on images, tables and figures. Held for review: the SWGDE redistribution policy conditions copying on keeping the cover page and disclaimer with the document, which excerpted retrieval may not satisfy.",
+    "ingestion": "review",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "SWGDE page 200, title matches; PDF 200 application/pdf, cover page and version line read; on the OSAC Registry (CSV export)",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Best practice for identifying, seizing and analysing IoT devices and associated cloud and app data. On the OSAC Registry; smart alarms, cameras and appliances can time-stamp fire events."
+  },
+  {
+    "id": "swgde-14-f-002-2-0",
+    "title": "Best Practices for Handling Damaged Digital Storage Devices",
+    "publisher": "Scientific Working Group on Digital Evidence (SWGDE)",
+    "authors": [],
+    "published": "2025-03-04",
+    "edition": "SWGDE 14-F-002-2.0",
+    "url": "https://www.swgde.org/documents/published-complete-listing/14-f-002-best-practices-for-handling-damaged-digital-storage-devices/",
+    "download_url": "https://www.swgde.org/wp-content/uploads/2025/03/2025-03-04-Best-Practices-for-Handling-Damaged-Digital-Storage-Devices-14-F-002-2.0.pdf",
+    "doi": null,
+    "collection": "04",
+    "domains": [
+      "digital-forensics"
+    ],
+    "technologies": [
+      "forensics"
+    ],
+    "use_cases": [
+      "digital-forensics/device"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "professional",
+    "authority": "professional-body",
+    "access": "open",
+    "licence": "SWGDE Redistribution Policy: conditional permission to redistribute and use (retain cover page and disclaimer; no endorsement; cite version)",
+    "licence_evidence": "Cover page of the PDF (read in this session): 'SWGDE grants permission for redistribution and use of all publicly posted documents created by SWGDE, provided that the following conditions are met': redistribution of documents or parts must retain the SWGDE cover page containing the Disclaimer; SWGDE and contributor names may not be used to endorse products; any reference or quote must include the version number or creation date and draft status. Note the separate Intellectual Property clause on images, tables and figures. Held for review: the SWGDE redistribution policy conditions copying on keeping the cover page and disclaimer with the document, which excerpted retrieval may not satisfy.",
+    "ingestion": "review",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "SWGDE page 200, title matches; PDF 200 application/pdf, cover page and version line read",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Best practice for handling physically damaged storage media, with a specific section on fire and heat damage and water from extinguishment. Directly applicable to devices recovered from fire scenes."
+  },
+  {
+    "id": "swgde-20-v-001-1-0",
+    "title": "SWGDE Overview: Artificial Intelligence Trends in Video Analysis",
+    "publisher": "Scientific Working Group on Digital Evidence (SWGDE)",
+    "authors": [],
+    "published": "2021-01-14",
+    "edition": "SWGDE 20-V-001, Version 1.0",
+    "url": "https://www.swgde.org/documents/published-complete-listing/20-v-001-swgde-overview-artificial-intelligence-trends-in-video-analysis/",
+    "download_url": "https://www.swgde.org/wp-content/uploads/2023/11/2021-01-14-SWGDE-Overview-Artificial-Intelligence-Trends-in-Video-Analysis_v1.0.pdf",
+    "doi": null,
+    "collection": "04",
+    "domains": [
+      "digital-forensics",
+      "ai-agentic"
+    ],
+    "technologies": [
+      "ai-ml",
+      "cv",
+      "forensics"
+    ],
+    "use_cases": [
+      "digital-forensics/cctv"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "professional",
+    "authority": "professional-body",
+    "access": "open",
+    "licence": "SWGDE Redistribution Policy: conditional permission to redistribute and use (retain cover page and disclaimer; no endorsement; cite version)",
+    "licence_evidence": "Cover page of the PDF (read in this session): 'SWGDE grants permission for redistribution and use of all publicly posted documents created by SWGDE, provided that the following conditions are met': redistribution of documents or parts must retain the SWGDE cover page containing the Disclaimer; SWGDE and contributor names may not be used to endorse products; any reference or quote must include the version number or creation date and draft status. Note the separate Intellectual Property clause on images, tables and figures. Held for review: the SWGDE redistribution policy conditions copying on keeping the cover page and disclaimer with the document, which excerpted retrieval may not satisfy.",
+    "ingestion": "review",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "SWGDE page 200, title matches; PDF 200 application/pdf, cover page and version line read",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Overview of artificial intelligence and video analytics in video analysis (object detection, recognition, tracking) and the forensic cautions they raise. Context for AI-assisted CCTV review."
+  },
+  {
+    "id": "iso-iec-27037-2012",
+    "title": "Information technology - Security techniques - Guidelines for identification, collection, acquisition and preservation of digital evidence",
+    "publisher": "ISO/IEC JTC 1/SC 27",
+    "authors": [],
+    "published": "2012",
+    "edition": "ISO/IEC 27037:2012",
+    "url": "https://www.iso.org/standard/44381.html",
+    "download_url": null,
+    "doi": null,
+    "collection": "04",
+    "domains": [
+      "digital-forensics"
+    ],
+    "technologies": [
+      "forensics"
+    ],
+    "use_cases": [
+      "digital-forensics/device",
+      "digital-forensics/cctv"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "standard",
+    "authority": "official-standard",
+    "access": "purchase",
+    "licence": "(c) ISO/IEC, all rights reserved",
+    "licence_evidence": "Licensed ISO/IEC standard (brief rule for ISO and IEC); sold through the ISO store.",
+    "ingestion": "not-permitted",
+    "status": "licence-required",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "Search results (iso.org catalogue entry and IEC webstore listing); iso.org not reachable from this session. ISO listing states it was last reviewed and confirmed in 2018.",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "International guidelines for identifying, collecting, acquiring and preserving potential digital evidence, explicitly including CCTV, mobile phones and networked computers. The core international reference for first-stage evidence handling."
+  },
+  {
+    "id": "iso-iec-27041-2015",
+    "title": "Information technology - Security techniques - Guidance on assuring suitability and adequacy of incident investigative method",
+    "publisher": "ISO/IEC JTC 1/SC 27",
+    "authors": [],
+    "published": "2015-06",
+    "edition": "ISO/IEC 27041:2015",
+    "url": "https://www.iso.org/standard/44405.html",
+    "download_url": null,
+    "doi": null,
+    "collection": "04",
+    "domains": [
+      "digital-forensics"
+    ],
+    "technologies": [
+      "forensics"
+    ],
+    "use_cases": [
+      "digital-forensics/lab"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "standard",
+    "authority": "official-standard",
+    "access": "purchase",
+    "licence": "(c) ISO/IEC, all rights reserved",
+    "licence_evidence": "Licensed ISO/IEC standard (brief rule for ISO and IEC); sold through the ISO store.",
+    "ingestion": "not-permitted",
+    "status": "licence-required",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "Search results (iso.org catalogue entry and IEC webstore listing); iso.org not reachable from this session. ISO listing states it was last reviewed and confirmed in 2021.",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Guidance on validating that investigative methods and tools are fit for purpose. Underpins tool validation claims for digital evidence."
+  },
+  {
+    "id": "iso-iec-27042-2015",
+    "title": "Information technology - Security techniques - Guidelines for the analysis and interpretation of digital evidence",
+    "publisher": "ISO/IEC JTC 1/SC 27",
+    "authors": [],
+    "published": "2015",
+    "edition": "ISO/IEC 27042:2015",
+    "url": "https://www.iso.org/standard/44406.html",
+    "download_url": null,
+    "doi": null,
+    "collection": "04",
+    "domains": [
+      "digital-forensics"
+    ],
+    "technologies": [
+      "forensics"
+    ],
+    "use_cases": [
+      "digital-forensics/lab"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "standard",
+    "authority": "official-standard",
+    "access": "purchase",
+    "licence": "(c) ISO/IEC, all rights reserved",
+    "licence_evidence": "Licensed ISO/IEC standard (brief rule for ISO and IEC); sold through the ISO store.",
+    "ingestion": "not-permitted",
+    "status": "licence-required",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "Search results (iso.org catalogue entry and IEC webstore listing); iso.org not reachable from this session. ISO listing states it was last reviewed and confirmed in 2021; listed as under systematic review.",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Guidelines on analysing and interpreting digital evidence with attention to continuity, validity, reproducibility and repeatability, and on demonstrating examiner competence."
+  },
+  {
+    "id": "iso-iec-27043-2015",
+    "title": "Information technology - Security techniques - Incident investigation principles and processes",
+    "publisher": "ISO/IEC JTC 1/SC 27",
+    "authors": [],
+    "published": "2015-03",
+    "edition": "ISO/IEC 27043:2015",
+    "url": "https://www.iso.org/standard/44407.html",
+    "download_url": null,
+    "doi": null,
+    "collection": "04",
+    "domains": [
+      "digital-forensics"
+    ],
+    "technologies": [
+      "forensics"
+    ],
+    "use_cases": [],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "standard",
+    "authority": "official-standard",
+    "access": "purchase",
+    "licence": "(c) ISO/IEC, all rights reserved",
+    "licence_evidence": "Licensed ISO/IEC standard (brief rule for ISO and IEC); sold through the ISO store.",
+    "ingestion": "not-permitted",
+    "status": "licence-required",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "Search results (iso.org catalogue entry and IEC webstore listing); iso.org not reachable from this session. ISO listing states it was last reviewed and confirmed in 2020; lifecycle shows stage 90.60 (close of review).",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Idealised models of incident investigation processes involving digital evidence, from readiness to closure. A process frame that ties the other 2704x guidelines together."
+  },
+  {
+    "id": "iso-21043-2-2018",
+    "title": "Forensic sciences - Part 2: Recognition, recording, collecting, transport and storage of items",
+    "publisher": "ISO/TC 272",
+    "authors": [],
+    "published": "2018-08",
+    "edition": "ISO 21043-2:2018 (first edition)",
+    "url": "https://www.iso.org/standard/72041.html",
+    "download_url": null,
+    "doi": null,
+    "collection": "04",
+    "domains": [
+      "digital-forensics",
+      "origin-cause"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "origin-cause/documentation"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "standard",
+    "authority": "official-standard",
+    "access": "purchase",
+    "licence": "(c) ISO/IEC, all rights reserved",
+    "licence_evidence": "Licensed ISO standard (brief rule for ISO); sold through the ISO store.",
+    "ingestion": "not-permitted",
+    "status": "licence-required",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "OSAC Registry CSV export (nist.gov, fetched 200) lists ISO 21043-2:2018 with the iso.org link; search results confirm the iso.org entry and a second edition at DIS stage",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "International requirements for scene recognition, recording, collection, packaging, transport and storage of forensic items, physical and digital. The cross-discipline backbone for evidence management and chain of custody."
+  },
+  {
+    "id": "astm-e1492-25",
+    "title": "Standard Practice for Receiving, Documenting, Storing, and Retrieving Evidence by a Forensic Service Provider",
+    "publisher": "ASTM International",
+    "authors": [],
+    "published": "2025-09",
+    "edition": "ASTM E1492-25",
+    "url": "https://doi.org/10.1520/E1492-25",
+    "download_url": null,
+    "doi": "10.1520/E1492-25",
+    "collection": "04",
+    "domains": [
+      "digital-forensics"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "digital-forensics/lab"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "standard",
+    "authority": "official-standard",
+    "access": "purchase",
+    "licence": "(c) ASTM International, all rights reserved",
+    "licence_evidence": "Licensed ASTM standard (brief rule for ASTM); Crossref record lists ASTM International as publisher; full text sold through ASTM Compass.",
+    "ingestion": "not-permitted",
+    "status": "licence-required",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "Crossref record 10.1520/E1492-25 (approved 2025-09-01)",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Practice for receiving, documenting, storing and retrieving evidence at a forensic service provider, including chain-of-custody records. A reference model for evidence-management workflows."
+  },
+  {
+    "id": "uk-fsr-g-218",
+    "title": "Method validation in digital forensics (FSR-G-218)",
+    "publisher": "Forensic Science Regulator",
+    "authors": [],
+    "published": "2016-06-09",
+    "edition": "Issue 2 (accessible version updated 22 July 2024)",
+    "url": "https://www.gov.uk/government/publications/method-validation-in-digital-forensics",
+    "download_url": "https://www.gov.uk/government/publications/method-validation-in-digital-forensics/method-validation-in-digital-forensics-accessible",
+    "doi": null,
+    "collection": "04",
+    "domains": [
+      "digital-forensics"
+    ],
+    "technologies": [
+      "forensics"
+    ],
+    "use_cases": [
+      "digital-forensics/lab"
+    ],
+    "jurisdiction": "UK",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "Open Government Licence v3.0 (Crown copyright)",
+    "licence_evidence": "Accessible HTML version (read): 'Crown copyright 2024. This publication is licensed under the terms of the Open Government Licence v3.0 except where otherwise stated.'",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "gov.uk publication page 200 (first published 9 June 2016, last updated 22 July 2024); accessible HTML 200, heading 'Method validation in digital forensics (accessible)', Issue 2 and licence read",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Regulator guidance on validating digital forensic methods and tools, from requirements to acceptance criteria and review. Practical guide to the validation evidence UK courts expect."
+  },
+  {
+    "id": "uk-dstl-rave-v3",
+    "title": "Recovery and Acquisition of Video Evidence v3.0",
+    "publisher": "Defence Science and Technology Laboratory (Dstl)",
+    "authors": [],
+    "published": "2022-06-01",
+    "edition": "Version 3.0",
+    "url": "https://www.gov.uk/government/publications/recovery-and-acquisition-of-video-evidence",
+    "download_url": "https://www.gov.uk/government/publications/recovery-and-acquisition-of-video-evidence/recovery-and-aquisition-of-video-evidence-v30",
+    "doi": null,
+    "collection": "04",
+    "domains": [
+      "digital-forensics"
+    ],
+    "technologies": [
+      "forensics",
+      "cv"
+    ],
+    "use_cases": [
+      "digital-forensics/cctv"
+    ],
+    "jurisdiction": "UK",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "Open Government Licence v3.0 (Crown copyright)",
+    "licence_evidence": "HTML version (read): 'Crown copyright 2022. This publication is licensed under the terms of the Open Government Licence v3.0 except where otherwise stated.'",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "gov.uk publication page 200 (published 1 June 2022); HTML version 200, licence read",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "UK police guidance on retrieving native video and audio from CCTV systems, with key requirements, retrieval and preservation steps, training and checklists. Practical CCTV recovery procedure for investigators."
+  },
+  {
+    "id": "uk-dstl-police-cctv-requirements-2022",
+    "title": "UK police requirements for CCTV systems",
+    "publisher": "Defence Science and Technology Laboratory (Dstl)",
+    "authors": [],
+    "published": "2022-08-10",
+    "edition": null,
+    "url": "https://www.gov.uk/government/publications/uk-police-requirements-for-cctv-systems",
+    "download_url": "https://www.gov.uk/government/publications/uk-police-requirements-for-cctv-systems/police-requirements-for-cctv-systems",
+    "doi": null,
+    "collection": "04",
+    "domains": [
+      "digital-forensics",
+      "prevention-risk"
+    ],
+    "technologies": [
+      "cv"
+    ],
+    "use_cases": [
+      "digital-forensics/cctv"
+    ],
+    "jurisdiction": "UK",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "Open Government Licence v3.0 (Crown copyright)",
+    "licence_evidence": "HTML version (read): 'Crown copyright 2022. This publication is licensed under the terms of the Open Government Licence v3.0 except where otherwise stated.'",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "gov.uk publication page 200 (published 10 August 2022); HTML version 200, licence read",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Short statement of police requirements for CCTV quality, storage, export and playback so that footage is usable as evidence. Useful for advising premises owners and assessing footage quality."
+  },
+  {
+    "id": "interpol-dfl-first-responders-2021",
+    "title": "Guidelines for Digital Forensics First Responders: Best practices for search and seizure of electronic and digital evidence",
+    "publisher": "INTERPOL Innovation Centre",
+    "authors": [],
+    "published": "2021-03",
+    "edition": null,
+    "url": "https://www.interpol.int/en/How-we-work/Innovation/Digital-forensics",
+    "download_url": "https://www.interpol.int/content/download/16243/file/Guidelines%20to%20Digital%20Forensics%20First%20Responders_V7.pdf",
+    "doi": null,
+    "collection": "04",
+    "domains": [
+      "digital-forensics",
+      "emergency-response"
+    ],
+    "technologies": [
+      "forensics"
+    ],
+    "use_cases": [
+      "digital-forensics/device"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "government",
+    "authority": "intergovernmental",
+    "access": "open",
+    "licence": "Not verified (interpol.int not fetched; INTERPOL publications are generally all rights reserved)",
+    "licence_evidence": "interpol.int excluded by the brief; licence not checked.",
+    "ingestion": "metadata-only",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "Search results only (interpol.int PDF title and March 2021 date; INTERPOL Digital forensics page); interpol.int not fetched, per the brief",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "INTERPOL best practice for first responders on identifying, seizing and preserving electronic evidence so that it remains admissible. International counterpart to the NIJ first-responder guide."
+  },
+  {
+    "id": "fsi-2023-ok-google-start-a-fire",
+    "title": "Ok Google, Start a Fire. IoT devices as witnesses and actors in fire investigations",
+    "publisher": "Elsevier (Forensic Science International)",
+    "authors": [
+      "Servida, F.",
+      "Fischer, M.",
+      "Delémont, O.",
+      "Souvignet, T. R."
+    ],
+    "published": "2023-07",
+    "edition": null,
+    "url": "https://doi.org/10.1016/j.forsciint.2023.111674",
+    "download_url": null,
+    "doi": "10.1016/j.forsciint.2023.111674",
+    "collection": "04",
+    "domains": [
+      "digital-forensics",
+      "origin-cause"
+    ],
+    "technologies": [
+      "iot",
+      "forensics"
+    ],
+    "use_cases": [
+      "digital-forensics/device",
+      "digital-forensics/timeline",
+      "origin-cause/correlation"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY 4.0",
+    "licence_evidence": "Crossref licence record lists creativecommons.org/licenses/by/4.0; OpenAlex W4362511095 agrees.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "Crossref record 10.1016/j.forsciint.2023.111674; OpenAlex W4362511095",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Experimental study of smart home devices as both witnesses (recording fire-related events) and actors (potential ignition sources) in fire investigations. Directly links IoT forensics to origin and cause timelines."
+  },
+  {
+    "id": "fsir-2021-fire-damaged-hdd-ssd",
+    "title": "Data recovery in a case of fire-damaged Hard Disk Drives and Solid-State Drives",
+    "publisher": "Elsevier (Forensic Science International: Reports)",
+    "authors": [
+      "Solodov, D.",
+      "Solodov, I."
+    ],
+    "published": "2021-07",
+    "edition": null,
+    "url": "https://doi.org/10.1016/j.fsir.2021.100199",
+    "download_url": null,
+    "doi": "10.1016/j.fsir.2021.100199",
+    "collection": "04",
+    "domains": [
+      "digital-forensics"
+    ],
+    "technologies": [
+      "forensics"
+    ],
+    "use_cases": [
+      "digital-forensics/device"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY-NC-ND 4.0",
+    "licence_evidence": "Crossref licence record lists creativecommons.org/licenses/by-nc-nd/4.0; OpenAlex W3156207993 agrees.",
+    "ingestion": "review",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "Crossref record 10.1016/j.fsir.2021.100199; OpenAlex W3156207993",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Case report on recovering data from hard disk and solid-state drives damaged by fire. Practical evidence on what can be recovered from burnt storage media."
+  },
+  {
+    "id": "fsidi-2023-chatgpt-digital-forensics",
+    "title": "ChatGPT for digital forensic investigation: The good, the bad, and the unknown",
+    "publisher": "Elsevier (Forensic Science International: Digital Investigation)",
+    "authors": [
+      "Scanlon, M.",
+      "Breitinger, F.",
+      "Hargreaves, C.",
+      "Hilgert, J.-N.",
+      "Sheppard, J."
+    ],
+    "published": "2023-10",
+    "edition": null,
+    "url": "https://doi.org/10.1016/j.fsidi.2023.301609",
+    "download_url": null,
+    "doi": "10.1016/j.fsidi.2023.301609",
+    "collection": "04",
+    "domains": [
+      "digital-forensics",
+      "ai-agentic"
+    ],
+    "technologies": [
+      "genai",
+      "forensics"
+    ],
+    "use_cases": [
+      "ai-agentic/assistant",
+      "ai-agentic/reporting"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY-NC-ND 4.0",
+    "licence_evidence": "Crossref licence record lists creativecommons.org/licenses/by-nc-nd/4.0; OpenAlex W4387610430 agrees.",
+    "ingestion": "review",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "Crossref record 10.1016/j.fsidi.2023.301609; OpenAlex W4387610430",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Evaluates a large language model on digital forensic tasks, setting out where it helps and where it misleads. Directly relevant to guard-rails for investigation assistants."
+  },
+  {
+    "id": "ieee-comst-2020-iot-forensics-survey",
+    "title": "A Survey on the Internet of Things (IoT) Forensics: Challenges, Approaches, and Open Issues",
+    "publisher": "IEEE (IEEE Communications Surveys & Tutorials)",
+    "authors": [
+      "Stoyanova, M.",
+      "Nikoloudakis, Y.",
+      "Panagiotakis, S.",
+      "Pallis, E.",
+      "Markakis, E. K."
+    ],
+    "published": "2020",
+    "edition": null,
+    "url": "https://doi.org/10.1109/comst.2019.2962586",
+    "download_url": null,
+    "doi": "10.1109/comst.2019.2962586",
+    "collection": "04",
+    "domains": [
+      "digital-forensics"
+    ],
+    "technologies": [
+      "iot",
+      "forensics"
+    ],
+    "use_cases": [
+      "digital-forensics/device"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY 4.0",
+    "licence_evidence": "Crossref licence record lists creativecommons.org/licenses/by/4.0; OpenAlex W2999472659 agrees.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "Crossref record 10.1109/comst.2019.2962586; OpenAlex W2999472659",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Widely cited survey of IoT forensic challenges, models and tools across device, network and cloud layers. Reference for handling smart devices recovered from or near fire scenes."
+  },
+  {
+    "id": "mdpi-mathematics-2022-video-tampering",
+    "title": "Digital Video Tampering Detection and Localization: Review, Representations, Challenges and Algorithm",
+    "publisher": "MDPI (Mathematics)",
+    "authors": [
+      "Akhtar, N.",
+      "Saddique, M.",
+      "Asghar, K.",
+      "Bajwa, U. I.",
+      "Hussain, M.",
+      "Habib, Z."
+    ],
+    "published": "2022-01-06",
+    "edition": null,
+    "url": "https://doi.org/10.3390/math10020168",
+    "download_url": null,
+    "doi": "10.3390/math10020168",
+    "collection": "04",
+    "domains": [
+      "digital-forensics"
+    ],
+    "technologies": [
+      "cv",
+      "ai-ml",
+      "forensics"
+    ],
+    "use_cases": [
+      "digital-forensics/cctv"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY 4.0",
+    "licence_evidence": "Crossref licence record lists creativecommons.org/licenses/by/4.0; OpenAlex W4205617607 agrees.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "Crossref record 10.3390/math10020168; OpenAlex W4205617607",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Review of methods for detecting and localising tampering in digital video, with a proposed algorithm. Background for authenticating CCTV and phone video evidence."
+  },
+  {
+    "id": "mdpi-information-2021-custodyblock",
+    "title": "CustodyBlock: A Distributed Chain of Custody Evidence Framework",
+    "publisher": "MDPI (Information)",
+    "authors": [
+      "Alruwaili, F. F."
+    ],
+    "published": "2021-02-20",
+    "edition": null,
+    "url": "https://doi.org/10.3390/info12020088",
+    "download_url": null,
+    "doi": "10.3390/info12020088",
+    "collection": "04",
+    "domains": [
+      "digital-forensics",
+      "ai-agentic"
+    ],
+    "technologies": [
+      "forensics"
+    ],
+    "use_cases": [
+      "ai-agentic/custody"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY 4.0",
+    "licence_evidence": "Crossref licence record lists creativecommons.org/licenses/by/4.0; OpenAlex W3131070200 agrees.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "Crossref record 10.3390/info12020088; OpenAlex W3131070200",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Proposes a distributed-ledger framework for recording chain of custody of digital evidence. Design reference for tamper-evident custody logging in the portal."
+  },
+  {
+    "id": "mdpi-jimaging-2024-deepfake-media-forensics",
+    "title": "Media Forensic Considerations of the Usage of Artificial Intelligence Using the Example of DeepFake Detection",
+    "publisher": "MDPI (Journal of Imaging)",
+    "authors": [
+      "Siegel, D.",
+      "Kraetzer, C.",
+      "Seidlitz, S.",
+      "Dittmann, J."
+    ],
+    "published": "2024-02-09",
+    "edition": null,
+    "url": "https://doi.org/10.3390/jimaging10020046",
+    "download_url": null,
+    "doi": "10.3390/jimaging10020046",
+    "collection": "04",
+    "domains": [
+      "digital-forensics",
+      "ai-agentic"
+    ],
+    "technologies": [
+      "ai-ml",
+      "genai",
+      "cv",
+      "forensics"
+    ],
+    "use_cases": [
+      "digital-forensics/lab"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY 4.0",
+    "licence_evidence": "Crossref licence record lists creativecommons.org/licenses/by/4.0; OpenAlex W4391684159 agrees.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "Crossref record 10.3390/jimaging10020046; OpenAlex W4391684159",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Discusses requirements for using AI-based deepfake detectors in forensic practice, including explainability, error rates and process models. Informs how AI authenticity tools should be framed in evidence reports."
+  }
+]
