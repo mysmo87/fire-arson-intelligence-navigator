@@ -15,7 +15,7 @@ function load(config = { knowledgeBaseUrl: 'https://kb.example.org' }) {
   I18N.setLang('en');
   const classes = new Set();
   const ctx = {
-    window: {}, URL, console, setTimeout, clearTimeout, AbortController,
+    window: { FAIN_ASK_EXAMPLES: require('../public/data/ask-examples.js') }, URL, console, setTimeout, clearTimeout, AbortController,
     document: { readyState: 'complete', getElementById: () => null, body: { classList: { toggle: (c, on) => (on ? classes.add(c) : classes.delete(c)) } } },
     I18N, tr: I18N.tr, CONFIG: config,
     esc: s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])),

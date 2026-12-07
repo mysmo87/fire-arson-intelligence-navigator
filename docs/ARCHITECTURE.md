@@ -42,7 +42,7 @@ Each layer has one job and depends only on the layers above it in this list.
 | Demonstrations | `public/demos/` | Interactive use case demonstrations, built on a shared kit (`kit.js`), with one stylesheet per domain | Where content comes from beyond its own domain |
 | Context layer | `public/context.js` | A read-only view of all of the above as retrieval-ready documents, and a description of what is on screen | The views' internals |
 | Views | `public/domain.js`, `tech-view.js`, `pulse-view.js`, `outlook-view.js`, `lifecycle.js`, `oversight.js`, `app.js` | Rendering, navigation, language | The content of any particular domain |
-| Server | `server/` | Static serving, `/api/health`, `/api/config`, `/api/pulse`, and the Pulse engine (`pulse.js`) | The interface |
+| Server | `server/` | Static serving, `/api/health`, `/api/config`, `/api/pulse`, the Pulse engine (`pulse.js`), and the anonymous activity log (`activity.js`) behind `/api/events` and the staff-only `/api/audit` | The interface |
 
 Files are UMD modules: in the browser they register a global (`FAIN_DOMAIN_CONTENT[id]`,
 `FAIN_CASES[id]`, `FAIN_DEMOS[id]`, `FAIN_CONTEXT`); in Node they export the same object, so tests and
@@ -255,6 +255,18 @@ for indexing. The corpus is rebuilt from the content files every time.
    controls (approval per step, data scope, audit log, sign-off).
 5. **Add** the assistant as a new view module and a server route; no existing layer changes.
 
+### Activity audit
+
+`public/activity.js` listens to what the views already announce: page changes from `app.js`, the
+`fain:context` event from the context layer (domain, section, use case, technology, stage), clicks on
+known controls, and the Ask panel's own events (`ask-view.js`). It sends each as a type and content ids
+(`POST /api/events`, a few at a time, `keepalive` when the page closes). The first time an action happens
+in a visit it carries `first: true`, a yes or no rather than an identifier, so the journeys count visits.
+`server/activity.js` checks every field against the portal's content (`scripts/export-context.js`
+`bundle()` plus `public/data/ask-examples.js`), drops anything else, appends one JSON line per event to
+`activity.jsonl` in `DATA_DIR`, and builds the staff summary and CSV. `/api/audit` and
+`/api/audit/reset` need `AUDIT_ADMIN_TOKEN` as a Bearer header; `public/audit.html` reads them.
+
 ## 4. Demonstrations
 
 `public/demos/kit.js` provides the building blocks every demonstration uses: the lifecycle (mount,
@@ -286,4 +298,6 @@ the adapters and source health (`pulse-adapters.test.js`), the events (`events.t
 maturity and implementations (`maturity.test.js`), the technologies (`technologies.test.js`) and the
 Outlook (`outlook.test.js`): every grade cites resolvable evidence, and no statistic, score or
 projection appears. Each domain has its own suite for its synthetic case and
-its demonstration safeguards.
+its demonstration safeguards. `activity.test.js` checks the activity audit: only known events and ids are
+kept, the summary, journeys and CSV, the staff key, reset and rate limits, the settings, and the browser
+counting (batches, visits, kiosk resets, what is counted on screen, nothing on the static preview).

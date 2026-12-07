@@ -45,6 +45,8 @@ jobs:
         run: |
           mkdir -p _site
           cp -R public/. _site/
+          # the activity audit needs the portal's own server: no staff page on the static preview
+          rm -f _site/audit.html _site/audit.js
           mkdir -p _site/api
           # tells the page it is a static preview (no server APIs) and where the knowledge base service is (Ask panel; remove to hide it)
           echo '{"preview":true,"timezone":"Asia/Dubai","defaultLang":"en","kioskMode":false,"idleWarnSeconds":75,"idleResetSeconds":90,"knowledgeBaseUrl":"https://balanced-warmth-production-0f2cfee2.up.railway.app"}' > _site/api/config

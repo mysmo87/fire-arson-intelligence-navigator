@@ -1,5 +1,19 @@
 # Changelog
 
+## Activity audit (unreleased)
+
+### Added
+
+- **Anonymous activity counting:** the portal counts visits and their length, pages, home cards, domains and their sections, use cases, scenarios, interactive showcases, browse modes, technologies, investigation stages, Outlook themes and filters, Pulse filters, Pulse items and other source links opened, presentation mode, language switches and, for Ask the knowledge base, the panel opened, questions asked (typed or example, never the text), their outcome, match quality and topic, and what people followed next. No cookie, identifier, name or IP address is recorded. Events are sent a few at a time (`POST /api/events`), only by the portal's own server, and the GitHub Pages preview sends nothing (`public/activity.js`).
+- **Validation on the server:** each event is checked against the portal's own content lists; unknown events, unknown ids and free text are dropped. Only same-origin JSON in small batches is accepted, with a rate limit per address that is not stored. The log is an append-only file in `DATA_DIR`, capped at 50 MB (`server/activity.js`).
+- **Staff activity audit page (`/audit.html`):** totals and today, two journeys counted by visit, visits by language, screen, first page, ending and hour in Dubai time, the most opened pages, sections, use cases, showcases, technologies, stages, Pulse items and Outlook themes, the outcomes of questions, and a table by day. It needs the staff key (`AUDIT_ADMIN_TOKEN`, sent as a Bearer header and kept for the browser tab only); the key is compared in constant time and guesses are rate-limited. **Download CSV** exports every event with readable names and spreadsheet-safe cells; **Reset counts** needs RESET typed. The page is removed from the GitHub Pages build.
+- **Settings:** `AUDIT_ADMIN_TOKEN` (16 characters or more), `DATA_DIR` (defaults to the Railway volume when one is attached; a path with backslashes is refused) and `ACTIVITY_LOG` (on by default). `/api/config` reports `activity`.
+
+### Changed
+
+- The Ask panel's example questions moved to `public/data/ask-examples.js`, so the audit can name them.
+- Discover Technologies reports whether a technology was chosen, so the one shown by default when the page opens is not counted as viewed.
+
 ## Ask the knowledge base: New question (unreleased)
 
 ### Added

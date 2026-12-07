@@ -69,5 +69,5 @@
     root.innerHTML = html();
     if (window.FAIN_CONTEXT) window.FAIN_CONTEXT.publish();
   }
-  window.FAIN_TECHVIEW = { render, goto: id => { if (T().items.some(t => t.id === id)) S.id = id; }, reset: () => { S = { id: null }; }, current: () => ({ id: S.id || (T().items[0] || {}).id || null }) };
+  window.FAIN_TECHVIEW = { render, goto: id => { if (T().items.some(t => t.id === id)) S.id = id; }, reset: () => { S = { id: null }; }, current: () => ({ id: S.id || (T().items[0] || {}).id || null, picked: !!S.id }) }; // picked: chosen or linked to, not the first shown by default
 })();

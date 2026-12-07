@@ -105,6 +105,21 @@ The engine is `server/pulse.js`, which has no dependencies. `scripts/pulse-refre
 
 **Ask the knowledge base** searches the Version 2.0 knowledge base service (`rag/`) when one is configured (`KNOWLEDGE_BASE_URL`). It returns passages quoted from the Navigator and from openly licensed publications, each with its source, publisher, date, pages and links. When the service has written answers switched on, a short answer written by Claude from those passages appears above them, with `[S1]`-style references that lead to the passages, labelled as written by AI. The model, its key and the daily limit (75 answers by default) live on the knowledge base service: the portal itself holds no language model, key or AI provider, and shows the passages alone when answers are off or a limit is reached. **New question** beside the question box clears the question, answer and passages, and stops an answer still being written. Without a configured service the panel and its buttons are hidden. The architecture is described in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
+## Activity audit (staff)
+
+The portal counts how it is used, for the team: visits and how long they last, the pages and sections opened, the use cases, interactive showcases, technologies, stages, Outlook themes and Pulse items opened, the filters used, and how questions to the knowledge base end. The counts are anonymous: no cookie, no identifier, no name, no IP address and never the text of a question. Each event is a type plus ids from the portal's own content, and the server drops anything else. Events are kept in an append-only file, `activity.jsonl`, in `DATA_DIR`.
+
+Staff open **`/audit.html`** on the portal's own server and enter the staff key (`AUDIT_ADMIN_TOKEN`). The page shows:
+
+- totals and today: visits, average visit, pages, use cases, showcases, questions, answers written, Pulse items;
+- two journeys, counted as visits that reached each step: Explore Use Cases, and Ask the knowledge base;
+- visits by language, screen, first page, how they ended and time of day (Dubai time);
+- the most opened pages, home cards, domains, sections, use cases, showcases, scenarios, technologies, stages, Pulse items and Outlook themes;
+- for questions: typed or example, outcome, match quality, topic of the best passage, the page asked from and what people did next;
+- a table by day.
+
+**Download CSV** exports every event with readable names. **Reset counts** empties the log once RESET is typed. The page is not linked from the portal and shows nothing without the key; without a key set, `/api/audit` answers 503. The GitHub Pages preview counts nothing and has no staff page.
+
 ## Run it
 
 You need Node 20 or later. There are no dependencies to install.
@@ -139,6 +154,9 @@ All settings are optional. See `.env.example`.
 | `PULSE_REFRESH_MINUTES` | `30` | How often the server refreshes Industry Pulse; `0` turns automatic refresh off |
 | `KIOSK_MODE` | `false` | When `true`, clears the session after inactivity, for an unattended screen |
 | `IDLE_WARN_SECONDS`, `IDLE_RESET_SECONDS` | `75`, `90` | Kiosk timings. Reset must be greater than warn. |
+| `ACTIVITY_LOG` | `true` | Counts anonymous activity for the staff audit; `false` turns counting off |
+| `DATA_DIR` | the Railway volume, else `./data` | Folder for the activity log. On Railway, attach a volume (for example at `/data`) so the counts survive deploys. Forward slashes only. |
+| `AUDIT_ADMIN_TOKEN` | none | Staff key for `/audit.html`, 16 characters or more. Without it the audit stays locked. Keep it in Railway's variables, never in the repository. |
 | `KNOWLEDGE_BASE_URL` | off | Address of the knowledge base service for **Ask the knowledge base**, for example `https://kb.example.org`. https only (http for localhost). The security policy lets the page call this address and no other. The service must list the portal's address in its `CORS_ORIGINS`. |
 
 ## Deploy
@@ -151,7 +169,7 @@ All settings are optional. See `.env.example`.
 The layers and data models are described in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ```
-server/              HTTP server (no dependencies): config, app, logging, the Pulse engine and its adapters (pulse.js), context-based wording rules (wording.js)
+server/              HTTP server (no dependencies): config, app, logging, the Pulse engine and its adapters (pulse.js), context-based wording rules (wording.js), the anonymous activity log (activity.js)
 public/
   index.html         shell, home, views, overlays; loads the layers in order
   data/              portal content
@@ -168,6 +186,7 @@ public/
     technologies.js  the twelve technologies and the graded evidence for each application (fain.technologies/1)
     industry.js      current industry practice per domain, and the areas of the technology considerations (fain.industry/1)
     outlook.js       Outlook themes, their graded applications and lenses (fain.outlook/1)
+    ask-examples.js  the example questions in the Ask panel (the audit counts them by position)
   cases/             synthetic cases (fain.case/1) and the synthetic district (district.js)
   content/           one module per domain (fain.domain/1)
   demos/             the shared showcase kit (kit.js) and each domain's showcases and styles
@@ -178,6 +197,8 @@ public/
   pulse-view.js      Industry Pulse
   outlook-view.js    Industry Outlook
   ask-view.js        Ask the knowledge base: passages with their sources, from the rag/ service
+  activity.js        anonymous activity counting for the staff audit (portal server only)
+  audit.html, audit.js  the staff activity audit page (not published to GitHub Pages)
   lifecycle.js       browse by investigation stage
   oversight.js       Responsible AI reference page
   i18n.js            interface strings (English keys, Arabic values)
