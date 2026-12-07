@@ -75,7 +75,7 @@ test('every content string has English and Arabic', () => {
 
 test('every interface string has an Arabic entry', () => {
   const used = new Set();
-  for (const f of ['public/app.js', 'public/domain.js', 'public/lifecycle.js', 'public/oversight.js', 'public/tech-view.js', 'public/pulse-view.js', 'public/outlook-view.js', ...list('demos').map(f => 'public/demos/' + f)]) {
+  for (const f of ['public/app.js', 'public/domain.js', 'public/lifecycle.js', 'public/oversight.js', 'public/tech-view.js', 'public/pulse-view.js', 'public/outlook-view.js', 'public/ask-view.js', ...list('demos').map(f => 'public/demos/' + f)]) {
     for (const m of read(f).matchAll(/\b(?:tr|_t)\(\s*(['"])((?:\\.|(?!\1).)+)\1/g)) used.add(m[2].replace(/\\'/g, "'"));
   }
   for (const m of read('public/index.html').matchAll(/data-i18n(?:-aria|-title)?="([^"]+)"/g)) used.add(m[1].replace(/&amp;/g, '&'));
@@ -153,7 +153,7 @@ test('the portal never presents itself as a training product', () => {
   const word = /\b(?:training (?:platform|application|app|tool|session|draft|mode|module|portal|programme)s?|trainees?|learners?|e-?learning|courses?)\b/i;
   for (const p of ALL) assert.doesNotMatch(p.en, word, `${p.at}: "${p.en}"`);
   for (const k of Object.keys(I18N.AR)) assert.doesNotMatch(k, word, k);
-  for (const f of ['public/index.html', 'public/app.js', 'public/domain.js', 'public/tech-view.js', 'public/pulse-view.js', 'public/outlook-view.js']) {
+  for (const f of ['public/index.html', 'public/app.js', 'public/domain.js', 'public/tech-view.js', 'public/pulse-view.js', 'public/outlook-view.js', 'public/ask-view.js']) {
     for (const m of uncommented(read(f)).matchAll(/\b(?:tr|_t)\(\s*'((?:\\.|[^'])+)'/g)) assert.doesNotMatch(m[1], word, `${f}: "${m[1]}"`);
   }
   for (const m of read('public/index.html').matchAll(/>([^<>]+)</g)) assert.doesNotMatch(m[1], word, `index.html: "${m[1].trim()}"`);
@@ -198,7 +198,7 @@ test('every script is loaded, in layers: content, cases, domain content, engines
     'data/evidence.js', 'data/maturity.js', 'data/pulse.js', 'data/technologies.js', 'data/industry.js', 'data/outlook.js',
     'cases/district.js', ...list('cases').filter(f => f !== 'district.js').map(f => 'cases/' + f).sort((a, b) => html.indexOf(a) - html.indexOf(b)),
     ...domainOrder.map(d => `content/${d}.js`), 'i18n.js', 'home-fx.js', 'motifs.js', 'flow.js',
-    'demos/kit.js', ...domainOrder.map(d => `demos/${d}.js`), 'context.js', 'domain.js', 'lifecycle.js', 'oversight.js', 'tech-view.js', 'pulse-view.js', 'outlook-view.js', 'app.js'];
+    'demos/kit.js', ...domainOrder.map(d => `demos/${d}.js`), 'context.js', 'domain.js', 'lifecycle.js', 'oversight.js', 'tech-view.js', 'pulse-view.js', 'outlook-view.js', 'ask-view.js', 'app.js'];
   assert.equal(list('demos').length, domainOrder.length + 1, 'the kit and one demonstration file per domain');
   const at = order.map(s => html.indexOf(`<script src="${s}"></script>`));
   for (const [i, s] of order.entries()) assert.ok(at[i] > 0, `${s} not loaded`);

@@ -8,7 +8,8 @@
    Content comes from data/experience.js. The four journeys render from domain.js (Explore Use
    Cases, with lifecycle.js as the browse-by-stage view), tech-view.js (Discover Technologies),
    pulse-view.js (Industry Pulse) and outlook-view.js (Industry Outlook); oversight.js is the
-   Responsible AI reference page.
+   Responsible AI reference page. ask-view.js is the "Ask the knowledge base" panel, shown when a
+   knowledge base service is configured.
    ===================================================================== */
 const I18N = window.I18N, tr = I18N.tr, _t = s => s;
 const DATA = window.FAIN_EXPERIENCE;
@@ -17,7 +18,8 @@ const L = o => (o == null ? '' : typeof o === 'string' ? o : (I18N.lang === 'ar'
 /* Runtime settings: defaults work when the page is opened from disk; GET /api/config replaces them when served. */
 const CONFIG = {
   served: /^https?:$/.test(location.protocol),
-  timezone: 'Asia/Dubai', defaultLang: 'en', kioskMode: false, idleWarnSeconds: 75, idleResetSeconds: 90
+  timezone: 'Asia/Dubai', defaultLang: 'en', kioskMode: false, idleWarnSeconds: 75, idleResetSeconds: 90,
+  knowledgeBaseUrl: '' // the knowledge base service (KNOWLEDGE_BASE_URL); empty hides the Ask panel
 };
 
 /* =====================================================================
@@ -206,6 +208,20 @@ function openSection(view, card) {
 }
 /* cross-links between sections (a domain from the lifecycle, the oversight page from a domain) */
 function openDomain(id, tab) { if (window.FAIN_DOMAIN.goto({ id, tab })) navigate('domains'); }
+/* a place in the portal, from a knowledge base passage or a deep link (?view=domains&domain=...&tab=...&uc=...):
+   { view, domain, tab, uc, sub, technology, theme, stage }. Every id is checked by the view that owns it. */
+function openTarget(t) {
+  if (!t || t.external || !VIEWS.includes(t.view)) return false;
+  ['modal', 'confirm'].forEach(hideOverlay);
+  if (t.view === 'domains') {
+    const tab = t.sub === 'scenario' ? 'scenario' : t.tab || 'overview';
+    if (!t.domain || !window.FAIN_DOMAIN.goto({ id: t.domain, tab, focus: tab === 'capabilities' && t.uc ? t.uc : null })) window.FAIN_DOMAIN.reset();
+  } else if (t.view === 'technologies' && t.technology) window.FAIN_TECHVIEW.goto(t.technology);
+  else if (t.view === 'lifecycle' && !(t.stage && window.FAIN_LIFE.goto(t.stage))) window.FAIN_LIFE.goto(window.FAIN_LIFE.current().stage);
+  navigate(t.view);
+  if (t.view === 'outlook' && t.theme && window.FAIN_OUTLOOKVIEW.openTheme) window.FAIN_OUTLOOKVIEW.openTheme(t.theme);
+  return true;
+}
 
 /* =====================================================================
    OVERLAYS
@@ -239,6 +255,7 @@ function setLang(lang, opts = {}) {
   document.documentElement.lang = lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
   document.title = L(DATA.identity.name);
   applyStatic(); renderIdentity();
+  if (window.FAIN_ASK) window.FAIN_ASK.refresh(); // an open Ask panel follows the language
   if (changed && HOME_FX) HOME_FX.layout(); // the field mirrors with the reading direction
   if ((!changed && !opts.force) || opts.render === false) return;
   renderNav(); RENDER[state.view]();
@@ -269,6 +286,7 @@ function markFullscreen() {
    ===================================================================== */
 function resetExperience(silent) {
   ['modal', 'confirm', 'idle'].forEach(hideOverlay);
+  if (window.FAIN_ASK) window.FAIN_ASK.reset();
   state = freshState();
   window.FAIN_DOMAIN.reset(); window.FAIN_LIFE.reset(); window.FAIN_GOVERN.reset();
   [window.FAIN_TECHVIEW, window.FAIN_PULSEVIEW, window.FAIN_OUTLOOKVIEW].forEach(v => v && v.reset());
@@ -310,6 +328,7 @@ const ACTIONS = {
   'open-tech': d => { window.FAIN_TECHVIEW.goto(d.tech); navigate('technologies'); },
   'open-usecase': d => { if (window.FAIN_DOMAIN.goto({ id: d.domain, focus: d.uc })) navigate('domains'); },
   'close-modal': () => hideOverlay('modal'),
+  ask: () => { hideOverlay('modal'); window.FAIN_ASK.open(); },
   lang: () => setLang(I18N.lang === 'ar' ? 'en' : 'ar'),
   'news-toggle': (d, el) => { newsPaused = !newsPaused; $('#newsbar').classList.toggle('paused', newsPaused); el.innerHTML = ic(newsPaused ? 'play' : 'pause'); el.title = newsToggleLabel(); el.setAttribute('aria-label', newsToggleLabel()); },
   fullscreen: () => toggleFullscreen(),
@@ -327,7 +346,8 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
-    if ($('#confirm').classList.contains('open')) ACTIONS['confirm-cancel']();
+    if (window.FAIN_ASK && window.FAIN_ASK.isOpen()) window.FAIN_ASK.close();
+    else if ($('#confirm').classList.contains('open')) ACTIONS['confirm-cancel']();
     else if ($('#modal').classList.contains('open')) hideOverlay('modal');
     return;
   }
@@ -354,6 +374,7 @@ async function loadRuntimeConfig() {
     if (!res.ok) return;
     const c = await res.json();
     ['timezone', 'defaultLang', 'kioskMode', 'idleWarnSeconds', 'idleResetSeconds'].forEach(k => { if (c[k] !== undefined) CONFIG[k] = c[k]; });
+    if (typeof c.knowledgeBaseUrl === 'string' && /^https?:\/\/\S+$/.test(c.knowledgeBaseUrl)) CONFIG.knowledgeBaseUrl = c.knowledgeBaseUrl;
     if (c.preview === true) { CONFIG.served = false; CONFIG.preview = true; } // static site (GitHub Pages): no server APIs; Pulse reads data/pulse-feed.json
   } catch (e) { /* offline or static hosting: keep defaults */ } finally { clearTimeout(timer); }
 }
@@ -371,8 +392,9 @@ async function init() {
     setInterval(() => window.FAIN_PULSEVIEW.load(CONFIG).then(() => { renderNews(); if (state.view === 'home') renderLatest(); }), 30 * 60000);
   }
   HOME_FX = window.FAIN_HOMEFX.create({ stage: $('#hmStage'), bg: $('#hmBg'), fx: $('#hmFx'), reduced: REDUCED });
-  const start = new URLSearchParams(location.search).get('view');
-  navigate(VIEWS.includes(start) ? start : 'home');
+  if (window.FAIN_ASK) window.FAIN_ASK.refresh();
+  const q = new URLSearchParams(location.search), start = q.get('view');
+  if (!VIEWS.includes(start) || !openTarget({ view: start, domain: q.get('domain'), tab: q.get('tab'), uc: q.get('uc'), technology: q.get('technology'), theme: q.get('theme'), stage: q.get('stage') })) navigate('home');
   tickClock(); setInterval(tickClock, 1000);
   setInterval(idleTick, 1000);
 }

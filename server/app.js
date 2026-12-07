@@ -1,7 +1,7 @@
 'use strict';
 /* HTTP layer: static application files and a small JSON API.
      GET /api/health   liveness and readiness for the host's health check
-     GET /api/config   runtime settings for the browser (no secrets)
+     GET /api/config   runtime settings for the browser (no secrets), including the knowledge base address
      GET /api/pulse    Industry Pulse: the latest snapshot of automatic items and source status
    Adapted from the shared navigator framework's server/app.js (static serving, security
    headers, gzip, path-traversal guard), without its AI assistant endpoint; its news endpoint becomes /api/pulse (server/pulse.js).
@@ -18,21 +18,25 @@ const MIME = {
 };
 const COMPRESSIBLE = new Set(['.html', '.js', '.css', '.json', '.svg', '.txt']);
 
-const CSP = [
-  "default-src 'self'",
-  "script-src 'self'",
-  "style-src 'self' 'unsafe-inline'",
-  "font-src 'self'",
-  "img-src 'self' data: blob:",
-  "connect-src 'self'",
-  "frame-ancestors 'none'",
-  "base-uri 'none'",
-  "form-action 'none'",
-  "object-src 'none'"
-].join('; ');
+/* the page may call this server and, when one is configured, the knowledge base service (Ask panel) */
+function contentSecurityPolicy(knowledgeBaseUrl) {
+  const kb = knowledgeBaseUrl ? ' ' + new URL(knowledgeBaseUrl).origin : '';
+  return [
+    "default-src 'self'",
+    "script-src 'self'",
+    "style-src 'self' 'unsafe-inline'",
+    "font-src 'self'",
+    "img-src 'self' data: blob:",
+    "connect-src 'self'" + kb,
+    "frame-ancestors 'none'",
+    "base-uri 'none'",
+    "form-action 'none'",
+    "object-src 'none'"
+  ].join('; ');
+}
 
-function securityHeaders(req, res, trustProxy) {
-  res.setHeader('Content-Security-Policy', CSP);
+function securityHeaders(req, res, trustProxy, csp) {
+  res.setHeader('Content-Security-Policy', csp);
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Referrer-Policy', 'no-referrer');
   res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=(), usb=()');
@@ -49,6 +53,7 @@ function sendJson(res, status, body, extraHeaders = {}) {
 
 function createApp({ config, logger, publicDir, version, pulse = null }) {
   const root = path.resolve(publicDir);
+  const csp = contentSecurityPolicy(config.knowledgeBaseUrl);
   /* the Pulse snapshot: the live store when the server refreshes, otherwise the file on disk */
   function pulseSnapshot() {
     if (pulse && pulse.snapshot()) return pulse.snapshot();
@@ -83,7 +88,7 @@ function createApp({ config, logger, publicDir, version, pulse = null }) {
 
   return function handler(req, res) {
     const started = Date.now();
-    securityHeaders(req, res, config.trustProxy);
+    securityHeaders(req, res, config.trustProxy, csp);
     let pathname;
     try { pathname = new URL(req.url, 'http://localhost').pathname; } catch { return sendJson(res, 400, { error: 'Bad request' }); }
     res.on('finish', () => {
@@ -95,7 +100,8 @@ function createApp({ config, logger, publicDir, version, pulse = null }) {
         const d = config.display;
         return sendJson(res, 200, {
           timezone: d.timezone, defaultLang: d.defaultLang, kioskMode: d.kioskMode,
-          idleWarnSeconds: d.idleWarnSeconds, idleResetSeconds: d.idleResetSeconds
+          idleWarnSeconds: d.idleWarnSeconds, idleResetSeconds: d.idleResetSeconds,
+          knowledgeBaseUrl: config.knowledgeBaseUrl || ''
         });
       }
       if (pathname === '/api/pulse') return sendJson(res, 200, pulseSnapshot());
@@ -109,4 +115,5 @@ function createApp({ config, logger, publicDir, version, pulse = null }) {
   };
 }
 
-module.exports = { createApp, CSP };
+const CSP = contentSecurityPolicy(''); // the policy without a knowledge base
+module.exports = { createApp, CSP, contentSecurityPolicy };

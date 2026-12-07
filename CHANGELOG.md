@@ -1,5 +1,13 @@
 # Changelog
 
+## Phase D stage 1: Ask the knowledge base (unreleased)
+
+### Added
+
+- **Ask the knowledge base:** an **Ask** button in the header and on the home page opens a side panel. A question in English or Arabic returns up to eight passages from the knowledge base service, each with its reference, knowledge class, title, publisher, date, pages and section, plus links to the Navigator page or the publisher's page, and related use cases and technologies. On a domain, use case or technology page the search favours that page. Nothing is generated and no AI provider is used (`public/ask-view.js`).
+- **Deep links:** `?view=` now also takes `domain`, `tab`, `uc`, `technology`, `theme` and `stage`, so a passage's link opens the exact page.
+- **Setting:** `KNOWLEDGE_BASE_URL` (off by default). The page's security policy allows that address and no other; without it the panel stays hidden. The GitHub Pages preview names the knowledge base service in its static `api/config`.
+
 ## Version 2.0 foundations (7 December 2026)
 
 The portal is unchanged and stays at version 1.2.0. This release adds the Version 2.0 knowledge base, which runs as a separate service.
