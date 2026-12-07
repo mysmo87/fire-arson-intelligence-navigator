@@ -127,6 +127,19 @@ test('answer events: passages first, then the answer as it is written', () => {
   assert.equal(state().answer, null, 'no answer box when nothing matched');
 });
 
+test('New question clears the question, answer and passages but keeps the page preference', () => {
+  const { ASK } = load();
+  const { onEvent, state } = ASK._test;
+  onEvent({ event: 'passages', data: { coverage: 'good', citations: [{ n: 1 }] } });
+  onEvent({ event: 'delta', data: { t: 'Partly written' } });
+  state().q = 'A question'; state().scope = false;
+  ASK.clear();
+  const s = state();
+  assert.equal(s.q, ''); assert.equal(s.result, null); assert.equal(s.answer, null); assert.equal(s.error, null); assert.equal(s.busy, false);
+  assert.equal(s.scope, false, 'the "Prioritise this page" choice is kept');
+  assert.match(SRC, /data-ask="clear"/);
+});
+
 test('the panel holds no model details: the service writes answers and keeps the key', () => {
   assert.match(SRC, /\/v1\/ask/);
   assert.match(SRC, /\/v1\/retrieve/, 'passages alone when the service does not write answers');

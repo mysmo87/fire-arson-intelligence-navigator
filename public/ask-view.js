@@ -152,7 +152,8 @@
         <button class="icon-btn ask-close" data-ask="close" aria-label="${esc(tr('Close'))}">${ic('close')}</button>
       </header>
       <div class="ask-form">
-        <label class="ask-label" for="askQ">${esc(tr('Your question'))}</label>
+        <div class="ask-lrow"><label class="ask-label" for="askQ">${esc(tr('Your question'))}</label>
+        <button class="ask-clear" data-ask="clear" title="${esc(tr('Clear the question and results'))}"${used() ? '' : ' hidden'}>${ic('reset')}<span>${esc(tr('New question'))}</span></button></div>
         <div class="ask-row"><textarea id="askQ" rows="2" maxlength="${MAX}" dir="auto" placeholder="${esc(tr('Ask about methods, standards, technologies or published findings'))}"></textarea>
         <button class="btn btn-primary ask-go" data-ask="go">${ic('search')}<span>${esc(tr('Search'))}</span></button></div>
         ${p ? `<label class="ask-scope"><input type="checkbox" data-ask="scope"${S.scope ? ' checked' : ''}><span>${esc(tr('Prioritise this page'))}: <b dir="auto">${esc(p.label)}</b></span></label>` : ''}
@@ -162,9 +163,13 @@
   }
   const subtitle = () => tr(answers ? 'Answers written from the Navigator and published sources, with each passage and its reference.' : 'Passages from the Navigator and from published sources, each with its reference.');
   const writing = () => !!(S.answer && !S.answer.done && !S.answer.notice);
+  /* "New question" is offered once there is something to clear */
+  const used = () => !!(S.q || S.result || S.error || S.answer || S.busy);
+  const syncClear = () => { const b = box && box.querySelector('.ask-clear'); if (b) b.hidden = !used(); };
   function renderOut() {
     const out = box && box.querySelector('.ask-out'); if (!out) return render();
     out.setAttribute('aria-busy', String(S.busy || writing())); out.innerHTML = outHTML(); out.scrollTop = 0;
+    syncClear();
   }
   /* while an answer is written, only its section is redrawn, at most once a frame */
   function renderAnswer() {
@@ -295,6 +300,16 @@
     if (lastFocus && document.contains(lastFocus)) lastFocus.focus({ preventScroll: true });
   }
   function reset() { if (ctrl) ctrl.abort(); seq++; ctrl = null; S = fresh(); close(); if (box) box.innerHTML = ''; }
+  /* New question: stops any search or answer under way (the service then stops writing), empties the
+     question, answer and passages, and keeps the panel open with the example questions */
+  function clear() {
+    if (ctrl) ctrl.abort();
+    seq++; ctrl = null;
+    const scope = S.scope; S = fresh(); S.scope = scope;
+    if (!box || !isOpen()) return;
+    render();
+    const q = box.querySelector('#askQ'); if (q) q.focus({ preventScroll: true });
+  }
   function focusables() { return [...box.querySelectorAll('button:not([disabled]), a[href], textarea, input')].filter(el => el.offsetParent !== null); }
 
   function bind() {
@@ -305,6 +320,7 @@
       const t = e.target.closest('[data-ask]'); if (!t || t.tagName === 'INPUT') return;
       const a = t.dataset.ask;
       if (a === 'close') close();
+      else if (a === 'clear') clear();
       else if (a === 'go') ask(box.querySelector('#askQ').value);
       else if (a === 'retry') ask(S.asked || box.querySelector('#askQ').value);
       else if (a === 'example') { const x = EXAMPLES[Number(t.dataset.i)]; if (x) { box.querySelector('#askQ').value = L(x); ask(L(x)); } }
@@ -316,7 +332,7 @@
       else if (a === 'rel') { const x = related((S.result || {}).related, t.dataset.k)[Number(t.dataset.i)]; if (x) { close(); openTarget(x.navigate); } }
     });
     layer.addEventListener('change', e => { if (e.target.matches('[data-ask="scope"]')) S.scope = e.target.checked; });
-    layer.addEventListener('input', e => { if (e.target.id === 'askQ') S.q = e.target.value; });
+    layer.addEventListener('input', e => { if (e.target.id === 'askQ') { S.q = e.target.value; syncClear(); } });
     layer.addEventListener('keydown', e => {
       if (e.key === 'Escape') { e.stopPropagation(); close(); return; }
       if (e.key === 'Enter' && e.target.id === 'askQ' && !e.shiftKey && !e.isComposing) { e.preventDefault(); ask(e.target.value); return; }
@@ -335,5 +351,5 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind); else bind();
 
-  window.FAIN_ASK = { enabled, open, close, isOpen, reset, refresh, ask, _test: { safeUrl, pagesText, headingText, citationHTML, relatedHTML, answerBody, answerHTML, parseEvents, onEvent, state: () => S } };
+  window.FAIN_ASK = { enabled, open, close, isOpen, reset, clear, refresh, ask, _test: { safeUrl, pagesText, headingText, citationHTML, relatedHTML, answerBody, answerHTML, parseEvents, onEvent, state: () => S } };
 })();
