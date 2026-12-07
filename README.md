@@ -76,7 +76,7 @@ Two showcases are new:
 - Domain 01 includes a drone reconnaissance showcase.
 - Domain 07 includes a generative AI showcase for statement analysis.
 
-Both run on synthetic cases with simulated AI, and each is labelled as an illustrative demonstration. Verified real-world implementations are listed separately beneath them, each with its organisation, source and date.
+Both run on synthetic cases with simulated AI, and each is labelled as an illustrative demonstration. No showcase contains real-world evidence: each ends with a pointer to its use case's verified implementations, which open in the Real-world applications section, each with its organisation, source and date.
 
 ## Industry Pulse: how it stays current
 

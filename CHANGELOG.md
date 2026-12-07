@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.2 (7 December 2026)
+
+### Changed
+
+- **Showcases and real-world evidence kept apart:** verified real-world implementations no longer appear inside an interactive showcase, where they read as part of the simulation. Each showcase now ends with its limits and a short pointer that gives the real-world maturity and the number of verified implementations. The pointer opens Real-world applications on that use case alone, with a way back to the showcase and a link to every application in the domain. A test keeps the showcase free of real-world examples.
+
 ## 1.1.1 (7 December 2026)
 
 ### Changed

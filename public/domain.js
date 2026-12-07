@@ -22,7 +22,7 @@
 (function () {
   const D = window.FAIN_DOMAINS, LC = window.FAIN_LIFECYCLE, OV = window.FAIN_OVERSIGHT;
   const TAB_IDS = D.tabs.map(t => t.id);
-  const fresh = () => ({ id: null, tab: 'challenges', open: null, sub: 'showcases', browse: 'domain' });
+  const fresh = () => ({ id: null, tab: 'challenges', open: null, sub: 'showcases', browse: 'domain', real: null });
   let S = fresh(), bound = null, flow = null, demo = null;
   let reveal = false; // a use case opened by deep link (goto with focus) is brought into view once shown
   const CT = id => (window.FAIN_DOMAIN_CONTENT || {})[id] || null;
@@ -252,6 +252,7 @@
       </article>`; }).join('')}</div>`;
   }
   function applicationsHTML(m) {
+    if (S.real != null && CT(m.id) && CT(m.id).useCases[S.real]) return `<div class="dx-lead-row"><p class="dx-lead">${esc(U('appsLead'))}</p></div>${implLegend()}${realFocusHTML(m, S.real)}`;
     const c = CT(m.id), all = appsOf(m.id), none = c ? c.useCases.map((u, i) => i).filter(i => !appsOf(m.id, c.useCases[i].id).length) : [];
     const groups = [...IMPL, null].map(k => ({ k, xs: all.filter(x => x.impl === k) })).filter(g => g.xs.length);
     return `<div class="dx-lead-row"><p class="dx-lead">${esc(U('appsLead'))}</p></div>
@@ -260,14 +261,28 @@
       ${none.length ? `<div class="cx-none">${ic('info')}<div><p>${esc(U('appsNoneList'))}</p><span>${none.map(i => `<button class="cx-chip" data-dx-focus="${i}" title="${esc(L(m.focus[i]))}">${n2(i)}</button>`).join('')}</span></div></div>` : ''}
       ${maturityHTML(m)}`;
   }
-  /* the verified implementations shown under a live showcase */
-  function realBox(m, uc) {
-    const apps = appsOf(m.id, uc.id), techs = techOf(m.id, uc.id), mt = maturityOf(m.id, uc.id);
-    return `<div class="dx-real">
-      <div class="dx-real-h"><h4>${ic('check')} ${esc(U('verifiedImpl'))}</h4>${techs.length ? `<div class="cx-techs">${techs.map(techChip).join('')}</div>` : ''}</div>
+  /* the end of a live showcase: real-world evidence is never shown inside the showcase. A slim pointer
+     says what there is and opens it in Real-world applications, where every verified example lives */
+  function realLink(m, i, uc) {
+    const n = appsOf(m.id, uc.id).length, mt = maturityOf(m.id, uc.id);
+    const count = n ? (n === 1 ? U('realOne') : fill(U('realN'), { n })) : U('realNone');
+    return `<footer class="dx-uc-real">
+      <span class="dx-uc-real-ic">${icon('globe')}</span>
+      <div class="dx-uc-real-t"><b>${esc(U('realTitle'))}</b><span>${esc(U('realApart'))}</span></div>
+      <div class="dx-uc-real-s">${mt ? levelTag(mt.level) : ''}<span>${esc(count)}</span></div>
+      <button class="btn btn-ghost btn-sm" data-dx-real="${i}">${esc(U('realSee'))}${icon('next')}</button>
+    </footer>`;
+  }
+  /* Real-world applications opened from a showcase: that use case's maturity and verified examples first */
+  function realFocusHTML(m, i) {
+    const uc = CT(m.id).useCases[i], apps = appsOf(m.id, uc.id), mt = maturityOf(m.id, uc.id), techs = techOf(m.id, uc.id);
+    return `<section class="cx-focus" aria-label="${esc(fill(U('realFor'), { n: n2(i) }))}">
+      <header class="cx-focus-h"><div><small>${esc(fill(U('realFor'), { n: n2(i) }))}</small><h3>${esc(L(m.focus[i]))}</h3></div>
+        <div class="cx-focus-act"><button class="btn btn-ghost btn-sm" data-dx-focus="${i}">${icon('prev')}${esc(U('realBack'))}</button><button class="btn btn-ghost btn-sm" data-dx-real-all>${esc(U('realAll'))}</button></div></header>
+      ${techs.length ? `<div class="cx-techs">${techs.map(techChip).join('')}</div>` : ''}
       ${mt ? `<div class="dx-mat g-${mt.level}"><small>${esc(U('maturityShort'))}</small>${levelTag(mt.level)}<p><b>${esc(L(mt.application))}.</b> ${esc(L(mt.assessment))}</p></div>` : ''}
       ${apps.length ? `<div class="cx-apps">${apps.map(x => appRow(x, m, false)).join('')}</div>` : `<p class="cx-none-line">${ic('info')}<span>${esc(U('appsNone'))}</span></p>`}
-    </div>`;
+    </section>`;
   }
   /* --- implementation considerations: data, skills, governance, legal and integration, then each risk's safeguard */
   function considerationsHTML(m) {
@@ -362,7 +377,7 @@
       <p class="dx-sim">${kindTag('simulation')}<span>${esc(U('simText'))}</span></p>
       <div class="dx-uc-live" id="dxDemo" data-domain="${m.id}" data-demo="${uc.demo}"></div>
       <div class="fl-limits"><h4>${ic('alert')} ${esc(U('limits'))}</h4><p>${esc(L(uc.limits))}</p></div>
-      ${realBox(m, uc)}
+      ${realLink(m, i, uc)}
     </article>`;
   }
   function mountDemo() {
@@ -437,6 +452,10 @@
     const tabs = bound && bound.querySelector('.dx-tabs'); if (!tabs) return;
     if (tabs.getBoundingClientRect().top > window.innerHeight * .35) tabs.scrollIntoView({ block: 'start', behavior: reduced() ? 'auto' : 'smooth' });
   }
+  function showPanelTop() {
+    const sc = bound && bound.closest('.view-scroll'), p = bound && bound.querySelector('#dxPanel'), tabs = bound && bound.querySelector('.dx-tabs'); if (!sc || !p) return;
+    sc.scrollTop += p.getBoundingClientRect().top - sc.getBoundingClientRect().top - (tabs ? tabs.offsetHeight : 0) - 16;
+  }
   function scrollTop() { const sc = bound && bound.closest('.view-scroll'); if (sc) sc.scrollTop = 0; }
   function openUseCase(i) {
     S.open = S.open === i ? null : i; rerenderPanel();
@@ -444,14 +463,16 @@
   }
 
   function onClick(e) {
-    const t = e.target.closest('[data-dx-open],[data-dx-hub],[data-dx-tab],[data-dx-uc],[data-dx-focus],[data-dx-stage],[data-dx-oversight],[data-dx-sub],[data-dx-browse],[data-dx-tech],[data-dx-goto]');
+    const t = e.target.closest('[data-dx-open],[data-dx-hub],[data-dx-tab],[data-dx-uc],[data-dx-focus],[data-dx-real],[data-dx-real-all],[data-dx-stage],[data-dx-oversight],[data-dx-sub],[data-dx-browse],[data-dx-tech],[data-dx-goto]');
     if (!t || !bound.contains(t)) return;
     const d = t.dataset;
     if ('dxOpen' in d) { if (d.dxOpen !== S.id) S = { ...fresh(), id: d.dxOpen, tab: S.id ? S.tab : 'challenges' }; render(bound); scrollTop(); return; }
     if ('dxHub' in d) { const b = S.browse; S = { ...fresh(), browse: b }; render(bound); scrollTop(); return; }
-    if ('dxTab' in d) { S.tab = d.dxTab; S.open = null; rerenderPanel(); showPanel(); return; }
+    if ('dxTab' in d) { S.tab = d.dxTab; S.open = null; S.real = null; rerenderPanel(); showPanel(); return; }
+    if ('dxReal' in d) { S.tab = 'applications'; S.open = null; S.real = +d.dxReal; rerenderPanel(); showPanelTop(); return; }
+    if ('dxRealAll' in d) { S.real = null; rerenderPanel(); showPanelTop(); return; }
     if ('dxUc' in d) { openUseCase(+d.dxUc); return; }
-    if ('dxFocus' in d) { S.tab = 'capabilities'; S.sub = 'showcases'; S.open = null; rerenderPanel(); openUseCase(+d.dxFocus); return; }
+    if ('dxFocus' in d) { S.tab = 'capabilities'; S.sub = 'showcases'; S.open = null; S.real = null; rerenderPanel(); openUseCase(+d.dxFocus); return; }
     if ('dxSub' in d) { S.sub = d.dxSub; S.open = null; rerenderPanel(); return; }
     if ('dxBrowse' in d) { if (d.dxBrowse === 'stage') { window.FAIN_LIFE.goto(window.FAIN_LIFE.current().stage); navigate('lifecycle'); return; } S.browse = d.dxBrowse; render(bound); return; }
     if ('dxTech' in d) { window.FAIN_TECHVIEW.goto(d.dxTech); navigate('technologies'); return; }
