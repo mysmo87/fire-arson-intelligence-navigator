@@ -62,6 +62,8 @@ const ICONS = {
   scales: "<path d=\"M12 4v16M7 20h10M5 8h14\"/><path d=\"M5 8l-2.5 6a2.5 2.5 0 0 0 5 0zM19 8l-2.5 6a2.5 2.5 0 0 0 5 0z\"/>",
   compass: "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M15.5 8.5l-2 5-5 2 2-5z\"/>",
   rss: "<path d=\"M5 19h.01\"/><path d=\"M5 12a7 7 0 0 1 7 7M5 5a14 14 0 0 1 14 14\"/>",
+  pause: "<path d=\"M9 5v14M15 5v14\"/>",
+  play: "<path d=\"M7 5l12 7-12 7z\"/>",
   diamond: "<path d=\"M12 3l9 9-9 9-9-9z\"/>",
   globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/>',
   openbook: '<path d="M12 6.5C10 4.8 7 4.3 3.5 4.8v13c3.5-.5 6.5 0 8.5 1.7 2-1.7 5-2.2 8.5-1.7v-13c-3.5-.5-6.5 0-8.5 1.7zM12 6.5v13"/>'
@@ -135,6 +137,33 @@ function renderIdentity() {
   $('#notice').innerHTML = `<span class="nt-items">${DATA.notice.map(n => `<span>${esc(L(n))}</span>`).join('<i aria-hidden="true"></i>')}</span>
     <span class="nt-sig">${esc(L(DATA.signature))}</span>`;
   $('#notice').setAttribute('aria-label', DATA.notice.map(n => L(n)).join(' · '));
+  renderNews();
+}
+
+/* =====================================================================
+   NEWS BAR: the latest Industry Pulse headlines, moving slowly across the top of every screen.
+   Each headline opens the publisher's original in a new tab; the label opens Industry Pulse.
+   The movement pauses on the button, on hover and while a headline has keyboard focus. With reduced
+   motion the headlines stay still and scroll by hand. Re-rendered only when the headlines or the
+   language change, so the movement does not jump.
+   ===================================================================== */
+let newsPaused = false, newsSig = '';
+const NEWS_COUNT = 10, NEWS_SPEED = 48; // headlines shown; reading pace in pixels per second
+function newsToggleLabel() { return tr(newsPaused ? 'Play headlines' : 'Pause headlines'); }
+function renderNews() {
+  const bar = $('#newsbar'), PV = window.FAIN_PULSEVIEW; if (!bar || !PV) return;
+  const items = PV.latest(NEWS_COUNT), sig = I18N.lang + '|' + items.map(x => x.url + x.date).join('|');
+  if (sig === newsSig) return;
+  newsSig = sig;
+  bar.hidden = !items.length; if (!items.length) { bar.innerHTML = ''; return; }
+  const item = (x, copy) => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer" title="${esc(x.publisher)}"${copy ? ' tabindex="-1"' : ''}><time>${esc(PV.dateLabel(x.date))}</time><b>${esc(x.publisher)}</b><span lang="${x.lang || 'en'}" dir="auto">${esc(x.title)}</span></a></li>`;
+  const list = copy => `<ul class="nb-list"${copy ? ' aria-hidden="true"' : ''}>${items.map(x => item(x, copy)).join('')}</ul>`;
+  bar.innerHTML = `<button class="nb-label" data-action="nav" data-view="pulse" title="${esc(tr('All items'))}">${ic('news')}<span>${esc(tr('Industry Pulse'))}</span></button>
+    <div class="nb-view"><div class="nb-track">${list(false)}${REDUCED ? '' : list(true)}</div></div>
+    ${REDUCED ? '' : `<button class="nb-toggle" data-action="news-toggle" aria-label="${esc(newsToggleLabel())}" title="${esc(newsToggleLabel())}">${ic(newsPaused ? 'play' : 'pause')}</button>`}`;
+  bar.classList.toggle('still', REDUCED);
+  bar.classList.toggle('paused', newsPaused);
+  if (!REDUCED) requestAnimationFrame(() => { const w = bar.querySelector('.nb-list').scrollWidth; bar.style.setProperty('--nb-dur', Math.max(30, Math.round(w / NEWS_SPEED)) + 's'); });
 }
 
 /* =====================================================================
@@ -282,6 +311,7 @@ const ACTIONS = {
   'open-usecase': d => { if (window.FAIN_DOMAIN.goto({ id: d.domain, focus: d.uc })) navigate('domains'); },
   'close-modal': () => hideOverlay('modal'),
   lang: () => setLang(I18N.lang === 'ar' ? 'en' : 'ar'),
+  'news-toggle': (d, el) => { newsPaused = !newsPaused; $('#newsbar').classList.toggle('paused', newsPaused); el.innerHTML = ic(newsPaused ? 'play' : 'pause'); el.title = newsToggleLabel(); el.setAttribute('aria-label', newsToggleLabel()); },
   fullscreen: () => toggleFullscreen(),
   reset: () => confirmDialog({ icon: 'reset', title: tr('Reset the experience?'), text: tr('This returns to the start screen in the starting language.'), ok: tr('Reset'), onOk: () => resetExperience(false) }),
   'reset-now': () => resetExperience(false),
@@ -335,7 +365,11 @@ async function init() {
   setLang(START_LANG, { render: false, force: true });
   renderNav();
   hydrateIcons(document);
-  if (window.FAIN_PULSEVIEW) window.FAIN_PULSEVIEW.load(CONFIG).then(() => { if (state.view === 'home') renderLatest(); else if (state.view === 'pulse') RENDER.pulse(); });
+  if (window.FAIN_PULSEVIEW) {
+    window.FAIN_PULSEVIEW.load(CONFIG).then(() => { renderNews(); if (state.view === 'home') renderLatest(); else if (state.view === 'pulse') RENDER.pulse(); });
+    /* a screen left open all day keeps its headlines current; an open Industry Pulse page is not redrawn under the reader */
+    setInterval(() => window.FAIN_PULSEVIEW.load(CONFIG).then(() => { renderNews(); if (state.view === 'home') renderLatest(); }), 30 * 60000);
+  }
   HOME_FX = window.FAIN_HOMEFX.create({ stage: $('#hmStage'), bg: $('#hmBg'), fx: $('#hmFx'), reduced: REDUCED });
   const start = new URLSearchParams(location.search).get('view');
   navigate(VIEWS.includes(start) ? start : 'home');

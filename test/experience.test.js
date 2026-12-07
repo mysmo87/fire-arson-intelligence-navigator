@@ -217,6 +217,25 @@ test('the synthetic data disclosure is never hidden by a width rule', () => {
   assert.match(XP.notice[0].en, /synthetic data/i, 'synthetic data comes first, so it is the item phones show');
 });
 
+/* the news bar: the latest Industry Pulse headlines on every screen, from the same merged list as the
+   Industry Pulse page, linking to the originals, and never moving without a way to stop it */
+test('the news bar carries the latest headlines on every screen, links to the originals and can be stopped', () => {
+  const html = read('public/index.html'), app = read('public/app.js'), css = read('public/portal.css'), base = read('public/styles.css');
+  const at = n => html.indexOf(n);
+  assert.ok(at('id="notice"') < at('id="newsbar"') && at('id="newsbar"') < at('<header class="top"'), 'below the disclosure line, above the header');
+  assert.match(html, /id="newsbar"[^>]*data-i18n-aria="Latest in Industry Pulse"/, 'a named region, in both languages');
+  assert.match(base, /grid-template-rows:var\(--tick\) var\(--news\) var\(--hdr\)/, 'its own row in the page grid');
+  assert.match(app, /PV\.latest\(NEWS_COUNT\)/, 'the same merged list as Industry Pulse, newest first');
+  assert.match(app, /target="_blank" rel="noopener noreferrer" title="\$\{esc\(x\.publisher\)\}"/, 'each headline opens the original safely, with its publisher');
+  assert.match(app, /aria-hidden="true"/, 'the loop copy is hidden from assistive technology');
+  assert.match(app, /tabindex="-1"/, 'and from the keyboard');
+  assert.match(app, /'news-toggle'/, 'a button pauses and resumes the movement');
+  assert.match(css, /\.newsbar\.paused \.nb-track,\.newsbar:hover \.nb-track\{animation-play-state:paused\}/, 'paused by the button and on hover');
+  assert.match(css, /\.nb-view:has\(:focus-visible\) \.nb-track\{animation-play-state:paused\}/, 'and while a headline has keyboard focus');
+  assert.match(css, /@media \(prefers-reduced-motion:reduce\)\{ \.nb-track\{animation:none\} \}/, 'still with reduced motion');
+  assert.match(css, /html\[dir="rtl"\] \.nb-track\{animation-name:nb-scroll-rtl\}/, 'moving in the reading direction in Arabic');
+});
+
 test('content labels wrap on phones rather than widening the page', () => {
   const css = read('public/styles.css');
   const phone = css.slice(css.indexOf('@media (max-width:760px){'));

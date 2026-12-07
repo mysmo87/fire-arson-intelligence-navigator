@@ -2,7 +2,7 @@
 
 **Explore the Industry. Discover the Technology. Envision the Future.**
 
-**Version 1.0** (7 December 2026). Changes are listed in [CHANGELOG.md](CHANGELOG.md).
+**Version 1.1** (7 December 2026). Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
 **Live site:** [mysmo87.github.io/fire-arson-intelligence-navigator](https://mysmo87.github.io/fire-arson-intelligence-navigator/). It is a static build of `public/` on GitHub Pages. Industry Pulse refreshes every 6 hours. The showcases run on synthetic data, and no AI runs.
 
@@ -38,7 +38,7 @@ These rules apply everywhere:
 |---|---|
 | **Explore Use Cases** | Seven domains and 31 use cases, browsed by domain, investigation stage or technology. Each use case page has eight sections:<br>1. Operational challenges<br>2. Current practice<br>3. How technology can help<br>4. Data and evidence<br>5. Interactive technology showcases, with the step-by-step scenario<br>6. Verified real-world applications, grouped as operational, pilot or research, with the maturity of each use case<br>7. Outcomes<br>8. Implementation considerations, with safeguards |
 | **Discover Technologies** | Twelve technologies. Each page covers:<br>- what the technology is<br>- how it works, as a flow that ends with a person deciding<br>- why it matters<br>- where the evidence stands<br>- practical applications<br>- implementation considerations<br>- the showcases that demonstrate it<br>- related Pulse items and Outlook themes |
-| **Industry Pulse** | Industry intelligence, not incident news, in five categories:<br>- Industry News<br>- Emerging Use Cases<br>- Research & Innovation<br>- Global Technology Implementations<br>- Events & Standards<br><br>Automatic items come from publishers' own feeds and official APIs; curated items are verified by hand. Every item has its publication date, a link to the original source and its provenance. Upcoming events are listed once the organiser has published the dates on its own site. |
+| **Industry Pulse** | Industry intelligence, not incident news, in five categories:<br>- Industry News<br>- Emerging Use Cases<br>- Research & Innovation<br>- Global Technology Implementations<br>- Events & Standards<br><br>Automatic items come from publishers' own feeds and official APIs; curated items are verified by hand. Every item has its publication date, a link to the original source and its provenance. Upcoming events are listed once the organiser has published the dates on its own site.<br><br>A news bar across the top of every screen carries the ten latest headlines; it can be paused, and stays still with reduced motion. |
 | **Industry Outlook** | Twelve themes, each assessed application by application on three horizons: established now, emerging next and experimental beyond. Applications without enough evidence are listed as such. Predictive wildfire risk and predictive structural fire risk are separate themes. Each theme states:<br>- what the sources show<br>- what they do not yet show<br>- the opportunities and challenges<br>- what would change the assessment |
 
 Responsible AI is a reference page in the header. The investigation lifecycle is a way to browse use cases by stage.

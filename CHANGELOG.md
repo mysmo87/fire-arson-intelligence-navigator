@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.1.0 (7 December 2026)
+
+### Added
+
+- **News bar:** the latest ten Industry Pulse headlines move slowly across the top of every screen, below the disclosure line, in English and Arabic.
+  - Each headline shows its date and publisher, and opens the original in a new tab. The label opens Industry Pulse.
+  - The bar pauses with its button, on hover, and while a headline has keyboard focus. With reduced motion the headlines stay still and can be scrolled by hand.
+  - A screen left open re-reads the feed every 30 minutes, so the headlines stay current without reloading the page.
+  - In Arabic the headlines move in the reading direction. On phones long publisher names are shortened, with the full name shown on hover.
+
+### Changed
+
+- If a later feed read fails, Industry Pulse keeps the last feed it read instead of reporting that automatic feeds are unavailable.
+
 ## 1.0.0 (7 December 2026)
 
 The first full release of the Fire & Arson Intelligence Navigator: an industry intelligence and technology exploration portal for fire investigation, firefighting, forensic science, law enforcement and emergency response, in English and Arabic.

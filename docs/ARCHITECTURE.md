@@ -182,6 +182,13 @@ on success. It runs every 6 hours in the Pages workflow, starting from the deplo
 every `PULSE_REFRESH_MINUTES` in the server; `scripts/pulse-refresh.js --verbose` logs each source's
 endpoint, what it kept and why items were filtered.
 
+In the browser, `pulse-view.js` merges the curated items with the feed (`all()`, newest first,
+duplicates dropped in favour of the curated item). The Industry Pulse page, the home page's latest
+items and the news bar across the top of every screen (`renderNews` in `app.js`, the ten newest
+headlines) all read that one list. The page re-reads the feed every 30 minutes for the news bar and
+the home page; an open Industry Pulse page is not redrawn under the reader, and a failed read keeps
+the last feed.
+
 ### Industry and Outlook (`fain.industry/1`, `fain.outlook/1`)
 
 `industry.js` gives each domain its current practice (with method references) and five

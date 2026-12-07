@@ -57,6 +57,8 @@
     "What is new": "الجديد",
     "Latest in Industry Pulse": "أحدث ما في نبض القطاع",
     "All items": "جميع العناصر",
+    "Pause headlines": "إيقاف حركة العناوين",
+    "Play headlines": "استئناف حركة العناوين",
     "Curated": "منتقى",
     "Real operational problems, with interactive showcases.": "تحديات تشغيلية حقيقية، مع عروض تفاعلية.",
     "Twelve technologies and where the evidence stands.": "اثنتا عشرة تقنية وما تقوله الأدلة عنها.",

@@ -30,7 +30,7 @@
       if (!res.ok) throw new Error(String(res.status));
       const j = await res.json();
       feed = j && j.schema === 'fain.pulse-feed/1' ? j : null; state = feed ? 'ready' : 'offline';
-    } catch (e) { state = 'offline'; } finally { clearTimeout(timer); }
+    } catch (e) { state = feed ? 'ready' : 'offline'; } finally { clearTimeout(timer); } // a failed later read keeps the last feed
   }
   const curated = () => P.curated.map(c => { const ev = E.byId(c.evidence); return ev && {
     id: c.id, auto: false, title: ev.title, publisher: ev.org, via: ev.via, url: ev.url, date: ev.date, verified: ev.verified,
