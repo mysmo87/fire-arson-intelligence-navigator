@@ -1,6 +1,8 @@
 # Version 2.0, RAG-Powered Industry Intelligence: Phases A to C report
 
-Fire & Arson Intelligence Navigator. Status at 7 December 2026. All Version 2.0 work is on the `v2.0-development` branch. Production (GitHub Pages and the Railway web service, both deployed from `main`) is unchanged and still serves Version 1.2.0.
+Fire & Arson Intelligence Navigator. Status at 7 December 2026.
+
+**Update, 7 December 2026:** you approved this report's recommendations and asked for immediate publication. Version 2.0 is merged into `main`. The merge adds only `rag/` and `docs/`: the portal's code, GitHub Pages content and the Railway web service are unchanged and still serve Version 1.2.0. The knowledge base service goes live once its Railway service is created (section 10), which needs your Railway dashboard. Phase D continues on `v2.0-development`.
 
 Companion documents:
 - `docs/v2/ARCHITECTURE.md`: the full architecture assessment and RAG design.
@@ -25,7 +27,7 @@ Companion documents:
 | Item | Status |
 |---|---|
 | `v1-stable` branch | Pushed. Points at `0937753` (Version 1.2.0), identical to `main` |
-| `v2.0-development` branch | Pushed. Holds all Version 2.0 work: `08791dc` (Phases A and B), `a883198` (extraction and image size), `9b9100f` (Phase C registry, acquisition and upload) and the commit carrying this report |
+| `v2.0-development` branch | Pushed. Holds all Version 2.0 work: `08791dc` (Phases A and B), `a883198` (extraction and image size), `9b9100f` (Phase C registry, acquisition and upload) and the commit carrying this report. Merged into `main` (fast-forward) on your approval |
 | Tag `v1.0.0` (`f9a3f20`) and tag `v1.2.0` (`0937753`) | Created in this session's clone. Pushing them was refused by the session's GitHub proxy. Commands are in section 13 |
 | GitHub release Version 1.2.0 | Prepared: notes in `docs/releases/v1.2.0.md`. Creation needs the same access as the tags |
 | Production | `main` unchanged since `0937753`. The Railway health endpoint reports version 1.2.0. GitHub Pages deploys only from `main`. The Version 2.0 commits trigger no deployment |
@@ -76,7 +78,7 @@ Admin (token, never browsers): registry ─▶ permission check ─▶ polite fe
 | Retrieval across layers | Candidates per knowledge layer, at most three passages per document, document-level fusion, then the Navigator and external layers interleaved when both are relevant | Long external reports cannot crowd out the Navigator's curated knowledge, and answers draw on both | n/a |
 | Reranking | Heuristic stage now (page context, authority, currency, jurisdiction, language) | Fast and explainable | Multilingual cross-encoder or a model rerank of the top 20 (the next quality step) |
 | Answer generation (Phase D) | Claude through the official Anthropic SDK, behind a provider interface | Grounded, cited answers in the visitor's language | Another provider can be added without changes elsewhere |
-| Hosting | A second Railway service from the same repository, branch `v2.0-development` | The Version 1 web service is untouched | n/a |
+| Hosting | A second Railway service from the same repository, branch `main` | The Version 1 web service is untouched | n/a |
 
 Provider independence: embeddings, store and language model each sit behind a small interface selected by environment variable (`EMBEDDING_PROVIDER`, `RAG_STORE`, `LLM_PROVIDER`). The index records its embedding model and rebuilds itself if the model changes.
 
@@ -323,7 +325,7 @@ None of these is needed by the portal. They belong to the knowledge base service
 No other API key is needed: embeddings run locally with an open model, and acquisition uses only open, unauthenticated sources. Publisher text-mining API keys (section 8.3) are optional and would be added only on your instruction.
 
 Setting up the Railway service (when approved):
-1. In the existing Railway project, add a new service from the same GitHub repository. Set its branch to `v2.0-development` (never `main` until approved) and its config-as-code path to `rag/railway.json`. The existing web service is not changed.
+1. In the existing Railway project, add a new service from the same GitHub repository. Set its branch to `main` and its config-as-code path to `rag/railway.json`. The existing web service is not changed.
 2. Add a volume to the new service, mounted at `/data`.
 3. Set the variables above: at least `RAG_ADMIN_TOKEN`, `RAG_DATA_DIR=/data`, `CORS_ORIGINS` and `EMBEDDING_ALLOW_DOWNLOAD=false`.
 4. Deploy. On first start the service builds the Navigator index, which takes about a minute.
@@ -422,14 +424,14 @@ git push origin v1.0.0 v1.2.0
 gh release create v1.2.0 --title "Version 1.2.0" --notes-file docs/releases/v1.2.0.md --verify-tag
 ```
 
-The notes file is on the `v2.0-development` branch: check that branch out first, or copy the file.
+The notes file is in the repository at `docs/releases/v1.2.0.md`.
 
 ## 14. Decisions needed
 
 | # | Decision | Recommendation | Consequence of waiting |
 |---|---|---|---|
 | 1 | Create the Version 1 tags and release | Run section 13 | Version 1 stays preserved on `v1-stable`; only the tags are missing |
-| 2 | Deploy the knowledge base service on Railway (new service, branch `v2.0-development`, volume, variables) | Approve: about $9 to $13 a month for the new service. On Pro, the $20 of included usage, shared with the web service, absorbs much of it | Phase D can still be built and tested locally |
+| 2 | Deploy the knowledge base service on Railway (new service, branch `main`, volume, variables) | Approve: about $9 to $13 a month for the new service. On Pro, the $20 of included usage, shared with the web service, absorbs much of it | Phase D can still be built and tested locally |
 | 3 | Licence route for NFPA 921 and 1033, and a reuse request for the UAE Fire and Life Safety Code | Pursue NFPA first; send a written request to Dubai Civil Defence | They remain catalogue records with official links |
 | 4 | Rulings on the catalogue records (SWGDE, UAE legislation, unconfirmed US Government works, CC BY-NC-ND, CC BY-NC, NIJ grant reports, the EU AI Act) | As in section 8.2; the portal's commercial status decides the CC BY-NC group | 87 documents remain catalogue records |
 | 5 | Manual submission of the 79 open documents, and whether to register for publisher text-mining APIs | Submit manually, starting with Collections 05, 06 and 07, which are the thinnest; defer the APIs | Research coverage stays thinner than government guidance |
