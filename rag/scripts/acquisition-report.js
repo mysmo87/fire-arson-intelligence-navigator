@@ -23,13 +23,26 @@ const acq = fs.existsSync(acqFile) ? JSON.parse(fs.readFileSync(acqFile, 'utf8')
 const review = fs.existsSync(revFile) ? JSON.parse(fs.readFileSync(revFile, 'utf8')) : [];
 const processed = new Set(fs.existsSync(path.join(cfg.dataDir, 'processed')) ? fs.readdirSync(path.join(cfg.dataDir, 'processed')).map(f => f.replace(/\.json$/, '')) : []);
 
+/* an authorised document that automated acquisition could not obtain is "unavailable" for that
+   route, with the cause; its open licence still lets a person add it (npm run submit) */
 function bucket(e) {
   if (e.status === 'unavailable') return 'unavailable';
   if (e.status === 'licence-required') return 'licence-required';
-  if (e.status === 'authorised') return processed.has(e.id) ? 'acquired' : 'authorised-pending';
+  if (e.status === 'authorised') return processed.has(e.id) ? 'acquired' : review.find(r => r.id === e.id) ? 'metadata-only' : acq[e.id] ? 'unavailable' : 'authorised-pending';
   return 'metadata-only';
 }
+function cause(a) {
+  if (!a) return null;
+  const r = a.reason || '';
+  if (a.status === 'skipped' || /HTTP 40[13]|HTTP 429|challenge|robots/.test(r)) return 'host refuses automated access';
+  if (/sign-in or cookie gate/.test(r)) return 'sign-in or cookie gate';
+  if (/^network/.test(r)) return 'host not reachable from the build environment';
+  if (/OCR/.test(r)) return 'scanned PDF (needs OCR)';
+  if (/landing/.test(r)) return 'landing page, not the document';
+  return 'other: ' + r;
+}
 const rows = reg.entries.map(e => ({ ...e, bucket: bucket(e), acquisition: acq[e.id] || null, held: review.find(r => r.id === e.id) || null }));
+for (const r of rows) r.cause = r.bucket === 'unavailable' && r.status === 'authorised' ? cause(r.acquisition) : null;
 const count = (xs, k) => xs.reduce((o, x) => ((o[x[k]] = (o[x[k]] || 0) + 1), o), {});
 const byCol = Object.fromEntries(Object.keys(COLLECTIONS).filter(c => c !== '08').map(c => [c, count(rows.filter(r => r.collection === c), 'bucket')]));
 const cover = (key, vocab) => Object.fromEntries(vocab.map(v => { const xs = rows.filter(r => (r[key] || []).includes(v)); return [v, { registered: xs.length, fullText: xs.filter(r => r.bucket === 'acquired').length }]; }));
@@ -42,6 +55,7 @@ const gaps = {
   thinCollections: Object.entries(byCol).filter(([, v]) => (v.acquired || 0) < 5).map(([c]) => c)
 };
 const summary = { generated: new Date().toISOString(), registered: rows.length, rejectedByValidation: reg.rejected.length, byStatus: count(rows, 'bucket'), byCollection: byCol,
+  unavailableByCause: count(rows.filter(r => r.cause), 'cause'),
   acquisition: count(Object.values(acq), 'status'), heldForReview: review.length };
 
 const out = { summary, coverage, gaps, rejected: reg.rejected, documents: rows.map(r => ({ id: r.id, title: r.title, publisher: r.publisher, published: r.published, edition: r.edition, url: r.url, collection: r.collection,
@@ -52,14 +66,15 @@ fs.writeFileSync(path.join(dir, 'acquisition-report.json'), JSON.stringify(out, 
 
 /* Markdown */
 const esc = s => String(s == null ? '' : s).replace(/\|/g, '/').replace(/\n/g, ' ');
-const LABEL = { acquired: 'Acquired and authorised', 'authorised-pending': 'Authorised, not yet acquired', 'licence-required': 'Licence required', 'metadata-only': 'Metadata and reference only', unavailable: 'Unavailable' };
+const LABEL = { acquired: 'Acquired and authorised', 'licence-required': 'Licence required', 'metadata-only': 'Metadata and reference only', unavailable: 'Unavailable for automated acquisition', 'authorised-pending': 'Authorised, not yet attempted' };
 const md = [];
 md.push('# Knowledge base acquisition report', '', `Generated ${summary.generated.slice(0, 16).replace('T', ' ')} UTC from the registry (knowledge/registry), the acquisition log and the review queue.`, '');
 md.push('## Summary', '', '| Status | Documents |', '|---|---|', ...Object.entries(LABEL).map(([k, l]) => `| ${l} | ${summary.byStatus[k] || 0} |`), `| **Registered in total** | **${rows.length}** |`, '');
 if (summary.heldForReview) md.push(`${summary.heldForReview} acquired document(s) are held for review and are not indexed until a person approves them.`, '');
 if (reg.rejected.length) md.push(`${reg.rejected.length} registry entr${reg.rejected.length === 1 ? 'y was' : 'ies were'} rejected by validation and excluded (listed at the end).`, '');
-md.push('## By collection', '', '| Collection | Acquired | Pending | Licence required | Metadata only | Unavailable |', '|---|---|---|---|---|---|',
-  ...Object.entries(byCol).map(([c, v]) => `| ${c} ${COLLECTIONS[c]} | ${v.acquired || 0} | ${v['authorised-pending'] || 0} | ${v['licence-required'] || 0} | ${v['metadata-only'] || 0} | ${v.unavailable || 0} |`), '');
+if (Object.keys(summary.unavailableByCause).length) md.push('Unavailable documents all have open licences: a person can download each one and add it with `npm run submit` (or `POST /admin/upload/:id`), where it passes the same permission check and screening.', '', '| Cause | Documents |', '|---|---|', ...Object.entries(summary.unavailableByCause).sort((a, b) => b[1] - a[1]).map(([k, v]) => `| ${k} | ${v} |`), '');
+md.push('## By collection', '', '| Collection | Acquired | Licence required | Metadata only | Unavailable | Not yet attempted |', '|---|---|---|---|---|---|',
+  ...Object.entries(byCol).map(([c, v]) => `| ${c} ${COLLECTIONS[c]} | ${v.acquired || 0} | ${v['licence-required'] || 0} | ${v['metadata-only'] || 0} | ${v.unavailable || 0} | ${v['authorised-pending'] || 0} |`), '');
 md.push('## Coverage by domain', '', '| Domain | Registered | Full text |', '|---|---|---|', ...Object.entries(coverage.domains).map(([d, v]) => `| ${DOMAIN[d]} | ${v.registered} | ${v.fullText} |`), '');
 md.push('## Coverage by technology', '', '| Technology | Registered | Full text |', '|---|---|---|', ...Object.entries(coverage.technologies).map(([t, v]) => `| ${t} | ${v.registered} | ${v.fullText} |`), '');
 md.push('## Gaps', '', `- Use cases with no full-text external source: ${gaps.useCasesWithoutFullText.length ? gaps.useCasesWithoutFullText.join(', ') : 'none'}`,
@@ -71,7 +86,7 @@ for (const [k, l] of Object.entries(LABEL)) {
   if (!xs.length) continue;
   md.push(`## ${l} (${xs.length})`, '', '| Coll. | Title | Publisher | Date / edition | Licence | Note |', '|---|---|---|---|---|---|');
   for (const r of xs) {
-    const note = r.held ? `held for review: ${r.held.reasons.join('; ')}` : r.acquisition && r.acquisition.status !== 'acquired' && r.acquisition.status !== 'unchanged' ? `${r.acquisition.status}: ${r.acquisition.reason || ''}` : r.acquisition && r.acquisition.pages ? `${r.acquisition.pages} pages, ${r.acquisition.chunks} chunks` : r.acquisition && r.acquisition.chunks ? `${r.acquisition.chunks} chunks` : '';
+    const note = r.held ? `held for review: ${r.held.reasons.join('; ')}` : r.cause ? r.cause : r.acquisition && r.acquisition.status !== 'acquired' && r.acquisition.status !== 'unchanged' ? `${r.acquisition.status}: ${r.acquisition.reason || ''}` : r.acquisition && r.acquisition.pages ? `${r.acquisition.pages} pages, ${r.acquisition.chunks} chunks` : r.acquisition && r.acquisition.chunks ? `${r.acquisition.chunks} chunks` : '';
     md.push(`| ${r.collection} | [${esc(r.title)}](${r.url}) | ${esc(r.publisher)} | ${esc([r.published, r.edition].filter(Boolean).join(', '))} | ${esc(r.licence)} | ${esc(note)} |`);
   }
   md.push('');

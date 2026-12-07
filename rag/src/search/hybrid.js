@@ -92,7 +92,7 @@ function create({ store, embedder, cfg, log = console }) {
       const a = AUTHORITY[doc.authority] ?? 1; s *= doc.synthetic && wantsSynthetic ? 1 : a;
       if (doc.currency === 'superseded') s *= 0.6;
       if (doc.retrieval === 'metadata') s *= 0.92; // a catalogue record holds a summary, not the text
-      if (jur.size && doc.knowledge === 'external') { if (jur.has(doc.jurisdiction)) { s *= 1.2; f.why.jurisdiction = doc.jurisdiction; } else if (doc.jurisdiction !== 'International') s *= 0.92; }
+      if (jur.size && doc.knowledge === 'external') { if ([...jur].some(j => doc.jurisdiction === j || String(doc.jurisdiction).startsWith(j + ' '))) { s *= 1.2; f.why.jurisdiction = doc.jurisdiction; } else if (doc.jurisdiction !== 'International') s *= 0.92; }
       if (direct.has(doc.id)) { s *= leaning ? 1.6 : 1.25; f.why.context = 'page'; } else if (near.has(doc.id)) { s *= leaning ? 1.25 : 1.1; f.why.context = 'related'; }
       if (f.chunk.lang && f.chunk.lang === lang) s *= 1.12;
       if (f.why.keyword && f.why.semantic) f.why.both = true;

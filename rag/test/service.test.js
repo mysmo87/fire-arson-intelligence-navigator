@@ -98,6 +98,11 @@ test('service: public endpoints, CORS, admin protection and limits', async () =>
     const ok = await call(srv, 'GET', '/admin/stats', { headers: { authorization: 'Bearer secret-admin' } });
     assert.equal(ok.status, 200); assert.equal(ok.json.documents, 5); assert.equal(ok.headers.get('access-control-allow-origin'), null);
     assert.ok(!JSON.stringify(ok.json).includes('secret-admin'));
+    /* file submission: unsupported types and documents the registry does not permit are refused */
+    const { port } = srv.address(), auth = { authorization: 'Bearer secret-admin' };
+    const up = (id, type, body, h = auth) => fetch(`http://127.0.0.1:${port}/admin/upload/${id}`, { method: 'POST', headers: { ...h, 'content-type': type }, body });
+    assert.equal((await up('nfpa-921-2024', 'application/zip', 'x')).status, 415);
+    assert.equal((await up('nfpa-921-2024', 'text/plain', 'Some text.')).status, 403);
   } finally { srv.close(); }
 });
 

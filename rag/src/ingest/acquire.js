@@ -33,8 +33,27 @@ async function polite(host) { const t = lastHit.get(host) || 0, wait = t + GAP_M
 
 async function fetchWithTimeout(url, opts = {}, ms = 60e3) {
   const ac = new AbortController(), t = setTimeout(() => ac.abort(), ms);
-  try { return await fetch(url, { ...opts, signal: ac.signal, redirect: 'follow', headers: { 'User-Agent': UA, Accept: 'application/pdf,text/html;q=0.9,*/*;q=0.5', ...(opts.headers || {}) } }); }
+  try { return await fetch(url, { redirect: 'follow', ...opts, signal: ac.signal, headers: { 'User-Agent': UA, Accept: 'application/pdf,text/html;q=0.9,*/*;q=0.5', ...(opts.headers || {}) } }); }
   finally { clearTimeout(t); }
+}
+
+/* redirects are followed one hop at a time so that a hop to a sign-in or cookie gate, to a host that
+   restricts automated access, or to a path its robots.txt disallows is recognised and stopped */
+const GATE = /(^|\.)(idp|login|signin|sso|auth)\.|\/(authorize|login|signin|sso|shibboleth|saml)\b/i;
+async function follow(url, hops = 8) {
+  let u = url;
+  for (let i = 0; i <= hops; i++) {
+    let res;
+    try { res = await fetchWithTimeout(u, { redirect: 'manual' }); }
+    catch (err) { err.message = `${err.name === 'AbortError' ? 'timeout' : err.message} (${new URL(u).host})`; err.name = 'FetchError'; throw err; }
+    if (res.status < 300 || res.status > 399 || !res.headers.get('location')) return { res, url: u };
+    const next = new URL(res.headers.get('location'), u);
+    if (GATE.test(next.hostname + next.pathname)) return { gate: next.hostname };
+    if (blockedHost(next.hostname)) return { refused: next.hostname };
+    if (!(await allowed(next.href))) return { robots: next.hostname };
+    await polite(next.host); u = next.href;
+  }
+  throw new Error('too many redirects');
 }
 
 /* robots.txt: the rules for "*" (and for our agent name), longest match wins */
@@ -63,7 +82,10 @@ async function allowed(u) {
   return !match || match.allow;
 }
 
-const blockedHost = h => Registry.NO_FETCH.some(x => h === x || h.endsWith('.' + x));
+/* sites that refused automated access while the registry was being verified (bot protection or
+   403/429 responses): they are not contacted again, and their documents stay catalogue records */
+const REFUSED = ['www.mdpi.com', 'www.fema.gov', 'hmicfrs.justiceinspectorates.gov.uk', 'www.nicb.org', 'www.insurancefraudbureau.org', 'www.eiopa.europa.eu'];
+const blockedHost = h => [...Registry.NO_FETCH, ...REFUSED].some(x => h === x || h.endsWith('.' + x));
 
 function screen(e, extracted) {
   const all = extracted.sections.map(s => s.text).join('\n');
@@ -84,17 +106,25 @@ async function one(e, cfg, log, { dryRun }) {
   if (!(await allowed(url))) return { id: e.id, status: 'blocked', reason: 'robots.txt disallows this path' };
   if (dryRun) return { id: e.id, status: 'would-fetch', url };
   await polite(u.host);
-  let res;
-  try { res = await fetchWithTimeout(url); } catch (err) { return { id: e.id, status: 'failed', reason: `network: ${err.name === 'AbortError' ? 'timeout' : err.message}` }; }
-  const final = new URL(res.url || url);
-  if (blockedHost(final.hostname)) return { id: e.id, status: 'skipped', reason: 'redirected to a host that restricts automated access' };
+  let hop;
+  try { hop = await follow(url); } catch (err) { return { id: e.id, status: 'failed', reason: `network: ${err.name === 'AbortError' ? 'timeout' : err.message}` }; }
+  if (hop.refused) return { id: e.id, status: 'skipped', reason: 'redirected to a host that restricts automated access' };
+  if (hop.gate) return { id: e.id, status: 'blocked', reason: `redirected to a sign-in or cookie gate at ${hop.gate} (not bypassed)` };
+  if (hop.robots) return { id: e.id, status: 'blocked', reason: `robots.txt at ${hop.robots} disallows the redirected path` };
+  const res = hop.res, final = new URL(hop.url);
   if (res.status === 401 || res.status === 403 || res.status === 429) return { id: e.id, status: 'blocked', reason: `HTTP ${res.status} (access refused; not retried)` };
   if (!res.ok) return { id: e.id, status: 'failed', reason: `HTTP ${res.status}` };
   const len = Number(res.headers.get('content-length') || 0);
   if (len > MAX_BYTES) return { id: e.id, status: 'failed', reason: `file too large (${len} bytes)` };
   const buf = Buffer.from(await res.arrayBuffer());
+  return processFile(e, cfg, buf, { type: res.headers.get('content-type'), sourceUrl: final.href, via: 'fetch' });
+}
+
+/* everything after the download: checksum, extraction, screening, and the processed or review file.
+   Shared by the fetcher and by a person submitting a file they downloaded under its licence. */
+async function processFile(e, cfg, buf, { type = '', sourceUrl, via }) {
   if (buf.length > MAX_BYTES) return { id: e.id, status: 'failed', reason: 'file too large' };
-  const type = String(res.headers.get('content-type') || '').toLowerCase();
+  type = String(type || '').toLowerCase();
   const isPdf = type.includes('pdf') || buf.subarray(0, 5).toString() === '%PDF-';
   const isHtml = !isPdf && (type.includes('html') || /^\s*<(!doctype|html)/i.test(buf.subarray(0, 200).toString()));
   if (isHtml && /captcha|cf-chl|challenge-platform|access denied|are you a robot/i.test(buf.subarray(0, 20000).toString())) return { id: e.id, status: 'blocked', reason: 'challenge page (not bypassed)' };
@@ -102,16 +132,29 @@ async function one(e, cfg, log, { dryRun }) {
   const ext = isPdf ? 'pdf' : isHtml ? 'html' : 'txt';
   fs.mkdirSync(cfg.rawDir, { recursive: true });
   const outFile = path.join(cfg.dataDir, 'processed', `${e.id}.json`), reviewFile = path.join(cfg.dataDir, 'review', `${e.id}.json`);
-  for (const f of [outFile, reviewFile]) if (fs.existsSync(f)) { const prev = JSON.parse(fs.readFileSync(f, 'utf8')); if (prev.doc.sourceChecksum === sha) return { id: e.id, status: 'unchanged', sha256: sha }; }
+  if (fs.existsSync(outFile) && JSON.parse(fs.readFileSync(outFile, 'utf8')).doc.sourceChecksum === sha) return { id: e.id, status: 'unchanged', sha256: sha };
+  /* a held file that has not changed is screened again (the screen may have been refined), not re-processed */
+  if (fs.existsSync(reviewFile)) {
+    const prev = JSON.parse(fs.readFileSync(reviewFile, 'utf8'));
+    if (prev.doc.sourceChecksum === sha) {
+      const again = screen(e, { sections: prev.chunks.map(c => ({ text: c.text })) });
+      if (again.hold.length) return { id: e.id, status: 'held-for-review', reason: again.hold.join('; '), chunks: prev.chunks.length, sha256: sha };
+      prev.screening = { ...prev.screening, hold: [], rescreened: new Date().toISOString() };
+      fs.mkdirSync(path.dirname(outFile), { recursive: true }); fs.writeFileSync(outFile, JSON.stringify(prev)); fs.rmSync(reviewFile);
+      return { id: e.id, status: 'acquired', chunks: prev.chunks.length, pages: prev.doc.pages, format: prev.doc.format, sha256: sha, note: 'released after re-screening' };
+    }
+  }
   fs.writeFileSync(path.join(cfg.rawDir, `${e.id}.${ext}`), buf);
   let ex;
-  try { ex = isPdf ? await Extract.pdf(buf) : isHtml ? Extract.html(buf.toString('utf8'), { url: final.href }) : Extract.plain(buf.toString('utf8')); }
+  try { ex = isPdf ? await Extract.pdf(buf) : isHtml ? Extract.html(buf.toString('utf8'), { url: sourceUrl }) : Extract.plain(buf.toString('utf8')); }
   catch (err) { return { id: e.id, status: 'failed', reason: `extraction: ${err.message}` }; }
   const sc = screen(e, ex);
-  if (sc.chars < 1200) return { id: e.id, status: 'failed', reason: `too little text extracted (${sc.chars} characters; may need OCR)`, sha256: sha };
+  if (sc.chars < 1200) return { id: e.id, status: 'failed', reason: isPdf ? `too little text extracted (${sc.chars} characters; a scanned PDF may need OCR)` : `the page held too little text (${sc.chars} characters): a landing, redirect or access page, not the document`, sha256: sha };
+  /* a submitted file whose text does not match the registry title is held: it may be the wrong file */
+  if (via === 'upload' && sc.overlap < 0.5) sc.hold.push(`the registry title's words were not found early in the file (overlap ${sc.overlap}); a person must confirm it is the right document`);
   const lang = (e.language || 'en').split(',')[0];
   const chunks = chunkSections(ex.sections, { lang }).map(c => ({ ...c, id: `ext:${e.id}#${c.ord}`, title: e.title }));
-  const doc = Registry.kbDoc(e, cfg, { retrieval: 'full-text', checksum: sha, sourceChecksum: sha, sourceUrl: final.href, format: ext, pages: ex.pages, bytes: buf.length, acquired: new Date().toISOString(), titleMatch: sc.overlap });
+  const doc = Registry.kbDoc(e, cfg, { retrieval: 'full-text', checksum: sha, sourceChecksum: sha, sourceUrl, format: ext, pages: ex.pages, bytes: buf.length, acquired: new Date().toISOString(), acquiredBy: via, titleMatch: sc.overlap });
   const record = { doc, chunks, screening: sc };
   if (sc.hold.length) {
     fs.mkdirSync(path.dirname(reviewFile), { recursive: true }); fs.writeFileSync(reviewFile, JSON.stringify(record));
@@ -132,17 +175,37 @@ async function run(cfg, { ids = null, log = console, dryRun = false, concurrency
   await Promise.all(Array.from({ length: Math.min(concurrency, lanes.length) }, async () => {
     while (lanes.length) { const lane = lanes.shift(); for (const e of lane) { const r = await one(e, cfg, log, { dryRun }).catch(err => ({ id: e.id, status: 'failed', reason: err.message })); results.push(r); log.info('acquire', { id: r.id, status: r.status, reason: r.reason }); } }
   }));
-  /* a held document stays held; the review list is regenerated from the review folder */
+  if (!dryRun) record(cfg, results);
+  const count = results.reduce((o, r) => ((o[r.status] = (o[r.status] || 0) + 1), o), {});
+  return { attempted: todo.length, count, results };
+}
+
+/* the acquisition log keeps the latest result per document; a held document stays held, and the
+   review list is regenerated from the review folder */
+function record(cfg, results) {
+  fs.mkdirSync(cfg.dataDir, { recursive: true });
   const rdir = path.join(cfg.dataDir, 'review');
   const review = fs.existsSync(rdir) ? fs.readdirSync(rdir).filter(f => f.endsWith('.json')).map(f => { const r = JSON.parse(fs.readFileSync(path.join(rdir, f), 'utf8')); return { id: r.doc.registryId, title: r.doc.title.en, reasons: r.screening.hold }; }) : [];
   fs.writeFileSync(path.join(cfg.dataDir, 'review.json'), JSON.stringify(review, null, 1));
-  const log2 = path.join(cfg.dataDir, 'acquisition.json');
-  const prev = fs.existsSync(log2) ? JSON.parse(fs.readFileSync(log2, 'utf8')) : { results: {} };
+  const file = path.join(cfg.dataDir, 'acquisition.json');
+  const prev = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : { results: {} };
   for (const r of results) prev.results[r.id] = { ...r, at: new Date().toISOString() };
   prev.updated = new Date().toISOString();
-  if (!dryRun) fs.writeFileSync(log2, JSON.stringify(prev, null, 1));
-  const count = results.reduce((o, r) => ((o[r.status] = (o[r.status] || 0) + 1), o), {});
-  return { attempted: todo.length, count, results };
+  fs.writeFileSync(file, JSON.stringify(prev, null, 1));
+}
+
+/* A person submits a file they downloaded themselves, under its licence, for an open document whose
+   host does not serve automated clients (publisher platforms, sign-in or cookie gates). The same
+   rules apply as for fetched files: only entries the registry permits for full text, the same
+   screening, and the review queue. A file whose text does not match the registry title is held. */
+async function submit(cfg, id, buf, type) {
+  const e = Registry.load(cfg).entries.find(x => x.id === id);
+  if (!e) return { id, status: 'refused', reason: 'not in the registry' };
+  if (e.ingestion !== 'permitted' || e.retrieval !== 'full-text') return { id, status: 'refused', reason: 'the registry does not permit full-text ingestion of this document' };
+  if (!buf || !buf.length) return { id, status: 'refused', reason: 'empty file' };
+  const r = await processFile(e, cfg, buf, { type, sourceUrl: e.download_url || e.url, via: 'upload' }).catch(err => ({ id, status: 'failed', reason: err.message }));
+  record(cfg, [{ ...r, via: 'upload' }]);
+  return r;
 }
 
 /* a person approves a held document after reading it */
@@ -153,4 +216,4 @@ function approve(cfg, id) {
   fs.mkdirSync(path.dirname(to), { recursive: true }); fs.writeFileSync(to, JSON.stringify(r)); fs.rmSync(from);
   return true;
 }
-module.exports = { run, approve, screen, allowed };
+module.exports = { run, approve, submit, screen, allowed, GATE, MAX_BYTES };

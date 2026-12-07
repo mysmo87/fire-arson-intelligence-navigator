@@ -25,7 +25,7 @@ function create(cfg, log) {
   }
   async function run(texts) {
     await ready();
-    const out = [], B = 32;
+    const out = [], B = cfg.embedding.batch || 16;
     for (let i = 0; i < texts.length; i += B) {
       const r = await extractor(texts.slice(i, i + B), { pooling: 'mean', normalize: true });
       const [n, d] = r.dims, data = r.data;

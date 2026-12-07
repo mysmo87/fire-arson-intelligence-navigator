@@ -25,6 +25,8 @@ function load() {
       provider: (env.EMBEDDING_PROVIDER || 'local').toLowerCase(),
       model: env.EMBEDDING_MODEL || 'Xenova/multilingual-e5-small',
       dtype: env.EMBEDDING_DTYPE || 'q8',
+      /* passages per model call: smaller batches lower the memory peak of a large build */
+      batch: Math.max(1, Math.min(64, Number(env.EMBEDDING_BATCH) || 16)),
       allowDownload: bool(env.EMBEDDING_ALLOW_DOWNLOAD, true)
     },
     /* answer generation arrives in Phase D; off unless configured and switched on */

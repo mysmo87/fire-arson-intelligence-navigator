@@ -14,7 +14,8 @@
     "index": "node scripts/build-index.js",
     "acquire": "node scripts/acquire.js",
     "report": "node scripts/acquisition-report.js",
-    "eval": "node scripts/eval-retrieval.js"
+    "eval": "node scripts/eval-retrieval.js",
+    "submit": "node scripts/submit-file.js"
   },
   "dependencies": {
     "@huggingface/transformers": "^4.3.2",

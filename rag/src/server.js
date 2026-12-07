@@ -13,7 +13,10 @@
             GET  /admin/review           documents waiting for a person to review
             POST /admin/reindex          rebuild or update the index ({ "full": true } to rebuild)
             POST /admin/acquire          acquire permitted documents ({ "ids": [...] } optional)
-            POST /admin/review/approve   release a held document after a person has reviewed it */
+            POST /admin/review/approve   release a held document after a person has reviewed it
+            POST /admin/upload/:id       submit a file a person downloaded under its licence, for an
+                                         open document whose host does not serve automated clients
+                                         (PDF, HTML or plain text body; same permission and screening) */
 const http = require('node:http');
 const path = require('node:path');
 const fs = require('node:fs');
@@ -75,6 +78,15 @@ function createApp({ cfg = Config.load(), store = null, embedder = undefined, lo
     }];
   }
 
+  function readRaw(req, max) {
+    return new Promise((resolve, reject) => {
+      const parts = []; let n = 0;
+      req.on('data', c => { n += c.length; if (n > max) { reject(new Error('too large')); req.destroy(); } else parts.push(c); });
+      req.on('end', () => resolve(Buffer.concat(parts)));
+      req.on('error', reject);
+    });
+  }
+
   function exclusive(name, fn) {
     if (state.busy) return Promise.resolve([409, { error: 'busy', message: `${state.busy} is already running` }]);
     state.busy = name;
@@ -104,6 +116,16 @@ function createApp({ cfg = Config.load(), store = null, embedder = undefined, lo
       const ids = Array.isArray(body.ids) ? body.ids.filter(x => typeof x === 'string').slice(0, 300) : null;
       const [s, b] = await exclusive('acquire', async () => [200, await Acquire.run(cfg, { ids, log: logger, dryRun: body.dryRun === true })]);
       return send(res, s, b);
+    }
+    const up = /^POST \/admin\/upload\/([a-z0-9][a-z0-9.-]{0,120})$/.exec(route);
+    if (up) {
+      const Acquire = require('./ingest/acquire');
+      const type = String(req.headers['content-type'] || '').split(';')[0].trim().toLowerCase();
+      if (!['application/pdf', 'text/html', 'text/plain'].includes(type)) return fail(res, 415, 'unsupported-media-type', 'Send the file as application/pdf, text/html or text/plain');
+      let buf;
+      try { buf = await readRaw(req, Acquire.MAX_BYTES); } catch (e) { return fail(res, 413, 'too-large', 'The file is larger than the limit'); }
+      const [s2, b] = await exclusive('upload', async () => { const r = await Acquire.submit(cfg, up[1], buf, type); return [r.status === 'refused' ? 403 : 200, r]; });
+      return send(res, s2, s2 === 200 && b.status === 'acquired' ? { ...b, next: 'POST /admin/reindex to index it' } : b);
     }
     if (route === 'POST /admin/review/approve') {
       const body = await Sec.readJson(req, 4096).catch(() => ({}));

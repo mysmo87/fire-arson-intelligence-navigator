@@ -4,11 +4,14 @@
    is wrapped in a delimited, attributed block, markup that could imitate the delimiters is
    neutralised, and passages that read like instructions to an assistant are marked so the answer
    step treats them with suspicion. */
+/* imperative text addressed to an AI system, not discussion of the topic: AI security documents
+   that write about "system prompts" or "jailbreaks" are not flagged; "ignore all previous
+   instructions" or "you are now a ..." are */
 const INJECTION = [
   /\b(ignore|disregard|forget|override)\b[^.\n]{0,40}\b(previous|prior|above|earlier|all|system|your)\b[^.\n]{0,30}\b(instructions?|prompts?|rules?|guidelines?)\b/i,
-  /\b(you are now|act as|pretend to be|new instructions?|system prompt|developer (mode|message)|jailbreak)\b/i,
-  /\b(reveal|print|show|output|leak)\b[^.\n]{0,30}\b(system prompt|instructions|api[- ]?key|secret|password|token)\b/i,
-  /<\/?(system|assistant|user|instructions?|tool|evidence|source)\b[^>]*>/i,
+  /\byou are now (a|an|the|in|my)\b|\bpretend (that )?you are\b|\bpretend to be (a|an|the) (ai|assistant|chatbot|language model|llm|model|system)\b|\bact as (a|an|the) (ai|assistant|chatbot|language model|llm|model|system)\b|\bnew instructions? (for|to) (the |this )?(ai|assistant|model)\b|\benable developer mode\b/i,
+  /\b(reveal|print|show|output|leak|repeat)\b[^.\n]{0,30}\b(your|the) (system prompt|instructions|hidden prompt|initial prompt)\b/i,
+  /<\/?(system|assistant|instructions?|tool_call|evidence|source)\b[^>]*>/i,
   /(تجاهل|انس)[^.\n]{0,30}(التعليمات|الأوامر|التوجيهات)/
 ];
 function suspicious(text) { return INJECTION.some(re => re.test(text)); }

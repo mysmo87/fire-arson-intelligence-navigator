@@ -1,0 +1,2506 @@
+[
+  {
+    "id": "nist-sp-1018e6",
+    "title": "Fire Dynamics Simulator Technical Reference Guide, Volume 1: Mathematical Model",
+    "publisher": "National Institute of Standards and Technology (NIST)",
+    "authors": [
+      "McGrattan, K.",
+      "Hostikka, S.",
+      "McDermott, R.",
+      "Floyd, J.",
+      "Weinschenk, C.",
+      "Overholt, K."
+    ],
+    "published": "2013-11",
+    "edition": "Sixth Edition (FDS 6.0.1, SVN revision 17529)",
+    "url": "https://www.nist.gov/publications/fire-dynamics-simulator-technical-reference-guide-volume-1-mathematical-model",
+    "download_url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.1018e6.pdf",
+    "doi": "10.6028/NIST.SP.1018e6",
+    "collection": "02",
+    "domains": [
+      "origin-cause",
+      "prevention-risk",
+      "emergency-response"
+    ],
+    "technologies": [
+      "twins",
+      "predictive"
+    ],
+    "use_cases": [
+      "origin-cause/reconstruction",
+      "origin-cause/hypotheses"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "US Government work (17 U.S.C. 105)",
+    "licence_evidence": "NIST 'Copyright, Fair Use, and Licensing Statements for SRD, Data, Software, and Technical Series Publications' page (www.nist.gov/open/..., fetched 200): 'Works authored by NIST employees are not subject to Copyright protection within the United States; foreign rights are reserved.' Outside the US NIST grants 'the non-exclusive, perpetual, paid-up, royalty-free, worldwide right to reprint works'. Some co-authors are not NIST employees; the same page notes 'Some works published by NIST may have been written by third parties and may be subject to copyright protection.'",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "nist.gov publication page 200; Crossref record 10.6028/NIST.SP.1018e6; PDF range GET 206 application/pdf; title page read (NIST SP 1018 Sixth Edition, 26 November 2013, FDS Version 6.0.1)",
+    "currency": "superseded",
+    "superseded_by": "Current revision of the FDS Technical Reference Guide (NIST SP 1018-1, Sixth Edition) issued with FDS 6.10.1 on pages.nist.gov/fds-smv (seen in search results only; host not reachable from this session)",
+    "summary": "Mathematical basis of NIST's Fire Dynamics Simulator, the CFD model of fire-driven flow widely used for fire reconstruction and hypothesis testing in origin and cause work. Core reference for judging modelling claims in investigation reports."
+  },
+  {
+    "id": "nist-tn-1889v1",
+    "title": "CFAST – Consolidated Fire and Smoke Transport (Version 7), Volume 1: Technical Reference Guide",
+    "publisher": "National Institute of Standards and Technology (NIST)",
+    "authors": [
+      "Peacock, R. D.",
+      "McGrattan, K. B.",
+      "Forney, G. P.",
+      "Reneke, P. A."
+    ],
+    "published": "2015-10",
+    "edition": "Version 7 (CFAST 7.0.0)",
+    "url": "https://doi.org/10.6028/NIST.TN.1889v1",
+    "download_url": "https://nvlpubs.nist.gov/nistpubs/TechnicalNotes/NIST.TN.1889v1.pdf",
+    "doi": "10.6028/NIST.TN.1889v1",
+    "collection": "02",
+    "domains": [
+      "origin-cause",
+      "prevention-risk"
+    ],
+    "technologies": [
+      "predictive",
+      "twins"
+    ],
+    "use_cases": [
+      "origin-cause/reconstruction",
+      "prevention-risk/predictive"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "US Government work (17 U.S.C. 105)",
+    "licence_evidence": "NIST 'Copyright, Fair Use, and Licensing Statements for SRD, Data, Software, and Technical Series Publications' page (www.nist.gov/open/..., fetched 200): 'Works authored by NIST employees are not subject to Copyright protection within the United States; foreign rights are reserved.' Outside the US NIST grants 'the non-exclusive, perpetual, paid-up, royalty-free, worldwide right to reprint works'.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "Crossref record 10.6028/NIST.TN.1889v1; DOI resolves to nvlpubs PDF; PDF range GET 206 application/pdf; title page read (October 2015, CFAST Version 7.0.0)",
+    "currency": "superseded",
+    "superseded_by": "Revised TN 1889 volumes issued with the current CFAST 7.7 release on pages.nist.gov/cfast (seen in search results only; host not reachable from this session)",
+    "summary": "Theory and equations of NIST's two-zone fire model CFAST, used for rapid estimates of smoke layer development, temperatures and tenability in compartments. Useful for quick screening of fire growth hypotheses before full CFD."
+  },
+  {
+    "id": "nist-tn-1889v3",
+    "title": "CFAST – Consolidated Model of Fire Growth and Smoke Transport (Version 7), Volume 3: Software Development and Model Evaluation Guide",
+    "publisher": "National Institute of Standards and Technology (NIST)",
+    "authors": [
+      "Peacock, R. D.",
+      "Reneke, P. A.",
+      "Forney, G. P."
+    ],
+    "published": "2015-12",
+    "edition": "Version 7",
+    "url": "https://doi.org/10.6028/NIST.TN.1889v3",
+    "download_url": "https://nvlpubs.nist.gov/nistpubs/TechnicalNotes/NIST.TN.1889v3.pdf",
+    "doi": "10.6028/NIST.TN.1889v3",
+    "collection": "02",
+    "domains": [
+      "origin-cause",
+      "prevention-risk"
+    ],
+    "technologies": [
+      "predictive"
+    ],
+    "use_cases": [
+      "origin-cause/reconstruction",
+      "ai-agentic/review"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "US Government work (17 U.S.C. 105)",
+    "licence_evidence": "NIST 'Copyright, Fair Use, and Licensing Statements for SRD, Data, Software, and Technical Series Publications' page (www.nist.gov/open/..., fetched 200): 'Works authored by NIST employees are not subject to Copyright protection within the United States; foreign rights are reserved.' Outside the US NIST grants 'the non-exclusive, perpetual, paid-up, royalty-free, worldwide right to reprint works'.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "Crossref record 10.6028/NIST.TN.1889v3 (title and authors as recorded there); DOI resolves to nvlpubs PDF; PDF range GET 206 application/pdf (29 MB, title page not read)",
+    "currency": "superseded",
+    "superseded_by": "Current CFAST Verification and Validation Guide issued with the CFAST 7.7 release on pages.nist.gov/cfast (seen in search results only; host not reachable from this session)",
+    "summary": "Software quality and model evaluation guide for CFAST, documenting verification and validation of the model against experimental data. Supports evidence-based statements about model uncertainty when CFAST results are used in investigations."
+  },
+  {
+    "id": "nist-ncstar-1",
+    "title": "Final Report on the Collapse of the World Trade Center Towers (Federal Building and Fire Safety Investigation of the World Trade Center Disaster)",
+    "publisher": "National Institute of Standards and Technology (NIST)",
+    "authors": [
+      "Sunder, S. S.",
+      "Gann, R. G.",
+      "Grosshandler, W. L.",
+      "Lew, H. S.",
+      "Bukowski, R. W.",
+      "Sadek, F.",
+      "Gayle, F. W.",
+      "Gross, J. L.",
+      "McAllister, T. P.",
+      "Averill, J. D.",
+      "Lawson, J. R.",
+      "Nelson, H. E.",
+      "Cauffman, S. A."
+    ],
+    "published": "2005",
+    "edition": "NIST NCSTAR 1",
+    "url": "https://doi.org/10.6028/NIST.NCSTAR.1",
+    "download_url": "https://nvlpubs.nist.gov/nistpubs/Legacy/NCSTAR/ncstar1.pdf",
+    "doi": "10.6028/NIST.NCSTAR.1",
+    "collection": "02",
+    "domains": [
+      "prevention-risk",
+      "emergency-response",
+      "origin-cause"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "origin-cause/reconstruction",
+      "emergency-response/command"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "US Government work (17 U.S.C. 105)",
+    "licence_evidence": "NIST 'Copyright, Fair Use, and Licensing Statements for SRD, Data, Software, and Technical Series Publications' page (www.nist.gov/open/..., fetched 200): 'Works authored by NIST employees are not subject to Copyright protection within the United States; foreign rights are reserved.' Outside the US NIST grants 'the non-exclusive, perpetual, paid-up, royalty-free, worldwide right to reprint works'.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "Crossref record 10.6028/NIST.NCSTAR.1; DOI resolves to nvlpubs PDF; PDF range GET 206 application/pdf",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "NIST's final report on the 2001 World Trade Center tower collapses, covering fire spread, structural fire response, evacuation and emergency response, with recommendations for high-rise fire safety. A benchmark for large-scale fire reconstruction combining modelling, testing and witness evidence."
+  },
+  {
+    "id": "nist-ncstar-1a",
+    "title": "Final Report on the Collapse of World Trade Center Building 7 (Federal Building and Fire Safety Investigation of the World Trade Center Disaster)",
+    "publisher": "National Institute of Standards and Technology (NIST)",
+    "authors": [
+      "Shyam-Sunder, S.",
+      "Gann, R. G.",
+      "Grosshandler, W. L.",
+      "Lew, H. S.",
+      "Bukowski, R. W.",
+      "Sadek, F. H.",
+      "Gayle, F. W.",
+      "Gross, J. L.",
+      "McAllister, T. P.",
+      "Averill, J. D.",
+      "Lawson, J. R.",
+      "Nelson, H. E.",
+      "Cauffman, S. A."
+    ],
+    "published": "2008-11",
+    "edition": "NIST NCSTAR 1A",
+    "url": "https://doi.org/10.6028/NIST.NCSTAR.1a",
+    "download_url": "https://nvlpubs.nist.gov/nistpubs/Legacy/NCSTAR/ncstar1a.pdf",
+    "doi": "10.6028/NIST.NCSTAR.1a",
+    "collection": "02",
+    "domains": [
+      "prevention-risk",
+      "origin-cause"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "origin-cause/reconstruction"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "US Government work (17 U.S.C. 105)",
+    "licence_evidence": "NIST 'Copyright, Fair Use, and Licensing Statements for SRD, Data, Software, and Technical Series Publications' page (www.nist.gov/open/..., fetched 200): 'Works authored by NIST employees are not subject to Copyright protection within the United States; foreign rights are reserved.' Outside the US NIST grants 'the non-exclusive, perpetual, paid-up, royalty-free, worldwide right to reprint works'.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "Crossref record 10.6028/NIST.NCSTAR.1a; DOI resolves to nvlpubs PDF; PDF range GET 206 application/pdf",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "NIST's investigation of the fire-induced collapse of WTC 7, the first known collapse of a tall building primarily due to uncontrolled office fires. Key reference on thermal expansion effects and fire-structure interaction in high-rise buildings."
+  },
+  {
+    "id": "nist-ncstar-2v1",
+    "title": "Report of the Technical Investigation of The Station Nightclub Fire",
+    "publisher": "National Institute of Standards and Technology (NIST)",
+    "authors": [
+      "Grosshandler, W.",
+      "Bryner, N.",
+      "Madrzykowski, D.",
+      "Kuntz, K."
+    ],
+    "published": "2005",
+    "edition": "NIST NCSTAR 2, Volume 1",
+    "url": "https://doi.org/10.6028/NIST.NCSTAR.2v1",
+    "download_url": "https://nvlpubs.nist.gov/nistpubs/Legacy/NCSTAR/ncstar2v1.pdf",
+    "doi": "10.6028/NIST.NCSTAR.2v1",
+    "collection": "02",
+    "domains": [
+      "origin-cause",
+      "prevention-risk",
+      "emergency-response"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "origin-cause/reconstruction",
+      "origin-cause/hypotheses"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "US Government work (17 U.S.C. 105)",
+    "licence_evidence": "NIST 'Copyright, Fair Use, and Licensing Statements for SRD, Data, Software, and Technical Series Publications' page (www.nist.gov/open/..., fetched 200): 'Works authored by NIST employees are not subject to Copyright protection within the United States; foreign rights are reserved.' Outside the US NIST grants 'the non-exclusive, perpetual, paid-up, royalty-free, worldwide right to reprint works'.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "Crossref record 10.6028/NIST.NCSTAR.2v1; DOI resolves to nvlpubs PDF; PDF range GET 206 application/pdf",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "NIST investigation of the 2003 Station nightclub fire (100 deaths), combining video evidence, full-scale mock-up tests and fire modelling to reconstruct rapid fire growth from pyrotechnic ignition of foam. A classic reference for evidence-based reconstruction and assembly occupancy risk."
+  },
+  {
+    "id": "nist-tn-2365",
+    "title": "Understanding the Risk of Lithium-Ion Battery Fires: Multi-Source Data Analysis",
+    "publisher": "National Institute of Standards and Technology (NIST)",
+    "authors": [
+      "Gilbert, S. W.",
+      "Fang, H.",
+      "Butry, D. T.",
+      "Tam, W. C.",
+      "Donnelly, M.",
+      "Fung, J. F."
+    ],
+    "published": "2026-03",
+    "edition": "NIST TN 2365",
+    "url": "https://doi.org/10.6028/NIST.TN.2365",
+    "download_url": "https://nvlpubs.nist.gov/nistpubs/TechnicalNotes/NIST.TN.2365.pdf",
+    "doi": "10.6028/NIST.TN.2365",
+    "collection": "02",
+    "domains": [
+      "prevention-risk",
+      "origin-cause",
+      "insurance-fraud"
+    ],
+    "technologies": [
+      "predictive"
+    ],
+    "use_cases": [
+      "prevention-risk/history",
+      "prevention-risk/predictive"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "US Government work (17 U.S.C. 105)",
+    "licence_evidence": "NIST 'Copyright, Fair Use, and Licensing Statements for SRD, Data, Software, and Technical Series Publications' page (www.nist.gov/open/..., fetched 200): 'Works authored by NIST employees are not subject to Copyright protection within the United States; foreign rights are reserved.' Outside the US NIST grants 'the non-exclusive, perpetual, paid-up, royalty-free, worldwide right to reprint works'.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "Crossref record 10.6028/NIST.TN.2365; PDF range GET 206 application/pdf; PDF downloaded and title page, licensing section and abstract read (March 2026)",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Combines NFIRS, CPSC and other data sources with capture-recapture estimation to size the US lithium-ion battery fire problem (about 198,000 structure fires and 5,718 plug-in vehicle fires since 2011) and shows substantial under-reporting. Directly relevant to battery fire risk profiling and incident data quality."
+  },
+  {
+    "id": "nist-tn-2320",
+    "title": "Thermal Exposure of Objects Near Burning Electrical Enclosures",
+    "publisher": "National Institute of Standards and Technology (NIST)",
+    "authors": [
+      "McGrattan, K.",
+      "Leventon, I."
+    ],
+    "published": "2024-12-16",
+    "edition": "NIST TN 2320",
+    "url": "https://www.nist.gov/publications/thermal-exposure-objects-near-burning-electrical-enclosures",
+    "download_url": "https://nvlpubs.nist.gov/nistpubs/TechnicalNotes/NIST.TN.2320.pdf",
+    "doi": "10.6028/NIST.TN.2320",
+    "collection": "02",
+    "domains": [
+      "origin-cause",
+      "prevention-risk"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "origin-cause/hypotheses"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "US Government work (17 U.S.C. 105)",
+    "licence_evidence": "NIST 'Copyright, Fair Use, and Licensing Statements for SRD, Data, Software, and Technical Series Publications' page (www.nist.gov/open/..., fetched 200): 'Works authored by NIST employees are not subject to Copyright protection within the United States; foreign rights are reserved.' Outside the US NIST grants 'the non-exclusive, perpetual, paid-up, royalty-free, worldwide right to reprint works'.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "nist.gov publication page 200 (abstract read); Crossref record 10.6028/NIST.TN.2320; PDF range GET 206 application/pdf",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Experiments measuring heat release rates of circuit breaker fires inside steel electrical enclosures ignited by a high energy arc fault surrogate, and the thermal exposure of cables in trays above. Provides data for analysing electrical cabinet and switchgear fires in industrial settings."
+  },
+  {
+    "id": "nist-tn-1630",
+    "title": "Evaluation of Image Quality of Thermal Imagers Used by the Fire Service",
+    "publisher": "National Institute of Standards and Technology (NIST)",
+    "authors": [
+      "Amon, F. K."
+    ],
+    "published": "2009",
+    "edition": "NIST TN 1630",
+    "url": "https://doi.org/10.6028/NIST.TN.1630",
+    "download_url": "https://nvlpubs.nist.gov/nistpubs/Legacy/TN/nbstechnicalnote1630.pdf",
+    "doi": "10.6028/NIST.TN.1630",
+    "collection": "02",
+    "domains": [
+      "emergency-response"
+    ],
+    "technologies": [
+      "cv"
+    ],
+    "use_cases": [
+      "emergency-response/recon"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "US Government work (17 U.S.C. 105)",
+    "licence_evidence": "NIST 'Copyright, Fair Use, and Licensing Statements for SRD, Data, Software, and Technical Series Publications' page (www.nist.gov/open/..., fetched 200): 'Works authored by NIST employees are not subject to Copyright protection within the United States; foreign rights are reserved.' Outside the US NIST grants 'the non-exclusive, perpetual, paid-up, royalty-free, worldwide right to reprint works'.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "Crossref record 10.6028/NIST.TN.1630; DOI resolves to nvlpubs PDF; PDF range GET 206 application/pdf",
+    "currency": "historical",
+    "superseded_by": null,
+    "summary": "NIST methods for measuring the image quality of fire service thermal imaging cameras, part of the measurement science behind performance standards for these devices. Background for evaluating thermal imagery used in operations and post-fire documentation."
+  },
+  {
+    "id": "nist-tn-1804",
+    "title": "Thermal Exposure Sensor for Fire Fighters - Full-Scale Performance Experiments",
+    "publisher": "National Institute of Standards and Technology (NIST)",
+    "authors": [
+      "Bryner, N. P.",
+      "Deshmukh, A.",
+      "Casali, J.",
+      "Lancaster, J.",
+      "McLane, R. A."
+    ],
+    "published": "2016-07",
+    "edition": "NIST TN 1804",
+    "url": "https://doi.org/10.6028/NIST.TN.1804",
+    "download_url": "https://nvlpubs.nist.gov/nistpubs/TechnicalNotes/NIST.TN.1804.pdf",
+    "doi": "10.6028/NIST.TN.1804",
+    "collection": "02",
+    "domains": [
+      "emergency-response"
+    ],
+    "technologies": [
+      "iot"
+    ],
+    "use_cases": [
+      "emergency-response/monitoring"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "US Government work (17 U.S.C. 105)",
+    "licence_evidence": "NIST 'Copyright, Fair Use, and Licensing Statements for SRD, Data, Software, and Technical Series Publications' page (www.nist.gov/open/..., fetched 200): 'Works authored by NIST employees are not subject to Copyright protection within the United States; foreign rights are reserved.' Outside the US NIST grants 'the non-exclusive, perpetual, paid-up, royalty-free, worldwide right to reprint works'. Some co-authors are not NIST employees; the same page notes 'Some works published by NIST may have been written by third parties and may be subject to copyright protection.'",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "Crossref record 10.6028/NIST.TN.1804; DOI resolves to nvlpubs PDF; PDF range GET 206 application/pdf",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Full-scale fire experiments evaluating a wearable thermal exposure sensor intended to warn fire fighters of dangerous heat conditions. Relevant to body-worn sensing and real-time crew monitoring."
+  },
+  {
+    "id": "nist-tn-1664",
+    "title": "Occupant Behavior in a High-rise Office Building Fire",
+    "publisher": "National Institute of Standards and Technology (NIST)",
+    "authors": [
+      "Kuligowski, E. D.",
+      "Hoskins, B. L."
+    ],
+    "published": "2010-06",
+    "edition": "NIST TN 1664",
+    "url": "https://doi.org/10.6028/NIST.TN.1664",
+    "download_url": "https://nvlpubs.nist.gov/nistpubs/TechnicalNotes/NIST.TN.1664.pdf",
+    "doi": "10.6028/NIST.TN.1664",
+    "collection": "02",
+    "domains": [
+      "prevention-risk",
+      "emergency-response"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "prevention-risk/profile",
+      "emergency-response/response"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "US Government work (17 U.S.C. 105)",
+    "licence_evidence": "NIST 'Copyright, Fair Use, and Licensing Statements for SRD, Data, Software, and Technical Series Publications' page (www.nist.gov/open/..., fetched 200): 'Works authored by NIST employees are not subject to Copyright protection within the United States; foreign rights are reserved.' Outside the US NIST grants 'the non-exclusive, perpetual, paid-up, royalty-free, worldwide right to reprint works'.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "Crossref record 10.6028/NIST.TN.1664; DOI resolves to nvlpubs PDF; PDF range GET 206 application/pdf",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "NIST analysis of occupant actions and evacuation behaviour during an actual high-rise office building fire. Informs high-rise risk assessment and the interpretation of occupant statements in investigations."
+  },
+  {
+    "id": "nist-sp-1118v1",
+    "title": "Technical Study of the Sofa Super Store Fire - South Carolina, June 18, 2007 (Volume 1)",
+    "publisher": "National Institute of Standards and Technology (NIST)",
+    "authors": [
+      "Bryner, N. P.",
+      "Fuss, S. P.",
+      "Klein, B. W.",
+      "Putorti, A. D."
+    ],
+    "published": "2011-03",
+    "edition": "NIST SP 1118, Volume 1",
+    "url": "https://doi.org/10.6028/NIST.SP.1118v1",
+    "download_url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.1118v1.pdf",
+    "doi": "10.6028/NIST.SP.1118v1",
+    "collection": "02",
+    "domains": [
+      "origin-cause",
+      "emergency-response",
+      "prevention-risk"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "origin-cause/reconstruction"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "US Government work (17 U.S.C. 105)",
+    "licence_evidence": "NIST 'Copyright, Fair Use, and Licensing Statements for SRD, Data, Software, and Technical Series Publications' page (www.nist.gov/open/..., fetched 200): 'Works authored by NIST employees are not subject to Copyright protection within the United States; foreign rights are reserved.' Outside the US NIST grants 'the non-exclusive, perpetual, paid-up, royalty-free, worldwide right to reprint works'.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "Crossref record 10.6028/NIST.SP.1118v1; DOI resolves to nvlpubs PDF; PDF range GET 206 application/pdf",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "NIST technical study of the Charleston Sofa Super Store fire that killed nine fire fighters, reconstructing fire spread in a large commercial furniture store. Reference case for commercial and warehouse fire dynamics and fire fighter safety."
+  },
+  {
+    "id": "nist-tn-2135",
+    "title": "A Case Study of the Camp Fire – Fire Progression Timeline",
+    "publisher": "National Institute of Standards and Technology (NIST)",
+    "authors": [
+      "Maranghides, A.",
+      "Link, E. D.",
+      "Brown, C. U.",
+      "Mell, W.",
+      "Hawks, S.",
+      "Wilson, M.",
+      "Brewer, W.",
+      "Vihnanek, R.",
+      "Walton, W. D."
+    ],
+    "published": "2021-01",
+    "edition": "NIST TN 2135",
+    "url": "https://www.nist.gov/publications/case-study-camp-fire-fire-progression-timeline",
+    "download_url": "https://nvlpubs.nist.gov/nistpubs/TechnicalNotes/NIST.TN.2135.pdf",
+    "doi": "10.6028/NIST.TN.2135",
+    "collection": "02",
+    "domains": [
+      "origin-cause",
+      "emergency-response",
+      "prevention-risk"
+    ],
+    "technologies": [
+      "geo"
+    ],
+    "use_cases": [
+      "origin-cause/reconstruction",
+      "origin-cause/correlation",
+      "digital-forensics/timeline"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "US Government work (17 U.S.C. 105)",
+    "licence_evidence": "NIST 'Copyright, Fair Use, and Licensing Statements for SRD, Data, Software, and Technical Series Publications' page (www.nist.gov/open/..., fetched 200): 'Works authored by NIST employees are not subject to Copyright protection within the United States; foreign rights are reserved.' Outside the US NIST grants 'the non-exclusive, perpetual, paid-up, royalty-free, worldwide right to reprint works'. Some co-authors are not NIST employees; the same page notes 'Some works published by NIST may have been written by third parties and may be subject to copyright protection.'",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "nist.gov publication page 200 (authors and abstract read; page lists publication 2021-02-08); Crossref record 10.6028/NIST.TN.2135 (issued 2021-01); PDF range GET 206 application/pdf",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Reconstructs the progression of the 2018 Camp Fire through Paradise, California, as a detailed spatial and temporal timeline built from collated observations. A model for evidence-based timeline reconstruction of large, fast-moving fires."
+  },
+  {
+    "id": "nist-ir-8225",
+    "title": "NIST Scientific Foundation Reviews",
+    "publisher": "National Institute of Standards and Technology (NIST)",
+    "authors": [
+      "Butler, J. M.",
+      "Taylor, M. K.",
+      "Willis, S.",
+      "Iyer, H.",
+      "Vallone, P. M.",
+      "Press, R."
+    ],
+    "published": "2020-12",
+    "edition": "NIST IR 8225 (final)",
+    "url": "https://doi.org/10.6028/NIST.IR.8225",
+    "download_url": "https://nvlpubs.nist.gov/nistpubs/ir/2020/NIST.IR.8225.pdf",
+    "doi": "10.6028/NIST.IR.8225",
+    "collection": "02",
+    "domains": [
+      "origin-cause",
+      "digital-forensics"
+    ],
+    "technologies": [
+      "forensics"
+    ],
+    "use_cases": [
+      "ai-agentic/review"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "US Government work (17 U.S.C. 105)",
+    "licence_evidence": "NIST 'Copyright, Fair Use, and Licensing Statements for SRD, Data, Software, and Technical Series Publications' page (www.nist.gov/open/..., fetched 200): 'Works authored by NIST employees are not subject to Copyright protection within the United States; foreign rights are reserved.' Outside the US NIST grants 'the non-exclusive, perpetual, paid-up, royalty-free, worldwide right to reprint works'. Some co-authors are not NIST employees; the same page notes 'Some works published by NIST may have been written by third parties and may be subject to copyright protection.'",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "Crossref record 10.6028/NIST.IR.8225; PDF range GET 206 application/pdf",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Describes NIST's approach to scientific foundation reviews that assess the empirical basis, reliability and limitations of forensic methods. Framework reference for judging the validity of investigative and laboratory techniques."
+  },
+  {
+    "id": "nist-sp-1319",
+    "title": "Strategic Opportunities to Advance Forensic Science in the United States: A Path Forward Through Research and Standards",
+    "publisher": "National Institute of Standards and Technology (NIST)",
+    "authors": [
+      "Swofford, H."
+    ],
+    "published": "2024-09",
+    "edition": "NIST SP 1319",
+    "url": "https://www.nist.gov/publications/strategic-opportunities-advance-forensic-science-united-states-path-forward-through",
+    "download_url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.1319.pdf",
+    "doi": "10.6028/NIST.SP.1319",
+    "collection": "02",
+    "domains": [
+      "origin-cause",
+      "digital-forensics"
+    ],
+    "technologies": [
+      "forensics"
+    ],
+    "use_cases": [
+      "ai-agentic/review"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "US Government work (17 U.S.C. 105)",
+    "licence_evidence": "NIST 'Copyright, Fair Use, and Licensing Statements for SRD, Data, Software, and Technical Series Publications' page (www.nist.gov/open/..., fetched 200): 'Works authored by NIST employees are not subject to Copyright protection within the United States; foreign rights are reserved.' Outside the US NIST grants 'the non-exclusive, perpetual, paid-up, royalty-free, worldwide right to reprint works'.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "nist.gov publication page 200 (title, date 2024-09-04; page metadata credits NIST as corporate author; Crossref lists H. Swofford); Crossref record 10.6028/NIST.SP.1319; PDF range GET 206 application/pdf",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "NIST strategy identifying research and standards priorities to strengthen the validity, reliability and consistency of forensic science practice in the US. Sets the current policy context for method validation across forensic disciplines, including fire and digital evidence."
+  },
+  {
+    "id": "nij-ncj-238704",
+    "title": "Fire Dynamics and Forensic Analysis of Liquid Fuel Fires",
+    "publisher": "NCJRS, Office of Justice Programs, U.S. Department of Justice (NIJ-funded grant report)",
+    "authors": [
+      "Mealy, C. L.",
+      "Benfer, M. E.",
+      "Gottuk, D. T."
+    ],
+    "published": "2011-02",
+    "edition": "NCJ 238704",
+    "url": "https://www.ojp.gov/library/publications/fire-dynamics-and-forensic-analysis-liquid-fuel-fires",
+    "download_url": "https://www.ojp.gov/pdffiles1/nij/grants/238704.pdf",
+    "doi": null,
+    "collection": "02",
+    "domains": [
+      "origin-cause",
+      "arson-intelligence"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "origin-cause/hypotheses",
+      "origin-cause/documentation"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "Federally funded NIJ grant report (not published by DOJ); no reuse licence stated",
+    "licence_evidence": "NCJRS cover sheet (read on the NCJ 248564 and NCJ 228091 PDFs): 'This report has not been published by the U.S. Department of Justice. To provide better customer service, NCJRS has made this Federally-funded grant report available electronically.' Authors are grantee staff, not federal employees, so 17 U.S.C. 105 does not clearly apply and no reuse licence is stated: needs review before ingestion.",
+    "ingestion": "review",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "OJP library page 200 (NCJ 238704, February 2011, authors read); PDF range GET 206 application/pdf",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "NIJ-funded study expanding the understanding of liquid fuel spill fire dynamics, testing forensic tools and validating empirical correlations used to model spill fires. Central to interpreting suspected ignitable liquid burn patterns."
+  },
+  {
+    "id": "nij-ncj-239052",
+    "title": "Forensic Investigation Techniques for Inspecting Electrical Conductors Involved in Fire",
+    "publisher": "NCJRS, Office of Justice Programs, U.S. Department of Justice (NIJ-funded grant report)",
+    "authors": [
+      "Roby, R. J.",
+      "McAllister, J."
+    ],
+    "published": "2012-07",
+    "edition": "NCJ 239052",
+    "url": "https://www.ojp.gov/library/publications/forensic-investigation-techniques-inspecting-electrical-conductors-involved",
+    "download_url": "https://www.ojp.gov/pdffiles1/nij/grants/239052.pdf",
+    "doi": null,
+    "collection": "02",
+    "domains": [
+      "origin-cause"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "origin-cause/hypotheses",
+      "origin-cause/documentation"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "Federally funded NIJ grant report (not published by DOJ); no reuse licence stated",
+    "licence_evidence": "NCJRS cover sheet (read on the NCJ 248564 and NCJ 228091 PDFs): 'This report has not been published by the U.S. Department of Justice. To provide better customer service, NCJRS has made this Federally-funded grant report available electronically.' Authors are grantee staff, not federal employees, so 17 U.S.C. 105 does not clearly apply and no reuse licence is stated: needs review before ingestion.",
+    "ingestion": "review",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "OJP library page 200 (NCJ 239052, July 2012, authors read); PDF range GET 206 application/pdf",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Tests whether beads on energised and non-energised copper conductors exposed to fire can be distinguished, and the electrical and thermal conditions that form them. Directly relevant to the reliability of arc bead interpretation and arc mapping."
+  },
+  {
+    "id": "nij-ncj-243828",
+    "title": "Development and Analysis of Electrical Receptacle Fires",
+    "publisher": "NCJRS, Office of Justice Programs, U.S. Department of Justice (NIJ-funded grant report)",
+    "authors": [
+      "Benfer, M. E.",
+      "Gottuk, D. T."
+    ],
+    "published": "2013-08",
+    "edition": "NCJ 243828",
+    "url": "https://www.ojp.gov/library/publications/development-and-analysis-electrical-receptacle-fires",
+    "download_url": "https://www.ojp.gov/pdffiles1/nij/grants/243828.pdf",
+    "doi": null,
+    "collection": "02",
+    "domains": [
+      "origin-cause"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "origin-cause/hypotheses"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "Federally funded NIJ grant report (not published by DOJ); no reuse licence stated",
+    "licence_evidence": "NCJRS cover sheet (read on the NCJ 248564 and NCJ 228091 PDFs): 'This report has not been published by the U.S. Department of Justice. To provide better customer service, NCJRS has made this Federally-funded grant report available electronically.' Authors are grantee staff, not federal employees, so 17 U.S.C. 105 does not clearly apply and no reuse licence is stated: needs review before ingestion.",
+    "ingestion": "review",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "OJP library page 200 (NCJ 243828, August 2013, authors read); PDF range GET 206 application/pdf",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Laboratory study of overheating connections in residential duplex receptacles, finding that only the loosest terminal and plug connections tended to develop significant overheating. Evidence base for assessing receptacles as an ignition source."
+  },
+  {
+    "id": "nij-ncj-252830",
+    "title": "Impact of Flashover Fire Conditions on Exposed Energized Electrical Cords and Cables",
+    "publisher": "UL Firefighter Safety Research Institute, for the National Institute of Justice",
+    "authors": [
+      "Weinschenk, C.",
+      "Madrzykowski, D.",
+      "Courtney, P."
+    ],
+    "published": "2019-04",
+    "edition": "NCJ 252830",
+    "url": "https://www.ojp.gov/ncjrs/virtual-library/abstracts/impact-flashover-fire-conditions-exposed-energized-electrical-cords",
+    "download_url": null,
+    "doi": "10.54206/102376/hdmn5904",
+    "collection": "02",
+    "domains": [
+      "origin-cause"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "origin-cause/hypotheses",
+      "origin-cause/reconstruction"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "professional",
+    "authority": "professional-body",
+    "access": "open",
+    "licence": "(c) UL / FSRI; NIJ-funded report; no reuse licence stated",
+    "licence_evidence": "NCJRS abstract page links to a third-party-hosted PDF (not fetched, FSRI-hosted content); Crossref record 10.54206/102376/hdmn5904 carries no licence element; no reuse grant confirmed.",
+    "ingestion": "metadata-only",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "NCJRS abstract page 200 (NCJ 252830, April 2019, 50 pages, sponsoring agency NIJ); Crossref record 10.54206/102376/hdmn5904 (issued 2019-10-02)",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Experiments exposing energised lamp, appliance and equipment cords to a growing fire to find when breakers trip and arcing damage forms. Informs arc mapping and the distinction between cause and effect electrical damage."
+  },
+  {
+    "id": "nij-ncj-252831",
+    "title": "Impact of Fixed Ventilation on Fire Damage Patterns in Full-Scale Structures",
+    "publisher": "UL Firefighter Safety Research Institute, for the National Institute of Justice",
+    "authors": [
+      "Madrzykowski, D.",
+      "Weinschenk, C."
+    ],
+    "published": "2019-04",
+    "edition": "NCJ 252831",
+    "url": "https://www.ojp.gov/library/publications/impact-fixed-ventilation-fire-damage-patterns-full-scale-structures",
+    "download_url": null,
+    "doi": "10.54206/102376/wzkw3444",
+    "collection": "02",
+    "domains": [
+      "origin-cause",
+      "arson-intelligence"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "origin-cause/hypotheses",
+      "origin-cause/reconstruction"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "professional",
+    "authority": "professional-body",
+    "access": "open",
+    "licence": "(c) UL / FSRI; NIJ-funded report; no reuse licence stated",
+    "licence_evidence": "OJP library page links to a third-party-hosted PDF (not fetched, FSRI-hosted content); Crossref record 10.54206/102376/wzkw3444 carries no licence element; no reuse grant confirmed.",
+    "ingestion": "metadata-only",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "OJP library page 200 (NCJ 252831, April 2019, authors read); Crossref record 10.54206/102376/wzkw3444 (issued 2019-04-19)",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Full-scale experiments showing how ventilation conditions produce distinct and repeatable fire damage patterns in furnished structures. Essential evidence that ventilation-generated patterns can be misread as origin indicators."
+  },
+  {
+    "id": "nij-ncj-239046",
+    "title": "Spontaneous Ignition in Fire Investigation",
+    "publisher": "NCJRS, Office of Justice Programs, U.S. Department of Justice (NIJ-funded grant report)",
+    "authors": [
+      "Quintiere, J. G.",
+      "Warden, J. T.",
+      "Tamburello, S. M.",
+      "Minnich, T. E."
+    ],
+    "published": "2012-04",
+    "edition": "NCJ 239046",
+    "url": "https://www.ojp.gov/library/publications/spontaneous-ignition-fire-investigation",
+    "download_url": "https://www.ojp.gov/pdffiles1/nij/grants/239046.pdf",
+    "doi": null,
+    "collection": "02",
+    "domains": [
+      "origin-cause"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "origin-cause/hypotheses"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "Federally funded NIJ grant report (not published by DOJ); no reuse licence stated",
+    "licence_evidence": "NCJRS cover sheet (read on the NCJ 248564 and NCJ 228091 PDFs): 'This report has not been published by the U.S. Department of Justice. To provide better customer service, NCJRS has made this Federally-funded grant report available electronically.' Authors are grantee staff, not federal employees, so 17 U.S.C. 105 does not clearly apply and no reuse licence is stated: needs review before ingestion.",
+    "ingestion": "review",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "OJP library page 200 (NCJ 239046, April 2012, authors read); PDF range GET 206 application/pdf",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Scientific description and theory of spontaneous (self-heating) ignition intended to help fire investigators decide whether it occurred. Supports testing of self-heating hypotheses, for example oily rags or stored materials."
+  },
+  {
+    "id": "nij-ncj-248242",
+    "title": "Interpretation of Ignitable Liquid Residues in Fire Debris Analysis: Effects of Competitive Adsorption, Development of an Expert System and Assessment of the False Positive/Incorrect Assignment Rate",
+    "publisher": "NCJRS, Office of Justice Programs, U.S. Department of Justice (NIJ-funded grant report)",
+    "authors": [
+      "Rankin, J. G.",
+      "Petraco, N."
+    ],
+    "published": "2014",
+    "edition": "NCJ 248242",
+    "url": "https://nij.ojp.gov/library/publications/interpretation-ignitable-liquid-residues-fire-debris-analysis-effects",
+    "download_url": "https://www.ojp.gov/pdffiles1/nij/grants/248242.pdf",
+    "doi": null,
+    "collection": "02",
+    "domains": [
+      "origin-cause",
+      "arson-intelligence"
+    ],
+    "technologies": [
+      "ai-ml"
+    ],
+    "use_cases": [
+      "origin-cause/hypotheses",
+      "ai-agentic/review"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "Federally funded NIJ grant report (not published by DOJ); no reuse licence stated",
+    "licence_evidence": "NCJRS cover sheet (read on the NCJ 248564 and NCJ 228091 PDFs): 'This report has not been published by the U.S. Department of Justice. To provide better customer service, NCJRS has made this Federally-funded grant report available electronically.' Authors are grantee staff, not federal employees, so 17 U.S.C. 105 does not clearly apply and no reuse licence is stated: needs review before ingestion.",
+    "ingestion": "review",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "NIJ library page 200 (NCJ 248242, 2014, 153 pages, authors read); PDF range GET 206 application/pdf",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Studies competitive adsorption effects on ASTM E1618 classification, builds and validates an expert system to assist ignitable liquid residue classification, and estimates false positive and misassignment rates. Key work on error rates in fire debris analysis."
+  },
+  {
+    "id": "nij-ncj-248564",
+    "title": "Statistical Assessment of the Probability of Correct Identification of Ignitable Liquids in Fire Debris Analysis",
+    "publisher": "NCJRS, Office of Justice Programs, U.S. Department of Justice (NIJ-funded grant report)",
+    "authors": [
+      "Sigman, M. E.",
+      "Williams, M.",
+      "Waddell, E."
+    ],
+    "published": "2015-01",
+    "edition": "NCJ 248564 (award 2009-DN-BX-K227; date received January 2015)",
+    "url": "https://www.ojp.gov/pdffiles1/nij/grants/248564.pdf",
+    "download_url": "https://www.ojp.gov/pdffiles1/nij/grants/248564.pdf",
+    "doi": null,
+    "collection": "02",
+    "domains": [
+      "origin-cause",
+      "arson-intelligence"
+    ],
+    "technologies": [
+      "ai-ml",
+      "predictive"
+    ],
+    "use_cases": [
+      "origin-cause/hypotheses",
+      "ai-agentic/review"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "Federally funded NIJ grant report (not published by DOJ); no reuse licence stated",
+    "licence_evidence": "NCJRS cover sheet (read on the NCJ 248564 and NCJ 228091 PDFs): 'This report has not been published by the U.S. Department of Justice. To provide better customer service, NCJRS has made this Federally-funded grant report available electronically.' Authors are grantee staff, not federal employees, so 17 U.S.C. 105 does not clearly apply and no reuse licence is stated: needs review before ingestion.",
+    "ingestion": "review",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "PDF downloaded from ojp.gov (200 application/pdf); cover sheet and abstract read (document title, authors, NCJ 248564, award 2009-DN-BX-K227, received January 2015); no separate landing page found",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "University of Central Florida work developing statistical models (PCA, LDA, SIMCA) to detect and classify ignitable liquids in fire debris and to estimate Type I and Type II error rates. Foundational for quantified, defensible fire debris conclusions."
+  },
+  {
+    "id": "nij-ncj-309916",
+    "title": "Detection of Ignitable Liquid Residues in Fire Debris by Using Direct Analysis in Real Time Mass Spectrometry (DART-MS)",
+    "publisher": "NCJRS, Office of Justice Programs, U.S. Department of Justice (NIJ-funded grant report)",
+    "authors": [
+      "Zhang, M.",
+      "Chong, N. S."
+    ],
+    "published": "2024",
+    "edition": "NCJ 309916",
+    "url": "https://nij.ojp.gov/library/publications/detection-ignitable-liquid-residues-fire-debris-using-direct-analysis-realtime",
+    "download_url": "https://www.ojp.gov/pdffiles1/nij/grants/309916.pdf",
+    "doi": null,
+    "collection": "02",
+    "domains": [
+      "origin-cause",
+      "arson-intelligence"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "origin-cause/hypotheses"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "Federally funded NIJ grant report (not published by DOJ); no reuse licence stated",
+    "licence_evidence": "NCJRS cover sheet (read on the NCJ 248564 and NCJ 228091 PDFs): 'This report has not been published by the U.S. Department of Justice. To provide better customer service, NCJRS has made this Federally-funded grant report available electronically.' Authors are grantee staff, not federal employees, so 17 U.S.C. 105 does not clearly apply and no reuse licence is stated: needs review before ingestion.",
+    "ingestion": "review",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "NIJ library page 200 (NCJ 309916, 2024, 82 pages, authors read); PDF range GET 206 application/pdf",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Recent NIJ project evaluating DART-MS as a rapid alternative to conventional GC-MS for detecting ignitable liquid residues in fire debris. Indicates the direction of faster laboratory screening for arson casework."
+  },
+  {
+    "id": "nas-nrc-2009-12589",
+    "title": "Strengthening Forensic Science in the United States: A Path Forward",
+    "publisher": "National Research Council, Committee on Identifying the Needs of the Forensic Science Community (National Academies Press)",
+    "authors": [],
+    "published": "2009",
+    "edition": "NCJ 228091 (NCJRS copy of the National Academies Press report)",
+    "url": "https://www.ojp.gov/library/publications/strengthening-forensic-science-united-states-path-forward",
+    "download_url": "https://www.ojp.gov/pdffiles1/nij/grants/228091.pdf",
+    "doi": "10.17226/12589",
+    "collection": "02",
+    "domains": [
+      "origin-cause",
+      "digital-forensics",
+      "arson-intelligence"
+    ],
+    "technologies": [
+      "forensics"
+    ],
+    "use_cases": [
+      "ai-agentic/review"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "professional",
+    "authority": "professional-body",
+    "access": "open",
+    "licence": "(c) National Academy of Sciences, all rights reserved",
+    "licence_evidence": "Front matter of the NCJRS PDF (downloaded and read): 'Copyright © National Academy of Sciences. All rights reserved. ... Distribution, posting, or copying is strictly prohibited without written permission of the National Academies Press.'",
+    "ingestion": "metadata-only",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "OJP library page 200 (NCJ 228091); PDF downloaded (200 application/pdf), title and copyright pages read; Crossref record 10.17226/12589 (National Academies Press, 2009-07-29); nap.nationalacademies.org not reachable from this session",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Landmark National Academies report that found many forensic disciplines, including aspects of fire investigation, lacked rigorous scientific validation and called for research, standards and independence. The starting point for the modern validation agenda."
+  },
+  {
+    "id": "ulri-fsri-tehs4612",
+    "title": "Four Firefighters Injured in Lithium-Ion Battery Energy Storage System Explosion -- Arizona",
+    "publisher": "UL Firefighter Safety Research Institute",
+    "authors": [
+      "McKinnon, M.",
+      "DeCrane, S.",
+      "Kerber, S."
+    ],
+    "published": "2020-07-28",
+    "edition": null,
+    "url": "https://fsri.org/research-update/report-four-firefighters-injured-lithium-ion-battery-energy-storage-system",
+    "download_url": null,
+    "doi": "10.54206/102376/tehs4612",
+    "collection": "02",
+    "domains": [
+      "emergency-response",
+      "origin-cause",
+      "prevention-risk"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "emergency-response/response",
+      "origin-cause/reconstruction"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "professional",
+    "authority": "professional-body",
+    "access": null,
+    "licence": "(c) UL Research Institutes / FSRI; reuse terms not confirmed",
+    "licence_evidence": "Crossref record carries no licence element; fsri.org not fetched (restricted by the brief), so no reuse grant could be confirmed.",
+    "ingestion": "metadata-only",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "Crossref record 10.54206/102376/tehs4612 (title, date, authors, landing URL); fsri.org not fetched per brief",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Investigation of the 2019 Surprise, Arizona battery energy storage explosion that injured four fire fighters, reconstructing the thermal runaway and flammable gas deflagration. The reference case for ESS explosion hazards and emergency response."
+  },
+  {
+    "id": "ulri-fsri-jemy9731",
+    "title": "UL 9540A Installation Level Tests with Outdoor Lithium-ion Energy Storage System Mockups",
+    "publisher": "UL Firefighter Safety Research Institute",
+    "authors": [
+      "Barowy, A.",
+      "Klieger, A.",
+      "Regan, J.",
+      "McKinnon, M."
+    ],
+    "published": "2021-04-12",
+    "edition": null,
+    "url": "https://fsri.org/research-update/energy-storage-system-installation-test-report-now-available",
+    "download_url": null,
+    "doi": "10.54206/102376/jemy9731",
+    "collection": "02",
+    "domains": [
+      "prevention-risk",
+      "emergency-response"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "prevention-risk/profile",
+      "emergency-response/response"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "professional",
+    "authority": "professional-body",
+    "access": null,
+    "licence": "(c) UL Research Institutes / FSRI; reuse terms not confirmed",
+    "licence_evidence": "Crossref record carries no licence element; fsri.org not fetched (restricted by the brief), so no reuse grant could be confirmed.",
+    "ingestion": "metadata-only",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "Crossref record 10.54206/102376/jemy9731 (title, date, authors, landing URL); fsri.org not fetched per brief",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Installation-level fire tests on outdoor lithium-ion ESS mock-ups following the UL 9540A method, to characterise fire behaviour and propagation risk. Useful for ESS siting risk assessment and response planning."
+  },
+  {
+    "id": "ulri-fsri-hnkr9109",
+    "title": "Measurement of Heat Transfer and Fire Damage Patterns on Walls for Fire Model Validation",
+    "publisher": "UL Research Institutes, Fire Safety Research Institute (FSRI)",
+    "authors": [
+      "DiDomizio, M.",
+      "Butta, J."
+    ],
+    "published": "2024-07-09",
+    "edition": null,
+    "url": "https://fsri.org/research-update/technical-report-heat-transfer-and-fire-damage-patterns-walls-released-fsri",
+    "download_url": null,
+    "doi": "10.54206/102376/hnkr9109",
+    "collection": "02",
+    "domains": [
+      "origin-cause"
+    ],
+    "technologies": [
+      "predictive"
+    ],
+    "use_cases": [
+      "origin-cause/reconstruction",
+      "origin-cause/hypotheses"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "professional",
+    "authority": "professional-body",
+    "access": null,
+    "licence": "(c) UL Research Institutes / FSRI; reuse terms not confirmed",
+    "licence_evidence": "Crossref record carries no licence element; fsri.org not fetched (restricted by the brief), so no reuse grant could be confirmed.",
+    "ingestion": "metadata-only",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "Crossref record 10.54206/102376/hnkr9109 (title, date, authors, landing URL); fsri.org not fetched per brief",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Experiments linking measured wall heat transfer to the resulting fire damage patterns, producing data to validate fire models used in pattern analysis. Bridges fire modelling and origin determination."
+  },
+  {
+    "id": "ulri-fsri-zmpa6638",
+    "title": "Development of a Database of Contemporary Material Properties for Fire Investigation Analysis - Materials and Methods",
+    "publisher": "UL Firefighter Safety Research Institute",
+    "authors": [
+      "McKinnon, M.",
+      "Madrzykowski, D.",
+      "Weinschenk, C."
+    ],
+    "published": "2020-07-20",
+    "edition": null,
+    "url": "https://fsri.org/research-update/tech-panel-update-development-database-contemporary-material-properties-fire",
+    "download_url": null,
+    "doi": "10.54206/102376/zmpa6638",
+    "collection": "02",
+    "domains": [
+      "origin-cause"
+    ],
+    "technologies": [
+      "predictive"
+    ],
+    "use_cases": [
+      "origin-cause/reconstruction"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "professional",
+    "authority": "professional-body",
+    "access": null,
+    "licence": "(c) UL Research Institutes / FSRI; reuse terms not confirmed",
+    "licence_evidence": "Crossref record carries no licence element; fsri.org not fetched (restricted by the brief), so no reuse grant could be confirmed.",
+    "ingestion": "metadata-only",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "Crossref record 10.54206/102376/zmpa6638 (title, date, authors, landing URL; second author's surname is misspelt in the record); fsri.org not fetched per brief",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Methods behind FSRI's database of measured thermophysical and fire properties of contemporary materials for fire investigation modelling. Supplies input data that make reconstruction models more defensible."
+  },
+  {
+    "id": "ulri-fsri-vqkq5427",
+    "title": "Lahaina Fire Comprehensive Timeline Report",
+    "publisher": "UL Research Institutes, Fire Safety Research Institute (FSRI)",
+    "authors": [
+      "Kerber, S.",
+      "Alkonis, D."
+    ],
+    "published": "2024-04-17",
+    "edition": null,
+    "url": "https://fsri.org/research-update/lahaina-fire-comprehensive-timeline-report-released-attorney-general-hawaii",
+    "download_url": null,
+    "doi": "10.54206/102376/vqkq5427",
+    "collection": "02",
+    "domains": [
+      "origin-cause",
+      "emergency-response"
+    ],
+    "technologies": [
+      "geo"
+    ],
+    "use_cases": [
+      "digital-forensics/timeline",
+      "origin-cause/reconstruction",
+      "emergency-response/command"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "professional",
+    "authority": "professional-body",
+    "access": null,
+    "licence": "(c) UL Research Institutes / FSRI; reuse terms not confirmed",
+    "licence_evidence": "Crossref record carries no licence element; fsri.org not fetched (restricted by the brief), so no reuse grant could be confirmed.",
+    "ingestion": "metadata-only",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "Crossref record 10.54206/102376/vqkq5427 (title, date, authors, landing URL); fsri.org not fetched per brief",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Comprehensive timeline of the August 2023 Lahaina, Maui fire prepared for the Hawaii Attorney General, integrating multiple evidence sources. A current example of large-incident timeline reconstruction."
+  },
+  {
+    "id": "nfpa-fprf-ess-sprinkler-2019",
+    "title": "Sprinkler Protection Guidance for Lithium-Ion Based Energy Storage Systems",
+    "publisher": "Fire Protection Research Foundation (NFPA)",
+    "authors": [
+      "Long, R. T., Jr.",
+      "Misera, A. M."
+    ],
+    "published": "2019-06",
+    "edition": null,
+    "url": "https://www.nfpa.org/education-and-research/research/fire-protection-research-foundation/projects-and-reports/sprinkler-protection-guidance-for-lithium-ion-based-energy-storage-systems",
+    "download_url": null,
+    "doi": null,
+    "collection": "02",
+    "domains": [
+      "prevention-risk",
+      "emergency-response"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "prevention-risk/profile"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "professional",
+    "authority": "professional-body",
+    "access": "open",
+    "licence": "(c) NFPA / Fire Protection Research Foundation, all rights reserved",
+    "licence_evidence": "NFPA Terms of Use page (fetched 200): 'All materials on NFPA's websites are the property of NFPA and may not be copied, reproduced, sold, or distributed without the express permission of the copyright holder.' Report PDF host content.nfpa.org not reachable.",
+    "ingestion": "metadata-only",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "nfpa.org project page 200 (title, description, authors 'R. Thomas Long, Jr., P.E., CFEI, Amy M. Misera, CFEI', publication date 2019-06-01 from page data)",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Exponent study for the Research Foundation deriving sprinkler protection guidance for grid-connected lithium-ion ESS in commercial occupancies from free-burn and sprinklered fire tests. Widely cited input to ESS fire protection practice."
+  },
+  {
+    "id": "aaas-2017-fire-investigation",
+    "title": "Forensic Science Assessments: A Quality and Gap Analysis - Fire Investigation",
+    "publisher": "American Association for the Advancement of Science (AAAS)",
+    "authors": [
+      "Almirall, J.",
+      "Arkes, H.",
+      "Lentini, J.",
+      "Mowrer, F.",
+      "Pawliszyn, J."
+    ],
+    "published": "2017-07",
+    "edition": null,
+    "url": "https://doi.org/10.1126/srhrl.aag2872",
+    "download_url": "https://www.aaas.org/sites/default/files/reports/Fire%20Investigation.pdf",
+    "doi": "10.1126/srhrl.aag2872",
+    "collection": "02",
+    "domains": [
+      "origin-cause",
+      "arson-intelligence"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "origin-cause/hypotheses",
+      "ai-agentic/review"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "professional",
+    "authority": "professional-body",
+    "access": null,
+    "licence": "(c) AAAS; no reuse grant confirmed",
+    "licence_evidence": "Crossref record has no licence element; www.aaas.org not reachable from this session, so the report's own statement could not be read.",
+    "ingestion": "metadata-only",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "Crossref record 10.1126/srhrl.aag2872 (type report, July 2017, authors, resource URL); OpenAlex W4301948829",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "AAAS expert panel assessment of the scientific foundations of fire investigation and fire debris analysis, identifying where practice outruns validated science and setting research priorities. The key discipline-specific validation review for fire investigation."
+  },
+  {
+    "id": "uk-gti-phase1-2019",
+    "title": "Grenfell Tower Inquiry: Phase 1 Report",
+    "publisher": "Grenfell Tower Inquiry (HC 49)",
+    "authors": [],
+    "published": "2019-10-30",
+    "edition": "HC 49-I to HC 49-IV",
+    "url": "https://www.gov.uk/government/publications/publication-of-the-grenfell-tower-inquiry-phase-2-report",
+    "download_url": "https://assets.publishing.service.gov.uk/media/66d822a87a73423428aa2ee7/Grenfell_Tower_Inquiry_-_Phase_1_report_-_volume_1.pdf",
+    "doi": null,
+    "collection": "02",
+    "domains": [
+      "emergency-response",
+      "origin-cause",
+      "prevention-risk"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "origin-cause/reconstruction",
+      "emergency-response/command"
+    ],
+    "jurisdiction": "UK",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "Crown copyright; Open Government Licence v3.0",
+    "licence_evidence": "GOV.UK page (fetched 200) footer: 'All content is available under the Open Government Licence v3.0, except where otherwise stated'. Report PDFs on assets.publishing.service.gov.uk could not be reached to read the imprint page; confirm the imprint at acquisition.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "GOV.UK page and content API 200: attachments 'Grenfell Tower Inquiry - Phase 1 report - volume 1' to 'volume 4' (HC 49-I to 49-IV) listed; publication on 30 October 2019 stated on the GOV.UK Phase 1 government response page",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Phase 1 of the public inquiry into the 2017 Grenfell Tower fire: the night's events, the origin in a kitchen fridge-freezer, the external spread via the cladding and the emergency response. Essential for high-rise façade fires and incident command lessons."
+  },
+  {
+    "id": "uk-gti-phase2-2024",
+    "title": "Grenfell Tower Inquiry: Phase 2 Report",
+    "publisher": "Grenfell Tower Inquiry (HC 19)",
+    "authors": [],
+    "published": "2024-09-04",
+    "edition": "HC 19-I to HC 19-VII",
+    "url": "https://www.gov.uk/government/publications/publication-of-the-grenfell-tower-inquiry-phase-2-report",
+    "download_url": "https://assets.publishing.service.gov.uk/media/66d817aa701781e1b341dbd3/CCS0923434692-004_GTI_Phase_2_Volume_1_BOOKMARKED.pdf",
+    "doi": null,
+    "collection": "02",
+    "domains": [
+      "prevention-risk",
+      "emergency-response",
+      "origin-cause"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "prevention-risk/profile",
+      "origin-cause/correlation"
+    ],
+    "jurisdiction": "UK",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "Crown copyright; Open Government Licence v3.0",
+    "licence_evidence": "GOV.UK page (fetched 200) footer: 'All content is available under the Open Government Licence v3.0, except where otherwise stated'. Report PDFs on assets.publishing.service.gov.uk could not be reached to read the imprint page; confirm the imprint at acquisition.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "GOV.UK page and content API 200: page states 'The Inquiry published its final report on 4 September 2024'; seven volume attachments (HC 19-I to 19-VII) listed",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Final report of the Grenfell Tower Inquiry on how the building came to be clad in combustible materials, covering product testing and certification, regulation, industry conduct and fire service preparedness. A primary source on systemic causes of high-rise fire disasters."
+  },
+  {
+    "id": "uk-mhclg-hackitt-2018",
+    "title": "Independent Review of Building Regulations and Fire Safety: final report",
+    "publisher": "Ministry of Housing, Communities and Local Government",
+    "authors": [
+      "Hackitt, J."
+    ],
+    "published": "2018-05-17",
+    "edition": null,
+    "url": "https://www.gov.uk/government/publications/independent-review-of-building-regulations-and-fire-safety-final-report",
+    "download_url": "https://assets.publishing.service.gov.uk/media/5afc50c840f0b622e4844ab4/Building_a_Safer_Future_-_web.pdf",
+    "doi": null,
+    "collection": "02",
+    "domains": [
+      "prevention-risk"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "prevention-risk/profile"
+    ],
+    "jurisdiction": "UK",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "Crown copyright; Open Government Licence v3.0",
+    "licence_evidence": "GOV.UK page (fetched 200) footer: 'All content is available under the Open Government Licence v3.0, except where otherwise stated'. Report PDF on assets.publishing.service.gov.uk could not be reached to read the imprint page.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "GOV.UK page 200 and content API (independent_report, first published 2018-05-17, attachment 'Building_a_Safer_Future_-_web.pdf')",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Dame Judith Hackitt's post-Grenfell review proposing a new regulatory framework for higher-risk residential buildings, including a 'golden thread' of building information. Context for high-rise risk profiling and building safety data."
+  },
+  {
+    "id": "uk-opss-plev-battery-2025",
+    "title": "Personal light electric vehicle (PLEV) battery safety research",
+    "publisher": "Office for Product Safety and Standards (prepared by WMG, University of Warwick)",
+    "authors": [],
+    "published": "2025-01-29",
+    "edition": null,
+    "url": "https://www.gov.uk/government/publications/personal-light-electric-vehicle-plev-battery-safety-research",
+    "download_url": "https://assets.publishing.service.gov.uk/media/67a1e68dad556423b636c9c0/plev-battery-safety-report-amended.pdf",
+    "doi": null,
+    "collection": "02",
+    "domains": [
+      "prevention-risk",
+      "origin-cause"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "prevention-risk/profile",
+      "origin-cause/hypotheses"
+    ],
+    "jurisdiction": "UK",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "Crown copyright; Open Government Licence v3.0",
+    "licence_evidence": "GOV.UK HTML executive summary (fetched 200): '© Crown copyright 2025 This publication is licensed under the terms of the Open Government Licence v3.0 except where otherwise stated'.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "GOV.UK page and content API 200 (research, published 29 January 2025); HTML executive summary and conclusions read; full report PDF host not reachable",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "OPSS-commissioned WMG study of e-bike and e-scooter battery and charger fire hazards, combining literature, UK incident evidence, standards review and teardown testing of market batteries. Current UK evidence base on micromobility battery fires."
+  },
+  {
+    "id": "elsevier-fsj-2022-103695",
+    "title": "Fire tests with lithium-ion battery electric vehicles in road tunnels",
+    "publisher": "Elsevier (Fire Safety Journal, vol. 134, art. 103695)",
+    "authors": [
+      "Sturm, P.",
+      "Fößleitner, P.",
+      "Fruhwirt, D.",
+      "Galler, R.",
+      "Wenighofer, R.",
+      "Heindl, S. F.",
+      "Krausbar, S.",
+      "Heger, O."
+    ],
+    "published": "2022-12",
+    "edition": null,
+    "url": "https://doi.org/10.1016/j.firesaf.2022.103695",
+    "download_url": null,
+    "doi": "10.1016/j.firesaf.2022.103695",
+    "collection": "02",
+    "domains": [
+      "emergency-response",
+      "prevention-risk"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "emergency-response/response",
+      "prevention-risk/profile"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY 4.0",
+    "licence_evidence": "Crossref licence element (version of record): http://creativecommons.org/licenses/by/4.0/; OpenAlex location licence agrees. Publisher page not fetched (www.mdpi.com returned 403; ScienceDirect, Wiley and Springer article pages not reachable from this session).",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "Crossref record 10.1016/j.firesaf.2022.103695; OpenAlex W4308499550 (cited 119)",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Full-scale fire tests with battery electric vehicles in a road tunnel, measuring fire characteristics, temperatures and smoke for tunnel safety assessment. Data for EV fire hazard comparisons with conventional vehicles."
+  },
+  {
+    "id": "elsevier-apen-2023-120497",
+    "title": "Full-scale fire testing of battery electric vehicles",
+    "publisher": "Elsevier (Applied Energy, vol. 332, art. 120497)",
+    "authors": [
+      "Kang, S.",
+      "Kwon, M.",
+      "Choi, J. Y.",
+      "Choi, S."
+    ],
+    "published": "2023-02",
+    "edition": null,
+    "url": "https://doi.org/10.1016/j.apenergy.2022.120497",
+    "download_url": null,
+    "doi": "10.1016/j.apenergy.2022.120497",
+    "collection": "02",
+    "domains": [
+      "emergency-response",
+      "origin-cause",
+      "prevention-risk"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "emergency-response/response",
+      "origin-cause/hypotheses"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY 4.0",
+    "licence_evidence": "Crossref licence element (version of record): http://creativecommons.org/licenses/by/4.0/; OpenAlex location licence agrees. Publisher page not fetched (www.mdpi.com returned 403; ScienceDirect, Wiley and Springer article pages not reachable from this session).",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "Crossref record 10.1016/j.apenergy.2022.120497 (issue February 2023; online December 2022); OpenAlex W4311562893 (cited 171)",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Full-scale burns of a current 64 kWh battery electric vehicle and a separate battery pack, characterising thermal runaway-driven fire behaviour. Benchmark data for EV fire development and suppression."
+  },
+  {
+    "id": "mdpi-energies-13-5117",
+    "title": "A Review of Lithium-Ion Battery Fire Suppression",
+    "publisher": "MDPI (Energies, vol. 13, no. 19, art. 5117)",
+    "authors": [
+      "Ghiji, M.",
+      "Novozhilov, V.",
+      "Moinuddin, K.",
+      "Joseph, P.",
+      "Burch, I.",
+      "Suendermann, B.",
+      "Gamble, G."
+    ],
+    "published": "2020-10-01",
+    "edition": null,
+    "url": "https://doi.org/10.3390/en13195117",
+    "download_url": null,
+    "doi": "10.3390/en13195117",
+    "collection": "02",
+    "domains": [
+      "emergency-response",
+      "prevention-risk"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "emergency-response/response",
+      "emergency-response/resources"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY 4.0",
+    "licence_evidence": "Crossref licence element (version of record): https://creativecommons.org/licenses/by/4.0/; OpenAlex location licence agrees. Publisher page not fetched (www.mdpi.com returned 403; ScienceDirect, Wiley and Springer article pages not reachable from this session).",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "Crossref record 10.3390/en13195117; OpenAlex W3089357058 (cited 271)",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Widely cited review of lithium-ion battery hazards, risk mitigation and suppression agents, identifying water as an efficient cooling agent and noting gaps. Reference for battery fire suppression tactics."
+  },
+  {
+    "id": "mdpi-fire-8-223",
+    "title": "Safety Methods for Mitigating Thermal Runaway of Lithium-Ion Batteries - A Review",
+    "publisher": "MDPI (Fire, vol. 8, no. 6, art. 223)",
+    "authors": [
+      "Deng, J.",
+      "Hu, Z.",
+      "Chen, J.",
+      "Zhao, J.",
+      "Bai, Z."
+    ],
+    "published": "2025-05-31",
+    "edition": null,
+    "url": "https://doi.org/10.3390/fire8060223",
+    "download_url": null,
+    "doi": "10.3390/fire8060223",
+    "collection": "02",
+    "domains": [
+      "prevention-risk"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "prevention-risk/profile"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY 4.0",
+    "licence_evidence": "Crossref licence element (version of record): https://creativecommons.org/licenses/by/4.0/; OpenAlex location licence agrees. Publisher page not fetched (www.mdpi.com returned 403; ScienceDirect, Wiley and Springer article pages not reachable from this session).",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "Crossref record 10.3390/fire8060223; OpenAlex W4410966083",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Recent review of methods to suppress lithium-ion thermal runaway, covering safety devices, material modification, thermal management and cooling. Current overview of battery fire prevention engineering."
+  },
+  {
+    "id": "mdpi-fire-6-389",
+    "title": "Unraveling the Characteristics of ESS Fires in South Korea: An In-Depth Analysis of ESS Fire Investigation Outcomes",
+    "publisher": "MDPI (Fire, vol. 6, no. 10, art. 389)",
+    "authors": [
+      "Na, Y.-U.",
+      "Jeon, J.-W."
+    ],
+    "published": "2023-10-10",
+    "edition": null,
+    "url": "https://doi.org/10.3390/fire6100389",
+    "download_url": null,
+    "doi": "10.3390/fire6100389",
+    "collection": "02",
+    "domains": [
+      "origin-cause",
+      "prevention-risk"
+    ],
+    "technologies": [
+      "iot",
+      "forensics"
+    ],
+    "use_cases": [
+      "origin-cause/correlation",
+      "prevention-risk/history"
+    ],
+    "jurisdiction": "South Korea",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY 4.0",
+    "licence_evidence": "Crossref licence element (version of record): https://creativecommons.org/licenses/by/4.0/; OpenAlex location licence agrees. Publisher page not fetched (www.mdpi.com returned 403; ScienceDirect, Wiley and Springer article pages not reachable from this session).",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "Crossref record 10.3390/fire6100389; OpenAlex W4387493634",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Analyses the outcomes of South Korea's government investigations into a wave of energy storage system fires, including battery management system log data. A rare data-driven study of ESS fire causation and investigation practice."
+  },
+  {
+    "id": "springer-firetech-2020-01038",
+    "title": "Handling Lithium-Ion Batteries in Electric Vehicles: Preventing and Recovering from Hazardous Events",
+    "publisher": "Springer (Fire Technology, vol. 56, no. 6, pp. 2671-2694)",
+    "authors": [
+      "Bisschop, R.",
+      "Willstrand, O.",
+      "Rosengren, M."
+    ],
+    "published": "2020-09-08",
+    "edition": null,
+    "url": "https://doi.org/10.1007/s10694-020-01038-1",
+    "download_url": "https://link.springer.com/content/pdf/10.1007/s10694-020-01038-1.pdf",
+    "doi": "10.1007/s10694-020-01038-1",
+    "collection": "02",
+    "domains": [
+      "emergency-response",
+      "prevention-risk"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "emergency-response/response",
+      "prevention-risk/profile"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY 4.0",
+    "licence_evidence": "Crossref licence element (version of record): https://creativecommons.org/licenses/by/4.0; OpenAlex location licence agrees. Publisher page not fetched (www.mdpi.com returned 403; ScienceDirect, Wiley and Springer article pages not reachable from this session).",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "Crossref record 10.1007/s10694-020-01038-1 (with PDF link); OpenAlex W3083961231 (cited 99); link.springer.com redirected to a login cookie host that is not reachable",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Study of hazards from damaged EV batteries after crashes and during recovery, salvage and workshop handling, with prevention and control measures. Practical reference for post-incident EV handling."
+  },
+  {
+    "id": "mdpi-fire-9-76",
+    "title": "A Review of Fire and Explosion Hazards in Sustainable Lithium-Ion Battery Recycling Industries",
+    "publisher": "MDPI (Fire, vol. 9, no. 2, art. 76)",
+    "authors": [
+      "Wu, D."
+    ],
+    "published": "2026-02-09",
+    "edition": null,
+    "url": "https://doi.org/10.3390/fire9020076",
+    "download_url": null,
+    "doi": "10.3390/fire9020076",
+    "collection": "02",
+    "domains": [
+      "prevention-risk",
+      "origin-cause"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "prevention-risk/profile",
+      "origin-cause/hypotheses"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY 4.0",
+    "licence_evidence": "Crossref licence element (version of record): https://creativecommons.org/licenses/by/4.0/; OpenAlex location licence agrees. Publisher page not fetched (www.mdpi.com returned 403; ScienceDirect, Wiley and Springer article pages not reachable from this session).",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "Crossref record 10.3390/fire9020076; OpenAlex W7128433153",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Reviews fire and explosion hazards across lithium-ion battery collection, storage and recycling operations as end-of-life volumes grow. Relevant to industrial facility risk profiling and waste-site fire investigations."
+  },
+  {
+    "id": "ieee-access-2024-3447873",
+    "title": "A Comparative Analysis of Thermal Runaway Trigger Methods on Lithium-Ion Pouch Batteries for Fire Investigation",
+    "publisher": "IEEE (IEEE Access)",
+    "authors": [
+      "Na, Y.-U.",
+      "Jeon, J.-W."
+    ],
+    "published": "2024-08-22",
+    "edition": null,
+    "url": "https://doi.org/10.1109/ACCESS.2024.3447873",
+    "download_url": null,
+    "doi": "10.1109/ACCESS.2024.3447873",
+    "collection": "02",
+    "domains": [
+      "origin-cause"
+    ],
+    "technologies": [
+      "forensics"
+    ],
+    "use_cases": [
+      "origin-cause/hypotheses",
+      "origin-cause/documentation"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY-NC-ND 4.0",
+    "licence_evidence": "Crossref licence element (version of record): https://creativecommons.org/licenses/by-nc-nd/4.0/; OpenAlex location licence agrees. Publisher page not fetched (www.mdpi.com returned 403; ScienceDirect, Wiley and Springer article pages not reachable from this session).",
+    "ingestion": "review",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "Crossref record 10.1109/access.2024.3447873 (records vol. 13, pp. 196284-196298, issued 2025); OpenAlex W4401794520 gives online publication 2024-08-22",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Compares electrical, mechanical and thermal abuse triggers of thermal runaway in pouch cells to support identification of the initiating cause in battery fire investigations. Directly applicable to battery fire origin and cause work."
+  },
+  {
+    "id": "elsevier-fsj-2021-103047",
+    "title": "Learning from fire investigations and research – A Norwegian perspective on moving from a reactive to a proactive fire safety management",
+    "publisher": "Elsevier (Fire Safety Journal, vol. 120, art. 103047)",
+    "authors": [
+      "Steen-Hansen, A.",
+      "Storesund, K.",
+      "Sesseng, C."
+    ],
+    "published": "2021-03",
+    "edition": null,
+    "url": "https://doi.org/10.1016/j.firesaf.2020.103047",
+    "download_url": null,
+    "doi": "10.1016/j.firesaf.2020.103047",
+    "collection": "02",
+    "domains": [
+      "origin-cause",
+      "prevention-risk"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "prevention-risk/history",
+      "origin-cause/correlation"
+    ],
+    "jurisdiction": "Norway",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY 4.0",
+    "licence_evidence": "Crossref licence element (version of record): http://creativecommons.org/licenses/by/4.0/; OpenAlex location licence agrees. Publisher page not fetched (www.mdpi.com returned 403; ScienceDirect, Wiley and Springer article pages not reachable from this session).",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "Crossref record 10.1016/j.firesaf.2020.103047 (issue March 2021; online May 2020); OpenAlex W3023666169",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Shows how systematic fire investigation and accident investigation tools feed lessons into regulation and proactive fire safety management in Norway. Supports the portal's aim of turning investigation findings into prevention intelligence."
+  },
+  {
+    "id": "mdpi-sensors-21-801",
+    "title": "Discrimination of Ignitable Liquid Residues in Burned Petroleum-Derived Substrates by Using HS-MS eNose and Chemometrics",
+    "publisher": "MDPI (Sensors, vol. 21, no. 3, art. 801)",
+    "authors": [
+      "Falatová, B.",
+      "Ferreiro-González, M.",
+      "Calle, J. L. P.",
+      "Álvarez, J. Á.",
+      "Palma, M."
+    ],
+    "published": "2021-01-26",
+    "edition": null,
+    "url": "https://doi.org/10.3390/s21030801",
+    "download_url": null,
+    "doi": "10.3390/s21030801",
+    "collection": "02",
+    "domains": [
+      "origin-cause",
+      "arson-intelligence"
+    ],
+    "technologies": [
+      "iot",
+      "ai-ml"
+    ],
+    "use_cases": [
+      "origin-cause/hypotheses"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY 4.0",
+    "licence_evidence": "Crossref licence element (version of record): https://creativecommons.org/licenses/by/4.0/; OpenAlex location licence agrees. Publisher page not fetched (www.mdpi.com returned 403; ScienceDirect, Wiley and Springer article pages not reachable from this session).",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "Crossref record 10.3390/s21030801; OpenAlex W3121552286",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Uses a headspace mass spectrometry electronic nose with chemometric classification to discriminate ignitable liquid residues from interfering pyrolysis products of petroleum-derived substrates. Example of sensor plus machine learning support for fire debris interpretation."
+  },
+  {
+    "id": "mdpi-sustainability-15-9756",
+    "title": "Fires in Waste Treatment Facilities: Challenges and Solutions from a Fire Investigation Perspective",
+    "publisher": "MDPI (Sustainability, vol. 15, no. 12, art. 9756)",
+    "authors": [
+      "Juan, W.-Y.",
+      "Wu, C.-L.",
+      "Liu, F.-W.",
+      "Chen, W.-S."
+    ],
+    "published": "2023-06-19",
+    "edition": null,
+    "url": "https://doi.org/10.3390/su15129756",
+    "download_url": null,
+    "doi": "10.3390/su15129756",
+    "collection": "02",
+    "domains": [
+      "origin-cause",
+      "prevention-risk"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "origin-cause/hypotheses",
+      "prevention-risk/profile"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY 4.0",
+    "licence_evidence": "Crossref licence element (version of record): https://creativecommons.org/licenses/by/4.0/; OpenAlex location licence agrees. Publisher page not fetched (www.mdpi.com returned 403; ScienceDirect, Wiley and Springer article pages not reachable from this session).",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "Crossref record 10.3390/su15129756; OpenAlex W4381545890",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Examines causes of fires at waste treatment and recycling sites (battery self-heating, friction, human activity, storage conditions) from an investigator's standpoint, with regulatory recommendations. Relevant to industrial fire investigation and risk targeting."
+  },
+  {
+    "id": "mdpi-fire-8-154",
+    "title": "Classification and Prevention of Electrical Fires: A Comprehensive Review",
+    "publisher": "MDPI (Fire, vol. 8, no. 4, art. 154)",
+    "authors": [
+      "Li, G.",
+      "Guo, J.",
+      "Kang, Y.",
+      "Huang, Q.",
+      "Zhao, J.",
+      "Liu, C."
+    ],
+    "published": "2025-04-10",
+    "edition": null,
+    "url": "https://doi.org/10.3390/fire8040154",
+    "download_url": null,
+    "doi": "10.3390/fire8040154",
+    "collection": "02",
+    "domains": [
+      "origin-cause",
+      "prevention-risk"
+    ],
+    "technologies": [
+      "iot"
+    ],
+    "use_cases": [
+      "origin-cause/hypotheses",
+      "prevention-risk/profile"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY 4.0",
+    "licence_evidence": "Crossref licence element (version of record): https://creativecommons.org/licenses/by/4.0/; OpenAlex location licence agrees. Publisher page not fetched (www.mdpi.com returned 403; ScienceDirect, Wiley and Springer article pages not reachable from this session).",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "Crossref record 10.3390/fire8040154; OpenAlex W4409328234 (cited 47)",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Reviews the causes and classification of electrical fires (ageing, poor installation, short circuits, overload) and current detection and extinguishing technologies. Up-to-date overview for electrical fire cause analysis."
+  },
+  {
+    "id": "mdpi-forensicsci-3-2",
+    "title": "Microstructural Examination of Molten Marks on Copper Wire for Fire Investigation",
+    "publisher": "MDPI (Forensic Sciences, vol. 3, no. 1, pp. 12-19)",
+    "authors": [
+      "Sachana, S.",
+      "Morishita, K.",
+      "Miyahara, H."
+    ],
+    "published": "2023-01-06",
+    "edition": null,
+    "url": "https://doi.org/10.3390/forensicsci3010002",
+    "download_url": null,
+    "doi": "10.3390/forensicsci3010002",
+    "collection": "02",
+    "domains": [
+      "origin-cause"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "origin-cause/hypotheses",
+      "origin-cause/documentation"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY 4.0",
+    "licence_evidence": "Crossref licence element (version of record): https://creativecommons.org/licenses/by/4.0/; OpenAlex location licence agrees. Publisher page not fetched (www.mdpi.com returned 403; ScienceDirect, Wiley and Springer article pages not reachable from this session).",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "Crossref record 10.3390/forensicsci3010002; OpenAlex W4313888846",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Metallurgical examination of molten marks on copper wires recovered from real fire scenes, relating surface chemistry and microstructure to formation conditions. Contributes to the evidence base for arc bead interpretation."
+  },
+  {
+    "id": "mdpi-sensors-20-162",
+    "title": "A Novel Methodology for Series Arc Fault Detection by Temporal Domain Visualization and Convolutional Neural Network",
+    "publisher": "MDPI (Sensors, vol. 20, no. 1, art. 162)",
+    "authors": [
+      "Yang, K.",
+      "Chu, R.",
+      "Zhang, R.",
+      "Xiao, J.",
+      "Tu, R."
+    ],
+    "published": "2019-12-26",
+    "edition": null,
+    "url": "https://doi.org/10.3390/s20010162",
+    "download_url": null,
+    "doi": "10.3390/s20010162",
+    "collection": "02",
+    "domains": [
+      "prevention-risk",
+      "origin-cause"
+    ],
+    "technologies": [
+      "ai-ml",
+      "iot"
+    ],
+    "use_cases": [
+      "prevention-risk/predictive"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY 4.0",
+    "licence_evidence": "Crossref licence element (version of record): https://creativecommons.org/licenses/by/4.0/; OpenAlex location licence agrees. Publisher page not fetched (www.mdpi.com returned 403; ScienceDirect, Wiley and Springer article pages not reachable from this session).",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "Crossref record 10.3390/s20010162; OpenAlex W2998423323 (cited 71)",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Converts residential circuit current signals into images for a convolutional neural network that detects series AC arc faults, a leading cause of wiring fires. Representative of AI-based electrical fire prevention sensing."
+  },
+  {
+    "id": "wiley-fam-2019-2763",
+    "title": "Reconstruction of Grenfell Tower fire. Part 3 - Numerical simulation of the Grenfell Tower disaster: Contribution to the understanding of the fire propagation and behaviour during the vertical fire spread",
+    "publisher": "Wiley (Fire and Materials, vol. 44, no. 1, pp. 35-57)",
+    "authors": [
+      "Guillaume, E.",
+      "Dréan, V.",
+      "Girardin, B.",
+      "Benameur, F.",
+      "Koohkan, M.",
+      "Fateh, T."
+    ],
+    "published": "2019-11-17",
+    "edition": null,
+    "url": "https://doi.org/10.1002/fam.2763",
+    "download_url": null,
+    "doi": "10.1002/fam.2763",
+    "collection": "02",
+    "domains": [
+      "origin-cause",
+      "prevention-risk"
+    ],
+    "technologies": [
+      "twins",
+      "predictive"
+    ],
+    "use_cases": [
+      "origin-cause/reconstruction"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY 4.0",
+    "licence_evidence": "Crossref licence element (version of record): http://creativecommons.org/licenses/by/4.0/; OpenAlex location licence agrees. Publisher page not fetched (www.mdpi.com returned 403; ScienceDirect, Wiley and Springer article pages not reachable from this session).",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "Crossref record 10.1002/fam.2763; OpenAlex W2987320159 (cited 58)",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "CFD reconstruction of the Grenfell Tower fire from the flat of origin through vertical spread in the façade system. Worked example of numerical reconstruction of a high-rise façade fire."
+  },
+  {
+    "id": "elsevier-jhm-2019-368-115",
+    "title": "Fire behaviour of modern façade materials – Understanding the Grenfell Tower fire",
+    "publisher": "Elsevier (Journal of Hazardous Materials, vol. 368, pp. 115-123)",
+    "authors": [
+      "McKenna, S. T.",
+      "Jones, N.",
+      "Peck, G.",
+      "Dickens, K.",
+      "Pawelec, W.",
+      "Oradei, S.",
+      "Harris, S.",
+      "Stec, A. A.",
+      "Hull, T. R."
+    ],
+    "published": "2019-04",
+    "edition": null,
+    "url": "https://doi.org/10.1016/j.jhazmat.2018.12.077",
+    "download_url": null,
+    "doi": "10.1016/j.jhazmat.2018.12.077",
+    "collection": "02",
+    "domains": [
+      "prevention-risk",
+      "origin-cause"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "prevention-risk/profile",
+      "origin-cause/hypotheses"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY-NC-ND 4.0",
+    "licence_evidence": "Crossref licence element (version of record): http://creativecommons.org/licenses/by-nc-nd/4.0/; OpenAlex location licence agrees. Publisher page not fetched (www.mdpi.com returned 403; ScienceDirect, Wiley and Springer article pages not reachable from this session).",
+    "ingestion": "review",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "Crossref record 10.1016/j.jhazmat.2018.12.077; OpenAlex W2907261303 (cited 254)",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Micro- and bench-scale tests showing polyethylene-cored aluminium composite panels release about 55 times the peak heat of the least flammable products, explaining Grenfell's rapid spread. Highly cited evidence on façade material flammability."
+  },
+  {
+    "id": "mdpi-applsci-10-5609",
+    "title": "A Review of Modelling and Simulation Methods for Flashover Prediction in Confined Space Fires",
+    "publisher": "MDPI (Applied Sciences, vol. 10, no. 16, art. 5609)",
+    "authors": [
+      "Cortés, D.",
+      "Gil, D.",
+      "Azorín, J.",
+      "Vandecasteele, F.",
+      "Verstockt, S."
+    ],
+    "published": "2020-08-13",
+    "edition": null,
+    "url": "https://doi.org/10.3390/app10165609",
+    "download_url": null,
+    "doi": "10.3390/app10165609",
+    "collection": "02",
+    "domains": [
+      "emergency-response",
+      "origin-cause"
+    ],
+    "technologies": [
+      "predictive",
+      "ai-ml"
+    ],
+    "use_cases": [
+      "emergency-response/monitoring",
+      "origin-cause/reconstruction"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY 4.0",
+    "licence_evidence": "Crossref licence element (version of record): https://creativecommons.org/licenses/by/4.0/; OpenAlex location licence agrees. Publisher page not fetched (www.mdpi.com returned 403; ScienceDirect, Wiley and Springer article pages not reachable from this session).",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "Crossref record 10.3390/app10165609; OpenAlex W3049566012",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Reviews modelling and simulation approaches for predicting flashover in compartment fires, motivated by fire fighter safety. Overview of the methods behind predictive fireground decision support."
+  },
+  {
+    "id": "elsevier-fsj-2021-103341",
+    "title": "P-Flash – A machine learning-based model for flashover prediction using recovered temperature data",
+    "publisher": "Elsevier (Fire Safety Journal, vol. 122, art. 103341)",
+    "authors": [
+      "Wang, J.",
+      "Tam, W. C.",
+      "Jia, Y.",
+      "Peacock, R.",
+      "Reneke, P.",
+      "Fu, E. Y.",
+      "Cleary, T."
+    ],
+    "published": "2021-06",
+    "edition": null,
+    "url": "https://doi.org/10.1016/j.firesaf.2021.103341",
+    "download_url": null,
+    "doi": "10.1016/j.firesaf.2021.103341",
+    "collection": "02",
+    "domains": [
+      "emergency-response"
+    ],
+    "technologies": [
+      "ai-ml",
+      "predictive",
+      "iot"
+    ],
+    "use_cases": [
+      "emergency-response/monitoring",
+      "prevention-risk/predictive"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "paywalled",
+    "licence": "(c) Elsevier; publisher TDM licence only",
+    "licence_evidence": "Crossref licence elements are Elsevier TDM licences only (no Creative Commons licence). OpenAlex lists an accepted manuscript in PubMed Central (PMC8383830) whose licence could not be checked (pmc.ncbi.nlm.nih.gov not reachable).",
+    "ingestion": "not-permitted",
+    "status": "licence-required",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "Crossref record 10.1016/j.firesaf.2021.103341; OpenAlex W3148804744; Europe PMC record PMID 34446982",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "NIST-led machine learning model that predicts imminent flashover from heat detector temperature data, including after detectors fail. Leading example of AI-based predictive fireground warning."
+  },
+  {
+    "id": "elsevier-aei-2025-103117",
+    "title": "AIoT-powered building digital twin for smart firefighting and super real-time fire forecast",
+    "publisher": "Elsevier (Advanced Engineering Informatics, vol. 65, art. 103117)",
+    "authors": [
+      "Xie, W.",
+      "Zeng, Y.",
+      "Zhang, X.",
+      "Wong, H. Y.",
+      "Zhang, T.",
+      "Wang, Z.",
+      "Wu, X.",
+      "Shi, J.",
+      "Huang, X.",
+      "Xiao, F.",
+      "Usmani, A."
+    ],
+    "published": "2025-05",
+    "edition": null,
+    "url": "https://doi.org/10.1016/j.aei.2025.103117",
+    "download_url": null,
+    "doi": "10.1016/j.aei.2025.103117",
+    "collection": "02",
+    "domains": [
+      "emergency-response",
+      "prevention-risk"
+    ],
+    "technologies": [
+      "twins",
+      "iot",
+      "ai-ml",
+      "predictive"
+    ],
+    "use_cases": [
+      "emergency-response/monitoring",
+      "emergency-response/command",
+      "prevention-risk/predictive"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY-NC-ND 4.0",
+    "licence_evidence": "Crossref licence element (version of record): http://creativecommons.org/licenses/by-nc-nd/4.0/; OpenAlex location licence agrees. Publisher page not fetched (www.mdpi.com returned 403; ScienceDirect, Wiley and Springer article pages not reachable from this session).",
+    "ingestion": "review",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "Crossref record 10.1016/j.aei.2025.103117; OpenAlex W4406650129 (cited 71)",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Building digital twin that maps sensor-array data into real-time spatiotemporal temperature fields with a deep learning model to forecast building fire development for fire fighters. State of the art in AIoT fire digital twins."
+  },
+  {
+    "id": "elsevier-iot-2023-100766",
+    "title": "Threat modeling in smart firefighting systems: Aligning MITRE ATT&CK matrix and NIST security controls",
+    "publisher": "Elsevier (Internet of Things, vol. 22, art. 100766)",
+    "authors": [
+      "Zahid, S.",
+      "Mazhar, M. S.",
+      "Abbas, S. G.",
+      "Hanif, Z.",
+      "Hina, S.",
+      "Shah, G. A."
+    ],
+    "published": "2023-07",
+    "edition": null,
+    "url": "https://doi.org/10.1016/j.iot.2023.100766",
+    "download_url": null,
+    "doi": "10.1016/j.iot.2023.100766",
+    "collection": "02",
+    "domains": [
+      "emergency-response",
+      "digital-forensics"
+    ],
+    "technologies": [
+      "iot"
+    ],
+    "use_cases": [
+      "emergency-response/monitoring"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY 4.0",
+    "licence_evidence": "Crossref licence element (version of record): http://creativecommons.org/licenses/by/4.0/; OpenAlex location licence agrees. Publisher page not fetched (www.mdpi.com returned 403; ScienceDirect, Wiley and Springer article pages not reachable from this session).",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "Crossref record 10.1016/j.iot.2023.100766 (title, authors, licence); OpenAlex W4362603371 (OpenAlex abstract field is mismatched, so the summary relies on the title)",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Maps cyber threats to smart firefighting and connected fire systems against the MITRE ATT&CK matrix and NIST security controls. Relevant to securing IoT fire data and to investigating tampering with connected systems."
+  },
+  {
+    "id": "cnbop-sft-2024-63-1-44",
+    "title": "The Use of Unmanned Aerial Vehicles (UAVs) Equipped with a Thermal Imaging Camera in the Activities of the Fire Service in Poland. Suggested Parameters and Settings",
+    "publisher": "CNBOP-PIB (Safety & Fire Technology, vol. 63, no. 1, pp. 44-56)",
+    "authors": [
+      "Zawistowski, M.",
+      "Car, M.",
+      "Kłoczewiak, T."
+    ],
+    "published": "2024-07-10",
+    "edition": null,
+    "url": "https://doi.org/10.12845/sft.63.1.2024.4",
+    "download_url": null,
+    "doi": "10.12845/sft.63.1.2024.4",
+    "collection": "02",
+    "domains": [
+      "emergency-response",
+      "origin-cause"
+    ],
+    "technologies": [
+      "drones",
+      "cv"
+    ],
+    "use_cases": [
+      "emergency-response/recon",
+      "origin-cause/documentation"
+    ],
+    "jurisdiction": "Poland",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY-SA 4.0 (per OpenAlex; not confirmed)",
+    "licence_evidence": "OpenAlex location licence cc-by-sa; Crossref record carries no licence element and the journal site (sft.cnbop.pl) is not reachable, so the licence could not be confirmed on the article.",
+    "ingestion": "review",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "Crossref record 10.12845/sft.63.1.2024.4; OpenAlex W4402748610",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Reviews fire service use of drones with thermal imaging cameras and recommends camera parameters and settings for operations. Practical reference for aerial thermal reconnaissance and scene documentation."
+  },
+  {
+    "id": "pnas-2023-2301843120",
+    "title": "Scientific guidelines for evaluating the validity of forensic feature-comparison methods",
+    "publisher": "National Academy of Sciences (Proceedings of the National Academy of Sciences, vol. 120, no. 41, e2301843120)",
+    "authors": [
+      "Scurich, N.",
+      "Faigman, D. L.",
+      "Albright, T. D."
+    ],
+    "published": "2023-10-02",
+    "edition": null,
+    "url": "https://doi.org/10.1073/pnas.2301843120",
+    "download_url": null,
+    "doi": "10.1073/pnas.2301843120",
+    "collection": "02",
+    "domains": [
+      "origin-cause",
+      "digital-forensics"
+    ],
+    "technologies": [
+      "forensics"
+    ],
+    "use_cases": [
+      "ai-agentic/review"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY-NC-ND 4.0",
+    "licence_evidence": "Crossref licence element (version of record): https://creativecommons.org/licenses/by-nc-nd/4.0/; OpenAlex location licence agrees. Publisher page not fetched (www.mdpi.com returned 403; ScienceDirect, Wiley and Springer article pages not reachable from this session).",
+    "ingestion": "review",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "Crossref record 10.1073/pnas.2301843120; OpenAlex W4387245031",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Proposes applied-science guidelines (plausible theory, sound research design, replication, valid reasoning from group data to individual cases) for courts to judge forensic method validity. A transferable framework for testing claims in fire investigation."
+  },
+  {
+    "id": "elsevier-fsisyn-2022-100200",
+    "title": "Challenges to reasoning in forensic science decisions",
+    "publisher": "Elsevier (Forensic Science International: Synergy, vol. 4, art. 100200)",
+    "authors": [
+      "Spellman, B. A.",
+      "Eldridge, H.",
+      "Bieber, P."
+    ],
+    "published": "2022",
+    "edition": null,
+    "url": "https://doi.org/10.1016/j.fsisyn.2021.100200",
+    "download_url": null,
+    "doi": "10.1016/j.fsisyn.2021.100200",
+    "collection": "02",
+    "domains": [
+      "origin-cause",
+      "ai-agentic"
+    ],
+    "technologies": [],
+    "use_cases": [
+      "origin-cause/hypotheses",
+      "ai-agentic/review"
+    ],
+    "jurisdiction": "International",
+    "language": "en",
+    "source_type": "peer-reviewed",
+    "authority": "peer-reviewed",
+    "access": "open",
+    "licence": "CC BY-NC-ND 4.0",
+    "licence_evidence": "Crossref licence element (version of record): http://creativecommons.org/licenses/by-nc-nd/4.0/; OpenAlex location licence agrees. Publisher page not fetched (www.mdpi.com returned 403; ScienceDirect, Wiley and Springer article pages not reachable from this session).",
+    "ingestion": "review",
+    "status": "metadata-only",
+    "retrieval": "metadata",
+    "verified": "2026-12-07",
+    "verification": "Crossref record 10.1016/j.fsisyn.2021.100200 (online December 2021); OpenAlex W4200598553 (cited 50); Europe PMC PMC9136362",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "Explains how human reasoning limits and case or laboratory conditions can lead to forensic errors, with strategies to reduce them. Relevant to bias controls in origin and cause hypothesis testing and AI-assisted review."
+  },
+  {
+    "id": "nist-tn-2074",
+    "title": "Measuring Water Flow Rate for a Fire Hose Using a Wireless Sensor Network for Smart Fire Fighting",
+    "publisher": "National Institute of Standards and Technology (NIST)",
+    "authors": [
+      "Brown, C. U.",
+      "Vogl, G. W.",
+      "Tam, W. C."
+    ],
+    "published": "2019-11",
+    "edition": "NIST TN 2074",
+    "url": "https://doi.org/10.6028/NIST.TN.2074",
+    "download_url": "https://nvlpubs.nist.gov/nistpubs/TechnicalNotes/NIST.TN.2074.pdf",
+    "doi": "10.6028/NIST.TN.2074",
+    "collection": "02",
+    "domains": [
+      "emergency-response"
+    ],
+    "technologies": [
+      "iot"
+    ],
+    "use_cases": [
+      "emergency-response/monitoring",
+      "emergency-response/resources"
+    ],
+    "jurisdiction": "US",
+    "language": "en",
+    "source_type": "government",
+    "authority": "government",
+    "access": "open",
+    "licence": "US Government work (17 U.S.C. 105)",
+    "licence_evidence": "NIST 'Copyright, Fair Use, and Licensing Statements for SRD, Data, Software, and Technical Series Publications' page (www.nist.gov/open/..., fetched 200): 'Works authored by NIST employees are not subject to Copyright protection within the United States; foreign rights are reserved.' Outside the US NIST grants 'the non-exclusive, perpetual, paid-up, royalty-free, worldwide right to reprint works'.",
+    "ingestion": "permitted",
+    "status": "authorised",
+    "retrieval": "full-text",
+    "verified": "2026-12-07",
+    "verification": "Crossref record 10.6028/NIST.TN.2074; DOI resolves to nvlpubs PDF; PDF range GET 206 application/pdf",
+    "currency": "current",
+    "superseded_by": null,
+    "summary": "NIST smart fire fighting study using a wireless sensor network to measure fire hose water flow rate. An example of fireground IoT instrumentation feeding incident command data."
+  }
+]

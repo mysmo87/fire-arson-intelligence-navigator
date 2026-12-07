@@ -68,8 +68,8 @@ The registry (`rag/knowledge/registry/*.json`) records every external document w
                                                     citations + navigation + related use cases
                                                                    │  (Phase D) evidence block → LLM →
                                                                    ▼  grounded answer with citations
-  admin (token, not browsers) ── /admin/acquire, /admin/reindex, /admin/review ──▶ ingestion pipeline
-     registry → permission check → polite fetch (robots.txt) → checksum → PDF/HTML extraction
+  admin (token, not browsers) ── /admin/acquire, /admin/upload, /admin/reindex, /admin/review ──▶ ingestion pipeline
+     registry → permission check → polite fetch (robots.txt, stops at sign-in gates) or supervised upload → checksum → PDF/HTML extraction
      → screening (markings, injection, quality) → structure-aware chunking → embeddings → store
 ```
 
@@ -77,7 +77,7 @@ The registry (`rag/knowledge/registry/*.json`) records every external document w
 
 | Stage | Implementation |
 |---|---|
-| Ingestion | `ingest/navigator.js` (Collection 08 from the context layer); `ingest/acquire.js` (permitted external documents only); registry catalogue records for everything else |
+| Ingestion | `ingest/navigator.js` (Collection 08 from the context layer); `ingest/acquire.js` (permitted external documents only, fetched politely or submitted by a person who downloaded them under their licence); registry catalogue records for everything else |
 | Processing | `ingest/extract.js`. PDF via pdfjs-dist keeps page numbers, nests numbered headings (2 > 2.4 > 2.4.1), removes running headers, footers and contents leaders, and joins hyphenation. HTML keeps the main content only, with headings, lists and tables |
 | Cleaning | Whitespace and control characters, bidirectional overrides, Arabic normalisation (alef, ya, ta marbuta, hamza, diacritics, Arabic-Indic digits) |
 | Chunking | `ingest/chunk.js`, structure-aware: chunks run to about 1,700 characters within a section and break at paragraphs, then sentences, with one sentence of overlap. Tables are kept whole or split by rows with the header repeated. Tiny chunks are merged. Pages are kept |
@@ -129,12 +129,12 @@ The registry (`rag/knowledge/registry/*.json`) records every external document w
 The backend is a second Railway service in its own right. The Version 1 web service and its configuration are untouched.
 
 - **Config as code:** `rag/railway.json`.
-  - Build: `npm ci --prefix rag --omit=dev`, then `node rag/scripts/fetch-model.js`, which bakes the embedding model into the image.
+  - Build: `npm ci --prefix rag --omit=dev`, then `node rag/scripts/prune-runtime.js` (removes unused platform binaries), then `node rag/scripts/fetch-model.js`, which bakes the embedding model into the image.
   - Start: `node rag/src/server.js`.
   - Health check: `/health`.
 - **Build context:** the repository root, so the service reads the portal's content modules for Collection 08 and the two never disagree.
 - **Volume:** a Railway volume at `RAG_DATA_DIR` (for example `/data`) holds the index, acquired files and the review queue. The model cache stays in the image.
-- **Image size:** the ONNX runtime is large, about 550 MB with all platform binaries. Pruning non-Linux binaries, or switching to a hosted embeddings API, reduces it.
+- **Image size:** the ONNX runtime ships binaries for every platform. The build prunes those not needed on Linux, which takes the dependencies from 817 MB to 314 MB. A hosted embeddings API would reduce it further.
 - **Living knowledge base:** the Version 1 six-hourly refresh runs as a GitHub Action. For the knowledge base, a Railway cron or a scheduled call to `/admin/acquire` then `/admin/reindex` refreshes permitted sources. Checksums mean only changed files are processed. A failed build never replaces the current index, and new or unclear sources wait in the review queue.
 
 ## 4. Answer generation (Phase D design)
