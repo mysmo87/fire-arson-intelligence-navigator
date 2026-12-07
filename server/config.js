@@ -32,6 +32,18 @@ function timezone(env, name, def) {
   return v;
 }
 
+/* The knowledge base service (rag/) the Ask panel searches: an https address, or http on this machine
+   for local testing. Empty or "off" leaves the panel hidden. Only the origin and path are kept. */
+function serviceUrl(env, name) {
+  const v = str(env, name, '');
+  if (!v || /^off$/i.test(v)) return '';
+  let u;
+  try { u = new URL(v); } catch { throw new Error(`${name} must be an https address such as https://kb.example.org (got "${v}")`); }
+  const local = u.protocol === 'http:' && ['localhost', '127.0.0.1', '[::1]'].includes(u.hostname);
+  if ((u.protocol !== 'https:' && !local) || u.username || u.password || u.search || u.hash) throw new Error(`${name} must be an https address such as https://kb.example.org, without credentials or query (got "${v}")`);
+  return (u.origin + u.pathname).replace(/\/+$/, '');
+}
+
 function loadConfig(env = process.env) {
   const onRailway = !!(env.RAILWAY_ENVIRONMENT_NAME || env.RAILWAY_ENVIRONMENT || env.RAILWAY_PROJECT_ID);
   const cfg = {
@@ -50,10 +62,12 @@ function loadConfig(env = process.env) {
     },
     // Industry Pulse: minutes between refreshes of the publishers' feeds (0 turns automatic refresh off;
     // the last snapshot in public/data/pulse-feed.json is then served as it is).
-    pulseRefreshMinutes: int(env, 'PULSE_REFRESH_MINUTES', 30, 0, 1440)
+    pulseRefreshMinutes: int(env, 'PULSE_REFRESH_MINUTES', 30, 0, 1440),
+    // Ask the knowledge base: the address of the knowledge base service. Off unless set.
+    knowledgeBaseUrl: serviceUrl(env, 'KNOWLEDGE_BASE_URL')
   };
   if (cfg.display.idleResetSeconds <= cfg.display.idleWarnSeconds) throw new Error('IDLE_RESET_SECONDS must be greater than IDLE_WARN_SECONDS');
   return cfg;
 }
 
-module.exports = { loadConfig };
+module.exports = { loadConfig, serviceUrl };

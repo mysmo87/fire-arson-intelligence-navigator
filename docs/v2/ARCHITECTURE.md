@@ -20,7 +20,7 @@ Gaps the design closes:
 2. **The synthetic flag is too broad for retrieval.** The context layer marks everything the Navigator wrote itself as not drawn from a published source. For retrieval, the line that matters is between invented material and curated descriptions. Invented material means the synthetic cases and the scenarios built on them. Curated descriptions cover practice, technology and safeguards. Only the invented material is classed as illustrative.
 3. **No external corpus.** There was no register of standards, research and guidance, no licence record and no acquisition process. Phase C adds all three.
 4. **No page references.** Navigator documents are short. External documents need page and section references for citations, and extraction keeps both.
-5. **No deep links.** The portal routes only `?view=` and `?lang=`. Retrieval results carry a navigation target for every document: view, domain, tab, use case, technology or theme. The deep-link URL works today at view level; the remaining parameters are read once the Phase D frontend adds routing for them.
+5. **No deep links.** The portal routes only `?view=` and `?lang=`. Retrieval results carry a navigation target for every document: view, domain, tab, use case, technology or theme. Phase D stage 1 added routing for all of them: `?view=domains&domain=…&tab=…&uc=…`, `?view=technologies&technology=…`, `?view=outlook&theme=…` and `?view=lifecycle&stage=…` open the page itself, and each id is checked by the view that owns it.
 
 ## 2. Knowledge model
 
@@ -141,9 +141,20 @@ The backend is a second Railway service in its own right. The Version 1 web serv
 - **Image size:** the ONNX runtime ships binaries for every platform. The build prunes those not needed on Linux, which takes the dependencies from 817 MB to 314 MB. A hosted embeddings API would reduce it further.
 - **Living knowledge base:** the Version 1 six-hourly refresh runs as a GitHub Action. For the knowledge base, a Railway cron or a scheduled call to `/admin/acquire` then `/admin/reindex` refreshes permitted sources. Checksums mean only changed files are processed. A failed build never replaces the current index, and new or unclear sources wait in the review queue.
 
-## 4. Answer generation (Phase D design)
+## 4. The portal panel and answer generation (Phase D)
 
-- **Model:** Claude through the Anthropic SDK, with streaming and adaptive thinking.
+### Stage 1: Ask the knowledge base (search only, built)
+
+- **What the visitor sees:** an **Ask** button in the header and on the home page opens a side panel. The visitor types a question in English or Arabic, or picks an example. The panel shows up to eight passages, each with its reference (S1, S2…), its knowledge class (Navigator knowledge, published source, verified source, illustrative material), title, publisher, date, edition, jurisdiction, pages, section and the quoted passage. Two links follow: **Open in the Navigator** for Navigator passages, and **Publisher's page** for published sources. Related use cases and technologies are offered as links under the passages. A match line states the service's coverage (strong, partial, few close matches, none).
+- **Page context:** when the visitor is on a domain, use case or technology page, the question is sent with that context and the service favours passages about the page. A tick box ("Prioritise this page") turns this off.
+- **Nothing is generated:** the panel calls `POST /v1/retrieve` only. It needs no AI provider, no key and adds no cost beyond the search service.
+- **Configuration:** `KNOWLEDGE_BASE_URL` on the website (off by default). `/api/config` passes it to the page, and the Content-Security-Policy `connect-src` lists `'self'` and that origin only. On GitHub Pages the static `api/config` names the service. The service must list the portal's origin in `CORS_ORIGINS`. Without a configured service the buttons and panel are hidden.
+- **Safety:** passages are untrusted text. Every value is escaped, only http and https links are offered (new tab, no referrer), and no credentials are sent. The service applies its own rate limits and daily cap; the panel shows a plain message for each error (starting, busy, daily limit, unreachable).
+- **Code:** `public/ask-view.js` (panel), `openTarget()` in `public/app.js` (deep links and in-app targets), Arabic entries in `public/i18n.js`, tests in `test/ask-view.test.js` and `test/server.test.js`.
+
+### Stage 2: answer generation (design, not enabled)
+
+- **Model:** Claude through the Anthropic SDK, with streaming and adaptive thinking. Stage 2 needs approval and an API key on the knowledge base service.
 - **Prompt:**
   - the system prompt sets the role: an industry knowledge and technology exploration advisor, not a training assistant and not a replacement for investigators;
   - the evidence block follows (section 3), then the question with the page context;

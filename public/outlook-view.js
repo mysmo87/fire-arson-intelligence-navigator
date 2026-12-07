@@ -100,5 +100,5 @@
     root.innerHTML = html();
     if (window.FAIN_CONTEXT) window.FAIN_CONTEXT.publish();
   }
-  window.FAIN_OUTLOOKVIEW = { render, featured, featuredApp, gradeTitle, reset: () => { S = { lens: 'all' }; }, current: () => ({ ...S }) };
+  window.FAIN_OUTLOOKVIEW = { render, featured, featuredApp, gradeTitle, openTheme, reset: () => { S = { lens: 'all' }; }, current: () => ({ ...S }) };
 })();

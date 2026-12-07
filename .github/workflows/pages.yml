@@ -46,8 +46,8 @@ jobs:
           mkdir -p _site
           cp -R public/. _site/
           mkdir -p _site/api
-          # tells the page it is a static preview: no server APIs
-          echo '{"preview":true,"timezone":"Asia/Dubai","defaultLang":"en","kioskMode":false,"idleWarnSeconds":75,"idleResetSeconds":90}' > _site/api/config
+          # tells the page it is a static preview (no server APIs) and where the knowledge base service is (Ask panel; remove to hide it)
+          echo '{"preview":true,"timezone":"Asia/Dubai","defaultLang":"en","kioskMode":false,"idleWarnSeconds":75,"idleResetSeconds":90,"knowledgeBaseUrl":"https://balanced-warmth-production-0f2cfee2.up.railway.app"}' > _site/api/config
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

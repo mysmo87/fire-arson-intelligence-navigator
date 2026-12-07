@@ -57,7 +57,8 @@ test('API: health and runtime config, nothing else', async t => {
   assert.deepEqual(JSON.parse(h.body), { status: 'ok', version: '0.0.0-test' });
   const c = await get(server, '/api/config');
   assert.equal(c.status, 200);
-  assert.deepEqual(Object.keys(JSON.parse(c.body)).sort(), ['defaultLang', 'idleResetSeconds', 'idleWarnSeconds', 'kioskMode', 'timezone']);
+  assert.deepEqual(Object.keys(JSON.parse(c.body)).sort(), ['defaultLang', 'idleResetSeconds', 'idleWarnSeconds', 'kioskMode', 'knowledgeBaseUrl', 'timezone']);
+  assert.equal(JSON.parse(c.body).knowledgeBaseUrl, '', 'no knowledge base unless configured');
   assert.equal(c.headers['cache-control'], 'no-store');
   for (const p of ['/api/news', '/api/copilot', '/api/']) assert.equal((await get(server, p)).status, 404, p);
 });
@@ -78,6 +79,22 @@ test('static files are served with security headers', async t => {
   const head = await get(server, '/styles.css', { method: 'HEAD' });
   assert.equal(head.status, 200);
   assert.equal(head.body, '');
+});
+
+test('the knowledge base address: off by default, https only, and the only other address the page may call', async t => {
+  assert.equal(loadConfig({}).knowledgeBaseUrl, '');
+  assert.equal(loadConfig({ KNOWLEDGE_BASE_URL: 'off' }).knowledgeBaseUrl, '');
+  assert.equal(loadConfig({ KNOWLEDGE_BASE_URL: 'https://kb.example.org/' }).knowledgeBaseUrl, 'https://kb.example.org');
+  assert.equal(loadConfig({ KNOWLEDGE_BASE_URL: 'http://localhost:8787' }).knowledgeBaseUrl, 'http://localhost:8787', 'plain http only on this machine');
+  for (const bad of ['http://kb.example.org', 'kb.example.org', 'https://user:pw@kb.example.org', 'https://kb.example.org/?key=1', 'javascript:alert(1)']) {
+    assert.throws(() => loadConfig({ KNOWLEDGE_BASE_URL: bad }), /KNOWLEDGE_BASE_URL/, bad);
+  }
+  const server = await start({ KNOWLEDGE_BASE_URL: 'https://kb.example.org' });
+  t.after(() => server.close());
+  assert.equal(JSON.parse((await get(server, '/api/config')).body).knowledgeBaseUrl, 'https://kb.example.org');
+  const csp = (await get(server, '/')).headers['content-security-policy'];
+  assert.match(csp, /connect-src 'self' https:\/\/kb\.example\.org;/);
+  assert.match(CSP, /connect-src 'self';/, 'without a knowledge base the page calls only its own server');
 });
 
 test('path traversal and hidden files are refused', async t => {

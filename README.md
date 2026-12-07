@@ -103,7 +103,7 @@ The engine is `server/pulse.js`, which has no dependencies. `scripts/pulse-refre
 | The visitor's decisions, recorded on screen for the session | The data behind them: every case, record, reading, person and organisation is synthetic |
 | Industry Pulse, the technology evidence and the Outlook: published sources, linked and dated | Anything in a showcase presented as learned, predicted, retrieved or generated |
 
-There is no language model, retrieval, chat interface or external AI service. Live retrieval, language models and assistant integrations are disabled. The architecture is ready for them: see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+**Ask the knowledge base** searches the Version 2.0 knowledge base service (`rag/`) when one is configured (`KNOWLEDGE_BASE_URL`). It returns passages quoted from the Navigator and from openly licensed publications, each with its source, publisher, date, pages and links. Nothing is generated: there is no language model, chat interface or external AI provider in the portal, and answer generation stays disabled. Without a configured service the panel and its buttons are hidden. The architecture is described in see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Run it
 
@@ -123,6 +123,7 @@ Two query parameters are available:
 
 - `?lang=ar` starts in Arabic.
 - `?view=domains|technologies|pulse|outlook|lifecycle|oversight` opens a journey directly.
+- With `view`, the parameters `domain`, `tab`, `uc`, `technology`, `theme` and `stage` open a specific page, for example `?view=domains&domain=origin-cause&tab=capabilities&uc=<use case id>` or `?view=outlook&theme=drones-robotics`. The knowledge base uses these links for its passages.
 
 ### Configuration
 
@@ -138,10 +139,11 @@ All settings are optional. See `.env.example`.
 | `PULSE_REFRESH_MINUTES` | `30` | How often the server refreshes Industry Pulse; `0` turns automatic refresh off |
 | `KIOSK_MODE` | `false` | When `true`, clears the session after inactivity, for an unattended screen |
 | `IDLE_WARN_SECONDS`, `IDLE_RESET_SECONDS` | `75`, `90` | Kiosk timings. Reset must be greater than warn. |
+| `KNOWLEDGE_BASE_URL` | off | Address of the knowledge base service for **Ask the knowledge base**, for example `https://kb.example.org`. https only (http for localhost). The security policy lets the page call this address and no other. The service must list the portal's address in its `CORS_ORIGINS`. |
 
 ## Deploy
 
-- **GitHub Pages**: `.github/workflows/pages.yml` runs on every push to `main` and every 6 hours. It runs the tests, refreshes Industry Pulse and publishes `public/` with a static `api/config`. It uses no secrets.
+- **GitHub Pages**: `.github/workflows/pages.yml` runs on every push to `main` and every 6 hours. It runs the tests, refreshes Industry Pulse and publishes `public/` with a static `api/config`, which names the knowledge base service for the Ask panel. It uses no secrets.
 - **Railway**: `railway.json` builds with Railpack, starts with `npm start` and checks `/api/health`.
 
 ## Project structure
@@ -175,6 +177,7 @@ public/
   tech-view.js       Discover Technologies
   pulse-view.js      Industry Pulse
   outlook-view.js    Industry Outlook
+  ask-view.js        Ask the knowledge base: passages with their sources, from the rag/ service
   lifecycle.js       browse by investigation stage
   oversight.js       Responsible AI reference page
   i18n.js            interface strings (English keys, Arabic values)

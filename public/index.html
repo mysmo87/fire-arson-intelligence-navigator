@@ -47,6 +47,7 @@
       <div class="clock-time js-clock-time">--:--</div>
       <div class="clock-date js-clock-date">&nbsp;</div>
     </div>
+    <button class="top-ask" data-action="ask" data-icon="rag" title="Ask the knowledge base" aria-label="Ask the knowledge base" data-i18n-title="Ask the knowledge base" data-i18n-aria="Ask the knowledge base"><span data-i18n="Ask">Ask</span></button>
     <button class="top-rai" data-action="nav" data-view="oversight" data-icon="shield"><span data-i18n="Responsible AI">Responsible AI</span></button>
     <button class="icon-btn top-fs" data-action="fullscreen" aria-label="Presentation mode" title="Presentation mode" data-i18n-aria="Presentation mode" data-i18n-title="Presentation mode" data-icon="expandScreen"></button>
     <button class="lang-btn" data-action="lang" lang="ar" title="Switch to Arabic" aria-label="Switch to Arabic">العربية</button>
@@ -85,6 +86,7 @@
               <div class="clock-time js-clock-time">--:--</div>
               <div class="clock-date js-clock-date">&nbsp;</div>
             </div>
+            <button class="hm-ask" data-action="ask" data-icon="rag" title="Ask the knowledge base" aria-label="Ask the knowledge base" data-i18n-title="Ask the knowledge base" data-i18n-aria="Ask the knowledge base"><span data-i18n="Ask">Ask</span></button>
             <button class="hm-fs" data-action="fullscreen" aria-label="Presentation mode" title="Presentation mode" data-i18n-aria="Presentation mode" data-i18n-title="Presentation mode" data-icon="expandScreen"></button>
             <button class="hm-lang" data-action="lang" lang="ar" title="Switch to Arabic" aria-label="Switch to Arabic">العربية</button>
           </div>
@@ -122,6 +124,7 @@
   </div>
 </div>
 
+<div class="ask-layer" id="ask" role="dialog" aria-modal="true" aria-labelledby="askTitle" hidden><aside class="glass ask" id="askBox"></aside></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <!-- programme content -->
@@ -178,6 +181,7 @@
 <script src="tech-view.js"></script>
 <script src="pulse-view.js"></script>
 <script src="outlook-view.js"></script>
+<script src="ask-view.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
