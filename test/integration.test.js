@@ -87,6 +87,14 @@ test('a showcase holds only the showcase: nothing about real-world applications,
   for (const k of ['verifiedImpl', 'realTitle', 'realApart', 'realSee']) assert.equal(D.ui[k], undefined, `${k} is gone`);
 });
 
+/* asked by the programme owner: no limits, limitations or closing notes anywhere on a use case page */
+test('use case pages carry no limits, limitations or closing notes', () => {
+  const dom = src('domain.js');
+  const body = name => { const at = dom.indexOf(`function ${name}(`); assert.ok(at > 0, `${name} exists`); return dom.slice(at, dom.indexOf('\n  }\n', at)); };
+  for (const f of ['ucLiveHTML', 'helpHTML', 'scenarioHTML', 'outcomesHTML']) assert.doesNotMatch(body(f), /fl-limits|cx-help-lim|class="note"|\.limits\b|\.limitations\b|o\.note/, `${f}: no note`);
+  assert.equal(D.ui.templateNote, undefined, 'the scenario template note is gone');
+});
+
 test('a domain may rename who decides on its labels, never the meaning of a label', () => {
   for (const id of developed) for (const [k, v] of Object.entries(CONTENT[id].ui)) {
     const m = k.match(/^kind([A-Z]\w*)$/); if (!m) continue;

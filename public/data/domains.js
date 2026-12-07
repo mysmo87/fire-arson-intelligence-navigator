@@ -259,7 +259,6 @@
     principlesApply: { en: 'The six principles that apply in every domain', ar: 'المبادئ الستة المطبّقة في جميع المجالات' },
     openOversight: { en: 'Open Responsible AI & Oversight', ar: 'افتح قسم الذكاء الاصطناعي المسؤول والرقابة' },
     openLifecycle: { en: 'Open the Investigation Lifecycle', ar: 'افتح دورة التحقيق' },
-    templateNote: { en: 'Scenario template. The domain’s own scenario is developed with the subject matter experts.', ar: 'قالب سيناريو. يُعدّ سيناريو المجال الخاص بالتعاون مع المختصين.' },
     prevDomain: { en: 'Previous domain', ar: 'المجال السابق' },
     nextDomain: { en: 'Next domain', ar: 'المجال التالي' },
     status: { en: 'Status', ar: 'الحالة' },

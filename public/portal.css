@@ -168,8 +168,6 @@ html[lang="ar"] .cx-refs small,html[lang="ar"] .cx-uses-row small{letter-spacing
 .cx-help small{display:block;font-size:.66rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--text-3)}
 html[lang="ar"] .cx-help small{letter-spacing:0}
 .cx-help p{margin-top:.35rem;font-size:.9rem;line-height:1.55;color:var(--text-2)}
-.cx-help-lim{display:flex;gap:.45rem;font-size:.8rem!important;color:var(--text-3)!important}
-.cx-help-lim .ic{flex:none;width:.95rem;height:.95rem;margin-top:.15rem;color:var(--warn)}
 .cx-help-side{display:flex;flex-direction:column;gap:.35rem;align-items:flex-start}
 .cx-help-side small+*{margin-bottom:.5rem}
 .cx-techs{display:flex;flex-wrap:wrap;gap:.35rem}

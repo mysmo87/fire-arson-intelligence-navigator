@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.5 (7 December 2026)
+
+### Changed
+
+- **No notes on use case pages:** the limit line under each capability in "How AI and technology can help", the "Limitations" box under each scenario, and the closing line of "Potential operational outcomes" are removed, as is the unused scenario template note. The text stays in the content and the exported corpus. A test keeps use case pages free of these notes.
+
 ## 1.1.4 (7 December 2026)
 
 ### Changed

@@ -203,8 +203,7 @@
         </div>
         <p class="cx-measure"><small>${esc(U('measure'))}</small>${esc(L(x.measure))}</p>
       </article>`).join('')}</div>
-      <div class="cx-pre"><h4>${esc(U('preconditions'))}</h4><ul>${o.preconditions.map(x => `<li>${ic('check')}<span>${esc(L(x))}</span></li>`).join('')}</ul></div>
-      <p class="note">${ic('info')}<span>${esc(L(o.note))}</span></p>`;
+      <div class="cx-pre"><h4>${esc(U('preconditions'))}</h4><ul>${o.preconditions.map(x => `<li>${ic('check')}<span>${esc(L(x))}</span></li>`).join('')}</ul></div>`;
   }
   /* --- current industry practice (data/industry.js) */
   const ucChipsKnown = (m, uses) => ucChips(m, (uses || []).filter(id => ucIndex(m, id) >= 0));
@@ -223,7 +222,7 @@
     return `<div class="dx-lead-row"><p class="dx-lead">${esc(U('helpLead'))}</p>${kindTag('illustrative')}</div><div class="cx-help">${c.useCases.map((uc, i) => `
       <article class="cx-help-row" style="--i:${i}">
         <div class="cx-help-id"><span class="cx-ic">${icon(uc.icon)}</span><span class="cx-n">${esc(U('useCase'))} ${n2(i)}</span><h3>${esc(L(m.focus[i]))}</h3></div>
-        <div class="cx-help-cap"><small>${esc(U('helpCapability'))}</small><p>${esc(L(uc.parts.capability))}</p><p class="cx-help-lim">${ic('alert')}<span>${esc(L(uc.limits))}</span></p></div>
+        <div class="cx-help-cap"><small>${esc(U('helpCapability'))}</small><p>${esc(L(uc.parts.capability))}</p></div>
         <div class="cx-help-side"><small>${esc(U('helpDecision'))}</small><p>${esc(L(uc.parts.decision))}</p>
           ${techOf(m.id, uc.id).length ? `<small>${esc(U('technologies'))}</small><div class="cx-techs">${techOf(m.id, uc.id).map(techChip).join('')}</div>` : ''}
           <button class="btn btn-ghost btn-sm" data-dx-focus="${i}">${icon('play')} ${esc(U('tryShowcase'))}</button></div>
@@ -368,9 +367,7 @@
     const A = flowFor(m), own = A !== OV.flow;
     return `<div class="dx-lead-row"><p class="dx-lead">${esc(own ? U('scenarioLeadLive') : L(D.blueprints.scenario.lead))}</p>${kindTag(own ? 'synthetic' : 'template')}</div>
       <div class="fl-head"><div><h3>${icon('hub')} ${esc(L(A.title))}</h3><p><b>${esc(L(OV.ui.scenario))}:</b> ${esc(L(A.scenario))}</p></div>${own ? `<div class="fl-case">${caseChip(m, false)}</div>` : ''}</div>
-      ${window.FAIN_FLOW.html(A, { ...flowOpts(A), step: 0 })}
-      <div class="fl-limits"><h4>${ic('alert')} ${esc(L(OV.ui.limitations))}</h4><p>${esc(L(A.limitations))}</p></div>
-      ${own ? '' : `<p class="note">${ic('info')}<span>${esc(U('templateNote'))}</span></p>`}`;
+      ${window.FAIN_FLOW.html(A, { ...flowOpts(A), step: 0 })}`;
   }
   function legendHTML() {
     return `<div class="fl-legend"><small>${esc(L(OV.ui.flowLegend))}</small>${Object.keys(OV.layers).map(k => `<span class="lg k-${k}"><i></i>${esc(L(OV.layers[k]))}</span>`).join('')}</div>`;
