@@ -2,7 +2,7 @@
 
 **Explore the Industry. Discover the Technology. Envision the Future.**
 
-**Version 1.1** (7 December 2026). Changes are listed in [CHANGELOG.md](CHANGELOG.md).
+**Version 1.2** (7 December 2026). Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
 **Live site:** [mysmo87.github.io/fire-arson-intelligence-navigator](https://mysmo87.github.io/fire-arson-intelligence-navigator/). It is a static build of `public/` on GitHub Pages. Industry Pulse refreshes every 6 hours. The showcases run on synthetic data, and no AI runs.
 
@@ -36,7 +36,7 @@ These rules apply everywhere:
 
 | Journey | What it offers |
 |---|---|
-| **Explore Use Cases** | Seven domains and 31 use cases, browsed by domain, investigation stage or technology. Each use case page has eight sections:<br>1. Operational challenges<br>2. Current practice<br>3. How technology can help<br>4. Data and evidence<br>5. Interactive technology showcases, with the step-by-step scenario<br>6. Verified real-world applications, grouped as operational, pilot or research, with the maturity of each use case<br>7. Outcomes<br>8. Implementation considerations, with safeguards |
+| **Explore Use Cases** | Seven domains and 31 use cases, browsed by domain, investigation stage or technology. Each use case page has five sections:<br>1. Operational overview: the operational challenges, current industry practice and potential operational outcomes, on one tab<br>2. How technology can help<br>3. Data and evidence<br>4. Interactive technology showcases, with the step-by-step scenario<br>5. Verified real-world applications, grouped as operational, pilot or research, with the maturity of each use case |
 | **Discover Technologies** | Twelve technologies. Each page covers:<br>- what the technology is<br>- how it works, as a flow that ends with a person deciding<br>- why it matters<br>- where the evidence stands<br>- practical applications<br>- implementation considerations<br>- the showcases that demonstrate it<br>- related Pulse items and Outlook themes |
 | **Industry Pulse** | Industry intelligence, not incident news, in five categories:<br>- Industry News<br>- Emerging Use Cases<br>- Research & Innovation<br>- Global Technology Implementations<br>- Events & Standards<br><br>Automatic items come from publishers' own feeds and official APIs; curated items are verified by hand. Every item has its publication date, a link to the original source and its provenance. Upcoming events are listed once the organiser has published the dates on its own site.<br><br>A news bar across the top of every screen carries the ten latest headlines; it can be paused, and stays still with reduced motion. |
 | **Industry Outlook** | Twelve themes, each assessed application by application on three horizons: established now, emerging next and experimental beyond. Applications without enough evidence are listed as such. Predictive wildfire risk and predictive structural fire risk are separate themes. Each theme states:<br>- what the sources show<br>- what they do not yet show<br>- the opportunities and challenges<br>- what would change the assessment |
@@ -154,7 +154,7 @@ public/
   index.html         shell, home, views, overlays; loads the layers in order
   data/              portal content
     experience.js    identity, the four journeys, the disclosure line
-    domains.js       the seven domains, the eight use case sections, content labels, kinds of example, status
+    domains.js       the seven domains, the five use case sections, content labels, kinds of example, status
     lifecycle.js     the seven investigation stages and their use cases
     oversight.js     Responsible AI: principles, roles, decision gate, label meanings
     sources.js       the data source catalogue (fain.sources/1)
@@ -164,7 +164,7 @@ public/
     pulse.js         Pulse categories, sources and adapters, relevance rules, curated items, events (fain.pulse/1)
     pulse-feed.json  the latest automatic snapshot (written by the scheduled refresh)
     technologies.js  the twelve technologies and the graded evidence for each application (fain.technologies/1)
-    industry.js      current practice and implementation considerations per domain (fain.industry/1)
+    industry.js      current industry practice per domain, and the areas of the technology considerations (fain.industry/1)
     outlook.js       Outlook themes, their graded applications and lenses (fain.outlook/1)
   cases/             synthetic cases (fain.case/1) and the synthetic district (district.js)
   content/           one module per domain (fain.domain/1)

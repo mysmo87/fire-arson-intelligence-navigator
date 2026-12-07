@@ -22,7 +22,7 @@
 .cx-card{position:relative;display:flex;flex-direction:column;gap:.6rem;padding:1.3rem 1.35rem 1.2rem;border-radius:var(--r-lg);border:1px solid var(--line);background:linear-gradient(160deg,var(--surface),var(--surface-2));animation:dxIn .45s var(--ease) both;animation-delay:calc(var(--i) * 60ms)}
 .cx-card h3{font-family:var(--f-display);font-size:1.15rem;font-weight:650;line-height:1.3}
 .cx-card p{font-size:.92rem;line-height:1.55;color:var(--text-2)}
-.cx-card small,.cx-ov small,.cx-measure small{display:block;margin-bottom:.25rem;font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--text-3)}
+.cx-card small,.cx-measure small{display:block;margin-bottom:.25rem;font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--text-3)}
 .cx-chip{min-width:2.1rem;height:1.75rem;padding:0 .45rem;border-radius:.45rem;font:700 .74rem/1 var(--f-mono);color:var(--ai);border:1px solid rgba(180,156,255,.38);background:var(--ai-soft);transition:border-color .2s,background .2s}
 .cx-chip:hover{border-color:var(--ai);background:rgba(180,156,255,.2)}
 
@@ -68,13 +68,6 @@ html[lang="ar"] .cx-flag{letter-spacing:0}
 .cx-pre li .ic{width:1rem;height:1rem;flex:none;margin-top:.15rem;color:var(--ok)}
 
 /* domain oversight */
-.cx-ov{display:flex;flex-direction:column;gap:.7rem;margin-bottom:1.6rem}
-.cx-ov-row{display:grid;grid-template-columns:auto minmax(12rem,1fr) minmax(0,2fr) auto;gap:1.2rem;align-items:start;padding:1rem 1.2rem;border-radius:var(--r-lg);border:1px solid var(--line);background:linear-gradient(160deg,var(--surface),var(--surface-2));animation:dxIn .4s var(--ease) both;animation-delay:calc(var(--i) * 45ms)}
-.cx-ov-risk b{font-size:.98rem;font-weight:650;line-height:1.35}
-.cx-ov-safe{padding-inline-start:1.2rem;border-inline-start:2px solid rgba(242,210,138,.45)}
-.cx-ov-safe small{color:var(--human)}
-.cx-ov-safe p{font-size:.9rem;line-height:1.55;color:var(--text-2)}
-.cx-ov-uses span{display:flex;gap:.3rem}
 
 /* ------------------------------------------------------------ live use case card */
 .dx-uc-sum{font-size:.86rem;line-height:1.45;color:var(--text-3)}
@@ -301,8 +294,6 @@ html[dir="rtl"] .tl-lane,html[dir="rtl"] .pl-rl{font-family:var(--f-ar)}
 @media (max-width:1200px){
   .dm{grid-template-columns:1fr}
   .cx-out{grid-template-columns:1fr}
-  .cx-ov-row{grid-template-columns:auto 1fr;}
-  .cx-ov-safe,.cx-ov-uses{grid-column:2}
   .cx-pre ul{grid-template-columns:1fr}
 }
 @media (max-width:760px){
@@ -310,8 +301,6 @@ html[dir="rtl"] .tl-lane,html[dir="rtl"] .pl-rl{font-family:var(--f-ar)}
   .cx-shift{grid-template-columns:1fr;min-width:0}
   .cx-arrow{justify-self:center;transform:rotate(90deg)}
   html[dir="rtl"] .cx-arrow{transform:rotate(-90deg)}
-  .cx-ov-row{grid-template-columns:1fr;gap:.7rem}
-  .cx-ov-safe,.cx-ov-uses{grid-column:auto}
   .dm{padding:.7rem}
   .dx-uc.open.live{padding:1.1rem .85rem}
   .dm .kind{white-space:normal;flex:0 1 auto;min-width:0}

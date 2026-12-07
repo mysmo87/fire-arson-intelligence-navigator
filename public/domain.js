@@ -7,22 +7,26 @@
    cards that open across their row, and the step-by-step workflow engine (flow.js).
 
    Explore Use Cases: the hub browses the use cases by domain, by investigation stage (lifecycle.js)
-   or by technology (data/technologies.js). Each domain page follows eight sections: operational
-   challenges, current industry practice (data/industry.js), how AI and technology can help,
-   data and evidence sources, interactive technology showcases (the live demonstrations in
-   demos/<id>.js and the decision-support scenario), real-world applications (verified, published
-   items only, from the evidence register via data/pulse.js), potential operational outcomes and
-   implementation considerations (data/industry.js plus the domain's safeguards).
-   A section without content shows a blueprint of what it will hold.
+   or by technology (data/technologies.js). Each domain page follows five sections: the operational
+   overview (operational challenges, current industry practice from data/industry.js and potential
+   operational outcomes, as three parts of one tab), how AI and technology can help, data and
+   evidence sources, interactive technology showcases (the live demonstrations in demos/<id>.js
+   and the decision-support scenario) and real-world applications (verified, published items
+   only, from the evidence register via data/pulse.js).
+   A section or part without content shows a blueprint of what it will hold.
 
    Content: data/domains.js (catalogue and strings), data/lifecycle.js (stage mapping),
-   data/oversight.js (principles and the decision-gate workflow), content/<id>.js.
+   data/oversight.js (the decision-gate workflow of the scenario template), content/<id>.js.
    Uses app.js helpers at run time only: esc, ic, I18N, REDUCED, state, navigate, toast.
    ===================================================================== */
 (function () {
   const D = window.FAIN_DOMAINS, LC = window.FAIN_LIFECYCLE, OV = window.FAIN_OVERSIGHT;
   const TAB_IDS = D.tabs.map(t => t.id);
-  const fresh = () => ({ id: null, tab: 'challenges', open: null, sub: 'showcases', browse: 'domain' });
+  /* the tabs and the parts of the overview, for titles; an earlier section id (challenges, practice,
+     outcomes, oversight) or an unknown one opens the overview */
+  const SECTIONS = D.tabs.flatMap(t => [t, ...(t.parts || [])]);
+  const tabOf = t => (TAB_IDS.includes(t) ? t : 'overview');
+  const fresh = () => ({ id: null, tab: 'overview', open: null, sub: 'showcases', browse: 'domain' });
   let S = fresh(), bound = null, flow = null, demo = null;
   let reveal = false; // a use case opened by deep link (goto with focus) is brought into view once shown
   const CT = id => (window.FAIN_DOMAIN_CONTENT || {})[id] || null;
@@ -39,7 +43,7 @@
   const kindLabel = (k, id) => { const c = id && CT(id), o = c && c.ui && c.ui['kind' + k[0].toUpperCase() + k.slice(1)]; return o || D.kinds[k]; };
   const kindTag = (k, cls = '') => `<span class="kind k-${k} ${cls}">${esc(L(kindLabel(k, S.id)))}</span>`;
   /* the lifecycle stages this domain leads or supports */
-  /* industry intelligence: practice and considerations, technologies, verified applications */
+  /* industry intelligence: current practice, technologies, verified applications */
   const IND = id => ((window.FAIN_INDUSTRY || {}).domains || {})[id] || null;
   const TECHS = () => (window.FAIN_TECH || { items: [] }).items;
   const techOf = (dom, uc) => TECHS().filter(t => (t.useCases || []).some(x => x.domain === dom && x.uc === uc));
@@ -152,15 +156,26 @@
     const list = D.domains, n = list.length, o = list[(list.indexOf(m) + dir + n) % n];
     return `<button class="dx-nav ${dir < 0 ? 'prev' : 'next'}" data-dx-open="${o.id}">${dir < 0 ? icon('prev') : ''}<span><small>${esc(U(dir < 0 ? 'prevDomain' : 'nextDomain'))}</small>${esc(L(o.title))}</span>${dir > 0 ? icon('next') : ''}</button>`;
   }
-  const tabTitle = id => L(D.tabs.find(t => t.id === id).title);
+  const tabTitle = id => L((SECTIONS.find(t => t.id === id) || {}).title);
   function panelHTML(m) {
     const c = CT(m.id);
+    if (S.tab === 'overview') return overviewHTML(m, c);
     if (S.tab === 'capabilities') return showcasesHTML(m);
-    if (S.tab === 'practice') return IND(m.id) ? practiceHTML(m) : blueprintHTML('practice');
     if (S.tab === 'help') return c ? helpHTML(m, c) : blueprintHTML('help');
     if (S.tab === 'applications') return applicationsHTML(m);
-    if (c) return { challenges: challengesHTML, evidence: evidenceHTML, outcomes: outcomesHTML, oversight: oversightHTML }[S.tab](c, m);
-    return blueprintHTML(S.tab) + (S.tab === 'oversight' ? principlesHTML() : '');
+    return c ? evidenceHTML(c, m) : blueprintHTML('evidence');
+  }
+  /* the operational overview: challenges, current practice and potential outcomes, one after the other */
+  function overviewHTML(m, c) {
+    const body = {
+      challenges: () => (c ? challengesHTML(c) : blueprintHTML('challenges')),
+      practice: () => (IND(m.id) ? practiceHTML(m) : blueprintHTML('practice')),
+      outcomes: () => (c ? outcomesHTML(c) : blueprintHTML('outcomes'))
+    };
+    return D.tabs.find(t => t.id === 'overview').parts.map((p, i) => `<section class="dx-part" id="dxp-${p.id}" aria-labelledby="dxph-${p.id}">
+        <h3 class="dx-part-h" id="dxph-${p.id}"><span class="dx-part-ic">${icon(p.icon)}</span><span class="dx-part-n">${n2(i)}</span><span>${esc(L(p.title))}</span></h3>
+        ${body[p.id]()}
+      </section>`).join('');
   }
 
   /* ------------------------------------------------------------------ developed content (Phase 2) */
@@ -259,31 +274,11 @@
       ${none.length ? `<div class="cx-none">${ic('info')}<div><p>${esc(U('appsNoneList'))}</p><span>${none.map(i => `<button class="cx-chip" data-dx-focus="${i}" title="${esc(L(m.focus[i]))}">${n2(i)}</button>`).join('')}</span></div></div>` : ''}
       ${maturityHTML(m)}`;
   }
-  /* --- implementation considerations: data, skills, governance, legal and integration, then each risk's safeguard */
-  function considerationsHTML(m) {
-    const P = IND(m.id), A = (window.FAIN_INDUSTRY || {}).areas || {}; if (!P) return '';
-    return `<div class="cx-cons">${P.considerations.items.map((x, i) => `
-      <article class="cx-con" style="--i:${i}"><small>${esc(L(A[x.area]) || x.area)}</small><h3>${esc(L(x.title))}</h3><p>${esc(L(x.text))}</p>
-        <p class="cx-uses-row"><span>${ucChipsKnown(m, x.uses)}</span></p></article>`).join('')}</div>
-      <h3 class="cx-sub">${esc(U('safeguardsTitle'))}</h3>`;
-  }
-  function oversightHTML(c, m) {
-    const P = IND(m.id);
-    return leadRow(P ? P.considerations.lead : c.oversight.lead) + considerationsHTML(m) + `<div class="cx-ov">${c.oversight.items.map((x, i) => `
-      <article class="cx-ov-row" style="--i:${i}">
-        <span class="cx-ic">${icon(x.icon)}</span>
-        <div class="cx-ov-risk"><small>${esc(U('risk'))}</small><b>${esc(L(x.risk))}</b></div>
-        <div class="cx-ov-safe"><small>${esc(U('safeguard'))}</small><p>${esc(L(x.safeguard))}</p></div>
-        <div class="cx-ov-uses"><small>${esc(U('appliesTo'))}</small><span>${ucChips(m, x.uses)}</span></div>
-      </article>`).join('')}</div>` + principlesHTML();
-  }
-
   /* --- sections still to be developed: a blueprint of what they will hold */
   const SKELETON = {
     challenges: () => `<div class="sk sk-tiles">${'<i><b></b><s></s><s></s></i>'.repeat(4)}</div>`,
     evidence: () => `<div class="sk sk-table">${'<i><b></b><s></s><u></u><u></u></i>'.repeat(5)}</div>`,
-    outcomes: () => `<div class="sk sk-kpi">${'<i><b></b><s></s><em></em></i>'.repeat(3)}</div>`,
-    oversight: () => `<div class="sk sk-check">${'<i><b></b><s></s></i>'.repeat(4)}</div>`
+    outcomes: () => `<div class="sk sk-kpi">${'<i><b></b><s></s><em></em></i>'.repeat(3)}</div>`
   };
   function blueprintHTML(tab) {
     const B = D.blueprints[tab];
@@ -297,13 +292,6 @@
       <div class="dx-bp-sketch" aria-hidden="true"><small>${esc(tabTitle(tab))}</small>${(SKELETON[tab] || SKELETON.challenges)()}</div>
     </div>`;
   }
-  /* --- the six principles that apply in every domain, linking to the full page */
-  function principlesHTML() {
-    return `<section class="dx-pr"><h3>${esc(U('principlesApply'))}</h3>
-      <div class="dx-pr-grid">${OV.principles.map((p, i) => `<div class="dx-pr-item" style="--i:${i}"><span class="dx-pr-ic">${icon(p.icon)}</span><b>${esc(L(p.title))}</b></div>`).join('')}</div>
-      <button class="btn btn-ghost btn-sm" data-dx-oversight>${icon('badge')} ${esc(U('openOversight'))}</button></section>`;
-  }
-
   /* --- interactive technology showcases: the use case showcases, and the decision-support scenario */
   function showcasesHTML(m) {
     return `<div class="dx-sub" role="group">${[['showcases', 'play', 'showcasesSub'], ['scenario', 'hub', 'scenarioSub']].map(([k, ico, lbl]) => `<button class="dx-sb${S.sub === k ? ' on' : ''}" data-dx-sub="${k}" aria-pressed="${S.sub === k}">${icon(ico)}<span>${esc(U(lbl))}</span></button>`).join('')}</div>`
@@ -430,12 +418,12 @@
   }
 
   function onClick(e) {
-    const t = e.target.closest('[data-dx-open],[data-dx-hub],[data-dx-tab],[data-dx-uc],[data-dx-focus],[data-dx-stage],[data-dx-oversight],[data-dx-sub],[data-dx-browse],[data-dx-tech],[data-dx-goto]');
+    const t = e.target.closest('[data-dx-open],[data-dx-hub],[data-dx-tab],[data-dx-uc],[data-dx-focus],[data-dx-stage],[data-dx-sub],[data-dx-browse],[data-dx-tech],[data-dx-goto]');
     if (!t || !bound.contains(t)) return;
     const d = t.dataset;
-    if ('dxOpen' in d) { if (d.dxOpen !== S.id) S = { ...fresh(), id: d.dxOpen, tab: S.id ? S.tab : 'challenges' }; render(bound); scrollTop(); return; }
+    if ('dxOpen' in d) { if (d.dxOpen !== S.id) S = { ...fresh(), id: d.dxOpen, tab: S.id ? S.tab : 'overview' }; render(bound); scrollTop(); return; }
     if ('dxHub' in d) { const b = S.browse; S = { ...fresh(), browse: b }; render(bound); scrollTop(); return; }
-    if ('dxTab' in d) { S.tab = d.dxTab; S.open = null; rerenderPanel(); showPanel(); return; }
+    if ('dxTab' in d) { S.tab = tabOf(d.dxTab); S.open = null; rerenderPanel(); showPanel(); return; }
     if ('dxUc' in d) { openUseCase(+d.dxUc); return; }
     if ('dxFocus' in d) { S.tab = 'capabilities'; S.sub = 'showcases'; S.open = null; rerenderPanel(); openUseCase(+d.dxFocus); return; }
     if ('dxSub' in d) { S.sub = d.dxSub; S.open = null; rerenderPanel(); return; }
@@ -443,7 +431,6 @@
     if ('dxTech' in d) { window.FAIN_TECHVIEW.goto(d.dxTech); navigate('technologies'); return; }
     if ('dxGoto' in d) { const [dom, uc] = d.dxGoto.split('|'); window.FAIN_DOMAIN.goto({ id: dom, focus: uc }); render(bound); scrollTop(); return; }
     if ('dxStage' in d) { window.FAIN_LIFE.goto(d.dxStage, S.id); navigate('lifecycle'); return; }
-    if ('dxOversight' in d) navigate('oversight');
   }
 
   window.FAIN_DOMAIN = {
@@ -451,14 +438,14 @@
     /* a deep link (from the lifecycle or the hero): domain and section, checked against the catalogue.
        focus (a use case id or index) opens that use case in the capabilities tab with its live
        demonstration; from: { view: 'lifecycle', stage } offers the way back to that stage. */
-    goto: ({ id, tab = 'challenges', focus = null, from = null }) => {
+    goto: ({ id, tab = 'overview', focus = null, from = null }) => {
       if (!meta(id)) return false;
       const c = CT(id), i = Number.isInteger(focus) ? focus : focus != null && c ? c.useCases.findIndex(u => u.id === focus) : -1;
       const open = i >= 0 && i < meta(id).focus.length ? i : null;
       const back = from && from.view === 'lifecycle' && LC.stages.some(s => s.id === from.stage) ? { view: 'lifecycle', stage: from.stage } : null;
       const sub = tab === 'scenario' && open == null ? 'scenario' : 'showcases'; // the scenario now sits inside the showcases section
       if (tab === 'scenario') tab = 'capabilities';
-      S = { ...fresh(), id, tab: open != null ? 'capabilities' : TAB_IDS.includes(tab) ? tab : 'challenges', open, sub, from: back };
+      S = { ...fresh(), id, tab: open != null ? 'capabilities' : tabOf(tab), open, sub, from: back };
       reveal = open != null; return true;
     },
     reset: () => { S = fresh(); if (flow) { flow.destroy(); flow = null; } if (demo) { demo.destroy(); demo = null; } },

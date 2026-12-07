@@ -15,7 +15,7 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   const EXPERIENCE = {
     /* the release, for the context corpus and the documentation; not shown on screen */
-    meta: { release: '1.1', released: '2026-12-07' },
+    meta: { release: '1.2', released: '2026-12-07' },
 
     identity: {
       name: { en: 'Fire & Arson Intelligence Navigator', ar: 'مستكشف ذكاء الحرائق وجرائم الحرق العمد' },

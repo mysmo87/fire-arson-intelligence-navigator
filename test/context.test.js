@@ -53,8 +53,9 @@ test('the portal journeys are in the corpus, published rather than synthetic, an
   }
   for (const x of PUL.curated) { const d = byId.get(`fain:pulse/${x.id}`); assert.ok(d, x.id); assert.equal(d.links[0], `fain:evidence/${x.evidence}`); }
   for (const e of EV.items) assert.equal(byId.get(`fain:evidence/${e.id}`).meta.url, e.url);
-  for (const [dom, x] of Object.entries(IND.domains)) { for (const p of x.practice.items) assert.ok(byId.has(`fain:domain/${dom}/practice/${p.id}`)); for (const c of x.considerations.items) assert.ok(byId.has(`fain:domain/${dom}/consideration/${c.id}`)); }
-  for (const d of docs.filter(x => ['technology', 'assessment', 'pulse-item', 'event', 'outlook-theme', 'outlook-application', 'maturity', 'evidence', 'practice', 'consideration'].includes(x.type))) assert.equal(d.synthetic, false, d.id);
+  for (const [dom, x] of Object.entries(IND.domains)) { for (const p of x.practice.items) assert.ok(byId.has(`fain:domain/${dom}/practice/${p.id}`)); }
+  assert.ok(!docs.some(d => d.type === 'consideration'), 'implementation considerations are no longer indexed');
+  for (const d of docs.filter(x => ['technology', 'assessment', 'pulse-item', 'event', 'outlook-theme', 'outlook-application', 'maturity', 'evidence', 'practice'].includes(x.type))) assert.equal(d.synthetic, false, d.id);
   assert.ok(!docs.some(d => d.meta && /^https?:/.test(String(d.meta.url)) && d.synthetic), 'only published documents carry a source link');
 });
 
@@ -71,8 +72,8 @@ test('the view context follows the technology, Pulse and Outlook views', () => {
   assert.ok(now.documents.length && now.documents.every(d => d.startsWith('fain:outlook/')));
   view = { view: 'pulse', lang: 'en', pulse: { cat: 'implementations' } }; now = ctx.current();
   assert.ok(now.documents.length && now.documents.every(d => ctx.get(d).meta.category === 'implementations'));
-  view = { view: 'domains', lang: 'en', domain: { id: 'ai-agentic', tab: 'practice' } }; now = ctx.current();
-  assert.ok(now.documents.some(d => d.includes('/practice/')));
+  view = { view: 'domains', lang: 'en', domain: { id: 'ai-agentic', tab: 'overview' } }; now = ctx.current();
+  for (const part of ['/challenge/', '/practice/', '/outcome/']) assert.ok(now.documents.some(d => d.includes(part)), `the overview names its ${part} documents`);
   for (const d of now.documents) assert.ok(ctx.get(d), `${d} resolves`);
 });
 

@@ -95,6 +95,23 @@ test('use case pages carry no limits, limitations or closing notes', () => {
   assert.equal(D.ui.templateNote, undefined, 'the scenario template note is gone');
 });
 
+/* asked by the programme owner: fewer tabs. Challenges, practice and outcomes share one tab, and
+   implementation considerations are removed from the use case page */
+test('the use case page has five tabs: one overview of challenges, practice and outcomes, and no implementation considerations', () => {
+  const dom = src('domain.js');
+  const body = name => { const at = dom.indexOf(`function ${name}(`); assert.ok(at > 0, `${name} exists`); return dom.slice(at, dom.indexOf('\n  }\n', at)); };
+  assert.equal(D.tabs.length, 5);
+  const ov = body('overviewHTML');
+  assert.match(ov, /challengesHTML\(c\)[\s\S]*practiceHTML\(m\)[\s\S]*outcomesHTML\(c\)/, 'the overview shows the challenges, then practice, then outcomes');
+  assert.match(ov, /class="dx-part-h"/, 'each part under its own heading');
+  assert.match(body('panelHTML'), /S\.tab === 'overview'\) return overviewHTML\(m, c\)/);
+  assert.match(dom, /const fresh = \(\) => \(\{ id: null, tab: 'overview'/, 'a use case page opens on the overview');
+  assert.match(dom, /const tabOf = t => \(TAB_IDS\.includes\(t\) \? t : 'overview'\)/, 'an earlier section id opens the overview');
+  assert.doesNotMatch(dom, /considerationsHTML|oversightHTML|principlesHTML|data-dx-oversight|dxOversight|safeguardsTitle|\.considerations\b/, 'the considerations section is gone');
+  for (const f of ['content.css', 'portal.css', 'domain.css']) assert.doesNotMatch(src(f), /\.cx-ov|\.cx-cons?\b|\.dx-pr\b|\.dx-pr-|\.sk-check/, `${f}: its styles are gone`);
+  for (const m of Object.values(require(path.join(PUB, 'data/industry.js')).domains)) assert.equal(m.considerations, undefined, 'and its data');
+});
+
 test('a domain may rename who decides on its labels, never the meaning of a label', () => {
   for (const id of developed) for (const [k, v] of Object.entries(CONTENT[id].ui)) {
     const m = k.match(/^kind([A-Z]\w*)$/); if (!m) continue;

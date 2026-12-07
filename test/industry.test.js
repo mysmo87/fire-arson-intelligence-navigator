@@ -1,6 +1,6 @@
 'use strict';
-/* Current industry practice and implementation considerations (fain.industry/1): the two new
-   sections of every domain page. Structure, method references, use case coverage and the
+/* Current industry practice (fain.industry/1): a part of the operational overview of every domain
+   page, and the five areas of the technology pages' implementation considerations. Structure, method references, use case coverage and the
    content rules (both languages, no em dashes, no figures or named organisations, no AI wording
    that reads as a determination, no commercial or teaching wording). */
 const test = require('node:test');
@@ -67,27 +67,13 @@ for (const [id, M] of Object.entries(IND.domains)) {
     assert.deepEqual([...UC].filter(u => !covered.has(u)), [], `${id}: every use case appears in current practice`);
   });
 
-  test(`${id}: implementation considerations`, () => {
-    both(assert, M.considerations.lead, `${id} considerations lead`);
-    const items = M.considerations.items;
-    unique(items.map(x => x.id), `${id} considerations`);
-    assert.equal(items.length, AREAS.length, `${id}: one consideration per area`);
-    for (const a of AREAS) assert.equal(items.filter(x => x.area === a).length, 1, `${id}: area "${a}" exactly once`);
-    const covered = new Set();
-    for (const x of items) {
-      assert.match(x.id, /^[a-z][a-z0-9-]*$/, `${x.id}: id`);
-      assert.ok(AREAS.includes(x.area), `${x.id}: area "${x.area}"`);
-      both(assert, x.title, `${x.id}.title`); both(assert, x.text, `${x.id}.text`);
-      for (const c of CODES) assert.ok(!x.text.en.includes(c) && !x.text.ar.includes(c), `${x.id}: considerations cite no standard (they carry no refs)`);
-      assert.ok(Array.isArray(x.uses) && x.uses.length >= 1, `${x.id}: bears on a use case`);
-      for (const u of x.uses) { assert.ok(UC.has(u), `${x.id}: "${u}" is a use case of ${id}`); covered.add(u); }
-    }
-    assert.deepEqual([...UC].filter(u => !covered.has(u)), [], `${id}: every use case appears in the considerations`);
+  test(`${id}: no implementation considerations on the use case page`, () => {
+    assert.deepEqual(Object.keys(M), ['practice'], `${id}: current practice only`);
   });
 }
 
 test('every string has English and Arabic, with Arabic script', () => {
-  assert.ok(ALL.length > 120, `found ${ALL.length} strings`);
+  assert.ok(ALL.length > 60, `found ${ALL.length} strings`);
   for (const p of ALL) {
     assert.ok(p.en.trim(), `${p.at}: English missing`);
     assert.ok(typeof p.ar === 'string' && p.ar.trim(), `${p.at}: Arabic missing`);

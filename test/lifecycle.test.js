@@ -104,7 +104,7 @@ test('the view opens a demonstration through the domain view, and the domain vie
   const view = src('lifecycle.js'), dom = src('domain.js');
   assert.match(view, /DOM = window\.FAIN_DOMAIN/);
   assert.match(view, /DOM\.goto\(\{ id: domain, focus: [^}]*from: \{ view: 'lifecycle', stage: s\.id \} \}\)\) navigate\('domains'\)/);
-  assert.match(dom, /goto: \(\{ id, tab = 'challenges', focus = null, from = null \}\)/, 'goto accepts a use case and the stage to return to');
+  assert.match(dom, /goto: \(\{ id, tab = 'overview', focus = null, from = null \}\)/, 'goto accepts a use case and the stage to return to');
   assert.match(dom, /data-dx-stage="\$\{S\.from\.stage\}"/, 'the back control returns to the stage');
   assert.match(view, /S\.k >= LC\.stages\.length - 1\) setPlaying\(false\)/, 'the journey pauses at the end');
   assert.match(view, /reduced\(\) \? 7000 : 5200/, 'and slows down for reduced motion');

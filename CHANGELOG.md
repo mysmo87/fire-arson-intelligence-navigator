@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.2.0 (7 December 2026)
+
+### Changed
+
+- **Five tabs on every use case page, in place of eight:** "Operational challenges", "Current industry practice" and "Potential operational outcomes" now sit together on one tab, "Operational overview" (نظرة تشغيلية عامة), as three parts, each under its own heading. The other tabs are unchanged: How AI and technology can help, Data and evidence sources, Interactive technology showcases and Real-world applications. A use case page opens on the overview, and a link that names an earlier tab opens it too.
+
+### Removed
+
+- **Implementation considerations:** the tab is removed from every use case page, with the five considerations per domain (data, skills, governance, legal and integration), the safeguards list and the six principles panel that it showed, and their strings and styles. The considerations data is removed from `industry.js` and from the context corpus. The Responsible AI & Oversight view is unchanged, and each domain's risk and safeguard records stay in its content file and the corpus, where the showcases' locking and sharing rules are checked against them. Each technology page keeps its own implementation considerations.
+
 ## 1.1.5 (7 December 2026)
 
 ### Changed

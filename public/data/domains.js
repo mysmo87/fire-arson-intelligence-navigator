@@ -7,7 +7,7 @@
 
    This file holds:
      - the seven domains in the agreed order, with their focus areas exactly as briefed
-     - the eight sections every use case page follows
+     - the five sections every use case page follows
      - the content labels every item declares, so a visitor can always tell synthetic data,
        an AI indication, an investigator decision and an illustrative capability apart
      - the review status of each domain (phase-gated: framework, draft, in review, approved)
@@ -117,21 +117,24 @@
       ] }
   ];
 
-  /* the six sections of every domain page, covering the seven elements of the domain brief
-     (use case demonstrations open inside the capability cards) */
-  /* the eight sections of every use case page (Explore Use Cases) */
+  /* the five sections of every use case page (Explore Use Cases). The operational overview brings
+     three parts together on one tab: operational challenges, current industry practice and
+     potential operational outcomes. */
   const TABS = [
-    { id: 'challenges', icon: 'target', title: { en: 'Operational challenges', ar: 'التحديات التشغيلية' } },
-    { id: 'practice', icon: 'openbook', title: { en: 'Current industry practice', ar: 'الممارسة الحالية في القطاع' } },
+    { id: 'overview', icon: 'layers', title: { en: 'Operational overview', ar: 'نظرة تشغيلية عامة' },
+      parts: [
+        { id: 'challenges', icon: 'target', title: { en: 'Operational challenges', ar: 'التحديات التشغيلية' } },
+        { id: 'practice', icon: 'openbook', title: { en: 'Current industry practice', ar: 'الممارسة الحالية في القطاع' } },
+        { id: 'outcomes', icon: 'award', title: { en: 'Potential operational outcomes', ar: 'نتائج تشغيلية محتملة' } }
+      ] },
     { id: 'help', icon: 'aispark', title: { en: 'How AI and technology can help', ar: 'كيف تساعد التقنية والذكاء الاصطناعي' } },
     { id: 'evidence', icon: 'folder', title: { en: 'Data and evidence sources', ar: 'مصادر البيانات والأدلة' } },
     { id: 'capabilities', icon: 'play', title: { en: 'Interactive technology showcases', ar: 'عروض تقنية تفاعلية' } },
-    { id: 'applications', icon: 'globe', title: { en: 'Real-world applications', ar: 'تطبيقات واقعية' } },
-    { id: 'outcomes', icon: 'award', title: { en: 'Potential operational outcomes', ar: 'نتائج تشغيلية محتملة' } },
-    { id: 'oversight', icon: 'badge', title: { en: 'Implementation considerations', ar: 'اعتبارات التطبيق' } }
+    { id: 'applications', icon: 'globe', title: { en: 'Real-world applications', ar: 'تطبيقات واقعية' } }
   ];
 
-  /* what each section will hold once the domain is developed (shown as a blueprint until then) */
+  /* what each section, or each part of the overview, will hold once the domain is developed
+     (shown as a blueprint until then) */
   const BLUEPRINTS = {
     practice: { lead: { en: 'How the work is done today, from published practice and standards.', ar: 'كيف يُنجز العمل اليوم وفق الممارسات المنشورة والمعايير.' },
       items: [{ en: 'The established method and who carries it out', ar: 'المنهج المعتمد ومن يتولى تنفيذه' }, { en: 'The standards and guides that apply', ar: 'المعايير والأدلة المعمول بها' }, { en: 'Where the method is under pressure today', ar: 'مواضع الضغط على المنهج حالياً' }] },
@@ -158,12 +161,6 @@
         { en: 'Expected outcomes for responders, investigators and the public', ar: 'النتائج المتوقعة للمستجيبين والمحققين والجمهور' },
         { en: 'Indicators to track them, with no promised figures', ar: 'مؤشرات لمتابعتها، دون أرقام موعودة' },
         { en: 'Preconditions: data quality, skills, governance', ar: 'المتطلبات المسبقة: جودة البيانات، والمهارات، والحوكمة' }
-      ] },
-    oversight: { lead: { en: 'The safeguards that apply in this domain, on top of the six principles that apply everywhere.', ar: 'الضمانات الخاصة بهذا المجال، إضافة إلى المبادئ الستة التي تنطبق في كل مكان.' },
-      items: [
-        { en: 'Where the human decision points sit in this domain', ar: 'مواضع نقاط القرار البشري في هذا المجال' },
-        { en: 'Known limitations and failure modes of the analytics', ar: 'القيود المعروفة للتحليلات وأنماط إخفاقها' },
-        { en: 'Bias, privacy and legal considerations specific to the domain', ar: 'اعتبارات التحيز والخصوصية والقانون الخاصة بالمجال' }
       ] }
   };
 
@@ -232,8 +229,6 @@
     appsReal: { en: 'Real-world items are published and verified', ar: 'العناصر الواقعية منشورة وموثّقة' },
     showcasesSub: { en: 'Use case showcases', ar: 'عروض حالات الاستخدام' },
     scenarioSub: { en: 'Decision-support scenario', ar: 'سيناريو دعم القرار' },
-    considerationsTitle: { en: 'Implementation considerations', ar: 'اعتبارات التطبيق' },
-    safeguardsTitle: { en: 'Safeguards for each risk', ar: 'ضوابط كل خطر' },
     practiceRefs: { en: 'Standards and guides', ar: 'المعايير والأدلة' },
     hubTitle: { en: 'Explore Use Cases', ar: 'استكشف حالات الاستخدام' },
     hubText: { en: 'How technology addresses real operational problems across seven domains. Each use case has an interactive technology showcase on an illustrative synthetic case.', ar: 'كيف تعالج التقنية مشكلات تشغيلية حقيقية في سبعة مجالات. لكل حالة استخدام عرض تقني تفاعلي على حالة افتراضية توضيحية.' },
@@ -256,8 +251,6 @@
     ucPart: { en: 'In development', ar: 'قيد الإعداد' },
     ucDemo: { en: 'Interactive showcase on synthetic data', ar: 'عرض تفاعلي على بيانات افتراضية' },
     ucDemoText: { en: 'An interactive view of the capability, such as a map, a timeline, a network or a dashboard, appears here once the use case is developed.', ar: 'تظهر هنا واجهة تفاعلية للقدرة، كخريطة أو تسلسل زمني أو شبكة أو لوحة متابعة، عند إعداد حالة الاستخدام.' },
-    principlesApply: { en: 'The six principles that apply in every domain', ar: 'المبادئ الستة المطبّقة في جميع المجالات' },
-    openOversight: { en: 'Open Responsible AI & Oversight', ar: 'افتح قسم الذكاء الاصطناعي المسؤول والرقابة' },
     openLifecycle: { en: 'Open the Investigation Lifecycle', ar: 'افتح دورة التحقيق' },
     prevDomain: { en: 'Previous domain', ar: 'المجال السابق' },
     nextDomain: { en: 'Next domain', ar: 'المجال التالي' },
@@ -285,9 +278,6 @@
     target: { en: 'With decision support', ar: 'مع دعم القرار' },
     measure: { en: 'Measure', ar: 'المؤشر' },
     preconditions: { en: 'Preconditions', ar: 'المتطلبات المسبقة' },
-    risk: { en: 'Risk', ar: 'الخطر' },
-    safeguard: { en: 'Safeguard', ar: 'الضمانة' },
-    appliesTo: { en: 'Applies to', ar: 'ينطبق على' },
     personalData: { en: 'Personal data', ar: 'بيانات شخصية' },
     evidential: { en: 'Evidential', ar: 'دليل إثبات' },
 

@@ -9,7 +9,7 @@
    1. documents()  Turns the content into retrieval-ready documents: one per domain, use case,
                    challenge, evidence source, scenario, outcome, safeguard, synthetic case,
                    lifecycle stage, principle, source type and method reference; and, for the
-                   portal journeys, one per current practice and implementation consideration,
+                   portal journeys, one per current practice item,
                    technology and evidence assessment, curated Industry Pulse item, verified
                    upcoming event, Industry Outlook theme and each of its assessed applications,
                    the maturity of each use case's real-world application, and verified published
@@ -130,7 +130,7 @@
       return docs;
     }
 
-    /* the portal journeys: practice and considerations per domain, technologies and their evidence
+    /* the portal journeys: current practice per domain, technologies and their evidence
        assessments, curated Pulse items, Outlook themes and the evidence register. Published, not synthetic. */
     const evUri = id => uri('evidence', id), techUri = id => uri('technology', id);
     const ucUri = s => { const [d, u] = String(s).split('/'); return domainUri(d, 'use-case', u); };
@@ -140,7 +140,6 @@
       const ev = id => (E ? E.items.find(e => e.id === id) : null);
       if (I) for (const [d, x] of Object.entries(I.domains)) {
         for (const p of x.practice.items) add({ ...real, domain: d, status: statusOf(d), id: domainUri(d, 'practice', p.id), type: 'practice', title: p.title, text: join(p.text), links: (p.uses || []).map(u => domainUri(d, 'use-case', u)) });
-        for (const c of x.considerations.items) add({ ...real, domain: d, status: statusOf(d), id: domainUri(d, 'consideration', c.id), type: 'consideration', title: c.title, text: join(c.text), links: (c.uses || []).map(u => domainUri(d, 'use-case', u)), meta: { area: c.area } });
       }
       if (E) for (const e of E.items) add({ ...real, status: 'verified', id: evUri(e.id), type: 'evidence', title: { en: e.title, ar: e.title },
         text: { en: `${e.org}, published ${e.date}${e.via ? `, reported by ${e.via}` : ''}. Verified for the portal on ${e.verified}.`, ar: `${e.org}، نُشر بتاريخ ${e.date}${e.via ? `، بحسب ${e.via}` : ''}. جرى التحقق منه لأغراض البوابة بتاريخ ${e.verified}.` },
@@ -189,12 +188,12 @@
           const open = v.domain.open != null && c.useCases[v.domain.open];
           if (out.tab === 'capabilities' && open) { out.useCase = open.id; out.documents.push(domainUri(id, 'use-case', open.id)); }
           if ((out.tab === 'scenario' || (out.tab === 'capabilities' && v.domain.sub === 'scenario')) && c.scenario) out.documents.push(domainUri(id, 'scenario', c.scenario.id));
-          const each = { challenges: c.challenges.items.map(x => domainUri(id, 'challenge', x.id)), help: c.useCases.map(u => domainUri(id, 'use-case', u.id)), evidence: c.evidence.rows.map(x => domainUri(id, 'source', x.id)), outcomes: c.outcomes.items.map(x => domainUri(id, 'outcome', x.id)), oversight: c.oversight.items.map(x => domainUri(id, 'safeguard', x.id)) }[out.tab];
+          /* the operational overview holds the challenges, current practice (below) and outcomes */
+          const each = { overview: [...c.challenges.items.map(x => domainUri(id, 'challenge', x.id)), ...c.outcomes.items.map(x => domainUri(id, 'outcome', x.id))], help: c.useCases.map(u => domainUri(id, 'use-case', u.id)), evidence: c.evidence.rows.map(x => domainUri(id, 'source', x.id)) }[out.tab];
           if (each) out.documents.push(...each);
         }
         const all = documents().filter(d => d.domain === id);
-        if (out.tab === 'practice') out.documents.push(...all.filter(d => d.type === 'practice').map(d => d.id));
-        if (out.tab === 'oversight') out.documents.push(...all.filter(d => d.type === 'consideration').map(d => d.id));
+        if (out.tab === 'overview') out.documents.push(...all.filter(d => d.type === 'practice').map(d => d.id));
         if (out.tab === 'applications') out.documents.push(...new Set([...documents().filter(d => d.type === 'pulse-item' && d.links.some(l => l.startsWith(domainUri(id) + '/'))).flatMap(d => [d.id, d.links[0]]),
           ...documents().filter(d => d.type === 'evidence' && (d.meta.uses || []).some(u => u.split('/')[0] === id)).map(d => d.id),
           ...all.filter(d => d.type === 'maturity').map(d => d.id)]));

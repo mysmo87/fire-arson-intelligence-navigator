@@ -181,20 +181,13 @@ html[lang="ar"] .dx-bp-sketch>small{letter-spacing:0}
 .sk-kpi b{height:1.8rem;width:60%;background:color-mix(in srgb,var(--acc) 26%,transparent)}
 .sk-kpi s{height:.5rem}
 .sk-kpi em{height:3.4rem;background:linear-gradient(0deg,rgba(150,180,210,.12) 0 30%,transparent 30%),linear-gradient(90deg,transparent 0 12%,rgba(150,180,210,.12) 12% 22%,transparent 22% 40%,rgba(150,180,210,.12) 40% 50%,transparent 50% 68%,color-mix(in srgb,var(--acc) 30%,transparent) 68% 78%,transparent 78%)}
-.sk-check{display:grid;gap:.6rem}
-.sk-check i{display:grid;grid-template-columns:1.4rem 1fr;align-items:center;gap:.9rem;padding:.85rem 1rem}
-.sk-check b{width:1.2rem;height:1.2rem;border-radius:.3rem;transform:rotate(45deg);background:transparent;border:1.5px solid var(--human);opacity:.7}
-.sk-check s{height:.55rem}
 
-/* --- principles that apply in every domain */
-.dx-pr{margin-top:1.4rem;padding:1.3rem 1.4rem;border-radius:var(--r-lg);border:1px solid rgba(242,210,138,.25);background:linear-gradient(160deg,rgba(242,210,138,.05),transparent 60%)}
-.dx-pr h3{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--human);margin-bottom:1rem}
-html[lang="ar"] .dx-pr h3{letter-spacing:0}
-.dx-pr-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin-bottom:1rem}
-.dx-pr-item{display:flex;align-items:center;gap:.7rem;padding:.7rem .8rem;border-radius:.65rem;border:1px solid var(--line);background:rgba(8,11,16,.5);font-size:.92rem;animation:dxIn .5s var(--ease) both;animation-delay:calc(var(--i) * 50ms)}
-.dx-pr-item b{font-weight:600}
-.dx-pr-ic{width:2.2rem;height:2.2rem;flex:none;border-radius:.55rem;display:grid;place-items:center;color:var(--human);background:var(--human-soft);border:1px solid rgba(242,210,138,.3)}
-.dx-pr-ic .ic{width:1.1rem;height:1.1rem}
+/* --- the operational overview: three parts on one tab, each under its own heading */
+.dx-part+.dx-part{margin-top:2.6rem;padding-top:2.2rem;border-top:1px solid var(--line)}
+.dx-part-h{display:flex;align-items:center;gap:.7rem;margin-bottom:1.1rem;font-family:var(--f-display);font-size:1.3rem;font-weight:650;line-height:1.25}
+.dx-part-ic{width:2.3rem;height:2.3rem;flex:none;border-radius:.6rem;display:grid;place-items:center;color:var(--acc,var(--accent-400));border:1px solid var(--line);background:var(--surface-2)}
+.dx-part-ic .ic{width:1.15rem;height:1.15rem}
+.dx-part-n{font:700 .78rem/1 var(--f-mono);color:var(--text-3)}
 
 /* --- capabilities: use case cards (expandable) */
 .dx-uc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;align-items:stretch}
@@ -353,12 +346,11 @@ html[lang="ar"] .fl-limits h4{letter-spacing:0}
   .ix-ad{grid-template-columns:1fr}
   .dx-hero{grid-template-columns:1fr}
   .dx-bp{grid-template-columns:1fr}
-  .dx-pr-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .dx-tab span{font-size:.82rem}
 }
 @media (max-width:1200px){ .dx-grid,.dx-uc-grid{grid-template-columns:repeat(2,minmax(0,1fr))} .dx-hub-head{flex-direction:column;align-items:flex-start} .dx-tabs{overflow-x:auto}.dx-tab{flex:none} }
 @media (max-width:760px){
-  .dx-grid,.dx-uc-grid,.dx-uc-parts,.dx-pr-grid,.sk-kpi,.sk-tiles{grid-template-columns:minmax(0,1fr)}
+  .dx-grid,.dx-uc-grid,.dx-uc-parts,.sk-kpi,.sk-tiles{grid-template-columns:minmax(0,1fr)}
   .dx-grid{grid-auto-rows:minmax(14rem,auto)}
   .dx-hero{padding:1.5rem 1.3rem;min-height:0}.dx-hero h2{font-size:2.05rem}
   .dx-tab span{white-space:nowrap}

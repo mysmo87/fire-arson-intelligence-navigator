@@ -54,14 +54,24 @@ test('each domain has a complete identity', () => {
 
 /* The development status of each domain is checked with its content in content.test.js. */
 
-test('every use case page has the eight sections of the portal, each with a blueprint', () => {
-  assert.deepEqual(D.tabs.map(t => t.id), ['challenges', 'practice', 'help', 'evidence', 'capabilities', 'applications', 'outcomes', 'oversight']);
-  for (const t of D.tabs) {
-    assert.ok(ICONS.has(t.icon), `tab ${t.id}: icon`);
+test('every use case page has five sections, the overview in three parts, each with a blueprint', () => {
+  assert.deepEqual(D.tabs.map(t => t.id), ['overview', 'help', 'evidence', 'capabilities', 'applications']);
+  const overview = D.tabs[0];
+  assert.deepEqual(overview.title, { en: 'Operational overview', ar: 'نظرة تشغيلية عامة' });
+  assert.deepEqual(overview.parts.map(p => p.id), ['challenges', 'practice', 'outcomes'], 'challenges, current practice and outcomes on one tab');
+  assert.deepEqual(overview.parts.map(p => p.title.en), ['Operational challenges', 'Current industry practice', 'Potential operational outcomes']);
+  for (const t of [...D.tabs.filter(x => !x.parts), ...overview.parts]) {
+    assert.ok(ICONS.has(t.icon), `section ${t.id}: icon`);
+    assert.match(t.title.ar, /[\u0600-\u06FF]/, `section ${t.id}: Arabic title`);
     const b = D.blueprints[t.id];
-    assert.ok(b && b.lead && b.lead.en, `tab ${t.id}: blueprint lead`);
-    if (t.id !== 'capabilities') assert.ok(b.items && b.items.length >= 3, `tab ${t.id}: blueprint items`);
+    assert.ok(b && b.lead && b.lead.en, `section ${t.id}: blueprint lead`);
+    if (t.id !== 'capabilities') assert.ok(b.items && b.items.length >= 3, `section ${t.id}: blueprint items`);
   }
+  assert.ok(ICONS.has(overview.icon), 'overview: icon');
+  /* implementation considerations are no longer a section of the use case page */
+  assert.ok(!('oversight' in D.blueprints), 'no implementation considerations blueprint');
+  for (const k of ['considerationsTitle', 'safeguardsTitle', 'principlesApply', 'openOversight']) assert.ok(!(k in D.ui), `no "${k}" string`);
+  assert.ok(!JSON.stringify(D.tabs).includes('Implementation considerations'));
   assert.deepEqual(D.useCaseParts.map(p => p.id), ['challenge', 'data', 'capability', 'decision', 'outcome']);
   for (const p of D.useCaseParts) assert.ok(ICONS.has(p.icon), `use case part ${p.id}: icon`);
 });

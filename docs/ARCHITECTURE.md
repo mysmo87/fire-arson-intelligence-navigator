@@ -32,7 +32,7 @@ Each layer has one job and depends only on the layers above it in this list.
 | Layer | Folder | Holds | Knows nothing about |
 |---|---|---|---|
 | Programme content | `public/data/` | Identity and the four journeys, the domain catalogue, lifecycle stages, oversight principles, the **source catalogue** (`sources.js`) and **method references** (`references.js`) | Cases, demonstrations, the interface |
-| Portal content | `public/data/` | The **evidence register** (`evidence.js`) with its verified implementations, the **maturity** of each use case (`maturity.js`), Industry Pulse sources, rules, curated items and events (`pulse.js`, with the automatic snapshot in `pulse-feed.json`), the twelve **technologies** (`technologies.js`), current practice and implementation considerations per domain (`industry.js`) and the **Outlook** (`outlook.js`) | Cases, demonstrations, the interface |
+| Portal content | `public/data/` | The **evidence register** (`evidence.js`) with its verified implementations, the **maturity** of each use case (`maturity.js`), Industry Pulse sources, rules, curated items and events (`pulse.js`, with the automatic snapshot in `pulse-feed.json`), the twelve **technologies** (`technologies.js`), current industry practice per domain (`industry.js`) and the **Outlook** (`outlook.js`) | Cases, demonstrations, the interface |
 | Synthetic data | `public/cases/` | One record per synthetic case (`fain.case/1`) and the shared synthetic district (`district.js`) | How it is displayed |
 | Domain content | `public/content/` | One module per domain (`fain.domain/1`): challenges, data sources, use cases, scenario, outcomes, safeguards, demonstration strings | Layout and behaviour |
 | Demonstrations | `public/demos/` | Interactive use case demonstrations, built on a shared kit (`kit.js`), with one stylesheet per domain | Where content comes from beyond its own domain |
@@ -191,8 +191,9 @@ the last feed.
 
 ### Industry and Outlook (`fain.industry/1`, `fain.outlook/1`)
 
-`industry.js` gives each domain its current practice (with method references) and five
-implementation considerations by area (data, skills, governance, legal, integration). `outlook.js`
+`industry.js` gives each domain its current practice (with method references), shown in the
+operational overview of the use case page, and the five areas (data, skills, governance, legal,
+integration) that group each technology's implementation considerations. `outlook.js`
 gives the grades with their horizons (established now, emerging next, experimental beyond, and
 insufficient evidence with no horizon), five lenses and twelve themes: statement, limits,
 opportunities, challenges, what would change the assessment, technologies, and the applications, each
@@ -207,7 +208,7 @@ technology lists themes, never counts.
 
 **`documents()`** composes the loaded content into documents, one per domain, use case, challenge,
 evidence source, scenario, outcome, safeguard, case, lifecycle stage, principle, source type and
-method reference; and one per practice, implementation consideration, technology, technology
+method reference; and one per practice item, technology, technology
 assessment, curated Pulse item, upcoming event, Outlook theme, Outlook application, use case maturity
 and evidence register entry. The portal documents are
 marked `synthetic: false`; automatic Pulse items are not indexed, since they change every refresh:
