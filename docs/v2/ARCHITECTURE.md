@@ -61,9 +61,10 @@ The registry (`rag/knowledge/registry/*.json`) records every external document w
                                                                  ▼
                                                             hybrid retrieval
                                          ┌──────────── glossary expansion (EN↔AR)
-                     question ──────────┤  BM25 keyword ──┐
-                                         └─ embedding ──── vector ─┤ RRF fusion → page context → authority,
-                                                                   │ currency, jurisdiction, language → cap
+                     question ──────────┤  BM25 keyword ──┐   (per knowledge layer)
+                                         └─ embedding ──── vector ─┤ document-level RRF fusion → page context
+                                                                   │ → authority, currency, jurisdiction,
+                                                                   │ language → cap → layer interleaving
                                                                    ▼
                                                     citations + navigation + related use cases
                                                                    │  (Phase D) evidence block → LLM →
@@ -84,9 +85,10 @@ The registry (`rag/knowledge/registry/*.json`) records every external document w
 | Metadata | Collection, knowledge class, source type, authority, jurisdiction, currency, domains, technologies, use cases, links and navigation target |
 | Embeddings | `embed/`, behind a provider interface. The default is `multilingual-e5-small`: open, 384 dimensions, English and Arabic in one space, run locally with no per-call cost. "none" gives keyword-only search. A hosted provider plugs in with the same three functions |
 | Storage | `store/memory.js`: an in-process index on disk, with atomic build switching and the last three builds kept (last known good). `store/pgvector.js`: PostgreSQL with HNSW cosine and a tsvector keyword index fed by the same tokeniser, so Arabic handling matches. Both share one interface |
-| Hybrid search | `search/hybrid.js`: BM25 plus vectors, fused by reciprocal rank |
+| Hybrid search | `search/hybrid.js`, in four steps. (1) **Layered candidates:** keyword and vector candidates are drawn separately for the Navigator layer (Collection 08) and the external layer (01 to 07), so a large external corpus cannot crowd out the Navigator's 1,074 passages. (2) **Candidate diversity:** each list keeps at most three passages per document, so one long report cannot fill it. (3) **Document-level fusion:** reciprocal rank fusion counts ranks in documents, so a document found by both keyword and vector search gains even when they found different passages; passage-level fusion adds a smaller share (weight 0.2). (4) **Layer interleaving** after reranking, below |
 | Filters | Collection, domain, technology, jurisdiction, source type, knowledge class, language, exclude synthetic, current only. Applied in the store, in SQL for pgvector |
-| Reranking | Heuristic stage: page context (direct and one-hop links), authority, currency, the jurisdiction named in the question, the question's language, a per-document cap. Slot kept for a cross-encoder or model rerank (section 6) |
+| Reranking | Heuristic stage: page context (direct and one-hop links), authority, currency, the jurisdiction named in the question, the question's language (weight 1.2 for a passage in the question's language), a per-document cap of two. Slot kept for a cross-encoder or model rerank (section 6) |
+| Layer interleaving | Results alternate between the two layers, starting with the stronger. The trailing layer takes a turn only when its passage's semantic similarity is within 0.05 of the leading layer's best, so an unrelated external passage is never promoted just to fill a slot. In keyword-only mode the layers simply alternate. Each result's `why` field records `both`, `documentSemantic` and `interleaved`, so every ranking can be explained. For evaluation, setting `retrieval.stratified` or `retrieval.interleave` to `false` in the configuration object turns the layered steps off |
 | Context assembly | `search/assemble.js`: numbered citations with publisher, edition, date, jurisdiction, class, pages and link. The model's evidence block is delimited and neutralised, and passages that read like instructions are flagged |
 | LLM integration | Phase D: `/v1/ask` returns "not enabled" until it is configured and approved |
 | Updates | Checksums at file and document level; unchanged documents keep their vectors; removed documents leave the index; document versions increment |
@@ -150,8 +152,20 @@ The backend is a second Railway service in its own right. The Version 1 web serv
 ## 5. Evaluation framework
 
 - **Retrieval:** `npm run eval` runs a bilingual set (51 questions across all seven domains, technologies, the Outlook and context questions) and reports recall@k, MRR and nDCG@k by language and area.
-  - Current results on the Navigator corpus at k=5, hybrid: recall 0.96, MRR 0.82, nDCG 0.82. English recall is 0.93 and Arabic 1.00. Keyword-only search reaches recall 0.88.
-  - These questions were also used to tune stemming and page anchoring, so they are a development set. A held-out set comes with the external corpus.
+  - A second set, `eval/external-set.json`, has 30 questions (24 English, 6 Arabic) whose answers are in acquired external documents. `--collections` restricts a run to one layer.
+  - Results at k=5, hybrid, with the full index (817 documents, 23,918 passages):
+
+    | Set | Recall@5 | MRR | nDCG@5 | English recall | Arabic recall |
+    |---|---|---|---|---|---|
+    | Navigator, both layers | 0.922 | 0.582 | 0.532 | 0.889 | 0.958 |
+    | External, both layers | 0.900 | 0.708 | 0.627 | 0.958 | 0.667 |
+    | Navigator layer only | 0.941 | 0.815 | 0.798 | 0.926 | 0.958 |
+    | External layer only | 1.000 | 0.814 | 0.773 | 1.000 | 1.000 |
+    | Keyword-only, Navigator / external | 0.902 / 0.867 | | | | |
+
+  - With both layers, about half the top slots carry external sources that the Navigator set does not list as relevant, so its MRR and nDCG fall by design. Before the external documents were added, the Navigator set scored recall 0.961 and MRR 0.822.
+  - Arabic questions about English-only documents are the weak point (4 of 6 found with both layers, 6 of 6 in the external layer alone). Query rewriting into English for the external search, and a cross-encoder rerank, are the planned fixes.
+  - Both sets were used to tune stemming, page anchoring, the interleaving gap and the language weight, so they are development sets. A held-out set written by someone else should confirm the figures before launch.
 - **Answers (Phase D):**
   - groundedness: every claim is supported by a cited passage;
   - citation precision: each cited source supports its claim;
@@ -165,6 +179,6 @@ The backend is a second Railway service in its own right. The Version 1 web serv
 
 ## 6. Known limits and next steps
 
-- The heuristic reranker cannot repair a candidate that neither keyword nor vector search surfaces. Two development questions about arson intelligence sharing and serial offences show this. A multilingual cross-encoder reranker, or a model-based rerank of the top 20 in Phase D, is the next quality step.
+- The heuristic reranker cannot repair a candidate that neither keyword nor vector search surfaces. Seven development questions miss at k=5, among them two about arson intelligence sharing and serial offences. A multilingual cross-encoder reranker, or a model-based rerank of the top 20 in Phase D, is the next quality step.
 - Scanned PDFs need OCR. They are reported as failed acquisitions, not indexed with no text.
 - Arabic sources are scarce in open licences. Most UAE material will be catalogue records unless reuse grants are obtained.
