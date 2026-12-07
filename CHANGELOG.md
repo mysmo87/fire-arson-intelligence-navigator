@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.3 (7 December 2026)
+
+### Changed
+
+- **Each use case section stands alone:** an interactive showcase now ends with its limits, with no pointer to real-world evidence. Verified implementations and maturity appear only in Real-world applications. The short-lived pointer from 1.1.2, and the single-use-case view it opened, are removed. A test keeps every showcase free of real-world content.
+
 ## 1.1.2 (7 December 2026)
 
 ### Changed

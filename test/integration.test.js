@@ -71,22 +71,18 @@ test('every demonstration is presented as an interactive simulation, with no liv
   }
 });
 
-/* found by a visitor: verified real-world implementations followed the showcase inside the same card, as if
-   they were part of it. The showcase holds only the synthetic demonstration and its limits; the real-world
-   evidence lives in Real-world applications, reached from a pointer at the end of the showcase */
-test('real-world evidence is never shown inside a showcase, only pointed to', () => {
+/* found by a visitor: real-world implementations, and then a pointer to them, followed the showcase inside the
+   same card, as if they were part of it. Each section stands alone: a showcase holds only the synthetic
+   demonstration, its own framing and its limits; real-world evidence lives only in Real-world applications */
+test('a showcase holds only the showcase: nothing about real-world applications', () => {
   const dom = src('domain.js');
   const body = name => { const at = dom.indexOf(`function ${name}(`); assert.ok(at > 0, `${name} exists`); return dom.slice(at, dom.indexOf('\n  }\n', at)); };
   const live = body('ucLiveHTML');
-  assert.match(live, /realLink\(m, i, uc\)/, 'the showcase ends with a pointer');
-  assert.doesNotMatch(live, /appRow|cx-app|dx-mat|maturityOf/, 'and holds no real-world example or maturity assessment');
-  const link = body('realLink');
-  assert.doesNotMatch(link, /appRow|L\(mt\.assessment\)/, 'the pointer names the evidence without showing it');
-  assert.match(link, /data-dx-real="\$\{i\}"/, 'and opens it');
-  assert.match(body('applicationsHTML'), /S\.real != null[\s\S]*realFocusHTML\(m, S\.real\)/, 'Real-world applications shows that use case first');
-  assert.match(body('realFocusHTML'), /data-dx-focus="\$\{i\}"/, 'with the way back to the showcase');
-  assert.match(D.ui.realApart.en, /apart from this showcase/i);
-  for (const k of ['realTitle', 'realApart', 'realOne', 'realN', 'realNone', 'realSee', 'realFor', 'realBack', 'realAll']) assert.match(D.ui[k].ar, /[؀-ۿ]/, `${k} has Arabic`);
+  assert.match(live, /fl-limits[\s\S]*<\/div>\n    <\/article>`;$/, 'the showcase ends with its limits');
+  assert.doesNotMatch(live, /appsOf|appRow|cx-app|dx-mat|maturityOf|levelTag|real/i, 'and names no real-world example, maturity or evidence');
+  assert.doesNotMatch(dom, /data-dx-real|realLink|realFocus/, 'no pointer from a showcase to the evidence');
+  assert.match(body('applicationsHTML'), /appsOf\(m\.id\)[\s\S]*maturityHTML\(m\)/, 'the evidence and maturity stay in Real-world applications');
+  for (const k of ['verifiedImpl', 'realTitle', 'realApart', 'realSee']) assert.equal(D.ui[k], undefined, `${k} is gone`);
 });
 
 test('a domain may rename who decides on its labels, never the meaning of a label', () => {
