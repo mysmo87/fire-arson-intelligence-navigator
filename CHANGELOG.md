@@ -1,5 +1,18 @@
 # Changelog
 
+## Phase D stage 2: written answers (unreleased)
+
+### Added
+
+- **Written answers in Ask the knowledge base:** when the knowledge base service has answers switched on, a short answer appears above the passages as it is written, in the language of the question, with `[S1]`-style references that scroll to the passage they cite. It is labelled "Written by AI from the passages below. AI informs. People decide." When no answer can be written (daily limit, visitor limit, declined, unavailable), a one-line notice says why and the passages stay (`public/ask-view.js`).
+- **`POST /v1/ask` on the knowledge base service:** retrieves the passages, then streams an answer written by Claude Sonnet 5.5 from those passages only, as server-sent events. Passages are wrapped as data, the model has no tools, and references are checked against the passages given (`rag/src/answer/index.js`).
+- **Cost controls:** off unless `COPILOT_ENABLED=true` and `ANTHROPIC_API_KEY` are set on the service; 75 answers a day across all visitors (`ANSWER_DAILY_CAP`) and 25 per visitor (`ANSWER_PER_VISITOR_DAILY`), counted in Dubai time and kept on the data volume across restarts. The key stays on the service and never reaches the portal.
+
+### Changed
+
+- `/health` on the service reports `answers.enabled`. The portal asks it once when the panel opens and, when answers are off, searches passages only, as before.
+- The search service skips the unused GPU download when it is installed (`rag/.npmrc`).
+
 ## Phase D stage 1: Ask the knowledge base (unreleased)
 
 ### Added

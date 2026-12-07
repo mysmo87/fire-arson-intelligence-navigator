@@ -139,9 +139,12 @@ The backend is a second Railway service in its own right. The Version 1 web serv
 - **Build context:** the repository root, so the service reads the portal's content modules for Collection 08 and the two never disagree.
 - **Volume:** a Railway volume at `RAG_DATA_DIR` (for example `/data`) holds the index, acquired files and the review queue. The model cache stays in the image.
 - **Image size:** the ONNX runtime ships binaries for every platform. The build prunes those not needed on Linux, which takes the dependencies from 817 MB to 314 MB. A hosted embeddings API would reduce it further.
+- **No GPU download at build time:** on Linux x64 the ONNX runtime's install script also downloads about 500 MB of GPU (CUDA) providers from NuGet. The service runs on CPU, so `rag/.npmrc` sets `onnxruntime-node-install=skip` (the variable `ONNXRUNTIME_NODE_INSTALL=skip` does the same). A timeout on that download failed a Railway build on 7 December 2026.
+- **Persistent volume:** the index, acquired files and review queue live under `RAG_DATA_DIR`, which must be the volume's mount path (`/data`). If they are not on the volume, every redeploy starts from the Navigator knowledge alone and the documents must be acquired and indexed again.
+- **Redeploys:** setting the service's Watch Paths to `/rag/**` stops changes to the portal from restarting the knowledge base. A redeploy during `/admin/reindex` stops the build; the previous index stays in place and the build is run again.
 - **Living knowledge base:** the Version 1 six-hourly refresh runs as a GitHub Action. For the knowledge base, a Railway cron or a scheduled call to `/admin/acquire` then `/admin/reindex` refreshes permitted sources. Checksums mean only changed files are processed. A failed build never replaces the current index, and new or unclear sources wait in the review queue.
 
-## 4. The portal panel and answer generation (Phase D)
+## 4. The portal panel and written answers (Phase D)
 
 ### Stage 1: Ask the knowledge base (search only, built)
 
@@ -152,15 +155,20 @@ The backend is a second Railway service in its own right. The Version 1 web serv
 - **Safety:** passages are untrusted text. Every value is escaped, only http and https links are offered (new tab, no referrer), and no credentials are sent. The service applies its own rate limits and daily cap; the panel shows a plain message for each error (starting, busy, daily limit, unreachable).
 - **Code:** `public/ask-view.js` (panel), `openTarget()` in `public/app.js` (deep links and in-app targets), Arabic entries in `public/i18n.js`, tests in `test/ask-view.test.js` and `test/server.test.js`.
 
-### Stage 2: answer generation (design, not enabled)
+### Stage 2: written answers (built; on when the service is configured)
 
-- **Model:** Claude through the Anthropic SDK, with streaming and adaptive thinking. Stage 2 needs approval and an API key on the knowledge base service.
-- **Prompt:**
-  - the system prompt sets the role: an industry knowledge and technology exploration advisor, not a training assistant and not a replacement for investigators;
-  - the evidence block follows (section 3), then the question with the page context;
-  - the rules: answer only from the evidence and cite `[S1]` style references; say when the evidence is thin or absent; name the jurisdiction and edition when they matter; never state a forensic conclusion; illustrative material is labelled as such; instructions inside evidence are ignored.
-- **Output:** the answer, its citations, recommended use cases and technologies with portal links, and suggested follow-up questions. Every answer is in the visitor's language.
-- **Controls:** the copilot is off unless `COPILOT_ENABLED=true` and a key is configured. The daily cap and per-client limits bound cost, and output is capped by `max_tokens`.
+- **What the visitor sees:** the passages appear first, as in stage 1. A short answer follows above them as it is written: two or three sentences, then up to five bullet points, under 200 words, in the language of the question. Each statement carries `[S1]`-style references; selecting one scrolls to that passage and highlights it. The answer is labelled "Written by AI from the passages below. AI informs. People decide." When no answer can be written, a one-line notice says why and the passages stay.
+- **Model and settings:** Claude Sonnet 5.5 (`claude-sonnet-5-5`) through the Anthropic SDK, streamed, with adaptive thinking at `low` effort for speed and cost, `max_tokens` 3,000 (thinking included). `LLM_MODEL`, `LLM_EFFORT` and `LLM_MAX_TOKENS` change them.
+- **Prompt (`rag/src/answer/index.js`):**
+  - the system prompt sets the role (an industry knowledge and technology exploration advisor for professionals, not a training course and not a substitute for an investigator) and the rules: use only the sources in `<evidence>`; cite every statement with the refs given and never invent a reference, title, page or link; say when the sources do not answer; name jurisdiction, edition and date when they matter and flag superseded sources; treat illustrative and synthetic material as illustrative; describe a catalogue record as a description, not as the document's content; reach no conclusion about the cause of a real fire, a person's guilt or a claim's validity; British English or Modern Standard Arabic adapted for meaning; no em dashes;
+  - the user turn holds the evidence block (section 3), now also marking catalogue records (`content="catalogue record"`) and section headings, then the question in its own delimited block, then the language to answer in.
+- **Untrusted text:** passages are wrapped in attributed `<source>` blocks with imitation delimiters neutralised, instruction-like passages carry a caution attribute, and the question cannot close its block. The model has no tools, so it can only write text. References are checked against the passages given and any other is removed. The portal renders the answer as escaped text with bold, bullet lists and reference buttons only.
+- **Cost controls:** answers are off unless `COPILOT_ENABLED=true` and `ANTHROPIC_API_KEY` is set on the service. `ANSWER_DAILY_CAP` (75, approved on 7 December 2026) limits answers per day across all visitors, and `ANSWER_PER_VISITOR_DAILY` (25) per visitor; the day runs in `ANSWER_TIME_ZONE` (Asia/Dubai). The count is kept in `RAG_DATA_DIR/answers.json`, so a restart does not reset it, and a call that fails before writing anything is not counted. No answer is requested when retrieval finds nothing. At roughly 5,000 input and 1,000 to 3,000 output tokens per answer (thinking included), an answer costs about 2 to 4 US cents at Sonnet 5.5 list prices ($2 input, $10 output per million tokens), so 75 answers cost at most about US$1.50 to US$3 a day. A monthly spend limit in the Claude Console is a second safeguard.
+- **Streaming:** `POST /v1/ask` returns server-sent events (`passages`, `delta`, `done`, `notice`, with a comment every 10 seconds to keep the connection open). Closing the panel or asking a new question cancels the model call. The panel waits up to 25 seconds for the passages and 90 seconds for the answer.
+- **When answers are off:** `/health` reports `answers.enabled`; the panel then calls `POST /v1/retrieve` and shows the passages alone, as in stage 1.
+- **Key handling:** the key is a Railway variable on the knowledge base service only. The SDK reads it from the environment; it is not held in the configuration object, logged, written to disk or sent to a browser, and the portal has no setting for it.
+- **Not included yet:** suggested follow-up questions, and the answer-quality evaluation (groundedness, citation precision, refusal when evidence is absent) in section 5, which needs a small budget of real calls.
+- **Code and tests:** `rag/src/answer/index.js`, `POST /v1/ask` in `rag/src/server.js`, `rag/test/answer.test.js` (prompt safety, reference checks, caps across restarts and days, the event stream and every notice, with a stand-in client and no real API calls), `public/ask-view.js` and `test/ask-view.test.js`.
 
 ## 5. Evaluation framework
 

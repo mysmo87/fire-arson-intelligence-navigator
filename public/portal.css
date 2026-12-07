@@ -554,6 +554,31 @@ html[lang="ar"] .ask-rel h4,html[lang="ar"] .ask-ex h4{letter-spacing:0;font-siz
 .ask-err .btn{grid-column:2;justify-self:start}
 .ask-skel i{display:block;height:6rem;margin-bottom:.8rem;border-radius:.9rem;background:linear-gradient(90deg,rgba(160,190,220,.04),rgba(160,190,220,.1),rgba(160,190,220,.04));background-size:200% 100%;animation:askSkel 1.2s linear infinite}
 @keyframes askSkel{to{background-position:-200% 0}}
+/* the written answer (Phase D stage 2): above the passages, with references that lead to them */
+.ask-ans{margin-bottom:1.2rem;padding:1rem 1.1rem 1.05rem;border:1px solid rgba(255,138,61,.32);border-radius:.9rem;background:linear-gradient(180deg,rgba(255,138,61,.08),rgba(255,138,61,.02))}
+.ask-ans-top{display:flex;align-items:center;gap:.55rem}
+.ask-ans-ic{width:1.7rem;height:1.7rem;border-radius:.5rem;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
+.ask-ans-ic .ic{width:1rem;height:1rem}
+.ask-ans-top h3{font-size:.95rem;font-weight:600}
+.ask-ans-body{margin-top:.6rem;font-size:.93rem;line-height:1.6;color:var(--text)}
+.ask-ans-body p+p,.ask-ans-body p+ul,.ask-ans-body ul+p{margin-top:.55rem}
+.ask-ans-body ul{margin:.45rem 0 0;padding-inline-start:1.15rem;display:grid;gap:.3rem}
+.ask-ans-body b{font-weight:600}
+.ask-ans-wait{color:var(--text-2)}
+.ask-ans.is-writing .ask-ans-body>p:last-child::after,.ask-ans.is-writing .ask-ans-body>ul:last-child>li:last-child::after{content:"";display:inline-block;width:.45rem;height:.95em;margin-inline-start:.2rem;vertical-align:-.12em;background:var(--accent);animation:askCaret 1s steps(2) infinite}
+@keyframes askCaret{50%{opacity:0}}
+.ask-refl{display:inline-block;margin-inline:.12rem;padding:.16rem .32rem;border:0;font-size:.66rem;vertical-align:.12em;cursor:pointer;transition:filter .2s}
+.ask-refl:hover,.ask-refl:focus-visible{filter:brightness(1.15);outline:2px solid var(--accent-soft);outline-offset:1px}
+.ask-ans-more{margin-top:.6rem;font-size:.82rem;color:var(--warn)}
+.ask-ans-note{margin-top:.75rem;padding-top:.6rem;border-top:1px solid var(--line);font-size:.76rem;color:var(--text-3)}
+.ask-ans-note b{color:var(--text-2);font-weight:600}
+.ask-ans.is-notice{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.6rem;align-items:start;border-color:var(--line-2);background:rgba(160,190,220,.04)}
+.ask-ans.is-notice .ic{width:1.1rem;height:1.1rem;color:var(--steel)}
+.ask-ans.is-notice p{font-size:.88rem;color:var(--text-2)}
+.ask-cite{transition:border-color .3s,box-shadow .3s}
+.ask-cite:focus{outline:none}
+.ask-cite.is-hit{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+@media (prefers-reduced-motion:reduce){.ask-ans.is-writing .ask-ans-body>p:last-child::after,.ask-ans.is-writing .ask-ans-body>ul:last-child>li:last-child::after{animation:none}}
 @media (max-width:760px){
   .ask-head{padding:1rem 1rem .9rem}
   .ask-form{padding:.8rem 1rem}

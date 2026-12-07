@@ -29,11 +29,18 @@ function load() {
       batch: Math.max(1, Math.min(64, Number(env.EMBEDDING_BATCH) || 16)),
       allowDownload: bool(env.EMBEDDING_ALLOW_DOWNLOAD, true)
     },
-    /* answer generation arrives in Phase D; off unless configured and switched on */
+    /* written answers (Phase D stage 2): off unless switched on and a key is set. The key itself is
+       read by the Anthropic SDK from ANTHROPIC_API_KEY and is not held in this object. */
     llm: {
       enabled: bool(env.COPILOT_ENABLED, false),
-      provider: (env.LLM_PROVIDER || 'none').toLowerCase(),
-      model: env.LLM_MODEL || null,
+      provider: (env.LLM_PROVIDER || 'anthropic').toLowerCase(),
+      model: env.LLM_MODEL || 'claude-sonnet-5-5',
+      effort: ['low', 'medium', 'high'].includes(String(env.LLM_EFFORT || '').toLowerCase()) ? env.LLM_EFFORT.toLowerCase() : 'low',
+      maxTokens: Math.min(num(env.LLM_MAX_TOKENS, 3000, 500), 8000),
+      /* answers per day across all visitors, and per visitor; the day runs in this time zone */
+      dailyCap: num(env.ANSWER_DAILY_CAP, 75, 0),
+      perVisitorDaily: num(env.ANSWER_PER_VISITOR_DAILY, 25, 1),
+      timeZone: env.ANSWER_TIME_ZONE || 'Asia/Dubai',
       hasKey: Boolean(env.ANTHROPIC_API_KEY)
     },
     security: {
