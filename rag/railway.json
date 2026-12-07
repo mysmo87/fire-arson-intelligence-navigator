@@ -2,7 +2,7 @@
   "$schema": "https://railway.com/railway.schema.json",
   "build": {
     "builder": "RAILPACK",
-    "buildCommand": "npm ci --prefix rag --omit=dev && node rag/scripts/fetch-model.js",
+    "buildCommand": "npm ci --prefix rag --omit=dev && node rag/scripts/prune-runtime.js && node rag/scripts/fetch-model.js",
     "watchPatterns": ["rag/**", "public/context.js", "public/data/**", "scripts/export-context.js"]
   },
   "deploy": {

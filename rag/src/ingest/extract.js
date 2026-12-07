@@ -65,9 +65,16 @@ async function pdf(buf) {
 function html(text, { url = null } = {}) {
   const { parse } = require('node-html-parser');
   const root = parse(text, { comment: false, blockTextElements: { script: false, style: false, noscript: false, pre: true } });
-  for (const sel of ['script', 'style', 'noscript', 'nav', 'header', 'footer', 'aside', 'form', 'svg', 'iframe', 'button', '[role=navigation]', '[role=banner]', '[role=contentinfo]', '.breadcrumb', '.skip-link', '#cookie-banner'])
+  for (const sel of ['script', 'style', 'noscript', 'nav', 'footer', 'aside', 'form', 'svg', 'iframe', 'button', '[role=navigation]', '[role=banner]', '[role=contentinfo]', '.breadcrumb', '.skip-link', '#cookie-banner'])
     for (const n of root.querySelectorAll(sel)) n.remove();
-  const main = root.querySelector('main') || root.querySelector('article') || root.querySelector('[role=main]') || root.querySelector('#main-content') || root.querySelector('body') || root;
+  /* the site header goes; a page header inside the content (title, summary) stays */
+  for (const n of root.querySelectorAll('header')) if (!n.closest('main, article, [role=main]') || n.querySelector('nav')) n.remove();
+  /* the main content: a landmark with real text, else the smallest ancestor of the page title that
+     holds most of the text, else the body */
+  const len = n => (n ? n.text.replace(/\s+/g, ' ').length : 0);
+  const body = root.querySelector('body') || root;
+  let main = ['main', '[role=main]', '#main-content', '#content', '.main-content', '#main'].map(q => root.querySelector(q)).find(n => len(n) > 400);
+  if (!main) { let n = root.querySelector('h1'); while (n && n.parentNode && n !== body && len(n) < Math.min(1500, len(body) * 0.5)) n = n.parentNode; main = n && len(n) > 400 ? n : body; }
   const title = ((root.querySelector('h1') || {}).text || (root.querySelector('title') || {}).text || '').replace(/\s+/g, ' ').trim() || null;
   const sections = [], path = []; let cur = null;
   const clean = s => s.replace(/\s+/g, ' ').trim();

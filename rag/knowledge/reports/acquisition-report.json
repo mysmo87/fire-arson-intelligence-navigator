@@ -1,0 +1,320 @@
+{
+ "summary": {
+  "generated": "2026-12-07T07:12:01.011Z",
+  "registered": 0,
+  "rejectedByValidation": 0,
+  "byStatus": {},
+  "byCollection": {
+   "01": {},
+   "02": {},
+   "03": {},
+   "04": {},
+   "05": {},
+   "06": {},
+   "07": {}
+  },
+  "acquisition": {},
+  "heldForReview": 0
+ },
+ "coverage": {
+  "domains": {
+   "emergency-response": {
+    "registered": 0,
+    "fullText": 0
+   },
+   "origin-cause": {
+    "registered": 0,
+    "fullText": 0
+   },
+   "arson-intelligence": {
+    "registered": 0,
+    "fullText": 0
+   },
+   "digital-forensics": {
+    "registered": 0,
+    "fullText": 0
+   },
+   "insurance-fraud": {
+    "registered": 0,
+    "fullText": 0
+   },
+   "prevention-risk": {
+    "registered": 0,
+    "fullText": 0
+   },
+   "ai-agentic": {
+    "registered": 0,
+    "fullText": 0
+   }
+  },
+  "technologies": {
+   "ai-ml": {
+    "registered": 0,
+    "fullText": 0
+   },
+   "genai": {
+    "registered": 0,
+    "fullText": 0
+   },
+   "agentic": {
+    "registered": 0,
+    "fullText": 0
+   },
+   "rag": {
+    "registered": 0,
+    "fullText": 0
+   },
+   "predictive": {
+    "registered": 0,
+    "fullText": 0
+   },
+   "cv": {
+    "registered": 0,
+    "fullText": 0
+   },
+   "twins": {
+    "registered": 0,
+    "fullText": 0
+   },
+   "iot": {
+    "registered": 0,
+    "fullText": 0
+   },
+   "drones": {
+    "registered": 0,
+    "fullText": 0
+   },
+   "geo": {
+    "registered": 0,
+    "fullText": 0
+   },
+   "network": {
+    "registered": 0,
+    "fullText": 0
+   },
+   "forensics": {
+    "registered": 0,
+    "fullText": 0
+   }
+  },
+  "useCases": {
+   "emergency-response/command": {
+    "registered": 0,
+    "fullText": 0
+   },
+   "emergency-response/resources": {
+    "registered": 0,
+    "fullText": 0
+   },
+   "emergency-response/response": {
+    "registered": 0,
+    "fullText": 0
+   },
+   "emergency-response/monitoring": {
+    "registered": 0,
+    "fullText": 0
+   },
+   "emergency-response/recon": {
+    "registered": 0,
+    "fullText": 0
+   },
+   "origin-cause/documentation": {
+    "registered": 0,
+    "fullText": 0
+   },
+   "origin-cause/correlation": {
+    "registered": 0,
+    "fullText": 0
+   },
+   "origin-cause/hypotheses": {
+    "registered": 0,
+    "fullText": 0
+   },
+   "origin-cause/reconstruction": {
+    "registered": 0,
+    "fullText": 0
+   },
+   "arson-intelligence/linkage": {
+    "registered": 0,
+    "fullText": 0
+   },
+   "arson-intelligence/network": {
+    "registered": 0,
+    "fullText": 0
+   },
+   "arson-intelligence/patterns": {
+    "registered": 0,
+    "fullText": 0
+   },
+   "arson-intelligence/integration": {
+    "registered": 0,
+    "fullText": 0
+   },
+   "digital-forensics/device": {
+    "registered": 0,
+    "fullText": 0
+   },
+   "digital-forensics/cctv": {
+    "registered": 0,
+    "fullText": 0
+   },
+   "digital-forensics/lab": {
+    "registered": 0,
+    "fullText": 0
+   },
+   "digital-forensics/timeline": {
+    "registered": 0,
+    "fullText": 0
+   },
+   "insurance-fraud/claims": {
+    "registered": 0,
+    "fullText": 0
+   },
+   "insurance-fraud/motive": {
+    "registered": 0,
+    "fullText": 0
+   },
+   "insurance-fraud/indicators": {
+    "registered": 0,
+    "fullText": 0
+   },
+   "insurance-fraud/entities": {
+    "registered": 0,
+    "fullText": 0
+   },
+   "prevention-risk/predictive": {
+    "registered": 0,
+    "fullText": 0
+   },
+   "prevention-risk/profile": {
+    "registered": 0,
+    "fullText": 0
+   },
+   "prevention-risk/prioritise": {
+    "registered": 0,
+    "fullText": 0
+   },
+   "prevention-risk/history": {
+    "registered": 0,
+    "fullText": 0
+   },
+   "ai-agentic/assistant": {
+    "registered": 0,
+    "fullText": 0
+   },
+   "ai-agentic/review": {
+    "registered": 0,
+    "fullText": 0
+   },
+   "ai-agentic/custody": {
+    "registered": 0,
+    "fullText": 0
+   },
+   "ai-agentic/knowledge": {
+    "registered": 0,
+    "fullText": 0
+   },
+   "ai-agentic/reporting": {
+    "registered": 0,
+    "fullText": 0
+   },
+   "ai-agentic/statements": {
+    "registered": 0,
+    "fullText": 0
+   }
+  }
+ },
+ "gaps": {
+  "useCasesWithoutFullText": [
+   "emergency-response/command",
+   "emergency-response/resources",
+   "emergency-response/response",
+   "emergency-response/monitoring",
+   "emergency-response/recon",
+   "origin-cause/documentation",
+   "origin-cause/correlation",
+   "origin-cause/hypotheses",
+   "origin-cause/reconstruction",
+   "arson-intelligence/linkage",
+   "arson-intelligence/network",
+   "arson-intelligence/patterns",
+   "arson-intelligence/integration",
+   "digital-forensics/device",
+   "digital-forensics/cctv",
+   "digital-forensics/lab",
+   "digital-forensics/timeline",
+   "insurance-fraud/claims",
+   "insurance-fraud/motive",
+   "insurance-fraud/indicators",
+   "insurance-fraud/entities",
+   "prevention-risk/predictive",
+   "prevention-risk/profile",
+   "prevention-risk/prioritise",
+   "prevention-risk/history",
+   "ai-agentic/assistant",
+   "ai-agentic/review",
+   "ai-agentic/custody",
+   "ai-agentic/knowledge",
+   "ai-agentic/reporting",
+   "ai-agentic/statements"
+  ],
+  "useCasesWithoutAnySource": [
+   "emergency-response/command",
+   "emergency-response/resources",
+   "emergency-response/response",
+   "emergency-response/monitoring",
+   "emergency-response/recon",
+   "origin-cause/documentation",
+   "origin-cause/correlation",
+   "origin-cause/hypotheses",
+   "origin-cause/reconstruction",
+   "arson-intelligence/linkage",
+   "arson-intelligence/network",
+   "arson-intelligence/patterns",
+   "arson-intelligence/integration",
+   "digital-forensics/device",
+   "digital-forensics/cctv",
+   "digital-forensics/lab",
+   "digital-forensics/timeline",
+   "insurance-fraud/claims",
+   "insurance-fraud/motive",
+   "insurance-fraud/indicators",
+   "insurance-fraud/entities",
+   "prevention-risk/predictive",
+   "prevention-risk/profile",
+   "prevention-risk/prioritise",
+   "prevention-risk/history",
+   "ai-agentic/assistant",
+   "ai-agentic/review",
+   "ai-agentic/custody",
+   "ai-agentic/knowledge",
+   "ai-agentic/reporting",
+   "ai-agentic/statements"
+  ],
+  "technologiesWithoutFullText": [
+   "ai-ml",
+   "genai",
+   "agentic",
+   "rag",
+   "predictive",
+   "cv",
+   "twins",
+   "iot",
+   "drones",
+   "geo",
+   "network",
+   "forensics"
+  ],
+  "thinCollections": [
+   "01",
+   "02",
+   "03",
+   "04",
+   "05",
+   "06",
+   "07"
+  ]
+ },
+ "rejected": [],
+ "documents": []
+}
