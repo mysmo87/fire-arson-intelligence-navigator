@@ -1,6 +1,6 @@
 # Version 2.0: architecture assessment and RAG design
 
-This document covers Phase A of Version 2.0, RAG-Powered Industry Intelligence. It assesses the Version 1 architecture for retrieval readiness and sets out the retrieval-augmented generation (RAG) design built in Phases B and C. Version 2.0 is developed on the `v2.0-development` branch and was merged into `main` on approval on 7 December 2026. Version 1 is preserved on `v1-stable`. The portal's production deployment (GitHub Pages and the Railway web service, both from `main`) is unchanged by the merge; the knowledge base service runs separately.
+This document covers Phase A of Version 2.0, RAG-Powered Industry Intelligence. It assesses the Version 1 architecture for retrieval readiness and sets out the retrieval-augmented generation (RAG) design built in Phases B and C. Version 2.0 is developed on the `v2.0-development` branch and was approved for merge into `main` on 7 December 2026. Version 1 is preserved on `v1-stable`. The merge leaves the portal's production deployment (GitHub Pages and the Railway web service, both from `main`) unchanged; the knowledge base service runs separately.
 
 ## 1. The Version 1 architecture, assessed for retrieval
 
