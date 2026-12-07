@@ -139,6 +139,9 @@ The backend is a second Railway service in its own right. The Version 1 web serv
 - **Build context:** the repository root, so the service reads the portal's content modules for Collection 08 and the two never disagree.
 - **Volume:** a Railway volume at `RAG_DATA_DIR` (for example `/data`) holds the index, acquired files and the review queue. The model cache stays in the image.
 - **Image size:** the ONNX runtime ships binaries for every platform. The build prunes those not needed on Linux, which takes the dependencies from 817 MB to 314 MB. A hosted embeddings API would reduce it further.
+- **No GPU download at build time:** on Linux x64 the ONNX runtime's install script also downloads about 500 MB of GPU (CUDA) providers from NuGet. The service runs on CPU, so `rag/.npmrc` sets `onnxruntime-node-install=skip` (the variable `ONNXRUNTIME_NODE_INSTALL=skip` does the same). A timeout on that download failed a Railway build on 7 December 2026.
+- **Persistent volume:** the index, acquired files and review queue live under `RAG_DATA_DIR`, which must be the volume's mount path (`/data`). If they are not on the volume, every redeploy starts from the Navigator knowledge alone and the documents must be acquired and indexed again.
+- **Redeploys:** setting the service's Watch Paths to `/rag/**` stops changes to the portal from restarting the knowledge base. A redeploy during `/admin/reindex` stops the build; the previous index stays in place and the build is run again.
 - **Living knowledge base:** the Version 1 six-hourly refresh runs as a GitHub Action. For the knowledge base, a Railway cron or a scheduled call to `/admin/acquire` then `/admin/reindex` refreshes permitted sources. Checksums mean only changed files are processed. A failed build never replaces the current index, and new or unclear sources wait in the review queue.
 
 ## 4. The portal panel and answer generation (Phase D)
