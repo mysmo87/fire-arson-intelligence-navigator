@@ -6,11 +6,12 @@ note describes how it is layered, the data models it follows, how Industry Pulse
 seam where a shared retrieval (RAG) and agentic AI layer can be added later without redesigning the
 application.
 
-The portal itself holds **no language model, no external AI provider and no chat interface**. Since
-Version 2.0 stage 1 it can search the knowledge base service (`rag/`, see
+The portal itself holds **no language model, no AI provider key and no chat history**. Since
+Version 2.0 it can query the knowledge base service (`rag/`, see
 [docs/v2/ARCHITECTURE.md](v2/ARCHITECTURE.md)) from the **Ask the knowledge base** panel
 (`public/ask-view.js`) when `KNOWLEDGE_BASE_URL` is set: the service returns passages quoted from their
-sources, with references, and nothing is generated. Answer generation stays disabled. Every
+sources, with references, and, when its written answers are switched on (stage 2), a short answer that
+Claude writes from those passages only, on the service, with the key and the daily limit kept there. Every
 "indication" in a showcase is scripted synthetic data, labelled as such. Industry Pulse, the technology
 evidence and the Outlook are the opposite: published sources only, each linked, dated and attributed.
 

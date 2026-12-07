@@ -26,7 +26,7 @@ Configuration comes from environment variables only: see [.env.example](.env.exa
 | GET | `/v1/meta` | public | Documents by collection and knowledge class |
 | POST | `/v1/retrieve` | public | `{ question, lang?, context?: { view, domain, useCase, technology, theme }, filters?, topK? }`, returning citations, related use cases, technologies and domains, and coverage |
 | GET | `/v1/documents/:id` | public | Catalogue details of one document (no full text) |
-| POST | `/v1/ask` | public | Answer generation: returns 503 until Phase D is enabled |
+| POST | `/v1/ask` | public | The same request as `/v1/retrieve`. Streams server-sent events: `passages` (the `/v1/retrieve` response), then `delta` (`{ t }`, the answer as it is written) and `done` (`{ answer, refs, lang, truncated }`), or `notice` (`{ code }`: `no-evidence`, `answer-cap`, `answer-limit`, `answer-declined`, `answer-unavailable`) when no answer is written. Returns 503 `copilot-not-enabled` while answers are off |
 | GET | `/admin/stats` | admin | Store statistics |
 | GET | `/admin/registry` | admin | Registry counts and validation rejections |
 | GET | `/admin/review` | admin | Documents held for licence or content review |

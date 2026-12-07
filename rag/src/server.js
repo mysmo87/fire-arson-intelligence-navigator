@@ -7,6 +7,8 @@
    Public   GET  /health                 liveness and index status
             GET  /v1/meta                collections and index summary
             POST /v1/retrieve            hybrid retrieval with citations and navigation
+            POST /v1/ask                 the same passages, then a written answer that cites them,
+                                         streamed as server-sent events (off unless switched on)
             GET  /v1/documents/:id       catalogue details of one document (no full text)
    Admin    GET  /admin/stats            store statistics
             GET  /admin/registry         registry validation report
@@ -29,10 +31,12 @@ const Hybrid = require('./search/hybrid');
 const Assemble = require('./search/assemble');
 const Registry = require('./registry');
 const { build } = require('./kb/build');
+const Answer = require('./answer');
 const VERSION = require('../package.json').version;
 
-function createApp({ cfg = Config.load(), store = null, embedder = undefined, logger = log } = {}) {
+function createApp({ cfg = Config.load(), store = null, embedder = undefined, logger = log, llmClient = null } = {}) {
   if (embedder === undefined) embedder = cfg.embedding.provider === 'none' ? null : Embed.create(cfg, logger);
+  const answers = Answer.create(cfg, { client: llmClient, logger });
   const state = { store, search: null, busy: null, startedAt: new Date().toISOString(), ready: false, error: null };
   const cors = Sec.cors(cfg), limit = Sec.limiter(cfg), adminLimit = Sec.limiter({ security: { ...cfg.security, rateLimitPerMinute: 20, rateLimitBurst: 5, dailyRequestCap: 500 } });
   const setStore = s => { state.store = s; state.search = Hybrid.create({ store: s, embedder, cfg, log: logger }); state.ready = true; };
@@ -75,7 +79,38 @@ function createApp({ cfg = Config.load(), store = null, embedder = undefined, lo
         domains: await titles(r.related.domains, id => `fain:domain/${id}`)
       },
       signals: { semantic: r.signals.semantic, jurisdictions: r.signals.jurisdictions, externalSources: r.signals.externalSources, illustrative: r.signals.illustrative }
-    }];
+    }, r.results, question];
+  }
+
+  /* POST /v1/ask: the passages first (as /v1/retrieve returns them), then the written answer as it is
+     produced. Events: passages, delta { t }, done { answer, refs, lang, truncated }, and notice { code }
+     when no answer is written (no-evidence, answer-cap, answer-limit, answer-declined,
+     answer-unavailable); the passages stay usable in every case. */
+  async function ask(req, res, client, body, setNote) {
+    const [s, b, results, question] = await retrieve(body);
+    if (s !== 200) return send(res, s, b);
+    res.writeHead(200, { 'Content-Type': 'text/event-stream; charset=utf-8', 'Cache-Control': 'no-store, no-transform', 'X-Accel-Buffering': 'no' });
+    const ev = (name, data) => { if (!res.writableEnded && !res.destroyed) res.write(`event: ${name}\ndata: ${JSON.stringify(data)}\n\n`); };
+    const note = { lang: b.lang, coverage: b.coverage, results: b.citations.length };
+    setNote(note);
+    ev('passages', b);
+    if (!b.citations.length || b.coverage === 'none') { ev('notice', { code: 'no-evidence' }); note.answer = 'no-evidence'; return res.end(); }
+    const q = answers.quota.take(client);
+    if (!q.ok) { const code = q.reason === 'visitor' ? 'answer-limit' : 'answer-cap'; ev('notice', { code }); note.answer = code; return res.end(); }
+    const ac = new AbortController();
+    res.on('close', () => { if (!res.writableFinished) ac.abort(); });
+    const ping = setInterval(() => { if (!res.writableEnded) res.write(': ping\n\n'); }, 10e3);
+    let wrote = false;
+    try {
+      const a = await answers.write({ question, results, signal: ac.signal, onText: t => { wrote = true; ev('delta', { t }); } });
+      if (a.stop === 'refusal' || !a.text) { ev('notice', { code: 'answer-declined' }); note.answer = 'declined'; }
+      else { ev('done', { answer: a.text, refs: a.refs, lang: a.lang, truncated: a.stop === 'max_tokens' }); note.answer = 'written'; }
+    } catch (e) {
+      if (!wrote) answers.quota.give(client);
+      note.answer = ac.signal.aborted ? 'cancelled' : 'failed';
+      if (!ac.signal.aborted) { logger.warn('answer failed', { error: e.name, status: e.status || null }); ev('notice', { code: 'answer-unavailable' }); }
+    } finally { clearInterval(ping); }
+    return res.end();
   }
 
   function readRaw(req, max) {
@@ -156,7 +191,7 @@ function createApp({ cfg = Config.load(), store = null, embedder = undefined, lo
       if (!c.ok) return fail(res, 403, 'origin-not-allowed', 'This origin may not use the service');
       if (req.method === 'OPTIONS') { res.statusCode = 204; return res.end(); }
       if (route === 'GET /health') return send(res, state.error ? 503 : 200, { status: state.error ? 'degraded' : state.ready ? 'ok' : 'starting', version: VERSION,
-        index: state.store ? { documents: state.store.docs.size, built: (state.store.meta || {}).built || null } : null, embedding: embedder ? embedder.info().model : null, copilot: { enabled: false } });
+        index: state.store ? { documents: state.store.docs.size, built: (state.store.meta || {}).built || null } : null, embedding: embedder ? embedder.info().model : null, copilot: { enabled: answers.enabled() }, answers: { enabled: answers.enabled() } });
       if (!Sec.clientKeyOk(req, cfg)) return fail(res, 401, 'client-key', 'A valid client key is required');
       const rl = limit(client); if (!rl.ok) { res.setHeader('Retry-After', rl.retryAfter); return fail(res, 429, rl.reason === 'daily-cap' ? 'daily-cap' : 'rate-limited', 'Too many requests; try again shortly'); }
       if (!state.ready) return fail(res, 503, 'starting', 'The knowledge base is loading; try again shortly');
@@ -177,7 +212,11 @@ function createApp({ cfg = Config.load(), store = null, embedder = undefined, lo
         const { checksum, links, meta, ...pub } = d;
         return send(res, 200, pub);
       }
-      if (route === 'POST /v1/ask') return fail(res, 503, 'copilot-not-enabled', 'Answer generation is not enabled on this service');
+      if (route === 'POST /v1/ask') {
+        if (!answers.enabled()) return fail(res, 503, 'copilot-not-enabled', 'Answer generation is not enabled on this service');
+        const body = await Sec.readJson(req, cfg.security.maxBodyBytes);
+        return await ask(req, res, client, body, n => { note = Object.assign(n, cfg.logQueries && body.question ? { q: String(body.question).slice(0, 120) } : {}); });
+      }
       return fail(res, 404, 'not-found', 'No such endpoint');
     } catch (e) {
       if (e.status) return fail(res, e.status, 'bad-request', e.message);
@@ -185,7 +224,7 @@ function createApp({ cfg = Config.load(), store = null, embedder = undefined, lo
       return fail(res, 500, 'server-error', 'Something went wrong');
     }
   }
-  return { handle, init, state };
+  return { handle, init, state, answersEnabled: () => answers.enabled() };
 }
 
 function start() {
@@ -193,7 +232,7 @@ function start() {
   const app = createApp({ cfg });
   const server = http.createServer((req, res) => app.handle(req, res));
   server.requestTimeout = 30e3; server.headersTimeout = 15e3; server.keepAliveTimeout = 5e3;
-  server.listen(cfg.port, cfg.host, () => log.info('listening', { port: cfg.port, store: cfg.store, embedding: cfg.embedding.provider, admin: !!cfg.security.adminToken, copilot: false }));
+  server.listen(cfg.port, cfg.host, () => log.info('listening', { port: cfg.port, store: cfg.store, embedding: cfg.embedding.provider, admin: !!cfg.security.adminToken, copilot: app.answersEnabled() }));
   app.init();
   const stop = () => server.close(() => process.exit(0));
   process.on('SIGTERM', stop); process.on('SIGINT', stop);

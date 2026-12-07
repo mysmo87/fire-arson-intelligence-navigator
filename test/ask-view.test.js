@@ -93,7 +93,42 @@ test('the panel is offered only when a knowledge base is configured', () => {
   }
 });
 
-test('the panel generates nothing: it only retrieves passages', () => {
-  assert.match(SRC, /\/v1\/retrieve/);
-  assert.doesNotMatch(SRC, /\/v1\/ask|anthropic|api[_-]?key/i);
+test('the written answer is text with references only to the passages shown', () => {
+  const { ASK } = load();
+  const { answerBody, answerHTML } = ASK._test;
+  const html = answerBody('Investigators examine **fire patterns** [S1][S3].\n\n- Arc mapping [S2]\n- Witness accounts [S9]\n<img src=x onerror=alert(1)> **<script>x</script>**', 3);
+  assert.match(html, /<p>Investigators examine <b>fire patterns<\/b> <button class="ask-ref ask-refl" data-ask="ref" data-n="1"/);
+  assert.match(html, /<ul><li>Arc mapping <button[^>]+data-n="2"/);
+  assert.doesNotMatch(html, /S9|<img|<script/, 'unknown references and markup are not passed through');
+  assert.match(html, /&lt;img src=x onerror=alert\(1\)&gt;/);
+  assert.match(answerHTML({ text: '', done: false }, 3), /Writing an answer from the passages/);
+  assert.equal(answerBody('Patterns **matter [S', 3), '<p>Patterns matter</p>', 'half-written bold and references are not shown raw');
+  const done = answerHTML({ text: 'Text [S1].', done: true, lang: 'en', truncated: true }, 1);
+  assert.match(done, /Written by AI from the passages below\./);
+  assert.match(done, /AI informs\. People decide\./);
+  assert.match(done, /cut short/);
+  assert.match(answerHTML({ notice: 'answer-cap', done: true }, 3), /limit for written answers/);
+  assert.match(answerHTML({ notice: 'something-new', done: true }, 3), /not available right now/);
+});
+
+test('answer events: passages first, then the answer as it is written', () => {
+  const { ASK } = load();
+  const { parseEvents, onEvent, state } = ASK._test;
+  const events = parseEvents('event: passages\ndata: {"lang":"en","coverage":"good","citations":[{"n":1}]}\n\n: ping\n\nevent: delta\ndata: {"t":"Fire "}\n\nevent: delta\ndata: {"t":"patterns [S1]."}\n\nevent: bad\ndata: not json');
+  assert.deepEqual([...events].map(e => e.event), ['passages', 'delta', 'delta']);
+  events.forEach(onEvent);
+  assert.equal(state().answer.text, 'Fire patterns [S1].');
+  assert.equal(state().answer.done, false);
+  onEvent({ event: 'done', data: { answer: 'Fire patterns [S1].', refs: [1], lang: 'en' } });
+  assert.equal(state().answer.done, true);
+  onEvent({ event: 'notice', data: { code: 'answer-cap' } });
+  assert.equal(state().answer.notice, 'answer-cap');
+  onEvent({ event: 'passages', data: { coverage: 'none', citations: [] } });
+  assert.equal(state().answer, null, 'no answer box when nothing matched');
+});
+
+test('the panel holds no model details: the service writes answers and keeps the key', () => {
+  assert.match(SRC, /\/v1\/ask/);
+  assert.match(SRC, /\/v1\/retrieve/, 'passages alone when the service does not write answers');
+  assert.doesNotMatch(SRC, /anthropic|claude|api[_-]?key|x-api-key|copilot/i);
 });
