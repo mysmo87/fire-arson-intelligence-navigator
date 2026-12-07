@@ -120,6 +120,7 @@ function navigate(view) {
   $$('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + view));
   markNav();
   RENDER[view]();
+  if (window.FAIN_ACTIVITY) window.FAIN_ACTIVITY.page(view); // activity audit (activity.js): anonymous counts
   if (window.FAIN_CONTEXT) window.FAIN_CONTEXT.publish(); // context layer (context.js): what is on screen
   const sc = $('#view-' + view + ' .view-scroll'); if (sc) sc.scrollTop = 0;
   window.scrollTo(0, 0);
@@ -285,6 +286,7 @@ function markFullscreen() {
    RESET + INACTIVITY (kiosk mode only: in a classroom nothing resets on its own)
    ===================================================================== */
 function resetExperience(silent) {
+  if (window.FAIN_ACTIVITY) window.FAIN_ACTIVITY.reset(silent ? 'idle' : 'reset'); // the visit ends; the next touch starts another
   ['modal', 'confirm', 'idle'].forEach(hideOverlay);
   if (window.FAIN_ASK) window.FAIN_ASK.reset();
   state = freshState();
@@ -373,7 +375,7 @@ async function loadRuntimeConfig() {
     const res = await fetch('api/config', { cache: 'no-store', signal: ctrl.signal });
     if (!res.ok) return;
     const c = await res.json();
-    ['timezone', 'defaultLang', 'kioskMode', 'idleWarnSeconds', 'idleResetSeconds'].forEach(k => { if (c[k] !== undefined) CONFIG[k] = c[k]; });
+    ['timezone', 'defaultLang', 'kioskMode', 'idleWarnSeconds', 'idleResetSeconds', 'activity'].forEach(k => { if (c[k] !== undefined) CONFIG[k] = c[k]; });
     if (typeof c.knowledgeBaseUrl === 'string' && /^https?:\/\/\S+$/.test(c.knowledgeBaseUrl)) CONFIG.knowledgeBaseUrl = c.knowledgeBaseUrl;
     if (c.preview === true) { CONFIG.served = false; CONFIG.preview = true; } // static site (GitHub Pages): no server APIs; Pulse reads data/pulse-feed.json
   } catch (e) { /* offline or static hosting: keep defaults */ } finally { clearTimeout(timer); }
@@ -394,6 +396,7 @@ async function init() {
   HOME_FX = window.FAIN_HOMEFX.create({ stage: $('#hmStage'), bg: $('#hmBg'), fx: $('#hmFx'), reduced: REDUCED });
   if (window.FAIN_ASK) window.FAIN_ASK.refresh();
   const q = new URLSearchParams(location.search), start = q.get('view');
+  if (window.FAIN_ACTIVITY) window.FAIN_ACTIVITY.start(CONFIG, VIEWS.includes(start) ? start : 'home');
   if (!VIEWS.includes(start) || !openTarget({ view: start, domain: q.get('domain'), tab: q.get('tab'), uc: q.get('uc'), technology: q.get('technology'), theme: q.get('theme'), stage: q.get('stage') })) navigate('home');
   tickClock(); setInterval(tickClock, 1000);
   setInterval(idleTick, 1000);

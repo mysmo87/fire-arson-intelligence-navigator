@@ -2,6 +2,7 @@
 /* Runtime configuration, read from environment variables so the same build runs
    locally, in Docker or on Railway. Adapted from the shared navigator framework's
    server/config.js, reduced to the settings this application uses. See .env.example. */
+const path = require('path');
 
 function str(env, name, def) {
   const v = env[name];
@@ -64,10 +65,32 @@ function loadConfig(env = process.env) {
     // the last snapshot in public/data/pulse-feed.json is then served as it is).
     pulseRefreshMinutes: int(env, 'PULSE_REFRESH_MINUTES', 30, 0, 1440),
     // Ask the knowledge base: the address of the knowledge base service. Off unless set.
-    knowledgeBaseUrl: serviceUrl(env, 'KNOWLEDGE_BASE_URL')
+    knowledgeBaseUrl: serviceUrl(env, 'KNOWLEDGE_BASE_URL'),
+    activity: activity(env, onRailway)
   };
   if (cfg.display.idleResetSeconds <= cfg.display.idleWarnSeconds) throw new Error('IDLE_RESET_SECONDS must be greater than IDLE_WARN_SECONDS');
   return cfg;
+}
+
+/* Activity audit (server/activity.js): an anonymous log of visits, pages, clicks and questions.
+   It is kept in DATA_DIR, which defaults to the Railway volume when one is attached, so it survives
+   redeploys. The dashboard (audit.html) and its CSV need AUDIT_ADMIN_TOKEN (at least 16 characters);
+   without it the log still counts, but nobody can read it. ACTIVITY_LOG=false turns counting off. */
+function activity(env, onRailway) {
+  const mount = str(env, 'RAILWAY_VOLUME_MOUNT_PATH', '');
+  const dir = str(env, 'DATA_DIR', '');
+  if (dir && dir.includes('\\')) throw new Error(`DATA_DIR must be a folder path with forward slashes, such as /data (got "${dir}")`);
+  const dataDir = path.resolve(dir || mount || path.join(__dirname, '..', 'data'));
+  const onVolume = !!mount && (dataDir === path.resolve(mount) || dataDir.startsWith(path.resolve(mount) + path.sep));
+  const token = str(env, 'AUDIT_ADMIN_TOKEN', '');
+  return {
+    enabled: bool(env, 'ACTIVITY_LOG', true),
+    dataDir,
+    /* on Railway only a volume survives a redeploy; a local folder always does */
+    persistent: onRailway ? onVolume : true,
+    adminToken: token.length >= 16 ? token : '',
+    tokenTooShort: !!token && token.length < 16
+  };
 }
 
 module.exports = { loadConfig, serviceUrl };

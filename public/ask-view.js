@@ -20,12 +20,10 @@
   const _t = s => s;
   const L = o => (o == null ? '' : typeof o === 'string' ? o : (I18N.lang === 'ar' ? (o.ar || o.en) : o.en));
   const MAX = 800, TIMEOUT = 25000, ANSWER_TIMEOUT = 90000, TOP_K = 8;
-  const EXAMPLES = [
-    { en: 'How do investigators determine the area of origin of a fire?', ar: 'كيف يحدّد المحققون منطقة منشأ الحريق؟' },
-    { en: 'What did the Grenfell Tower Inquiry find about the fire service response?', ar: 'ما الذي توصّل إليه تحقيق برج غرينفل بشأن استجابة خدمة الإطفاء؟' },
-    { en: 'How are drones used at fire scenes?', ar: 'كيف تُستخدم الطائرات المسيّرة في مسارح الحرائق؟' },
-    { en: 'What fire risks do lithium-ion batteries pose?', ar: 'ما مخاطر الحريق التي تشكّلها بطاريات الليثيوم أيون؟' }
-  ];
+  const EXAMPLES = window.FAIN_ASK_EXAMPLES || []; // data/ask-examples.js
+  /* the activity audit (activity.js): counts only, never the text of a question */
+  const note = (type, fields) => { if (window.FAIN_ACTIVITY) window.FAIN_ACTIVITY.event(type, fields); };
+  const viewNow = () => (((document.body || {}).dataset) || {}).view || 'home';
   /* the section labels the service gives Navigator passages and catalogue records (rag/src/ingest/navigator.js) */
   const HEADINGS = [_t('Operational domain'), _t('Use case and interactive showcase'), _t('Operational challenge'), _t('Data and evidence source'),
     _t('Decision-support scenario (synthetic)'), _t('Potential operational outcome'), _t('Safeguard'), _t('Current industry practice'), _t('Synthetic case'),
@@ -228,7 +226,7 @@
     }
     if (buf.trim()) parseEvents(buf).forEach(onEvent);
   }
-  async function ask(question) {
+  async function ask(question, example) {
     question = String(question || '').replace(/\s+/g, ' ').trim().slice(0, MAX);
     S.q = question;
     if (question.length < 2) { S.error = tr('Write a question of at least two characters.'); S.result = null; S.answer = null; renderOut(); return; }
@@ -239,6 +237,7 @@
     ctrl = c; S.busy = true; S.error = null; S.result = null; S.answer = null; S.asked = question; renderOut();
     const p = S.scope ? page() : null;
     let streamed = false;
+    note('question_asked', { how: Number.isInteger(example) ? 'example' : 'typed', example, lang: I18N.lang === 'ar' ? 'ar' : 'en', page: viewNow(), scoped: !!p });
     const body = JSON.stringify({ question, lang: I18N.lang === 'ar' ? 'ar' : 'en', topK: TOP_K, ...(p ? { context: p.ctx } : {}) });
     const post = path => fetch(base() + path, {
       method: 'POST', mode: 'cors', credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store', signal: c.signal,
@@ -270,8 +269,19 @@
     } finally {
       clearTimeout(timer);
       /* after a streamed answer only the answer is redrawn, so a reader who scrolled keeps their place */
-      if (mine === seq) { S.busy = false; ctrl = null; if (streamed && S.result) renderAnswer(); else renderOut(); }
+      if (mine === seq) { S.busy = false; ctrl = null; if (streamed && S.result) renderAnswer(); else renderOut(); note('question_result', outcome()); }
     }
+  }
+  /* how a question ended, for the activity audit: whether an answer was written, how well the passages matched, and the collection of the best passage */
+  function outcome() {
+    const r = S.result, cites = (r && r.citations) || [];
+    if (!r) return { result: 'error' };
+    const base = { coverage: r.coverage, passages: cites.length, topic: cites[0] && cites[0].collection };
+    if (!cites.length || r.coverage === 'none') return { ...base, result: 'no-passages' };
+    const a = S.answer;
+    if (a && a.notice) return { ...base, result: a.notice };
+    if (a && a.done && a.text) return { ...base, result: 'answered', refs: (a.text.match(/\[S\d{1,2}\]/g) || []).length };
+    return { ...base, result: 'passages' };
   }
 
   /* whether the service writes answers, asked once when the panel first opens */
@@ -289,7 +299,7 @@
   /* ---------- opening, closing and the keyboard */
   function open() {
     if (!enabled() || !layer) return;
-    if (!isOpen()) { lastFocus = document.activeElement; layer.classList.add('open'); layer.removeAttribute('hidden'); }
+    if (!isOpen()) { lastFocus = document.activeElement; layer.classList.add('open'); layer.removeAttribute('hidden'); note('ask_opened', { page: viewNow() }); }
     probe();
     render();
     setTimeout(() => { const q = box.querySelector('#askQ'); if (q) q.focus({ preventScroll: true }); }, 30);
@@ -320,17 +330,20 @@
       const t = e.target.closest('[data-ask]'); if (!t || t.tagName === 'INPUT') return;
       const a = t.dataset.ask;
       if (a === 'close') close();
-      else if (a === 'clear') clear();
+      else if (a === 'clear') { note('new_question'); clear(); }
       else if (a === 'go') ask(box.querySelector('#askQ').value);
       else if (a === 'retry') ask(S.asked || box.querySelector('#askQ').value);
-      else if (a === 'example') { const x = EXAMPLES[Number(t.dataset.i)]; if (x) { box.querySelector('#askQ').value = L(x); ask(L(x)); } }
-      else if (a === 'open') { const c = ((S.result || {}).citations || []).find(x => Number(x.n) === Number(t.dataset.n)); if (c && c.navigate) { close(); openTarget(c.navigate); } }
+      else if (a === 'example') { const x = EXAMPLES[Number(t.dataset.i)]; if (x) { box.querySelector('#askQ').value = L(x); ask(L(x), Number(t.dataset.i)); } }
+      else if (a === 'open') { const c = ((S.result || {}).citations || []).find(x => Number(x.n) === Number(t.dataset.n)); if (c && c.navigate) { note('citation_opened', { kind: 'navigator' }); close(); openTarget(c.navigate); } }
       else if (a === 'ref') {
+        note('citation_opened', { kind: 'reference' });
         const el = box.querySelector(`.ask-cite[data-n="${Number(t.dataset.n)}"]`);
         if (el) { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); el.classList.add('is-hit'); el.focus({ preventScroll: true }); setTimeout(() => el.classList.remove('is-hit'), 1600); }
       }
-      else if (a === 'rel') { const x = related((S.result || {}).related, t.dataset.k)[Number(t.dataset.i)]; if (x) { close(); openTarget(x.navigate); } }
+      else if (a === 'rel') { const x = related((S.result || {}).related, t.dataset.k)[Number(t.dataset.i)]; if (x) { note('citation_opened', { kind: 'related' }); close(); openTarget(x.navigate); } }
     });
+    /* a publisher's page opens in a new tab: counted, not stopped */
+    layer.addEventListener('click', e => { if (e.target.closest('.ask-cite a[href]')) note('citation_opened', { kind: 'publisher' }); });
     layer.addEventListener('change', e => { if (e.target.matches('[data-ask="scope"]')) S.scope = e.target.checked; });
     layer.addEventListener('input', e => { if (e.target.id === 'askQ') { S.q = e.target.value; syncClear(); } });
     layer.addEventListener('keydown', e => {

@@ -57,7 +57,7 @@ test('API: health and runtime config, nothing else', async t => {
   assert.deepEqual(JSON.parse(h.body), { status: 'ok', version: '0.0.0-test' });
   const c = await get(server, '/api/config');
   assert.equal(c.status, 200);
-  assert.deepEqual(Object.keys(JSON.parse(c.body)).sort(), ['defaultLang', 'idleResetSeconds', 'idleWarnSeconds', 'kioskMode', 'knowledgeBaseUrl', 'timezone']);
+  assert.deepEqual(Object.keys(JSON.parse(c.body)).sort(), ['activity', 'defaultLang', 'idleResetSeconds', 'idleWarnSeconds', 'kioskMode', 'knowledgeBaseUrl', 'timezone']);
   assert.equal(JSON.parse(c.body).knowledgeBaseUrl, '', 'no knowledge base unless configured');
   assert.equal(c.headers['cache-control'], 'no-store');
   for (const p of ['/api/news', '/api/copilot', '/api/']) assert.equal((await get(server, p)).status, 404, p);
