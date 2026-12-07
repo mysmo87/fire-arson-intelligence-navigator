@@ -175,6 +175,8 @@
     "Searching the knowledge base…": "جارٍ البحث في قاعدة المعرفة…",
     "Passages found: {n}": "المقاطع المطابقة: {n}",
     "Answer": "الإجابة",
+    "New question": "سؤال جديد",
+    "Clear the question and results": "مسح السؤال والنتائج",
     "Writing an answer from the passages…": "جارٍ كتابة الإجابة من المقاطع…",
     "Written by AI from the passages below.": "أعدّها الذكاء الاصطناعي من المقاطع أدناه.",
     "The answer was cut short. The passages below give the full picture.": "توقفت الإجابة قبل اكتمالها. تجد الصورة الكاملة في المقاطع أدناه.",

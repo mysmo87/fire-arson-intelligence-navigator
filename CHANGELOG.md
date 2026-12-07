@@ -1,5 +1,11 @@
 # Changelog
 
+## Ask the knowledge base: New question (unreleased)
+
+### Added
+
+- **New question:** a button beside "Your question" clears the question, the answer and the passages in one tap and shows the example questions again. If an answer is still being written it stops, and the service stops writing it. The "Prioritise this page" choice is kept. The button appears once there is something to clear (`public/ask-view.js`, `public/portal.css`, Arabic in `public/i18n.js`).
+
 ## Phase D stage 2: written answers (unreleased)
 
 ### Added
