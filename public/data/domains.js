@@ -276,7 +276,6 @@
     scenarioLeadLive: { en: 'The illustrative case step by step: what the analytics flag, and where only a person decides.', ar: 'الحالة التوضيحية خطوة بخطوة: ما تنبّه إليه التحليلات، والمواضع التي يقرر فيها الإنسان وحده.' },
     ucLive: { en: 'Interactive showcase', ar: 'عرض تفاعلي' },
     openUseCase: { en: 'Open use case {n}', ar: 'افتح حالة الاستخدام {n}' },
-    limits: { en: 'Limits of this capability', ar: 'حدود هذه القدرة' },
     simText: { en: 'Illustrative showcase on synthetic data: it shows how AI support could look and where a person makes each decision. No AI model, retrieval or external service runs.', ar: 'عرض توضيحي على بيانات افتراضية: يبيّن كيف يمكن أن يبدو دعم الذكاء الاصطناعي وأين يتخذ الإنسان كل قرار. لا يعمل أي نموذج ذكاء اصطناعي أو استرجاع أو خدمة خارجية.' },
     atStake: { en: 'At stake', ar: 'ما هو على المحك' },
     colSource: { en: 'Source', ar: 'المصدر' },

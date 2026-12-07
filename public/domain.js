@@ -341,7 +341,7 @@
     </article>`;
   }
 
-  /* a developed use case: its five parts, the live demonstration and its limits */
+  /* a developed use case: its five parts and the live demonstration, nothing else */
   function ucLiveHTML(m, i, uc) {
     return `<article class="dx-uc open live" id="dxuc-${i}" role="region" aria-label="${esc(L(m.focus[i]))}" style="--i:0">
       <header class="dx-uc-head">
@@ -352,7 +352,6 @@
       <ol class="dx-uc-parts filled">${D.useCaseParts.map((p, k) => `<li class="p-${p.id}" style="--i:${k}"><span class="dx-uc-pic">${icon(p.icon)}</span><b>${esc(L(p.title))}</b><p>${esc(L(uc.parts[p.id]))}</p></li>`).join('')}</ol>
       <p class="dx-sim">${kindTag('simulation')}<span>${esc(U('simText'))}</span></p>
       <div class="dx-uc-live" id="dxDemo" data-domain="${m.id}" data-demo="${uc.demo}"></div>
-      <div class="fl-limits"><h4>${ic('alert')} ${esc(U('limits'))}</h4><p>${esc(L(uc.limits))}</p></div>
     </article>`;
   }
   function mountDemo() {

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.4 (7 December 2026)
+
+### Changed
+
+- **No closing note under a showcase:** the "Limits of this capability" box is removed from every interactive showcase, which now ends with the demonstration itself. The limits text stays in the content and in the exported corpus.
+
 ## 1.1.3 (7 December 2026)
 
 ### Changed

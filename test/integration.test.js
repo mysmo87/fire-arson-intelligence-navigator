@@ -72,13 +72,15 @@ test('every demonstration is presented as an interactive simulation, with no liv
 });
 
 /* found by a visitor: real-world implementations, and then a pointer to them, followed the showcase inside the
-   same card, as if they were part of it. Each section stands alone: a showcase holds only the synthetic
-   demonstration, its own framing and its limits; real-world evidence lives only in Real-world applications */
-test('a showcase holds only the showcase: nothing about real-world applications', () => {
+   same card, as if they were part of it, and a limits note closed it. Each section stands alone: a showcase
+   holds only its own framing and the synthetic demonstration; real-world evidence lives only in Real-world
+   applications */
+test('a showcase holds only the showcase: nothing about real-world applications, no closing note', () => {
   const dom = src('domain.js');
   const body = name => { const at = dom.indexOf(`function ${name}(`); assert.ok(at > 0, `${name} exists`); return dom.slice(at, dom.indexOf('\n  }\n', at)); };
   const live = body('ucLiveHTML');
-  assert.match(live, /fl-limits[\s\S]*<\/div>\n    <\/article>`;$/, 'the showcase ends with its limits');
+  assert.match(live, /class="dx-uc-live"[^\n]*<\/div>\n    <\/article>`;$/, 'the showcase ends with the demonstration itself');
+  assert.doesNotMatch(live, /fl-limits|uc\.limits/, 'with no limits note under it');
   assert.doesNotMatch(live, /appsOf|appRow|cx-app|dx-mat|maturityOf|levelTag|real/i, 'and names no real-world example, maturity or evidence');
   assert.doesNotMatch(dom, /data-dx-real|realLink|realFocus/, 'no pointer from a showcase to the evidence');
   assert.match(body('applicationsHTML'), /appsOf\(m\.id\)[\s\S]*maturityHTML\(m\)/, 'the evidence and maturity stay in Real-world applications');
