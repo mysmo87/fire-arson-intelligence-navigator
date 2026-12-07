@@ -236,6 +236,19 @@ test('the news bar carries the latest headlines on every screen, links to the or
   assert.match(css, /html\[dir="rtl"\] \.nb-track\{animation-name:nb-scroll-rtl\}/, 'moving in the reading direction in Arabic');
 });
 
+/* found by a visitor: the building risk scoring showcase called the parts of a score "drivers", which
+   read as vehicle drivers. The parts of a score are risk factors; "driver" means a vehicle's driver only */
+test('a driver is a vehicle driver; the parts of a risk score are called risk factors', () => {
+  const misread = [];
+  for (const p of ALL) {
+    for (const m of p.en.matchAll(/\bdrivers?\b/gi)) if (!/^(?:['’]s)?\s+(?:door|footwell|window|seat|side)\b/i.test(p.en.slice(m.index + m[0].length))) misread.push(`${p.at}: ${p.en.slice(0, 90)}`);
+    if (/محرّكات|محركات/.test(p.ar || '')) misread.push(`${p.at} (ar): ${p.ar.slice(0, 90)}`);
+  }
+  assert.deepEqual(misread, []);
+  const PR = CONTENT['prevention-risk'];
+  assert.match(JSON.stringify(PR), /Risk factors behind the score/, 'the risk map names the parts of a score as risk factors');
+});
+
 test('content labels wrap on phones rather than widening the page', () => {
   const css = read('public/styles.css');
   const phone = css.slice(css.indexOf('@media (max-width:760px){'));

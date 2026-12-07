@@ -6,11 +6,11 @@
    (cases/rp-2027.js) in the synthetic district (cases/district.js). Built on the shared kit
    (demos/kit.js); strings come from content/prevention-risk.js.
      riskmap      predictive risk: 44 premises on the district map coloured by score band, a
-                  threshold and occupancy filters, the drivers behind the selected score, data
+                  threshold and occupancy filters, the risk factors behind the selected score, data
                   confidence, calibration and a fairness note; the planner sets the programme
                   focus (bands and occupancy types in scope) with a rationale
      profile      building risk profile: attributes, protection systems, inspection history,
-                  driver contributions and the age of every record; the inspector confirms or
+                  risk factor contributions and the age of every record; the inspector confirms or
                   corrects flagged records and may set a different risk category, with a
                   mandatory reason that is logged next to the model's indication
      inspections  inspection prioritisation: a suggested week within capacity, ordered by score

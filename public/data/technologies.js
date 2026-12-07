@@ -266,13 +266,13 @@
     /* ------------------------------------------------------------ 5 */
     { id: 'predictive', icon: 'data',
       title: { en: 'Predictive analytics', ar: 'التحليلات التنبؤية' },
-      short: { en: 'Estimates of where and when fire risk or demand is likely to be higher, with the drivers shown.', ar: 'تقديرات للأماكن والأوقات التي يُرجَّح أن ترتفع فيها مخاطر الحريق أو الطلب على الخدمة، مع إظهار العوامل المؤثرة.' },
+      short: { en: 'Estimates of where and when fire risk or demand is likely to be higher, with the contributing factors shown.', ar: 'تقديرات للأماكن والأوقات التي يُرجَّح أن ترتفع فيها مخاطر الحريق أو الطلب على الخدمة، مع إظهار العوامل المؤثرة.' },
       what: { en: 'Predictive analytics uses past incidents, inspections, weather and building data to estimate relative risk or likely demand. Good models show the factors behind each estimate and how well past estimates matched what happened. An estimate guides attention; it does not predict a fire in a given building.',
         ar: 'توظّف التحليلات التنبؤية بيانات الحوادث السابقة وأعمال التفتيش والطقس والمباني لتقدير المخاطر النسبية أو الطلب المتوقع. وتُظهر النماذج الجيدة العوامل الكامنة وراء كل تقدير، ومدى تطابق التقديرات السابقة مع ما حدث فعلاً. فالتقدير يوجّه الاهتمام، ولا يتنبأ بوقوع حريق في مبنى بعينه.' },
       how: [
         { en: 'Incident, inspection, building and weather records are combined and checked for gaps.', ar: 'تُدمج سجلات الحوادث والتفتيش والمباني والطقس، وتُفحص بحثاً عن الثغرات.' },
         { en: 'A model estimates relative risk or demand and is checked against what actually happened.', ar: 'يقدّر النموذج المخاطر النسبية أو الطلب، ويُقارن بما حدث فعلاً.' },
-        { en: 'Results are shown with their drivers, their uncertainty and the age of the data.', ar: 'تُعرض النتائج مع عواملها المؤثرة ودرجة عدم اليقين فيها وتاريخ بياناتها.' },
+        { en: 'Results are shown with the factors behind them, their uncertainty and the age of the data.', ar: 'تُعرض النتائج مع عواملها المؤثرة ودرجة عدم اليقين فيها وتاريخ بياناتها.' },
         { en: 'The planner or commander reviews the estimates and decides where effort goes, with a recorded reason.', ar: 'يراجع المخطط أو القائد التقديرات، ويقرر وجهة الجهود مع تسجيل المبررات.' }
       ],
       relevance: { en: 'Prevention teams, fire officers and emergency planners must decide where inspections, campaigns and resources go, often on habit or the memory of the last serious fire. Predictive analytics can make those choices more consistent and explainable, provided the risk of reinforcing past recording patterns is managed.',

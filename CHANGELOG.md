@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.1 (7 December 2026)
+
+### Changed
+
+- **Building risk scoring:** the parts of a risk score are now called risk factors (occupancy, height, building age, fire protection, inspection history, incidents, complaints and hazardous materials). They had been labelled "drivers", which read as vehicle drivers. The Arabic, which already said factors, now says so everywhere: one passage had used a word that reads as engines.
+- The same wording applies to the predictive analytics technology page and the prevention skills note. "Driver" now appears only in its vehicle sense, as in the digital forensics case, and a test keeps it so.
+
 ## 1.1.0 (7 December 2026)
 
 ### Added

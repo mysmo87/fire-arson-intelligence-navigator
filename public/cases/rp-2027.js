@@ -10,12 +10,13 @@
    programme week runs from 11 January 2027.
 
    What the file holds:
-     model        the illustrative risk model: bands, drivers and the points table. A score is the
-                  district baseline plus one contribution per driver, so every score is
+     model        the illustrative risk model: bands, risk factors (`drivers` in the code) and the
+                  points table. A score is the district baseline plus one contribution per risk
+                  factor, so every score is
                   explained exactly by its parts. Calibration from a back-test is included.
      buildings    44 premises in the 2027 programme pool, with their attributes, protection
                   systems, last inspection, open defects, incidents, complaints, the date of
-                  every record, and (computed below from the points table) the score, driver
+                  every record, and (computed below from the points table) the score, risk factor
                   contributions, data confidence and statutory due date
      profiles     four buildings with inspection history and flagged records to check
      inspections  the programme week, capacity options, the ordering rule and reasons
