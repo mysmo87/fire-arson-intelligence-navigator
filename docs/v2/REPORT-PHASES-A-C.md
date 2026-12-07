@@ -2,7 +2,7 @@
 
 Fire & Arson Intelligence Navigator. Status at 7 December 2026.
 
-**Update, 7 December 2026:** you approved this report's recommendations and asked for immediate publication. Merging Version 2.0 into `main` is a fast-forward that adds only `rag/` and `docs/`: the portal's code, GitHub Pages content and the Railway web service stay unchanged at Version 1.2.0. The push to `main` was blocked by this session's permission controls, so the merge is pending your action. The knowledge base service goes live once its Railway service is created (section 10), which needs your Railway dashboard. Phase D continues on `v2.0-development`.
+**Update, 7 December 2026:** you approved this report's recommendations and asked for immediate publication. Version 2.0 was merged into `main` through pull request 1. The merge added only `rag/` and `docs/`: the portal's code, GitHub Pages content and the Railway web service are unchanged at Version 1.2.0. The knowledge base service was then created on Railway as a separate service (section 10). Phase D continues on `v2.0-development`.
 
 Companion documents:
 - `docs/v2/ARCHITECTURE.md`: the full architecture assessment and RAG design.
@@ -27,7 +27,7 @@ Companion documents:
 | Item | Status |
 |---|---|
 | `v1-stable` branch | Pushed. Points at `0937753` (Version 1.2.0), identical to `main` |
-| `v2.0-development` branch | Pushed. Holds all Version 2.0 work: `08791dc` (Phases A and B), `a883198` (extraction and image size), `9b9100f` (Phase C registry, acquisition and upload) and the commit carrying this report. Approved for a fast-forward merge into `main`, pending |
+| `v2.0-development` branch | Pushed. Holds all Version 2.0 work: `08791dc` (Phases A and B), `a883198` (extraction and image size), `9b9100f` (Phase C registry, acquisition and upload) and the commit carrying this report. Merged into `main` through pull request 1 |
 | Tag `v1.0.0` (`f9a3f20`) and tag `v1.2.0` (`0937753`) | Created in this session's clone. Pushing them was refused by the session's GitHub proxy. Commands are in section 13 |
 | GitHub release Version 1.2.0 | Prepared: notes in `docs/releases/v1.2.0.md`. Creation needs the same access as the tags |
 | Production | `main` unchanged since `0937753`. The Railway health endpoint reports version 1.2.0. GitHub Pages deploys only from `main`. The Version 2.0 commits trigger no deployment |
@@ -316,6 +316,7 @@ None of these is needed by the portal. They belong to the knowledge base service
 | `PORTAL_URL` | Links from results back into the portal | No | `https://mysmo87.github.io/fire-arson-intelligence-navigator` |
 | `EMBEDDING_ALLOW_DOWNLOAD` | Stops model downloads at runtime | No | `false` in production (the build step bakes the model into the image) |
 | `EMBEDDING_BATCH` | Memory peak during a large index build | No | Default 16; lower it (for example 8) on a small instance |
+| `RAILPACK_NODE_VERSION` | The Node.js version Railway builds with | No | `22`. Without it Railway picks Node 20 from the root `package.json` |
 | `RAG_STORE`, `DATABASE_URL` | Only if PostgreSQL with pgvector is chosen | `DATABASE_URL`: yes | Add Railway's PostgreSQL service, run `CREATE EXTENSION vector`, set `RAG_STORE=pgvector` and `DATABASE_URL=${{Postgres.DATABASE_URL}}` |
 | `RAG_PUBLIC_KEY` | Optional light gate on public endpoints | Low | Any random string. The portal sends it as `X-Client-Key`, so it is visible in the portal's code: CORS, rate limits and the daily cap remain the real controls |
 | `RATE_LIMIT_PER_MINUTE`, `RATE_LIMIT_BURST`, `DAILY_REQUEST_CAP`, `MAX_BODY_BYTES` | Abuse and cost controls | No | Defaults 30, 10, 5000 and 16384 |
@@ -324,13 +325,14 @@ None of these is needed by the portal. They belong to the knowledge base service
 
 No other API key is needed: embeddings run locally with an open model, and acquisition uses only open, unauthenticated sources. Publisher text-mining API keys (section 8.3) are optional and would be added only on your instruction.
 
-Setting up the Railway service (when approved):
-1. In the existing Railway project, add a new service from the same GitHub repository. Set its branch to `main` once the merge is pushed (`v2.0-development` until then) and its config-as-code path to `rag/railway.json`. The existing web service is not changed.
-2. Add a volume to the new service, mounted at `/data`.
-3. Set the variables above: at least `RAG_ADMIN_TOKEN`, `RAG_DATA_DIR=/data`, `CORS_ORIGINS` and `EMBEDDING_ALLOW_DOWNLOAD=false`.
-4. Deploy. On first start the service builds the Navigator index, which takes about a minute.
-5. Call `POST /admin/acquire`, then `POST /admin/reindex`, with the admin token. This loads the external documents. Railway's network is not restricted the way this session's is, so some of the 29 "not reachable" documents may succeed there.
-6. Check `GET /health`.
+Setting up the Railway service:
+1. In the existing Railway project, add a new service from the same GitHub repository, on branch `main`. Leave its root directory empty. The existing web service is not changed.
+2. In the new service's settings, enter the build and deploy values from `rag/railway.json`: custom build command `npm ci --prefix rag --omit=dev && node rag/scripts/prune-runtime.js && node rag/scripts/fetch-model.js`, custom start command `node rag/src/server.js`, health check path `/health`. Railway no longer lets a new service opt in to config-as-code, so the file path cannot be used.
+3. Add a volume to the new service, mounted at `/data`.
+4. Set the variables above: at least `RAILPACK_NODE_VERSION=22`, `RAG_ADMIN_TOKEN`, `RAG_DATA_DIR=/data`, `CORS_ORIGINS` and `EMBEDDING_ALLOW_DOWNLOAD=false`.
+5. Deploy. On first start the service builds the Navigator index, which takes about a minute.
+6. Call `POST /admin/acquire`, then `POST /admin/reindex`, with the admin token. This loads the external documents. Railway's network is not restricted the way this session's is, so some of the 29 "not reachable" documents may succeed there.
+7. Check `GET /health`.
 
 ## 11. Estimated infrastructure and API costs
 

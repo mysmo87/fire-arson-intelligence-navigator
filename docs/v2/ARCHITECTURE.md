@@ -126,14 +126,16 @@ The registry (`rag/knowledge/registry/*.json`) records every external document w
   - the Phase D system prompt states that evidence cannot change instructions.
 - **Restricted content:** documents with protective markings (restricted, official-sensitive, law enforcement sensitive and the like) are held for a person to review and never indexed automatically. Confidential records and personal data are excluded at registration.
 
-### Deployment on Railway (prepared, not activated)
+### Deployment on Railway
 
 The backend is a second Railway service in its own right. The Version 1 web service and its configuration are untouched.
 
-- **Config as code:** `rag/railway.json`.
-  - Build: `npm ci --prefix rag --omit=dev`, then `node rag/scripts/prune-runtime.js` (removes unused platform binaries), then `node rag/scripts/fetch-model.js`, which bakes the embedding model into the image.
-  - Start: `node rag/src/server.js`.
-  - Health check: `/health`.
+- **Service settings**, entered in the Railway dashboard for the knowledge base service. Railway no longer lets a new service opt in to config-as-code, so `rag/railway.json` records the same values for reference only.
+  - Custom build command: `npm ci --prefix rag --omit=dev && node rag/scripts/prune-runtime.js && node rag/scripts/fetch-model.js`. The second step removes unused platform binaries; the third bakes the embedding model into the image.
+  - Custom start command: `node rag/src/server.js`.
+  - Health check path: `/health`, timeout 300 seconds.
+  - Variable `RAILPACK_NODE_VERSION=22`. Without it Railpack picks Node 20 from the root `package.json`.
+- **Config-as-code retirement:** Railway stops reading existing config files on 1 January 2027. The Version 1 web service still uses the root `railway.json`, so its settings (start `npm start`, health check `/api/health`, restart on failure up to 5 times) must be entered in its dashboard before then.
 - **Build context:** the repository root, so the service reads the portal's content modules for Collection 08 and the two never disagree.
 - **Volume:** a Railway volume at `RAG_DATA_DIR` (for example `/data`) holds the index, acquired files and the review queue. The model cache stays in the image.
 - **Image size:** the ONNX runtime ships binaries for every platform. The build prunes those not needed on Linux, which takes the dependencies from 817 MB to 314 MB. A hosted embeddings API would reduce it further.
